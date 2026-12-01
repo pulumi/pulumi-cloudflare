@@ -17,6 +17,7 @@ namespace Pulumi.Cloudflare.Inputs
         /// When disabled, no deployments (production or preview) will be triggered automatically.
         /// </summary>
         [Input("deploymentsEnabled")]
+        [Obsolete(@"Use `ProductionDeploymentsEnabled` and `PreviewDeploymentSetting` for more granular control.")]
         public Input<bool>? DeploymentsEnabled { get; set; }
 
         /// <summary>

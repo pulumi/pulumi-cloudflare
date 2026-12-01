@@ -70,6 +70,7 @@ namespace Pulumi.Cloudflare
         /// Worker environment associated with the domain.
         /// </summary>
         [Output("environment")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Output<string> Environment { get; private set; } = null!;
 
         /// <summary>
@@ -168,6 +169,7 @@ namespace Pulumi.Cloudflare
         /// Worker environment associated with the domain.
         /// </summary>
         [Input("environment")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? Environment { get; set; }
 
         /// <summary>
@@ -230,6 +232,7 @@ namespace Pulumi.Cloudflare
         /// Worker environment associated with the domain.
         /// </summary>
         [Input("environment")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? Environment { get; set; }
 
         /// <summary>

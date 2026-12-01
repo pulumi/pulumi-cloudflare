@@ -143,11 +143,15 @@ namespace Pulumi.Cloudflare
         public readonly string Id;
         public readonly bool IsAcceptableSender;
         public readonly bool IsExemptRecipient;
+        [Obsolete(@"Use `IsExemptRecipient` instead.")]
         public readonly bool IsRecipient;
         public readonly bool IsRegex;
+        [Obsolete(@"Use `IsTrustedSender` instead.")]
         public readonly bool IsSender;
+        [Obsolete(@"Use `IsAcceptableSender` instead.")]
         public readonly bool IsSpoof;
         public readonly bool IsTrustedSender;
+        [Obsolete(@"Use `ModifiedAt` instead.")]
         public readonly string LastModified;
         public readonly string ModifiedAt;
         public readonly string Pattern;
@@ -203,12 +207,20 @@ namespace Pulumi.Cloudflare
             Id = id;
             IsAcceptableSender = isAcceptableSender;
             IsExemptRecipient = isExemptRecipient;
+#pragma warning disable CS0618
             IsRecipient = isRecipient;
+#pragma warning restore CS0618
             IsRegex = isRegex;
+#pragma warning disable CS0618
             IsSender = isSender;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             IsSpoof = isSpoof;
+#pragma warning restore CS0618
             IsTrustedSender = isTrustedSender;
+#pragma warning disable CS0618
             LastModified = lastModified;
+#pragma warning restore CS0618
             ModifiedAt = modifiedAt;
             Pattern = pattern;
             PatternType = patternType;

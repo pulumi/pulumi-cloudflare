@@ -233,6 +233,7 @@ namespace Pulumi.Cloudflare
         public readonly string Source;
         public readonly int StartupTimeMs;
         public readonly ImmutableArray<string> Urls;
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly string UsageModel;
         /// <summary>
         /// Identifier for the version, which can be a UUID, a UUID prefix (minimum length 8), or the literal "latest" to operate on the most recently created version.
@@ -329,7 +330,9 @@ namespace Pulumi.Cloudflare
             Source = source;
             StartupTimeMs = startupTimeMs;
             Urls = urls;
+#pragma warning disable CS0618
             UsageModel = usageModel;
+#pragma warning restore CS0618
             VersionId = versionId;
             WorkerId = workerId;
         }

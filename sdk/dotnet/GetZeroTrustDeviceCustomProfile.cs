@@ -231,6 +231,7 @@ namespace Pulumi.Cloudflare
         /// Whether to allow the user to turn off the WARP switch and disconnect the client.
         /// </summary>
         public readonly bool SwitchLocked;
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly ImmutableArray<Outputs.GetZeroTrustDeviceCustomProfileTargetTestResult> TargetTests;
         /// <summary>
         /// Determines which tunnel protocol to use.
@@ -351,7 +352,9 @@ namespace Pulumi.Cloudflare
             ServiceModeV2 = serviceModeV2;
             SupportUrl = supportUrl;
             SwitchLocked = switchLocked;
+#pragma warning disable CS0618
             TargetTests = targetTests;
+#pragma warning restore CS0618
             TunnelProtocol = tunnelProtocol;
             UninstallProtection = uninstallProtection;
             VirtualNetworks = virtualNetworks;

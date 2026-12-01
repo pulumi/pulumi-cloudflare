@@ -137,6 +137,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// List of public domains that Access will secure. This field is deprecated in favor of `Destinations` and will be supported until **November 21, 2025.** If `Destinations` are provided, then `SelfHostedDomains` will be ignored.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly ImmutableArray<string> SelfHostedDomains;
         /// <summary>
         /// Returns a 401 status code when the request is blocked by a Service Auth policy.
@@ -276,7 +277,9 @@ namespace Pulumi.Cloudflare.Outputs
             SaasApp = saasApp;
             SameSiteCookieAttribute = sameSiteCookieAttribute;
             ScimConfig = scimConfig;
+#pragma warning disable CS0618
             SelfHostedDomains = selfHostedDomains;
+#pragma warning restore CS0618
             ServiceAuth401Redirect = serviceAuth401Redirect;
             SessionDuration = sessionDuration;
             SkipAppLauncherLoginPage = skipAppLauncherLoginPage;

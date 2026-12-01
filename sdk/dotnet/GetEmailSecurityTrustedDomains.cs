@@ -173,6 +173,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Deprecated, use `ModifiedAt` instead. End of life: November 1, 2026.
         /// </summary>
+        [Obsolete(@"Use `ModifiedAt` instead.")]
         public readonly string LastModified;
         public readonly string ModifiedAt;
         /// <summary>
@@ -218,7 +219,9 @@ namespace Pulumi.Cloudflare
             IsRecent = isRecent;
             IsRegex = isRegex;
             IsSimilarity = isSimilarity;
+#pragma warning disable CS0618
             LastModified = lastModified;
+#pragma warning restore CS0618
             ModifiedAt = modifiedAt;
             Pattern = pattern;
             TrustedDomainId = trustedDomainId;

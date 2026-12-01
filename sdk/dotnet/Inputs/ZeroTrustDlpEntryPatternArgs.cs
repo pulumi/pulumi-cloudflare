@@ -19,6 +19,7 @@ namespace Pulumi.Cloudflare.Inputs
         /// Available values: "luhn".
         /// </summary>
         [Input("validation")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? Validation { get; set; }
 
         public ZeroTrustDlpEntryPatternArgs()

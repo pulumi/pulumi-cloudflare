@@ -20,6 +20,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// The dataflow score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly int DataflowScore;
         /// <summary>
         /// The timestamp of when the script was last fetched.
@@ -44,6 +45,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// The obfuscation score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly int ObfuscationScore;
 
         [OutputConstructor]
@@ -65,13 +67,17 @@ namespace Pulumi.Cloudflare.Outputs
             int obfuscationScore)
         {
             CryptominingScore = cryptominingScore;
+#pragma warning disable CS0618
             DataflowScore = dataflowScore;
+#pragma warning restore CS0618
             FetchedAt = fetchedAt;
             Hash = hash;
             JsIntegrityScore = jsIntegrityScore;
             MagecartScore = magecartScore;
             MalwareScore = malwareScore;
+#pragma warning disable CS0618
             ObfuscationScore = obfuscationScore;
+#pragma warning restore CS0618
         }
     }
 }

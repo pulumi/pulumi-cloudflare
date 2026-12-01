@@ -28,6 +28,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// A valid IPv4 address.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly string? DnsServer;
         public readonly ImmutableArray<string> DnsServers;
         /// <summary>
@@ -52,7 +53,9 @@ namespace Pulumi.Cloudflare.Outputs
             DhcpOptions = dhcpOptions;
             DhcpPoolEnd = dhcpPoolEnd;
             DhcpPoolStart = dhcpPoolStart;
+#pragma warning disable CS0618
             DnsServer = dnsServer;
+#pragma warning restore CS0618
             DnsServers = dnsServers;
             Reservations = reservations;
         }

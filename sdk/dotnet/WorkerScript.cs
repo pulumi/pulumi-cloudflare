@@ -456,12 +456,14 @@ namespace Pulumi.Cloudflare
         /// Available values: "smart", "targeted".
         /// </summary>
         [Output("placementMode")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Output<string> PlacementMode { get; private set; } = null!;
 
         /// <summary>
         /// Available values: "SUCCESS", "UNSUPPORTED*APPLICATION", "INSUFFICIENT*INVOCATIONS".
         /// </summary>
         [Output("placementStatus")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Output<string> PlacementStatus { get; private set; } = null!;
 
         /// <summary>
@@ -1031,12 +1033,14 @@ namespace Pulumi.Cloudflare
         /// Available values: "smart", "targeted".
         /// </summary>
         [Input("placementMode")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? PlacementMode { get; set; }
 
         /// <summary>
         /// Available values: "SUCCESS", "UNSUPPORTED*APPLICATION", "INSUFFICIENT*INVOCATIONS".
         /// </summary>
         [Input("placementStatus")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? PlacementStatus { get; set; }
 
         /// <summary>

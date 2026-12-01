@@ -61,12 +61,14 @@ namespace Pulumi.Cloudflare
         /// Prefix advertisement status to the Internet. This field is only not 'null' if on demand is enabled.
         /// </summary>
         [Output("advertised")]
+        [Obsolete(@"Prefer the [BGP Prefixes API](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/subresources/bgp_prefixes/) instead, which allows for advertising multiple BGP routes within a single IP Prefix.")]
         public Output<bool> Advertised { get; private set; } = null!;
 
         /// <summary>
         /// Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled.
         /// </summary>
         [Output("advertisedModifiedAt")]
+        [Obsolete(@"Prefer the [BGP Prefixes API](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/subresources/bgp_prefixes/) instead, which allows for advertising multiple BGP routes within a single IP Prefix.")]
         public Output<string> AdvertisedModifiedAt { get; private set; } = null!;
 
         /// <summary>
@@ -135,12 +137,14 @@ namespace Pulumi.Cloudflare
         /// Whether advertisement of the prefix to the Internet may be dynamically enabled or disabled.
         /// </summary>
         [Output("onDemandEnabled")]
+        [Obsolete(@"Prefer the [BGP Prefixes API](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/subresources/bgp_prefixes/) instead, which allows for advertising multiple BGP routes within a single IP Prefix.")]
         public Output<bool> OnDemandEnabled { get; private set; } = null!;
 
         /// <summary>
         /// Whether advertisement status of the prefix is locked, meaning it cannot be changed.
         /// </summary>
         [Output("onDemandLocked")]
+        [Obsolete(@"Prefer the [BGP Prefixes API](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/subresources/bgp_prefixes/) instead, which allows for advertising multiple BGP routes within a single IP Prefix.")]
         public Output<bool> OnDemandLocked { get; private set; } = null!;
 
         /// <summary>
@@ -261,12 +265,14 @@ namespace Pulumi.Cloudflare
         /// Prefix advertisement status to the Internet. This field is only not 'null' if on demand is enabled.
         /// </summary>
         [Input("advertised")]
+        [Obsolete(@"Prefer the [BGP Prefixes API](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/subresources/bgp_prefixes/) instead, which allows for advertising multiple BGP routes within a single IP Prefix.")]
         public Input<bool>? Advertised { get; set; }
 
         /// <summary>
         /// Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled.
         /// </summary>
         [Input("advertisedModifiedAt")]
+        [Obsolete(@"Prefer the [BGP Prefixes API](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/subresources/bgp_prefixes/) instead, which allows for advertising multiple BGP routes within a single IP Prefix.")]
         public Input<string>? AdvertisedModifiedAt { get; set; }
 
         /// <summary>
@@ -335,12 +341,14 @@ namespace Pulumi.Cloudflare
         /// Whether advertisement of the prefix to the Internet may be dynamically enabled or disabled.
         /// </summary>
         [Input("onDemandEnabled")]
+        [Obsolete(@"Prefer the [BGP Prefixes API](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/subresources/bgp_prefixes/) instead, which allows for advertising multiple BGP routes within a single IP Prefix.")]
         public Input<bool>? OnDemandEnabled { get; set; }
 
         /// <summary>
         /// Whether advertisement status of the prefix is locked, meaning it cannot be changed.
         /// </summary>
         [Input("onDemandLocked")]
+        [Obsolete(@"Prefer the [BGP Prefixes API](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/subresources/bgp_prefixes/) instead, which allows for advertising multiple BGP routes within a single IP Prefix.")]
         public Input<bool>? OnDemandLocked { get; set; }
 
         /// <summary>

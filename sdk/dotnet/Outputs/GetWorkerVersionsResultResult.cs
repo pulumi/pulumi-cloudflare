@@ -127,6 +127,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// Usage model for the version.
         /// Available values: "standard", "bundled", "unbound".
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly string UsageModel;
 
         [OutputConstructor]
@@ -205,7 +206,9 @@ namespace Pulumi.Cloudflare.Outputs
             Source = source;
             StartupTimeMs = startupTimeMs;
             Urls = urls;
+#pragma warning disable CS0618
             UsageModel = usageModel;
+#pragma warning restore CS0618
         }
     }
 }

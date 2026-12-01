@@ -20,10 +20,12 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// Prefix advertisement status to the Internet. This field is only not 'null' if on demand is enabled.
         /// </summary>
+        [Obsolete(@"Prefer the [BGP Prefixes API](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/subresources/bgp_prefixes/) instead, which allows for advertising multiple BGP routes within a single IP Prefix.")]
         public readonly bool Advertised;
         /// <summary>
         /// Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled.
         /// </summary>
+        [Obsolete(@"Prefer the [BGP Prefixes API](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/subresources/bgp_prefixes/) instead, which allows for advertising multiple BGP routes within a single IP Prefix.")]
         public readonly string AdvertisedModifiedAt;
         /// <summary>
         /// Approval state of the prefix (P = pending, V = approved). Approval does not advertise the prefix or activate traffic.
@@ -72,10 +74,12 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// Whether advertisement of the prefix to the Internet may be dynamically enabled or disabled.
         /// </summary>
+        [Obsolete(@"Prefer the [BGP Prefixes API](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/subresources/bgp_prefixes/) instead, which allows for advertising multiple BGP routes within a single IP Prefix.")]
         public readonly bool OnDemandEnabled;
         /// <summary>
         /// Whether advertisement status of the prefix is locked, meaning it cannot be changed.
         /// </summary>
+        [Obsolete(@"Prefer the [BGP Prefixes API](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/subresources/bgp_prefixes/) instead, which allows for advertising multiple BGP routes within a single IP Prefix.")]
         public readonly bool OnDemandLocked;
         /// <summary>
         /// State of one kind of validation for an IP prefix.
@@ -133,8 +137,12 @@ namespace Pulumi.Cloudflare.Outputs
             string rpkiValidationState)
         {
             AccountId = accountId;
+#pragma warning disable CS0618
             Advertised = advertised;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             AdvertisedModifiedAt = advertisedModifiedAt;
+#pragma warning restore CS0618
             Approved = approved;
             Asn = asn;
             AsnOwnershipValidationState = asnOwnershipValidationState;
@@ -147,8 +155,12 @@ namespace Pulumi.Cloudflare.Outputs
             IrrValidationState = irrValidationState;
             LoaDocumentId = loaDocumentId;
             ModifiedAt = modifiedAt;
+#pragma warning disable CS0618
             OnDemandEnabled = onDemandEnabled;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             OnDemandLocked = onDemandLocked;
+#pragma warning restore CS0618
             OwnershipValidationState = ownershipValidationState;
             OwnershipValidationToken = ownershipValidationToken;
             RpkiValidationState = rpkiValidationState;

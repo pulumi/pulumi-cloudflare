@@ -34,15 +34,18 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// Deprecated as of July 1, 2025. Use `IsExemptRecipient` instead. End of life: July 1, 2026.
         /// </summary>
+        [Obsolete(@"Use `IsExemptRecipient` instead.")]
         public readonly bool IsRecipient;
         public readonly bool IsRegex;
         /// <summary>
         /// Deprecated as of July 1, 2025. Use `IsTrustedSender` instead. End of life: July 1, 2026.
         /// </summary>
+        [Obsolete(@"Use `IsTrustedSender` instead.")]
         public readonly bool IsSender;
         /// <summary>
         /// Deprecated as of July 1, 2025. Use `IsAcceptableSender` instead. End of life: July 1, 2026.
         /// </summary>
+        [Obsolete(@"Use `IsAcceptableSender` instead.")]
         public readonly bool IsSpoof;
         /// <summary>
         /// Bypasses all detections and link following for messages from this sender.
@@ -51,6 +54,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// Deprecated, use `ModifiedAt` instead. End of life: November 1, 2026.
         /// </summary>
+        [Obsolete(@"Use `ModifiedAt` instead.")]
         public readonly string LastModified;
         public readonly string ModifiedAt;
         /// <summary>
@@ -111,12 +115,20 @@ namespace Pulumi.Cloudflare.Outputs
             Id = id;
             IsAcceptableSender = isAcceptableSender;
             IsExemptRecipient = isExemptRecipient;
+#pragma warning disable CS0618
             IsRecipient = isRecipient;
+#pragma warning restore CS0618
             IsRegex = isRegex;
+#pragma warning disable CS0618
             IsSender = isSender;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             IsSpoof = isSpoof;
+#pragma warning restore CS0618
             IsTrustedSender = isTrustedSender;
+#pragma warning disable CS0618
             LastModified = lastModified;
+#pragma warning restore CS0618
             ModifiedAt = modifiedAt;
             Pattern = pattern;
             PatternType = patternType;

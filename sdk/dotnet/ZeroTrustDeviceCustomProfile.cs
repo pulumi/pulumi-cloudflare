@@ -297,6 +297,7 @@ namespace Pulumi.Cloudflare
         public Output<bool> SwitchLocked { get; private set; } = null!;
 
         [Output("targetTests")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Output<ImmutableArray<Outputs.ZeroTrustDeviceCustomProfileTargetTest>> TargetTests { get; private set; } = null!;
 
         /// <summary>

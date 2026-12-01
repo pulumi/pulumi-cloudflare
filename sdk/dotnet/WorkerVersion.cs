@@ -377,6 +377,7 @@ namespace Pulumi.Cloudflare
         /// Available values: "standard", "bundled", "unbound".
         /// </summary>
         [Output("usageModel")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Output<string> UsageModel { get; private set; } = null!;
 
         /// <summary>
@@ -595,6 +596,7 @@ namespace Pulumi.Cloudflare
         /// Available values: "standard", "bundled", "unbound".
         /// </summary>
         [Input("usageModel")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? UsageModel { get; set; }
 
         /// <summary>
@@ -841,6 +843,7 @@ namespace Pulumi.Cloudflare
         /// Available values: "standard", "bundled", "unbound".
         /// </summary>
         [Input("usageModel")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? UsageModel { get; set; }
 
         /// <summary>

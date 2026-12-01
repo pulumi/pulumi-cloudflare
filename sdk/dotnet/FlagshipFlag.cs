@@ -131,6 +131,7 @@ namespace Pulumi.Cloudflare
         /// Available values: "boolean", "string", "number", "json".
         /// </summary>
         [Output("type")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Output<string> Type { get; private set; } = null!;
 
         [Output("updatedAt")]
@@ -250,6 +251,7 @@ namespace Pulumi.Cloudflare
         /// Available values: "boolean", "string", "number", "json".
         /// </summary>
         [Input("type")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? Type { get; set; }
 
         [Input("variations", required: true)]
@@ -331,6 +333,7 @@ namespace Pulumi.Cloudflare
         /// Available values: "boolean", "string", "number", "json".
         /// </summary>
         [Input("type")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? Type { get; set; }
 
         [Input("updatedAt")]

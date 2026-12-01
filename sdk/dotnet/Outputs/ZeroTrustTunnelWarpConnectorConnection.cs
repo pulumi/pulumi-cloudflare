@@ -32,6 +32,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// Cloudflare continues to track connections for several minutes after they disconnect. This is an optimization to improve latency and reliability of reconnecting.  If `True`, the connection has disconnected but is still being tracked. If `False`, the connection is actively serving traffic.
         /// </summary>
+        [Obsolete(@"This functionality has been removed. The IsPendingReconnect field will now always report false.")]
         public readonly bool? IsPendingReconnect;
         /// <summary>
         /// Timestamp of when the connection was established.
@@ -68,7 +69,9 @@ namespace Pulumi.Cloudflare.Outputs
             ClientVersion = clientVersion;
             ColoName = coloName;
             Id = id;
+#pragma warning disable CS0618
             IsPendingReconnect = isPendingReconnect;
+#pragma warning restore CS0618
             OpenedAt = openedAt;
             OriginIp = originIp;
             Uuid = uuid;

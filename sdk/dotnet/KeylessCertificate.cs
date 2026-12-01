@@ -131,6 +131,7 @@ namespace Pulumi.Cloudflare
         /// Whether or not the Keyless SSL is on or off.
         /// </summary>
         [Output("enabled")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Output<bool?> Enabled { get; private set; } = null!;
 
         /// <summary>
@@ -245,6 +246,7 @@ namespace Pulumi.Cloudflare
         /// Whether or not the Keyless SSL is on or off.
         /// </summary>
         [Input("enabled")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
@@ -308,6 +310,7 @@ namespace Pulumi.Cloudflare
         /// Whether or not the Keyless SSL is on or off.
         /// </summary>
         [Input("enabled")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>

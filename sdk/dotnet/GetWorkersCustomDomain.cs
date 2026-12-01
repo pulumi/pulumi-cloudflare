@@ -166,6 +166,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Worker environment associated with the domain.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly string Environment;
         public readonly Outputs.GetWorkersCustomDomainFilterResult? Filter;
         /// <summary>
@@ -223,7 +224,9 @@ namespace Pulumi.Cloudflare
             CertId = certId;
             DomainId = domainId;
             Enabled = enabled;
+#pragma warning disable CS0618
             Environment = environment;
+#pragma warning restore CS0618
             Filter = filter;
             Hostname = hostname;
             Id = id;

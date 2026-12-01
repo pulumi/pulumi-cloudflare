@@ -25,6 +25,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// The Cloudflare Tunnel connections between your origin and Cloudflare's edge.
         /// </summary>
+        [Obsolete(@"This field will start returning an empty array. To fetch the connections of a given tunnel, please use the dedicated endpoint `/accounts/{account_id}/{tunnel_type}/{tunnel_id}/connections`")]
         public readonly ImmutableArray<Outputs.GetZeroTrustTunnelCloudflaredsResultConnectionResult> Connections;
         /// <summary>
         /// Timestamp of when the tunnel established at least one connection to Cloudflare's edge. If `Null`, the tunnel is inactive.
@@ -57,6 +58,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// If `True`, the tunnel can be configured remotely from the Zero Trust dashboard. If `False`, the tunnel must be configured locally on the origin machine.
         /// </summary>
+        [Obsolete(@"Use the ConfigSrc field instead.")]
         public readonly bool RemoteConfig;
         /// <summary>
         /// The status of the tunnel. Valid values are `Inactive` (tunnel has never been run), `Degraded` (tunnel is active and able to serve traffic but in an unhealthy state), `Healthy` (tunnel is active and able to serve traffic), or `Down` (tunnel can not serve traffic as it has no connections to the Cloudflare Edge).
@@ -99,7 +101,9 @@ namespace Pulumi.Cloudflare.Outputs
         {
             AccountTag = accountTag;
             ConfigSrc = configSrc;
+#pragma warning disable CS0618
             Connections = connections;
+#pragma warning restore CS0618
             ConnsActiveAt = connsActiveAt;
             ConnsInactiveAt = connsInactiveAt;
             CreatedAt = createdAt;
@@ -107,7 +111,9 @@ namespace Pulumi.Cloudflare.Outputs
             Id = id;
             Metadata = metadata;
             Name = name;
+#pragma warning disable CS0618
             RemoteConfig = remoteConfig;
+#pragma warning restore CS0618
             Status = status;
             TunType = tunType;
         }

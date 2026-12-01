@@ -247,7 +247,12 @@ namespace Pulumi.Cloudflare
         public readonly string OriginalRegistrar;
         public readonly Outputs.GetZoneOwnerResult Owner;
         public readonly bool Paused;
+        [Obsolete(@"This has been replaced by Account memberships.")]
         public readonly ImmutableArray<string> Permissions;
+        [Obsolete(@"Please use the `/zones/{zone_id}/subscription` API
+to update a zone's plan. Changing this value will create/cancel
+associated subscriptions. To view available plans for this zone,
+see [Zone Plans](https://developers.cloudflare.com/api/resources/zones/subresources/plans/).")]
         public readonly Outputs.GetZonePlanResult Plan;
         public readonly string Status;
         public readonly Outputs.GetZoneTenantResult Tenant;
@@ -325,8 +330,12 @@ namespace Pulumi.Cloudflare
             OriginalRegistrar = originalRegistrar;
             Owner = owner;
             Paused = paused;
+#pragma warning disable CS0618
             Permissions = permissions;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             Plan = plan;
+#pragma warning restore CS0618
             Status = status;
             Tenant = tenant;
             TenantUnit = tenantUnit;

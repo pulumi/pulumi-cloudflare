@@ -24,6 +24,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// Worker environment associated with the domain.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly string Environment;
         /// <summary>
         /// Hostname of the domain. Can be either the zone apex or a subdomain of the zone. Requests to this hostname will be routed to the configured Worker.
@@ -72,7 +73,9 @@ namespace Pulumi.Cloudflare.Outputs
         {
             CertId = certId;
             Enabled = enabled;
+#pragma warning disable CS0618
             Environment = environment;
+#pragma warning restore CS0618
             Hostname = hostname;
             Id = id;
             PreviewsEnabled = previewsEnabled;

@@ -140,6 +140,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// This field has been deprecated for `EnabledEntries`.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly ImmutableArray<Outputs.GetZeroTrustDlpPredefinedProfileEntryResult> Entries;
         /// <summary>
         /// The ID of this resource.
@@ -185,7 +186,9 @@ namespace Pulumi.Cloudflare
             AllowedMatchCount = allowedMatchCount;
             ConfidenceThreshold = confidenceThreshold;
             EnabledEntries = enabledEntries;
+#pragma warning disable CS0618
             Entries = entries;
+#pragma warning restore CS0618
             Id = id;
             Name = name;
             OcrEnabled = ocrEnabled;

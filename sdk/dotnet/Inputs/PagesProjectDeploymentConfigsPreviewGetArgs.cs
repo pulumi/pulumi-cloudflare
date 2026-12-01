@@ -209,6 +209,7 @@ namespace Pulumi.Cloudflare.Inputs
         /// Available values: "standard", "bundled", "unbound".
         /// </summary>
         [Input("usageModel")]
+        [Obsolete(@"All new projects now use the Standard usage model.")]
         public Input<string>? UsageModel { get; set; }
 
         [Input("vectorizeBindings")]

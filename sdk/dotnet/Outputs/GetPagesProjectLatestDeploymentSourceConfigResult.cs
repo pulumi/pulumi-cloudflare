@@ -17,6 +17,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// Whether to enable automatic deployments when pushing to the source repository.
         /// When disabled, no deployments (production or preview) will be triggered automatically.
         /// </summary>
+        [Obsolete(@"Use `ProductionDeploymentsEnabled` and `PreviewDeploymentSetting` for more granular control.")]
         public readonly bool DeploymentsEnabled;
         /// <summary>
         /// The owner of the repository.
@@ -96,7 +97,9 @@ namespace Pulumi.Cloudflare.Outputs
 
             string repoName)
         {
+#pragma warning disable CS0618
             DeploymentsEnabled = deploymentsEnabled;
+#pragma warning restore CS0618
             Owner = owner;
             OwnerId = ownerId;
             PathExcludes = pathExcludes;

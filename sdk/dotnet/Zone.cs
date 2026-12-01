@@ -176,12 +176,17 @@ namespace Pulumi.Cloudflare
         /// Legacy permissions based on legacy user membership information.
         /// </summary>
         [Output("permissions")]
+        [Obsolete(@"This has been replaced by Account memberships.")]
         public Output<ImmutableArray<string>> Permissions { get; private set; } = null!;
 
         /// <summary>
         /// A Zones subscription information.
         /// </summary>
         [Output("plan")]
+        [Obsolete(@"Please use the `/zones/{zone_id}/subscription` API
+to update a zone's plan. Changing this value will create/cancel
+associated subscriptions. To view available plans for this zone,
+see [Zone Plans](https://developers.cloudflare.com/api/resources/zones/subresources/plans/).")]
         public Output<Outputs.ZonePlan> Plan { get; private set; } = null!;
 
         /// <summary>
@@ -432,6 +437,10 @@ namespace Pulumi.Cloudflare
         /// A Zones subscription information.
         /// </summary>
         [Input("plan")]
+        [Obsolete(@"Please use the `/zones/{zone_id}/subscription` API
+to update a zone's plan. Changing this value will create/cancel
+associated subscriptions. To view available plans for this zone,
+see [Zone Plans](https://developers.cloudflare.com/api/resources/zones/subresources/plans/).")]
         public Input<Inputs.ZonePlanGetArgs>? Plan { get; set; }
 
         /// <summary>

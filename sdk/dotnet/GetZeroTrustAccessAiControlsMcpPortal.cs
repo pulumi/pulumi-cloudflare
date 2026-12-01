@@ -145,6 +145,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Deprecated: use `CodeMode` for new integrations. `True` maps to any non-off Code Mode policy; `False` maps to `code_mode: off`. If both fields are sent, they must be consistent or the request returns a 400.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly bool AllowCodeMode;
         /// <summary>
         /// Code Mode policy for this portal. `Off`: Code Mode is unavailable; query parameters are ignored. `OptIn`: Code Mode is off by default; clients turn it on with `?codemode=search_and_execute`. `DefaultOn`: Code Mode is on by default; clients can opt out with `?codemode=off`. `Enforced`: Code Mode is always on; query parameters are ignored. Defaults to `OptIn` when omitted on create. If both `CodeMode` and `AllowCodeMode` are sent, they must be consistent or the request returns a 400.
@@ -209,7 +210,9 @@ namespace Pulumi.Cloudflare
             ImmutableArray<Outputs.GetZeroTrustAccessAiControlsMcpPortalServerResult> servers)
         {
             AccountId = accountId;
+#pragma warning disable CS0618
             AllowCodeMode = allowCodeMode;
+#pragma warning restore CS0618
             CodeMode = codeMode;
             CreatedAt = createdAt;
             CreatedBy = createdBy;

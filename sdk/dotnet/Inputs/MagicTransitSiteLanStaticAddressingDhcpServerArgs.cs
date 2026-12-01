@@ -40,6 +40,7 @@ namespace Pulumi.Cloudflare.Inputs
         /// A valid IPv4 address.
         /// </summary>
         [Input("dnsServer")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? DnsServer { get; set; }
 
         [Input("dnsServers")]

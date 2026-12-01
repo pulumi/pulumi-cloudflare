@@ -117,6 +117,7 @@ namespace Pulumi.Cloudflare
         /// Routing rule tag. (Deprecated, replaced by routing rule identifier)
         /// </summary>
         [Output("tag")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Output<string> Tag { get; private set; } = null!;
 
         /// <summary>
@@ -305,6 +306,7 @@ namespace Pulumi.Cloudflare
         /// Routing rule tag. (Deprecated, replaced by routing rule identifier)
         /// </summary>
         [Input("tag")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? Tag { get; set; }
 
         /// <summary>

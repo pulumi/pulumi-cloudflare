@@ -171,6 +171,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Deprecated. External identifier of the directory node.
         /// </summary>
+        [Obsolete(@"This field is deprecated.")]
         public readonly string ExternalDirectoryNodeId;
         public readonly Outputs.GetEmailSecurityImpersonationRegistryFilterResult? Filter;
         /// <summary>
@@ -188,6 +189,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Deprecated, use `ModifiedAt` instead. End of life: November 1, 2026.
         /// </summary>
+        [Obsolete(@"Use `ModifiedAt` instead.")]
         public readonly string LastModified;
         public readonly string ModifiedAt;
         /// <summary>
@@ -238,12 +240,16 @@ namespace Pulumi.Cloudflare
             DirectoryId = directoryId;
             DirectoryNodeId = directoryNodeId;
             Email = email;
+#pragma warning disable CS0618
             ExternalDirectoryNodeId = externalDirectoryNodeId;
+#pragma warning restore CS0618
             Filter = filter;
             Id = id;
             ImpersonationRegistryId = impersonationRegistryId;
             IsEmailRegex = isEmailRegex;
+#pragma warning disable CS0618
             LastModified = lastModified;
+#pragma warning restore CS0618
             ModifiedAt = modifiedAt;
             Name = name;
             Provenance = provenance;

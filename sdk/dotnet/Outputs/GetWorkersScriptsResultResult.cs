@@ -91,10 +91,12 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// Available values: "smart", "targeted".
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly string PlacementMode;
         /// <summary>
         /// Available values: "SUCCESS", "UNSUPPORTED*APPLICATION", "INSUFFICIENT*INVOCATIONS".
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly string PlacementStatus;
         /// <summary>
         /// Routes associated with the Worker.
@@ -185,8 +187,12 @@ namespace Pulumi.Cloudflare.Outputs
             NamedHandlers = namedHandlers;
             Observability = observability;
             Placement = placement;
+#pragma warning disable CS0618
             PlacementMode = placementMode;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             PlacementStatus = placementStatus;
+#pragma warning restore CS0618
             Routes = routes;
             Tag = tag;
             Tags = tags;

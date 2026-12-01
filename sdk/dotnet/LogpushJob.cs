@@ -123,6 +123,7 @@ namespace Pulumi.Cloudflare
         /// Available values: "high", "low".
         /// </summary>
         [Output("frequency")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Output<string> Frequency { get; private set; } = null!;
 
         /// <summary>
@@ -148,6 +149,7 @@ namespace Pulumi.Cloudflare
         /// This field is deprecated. Use `OutputOptions` instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately.
         /// </summary>
         [Output("logpullOptions")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Output<string> LogpullOptions { get; private set; } = null!;
 
         /// <summary>
@@ -295,6 +297,7 @@ namespace Pulumi.Cloudflare
         /// Available values: "high", "low".
         /// </summary>
         [Input("frequency")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? Frequency { get; set; }
 
         /// <summary>
@@ -308,6 +311,7 @@ namespace Pulumi.Cloudflare
         /// This field is deprecated. Use `OutputOptions` instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately.
         /// </summary>
         [Input("logpullOptions")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? LogpullOptions { get; set; }
 
         /// <summary>
@@ -428,6 +432,7 @@ namespace Pulumi.Cloudflare
         /// Available values: "high", "low".
         /// </summary>
         [Input("frequency")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? Frequency { get; set; }
 
         /// <summary>
@@ -453,6 +458,7 @@ namespace Pulumi.Cloudflare
         /// This field is deprecated. Use `OutputOptions` instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately.
         /// </summary>
         [Input("logpullOptions")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? LogpullOptions { get; set; }
 
         /// <summary>

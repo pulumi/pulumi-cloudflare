@@ -77,6 +77,7 @@ namespace Pulumi.Cloudflare
         public Output<ImmutableArray<string>> EnabledEntries { get; private set; } = null!;
 
         [Output("entries")]
+        [Obsolete(@"This attribute is deprecated. Use EnabledEntries instead.")]
         public Output<ImmutableArray<Outputs.DlpPredefinedProfileEntry>> Entries { get; private set; } = null!;
 
         /// <summary>

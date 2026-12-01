@@ -134,6 +134,7 @@ namespace Pulumi.Cloudflare
         /// Deprecated, use `ModifiedAt` instead. End of life: November 1, 2026.
         /// </summary>
         [Output("lastModified")]
+        [Obsolete(@"Use `ModifiedAt` instead.")]
         public Output<string> LastModified { get; private set; } = null!;
 
         /// <summary>
@@ -421,6 +422,7 @@ namespace Pulumi.Cloudflare
         /// Deprecated, use `ModifiedAt` instead. End of life: November 1, 2026.
         /// </summary>
         [Input("lastModified")]
+        [Obsolete(@"Use `ModifiedAt` instead.")]
         public Input<string>? LastModified { get; set; }
 
         /// <summary>

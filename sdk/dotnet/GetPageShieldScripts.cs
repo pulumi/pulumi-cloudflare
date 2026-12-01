@@ -161,6 +161,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// The dataflow score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly int DataflowScore;
         public readonly bool DomainReportedMalicious;
         /// <summary>
@@ -196,6 +197,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// The obfuscation score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly int ObfuscationScore;
         public readonly ImmutableArray<string> PageUrls;
         /// <summary>
@@ -263,7 +265,9 @@ namespace Pulumi.Cloudflare
         {
             AddedAt = addedAt;
             CryptominingScore = cryptominingScore;
+#pragma warning disable CS0618
             DataflowScore = dataflowScore;
+#pragma warning restore CS0618
             DomainReportedMalicious = domainReportedMalicious;
             FetchedAt = fetchedAt;
             FirstPageUrl = firstPageUrl;
@@ -277,7 +281,9 @@ namespace Pulumi.Cloudflare
             MaliciousDomainCategories = maliciousDomainCategories;
             MaliciousUrlCategories = maliciousUrlCategories;
             MalwareScore = malwareScore;
+#pragma warning disable CS0618
             ObfuscationScore = obfuscationScore;
+#pragma warning restore CS0618
             PageUrls = pageUrls;
             ScriptId = scriptId;
             Url = url;

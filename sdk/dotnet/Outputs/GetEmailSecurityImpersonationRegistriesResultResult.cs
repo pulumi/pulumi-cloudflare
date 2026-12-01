@@ -33,6 +33,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// Deprecated. External identifier of the directory node.
         /// </summary>
+        [Obsolete(@"This field is deprecated.")]
         public readonly string ExternalDirectoryNodeId;
         /// <summary>
         /// Impersonation registry entry identifier
@@ -45,6 +46,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// Deprecated, use `ModifiedAt` instead. End of life: November 1, 2026.
         /// </summary>
+        [Obsolete(@"Use `ModifiedAt` instead.")]
         public readonly string LastModified;
         public readonly string ModifiedAt;
         /// <summary>
@@ -88,10 +90,14 @@ namespace Pulumi.Cloudflare.Outputs
             DirectoryId = directoryId;
             DirectoryNodeId = directoryNodeId;
             Email = email;
+#pragma warning disable CS0618
             ExternalDirectoryNodeId = externalDirectoryNodeId;
+#pragma warning restore CS0618
             Id = id;
             IsEmailRegex = isEmailRegex;
+#pragma warning disable CS0618
             LastModified = lastModified;
+#pragma warning restore CS0618
             ModifiedAt = modifiedAt;
             Name = name;
             Provenance = provenance;

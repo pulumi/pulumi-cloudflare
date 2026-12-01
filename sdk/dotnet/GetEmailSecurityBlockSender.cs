@@ -142,6 +142,7 @@ namespace Pulumi.Cloudflare
         public readonly Outputs.GetEmailSecurityBlockSenderFilterResult? Filter;
         public readonly string Id;
         public readonly bool IsRegex;
+        [Obsolete(@"Use `ModifiedAt` instead.")]
         public readonly string LastModified;
         public readonly string ModifiedAt;
         public readonly string Pattern;
@@ -181,7 +182,9 @@ namespace Pulumi.Cloudflare
             Filter = filter;
             Id = id;
             IsRegex = isRegex;
+#pragma warning disable CS0618
             LastModified = lastModified;
+#pragma warning restore CS0618
             ModifiedAt = modifiedAt;
             Pattern = pattern;
             PatternId = patternId;

@@ -41,6 +41,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// Deprecated, use `ModifiedAt` instead. End of life: November 1, 2026.
         /// </summary>
+        [Obsolete(@"Use `ModifiedAt` instead.")]
         public readonly string LastModified;
         public readonly int LookbackHops;
         public readonly string ModifiedAt;
@@ -116,7 +117,9 @@ namespace Pulumi.Cloudflare.Outputs
             InboxProvider = inboxProvider;
             IntegrationId = integrationId;
             IpRestrictions = ipRestrictions;
+#pragma warning disable CS0618
             LastModified = lastModified;
+#pragma warning restore CS0618
             LookbackHops = lookbackHops;
             ModifiedAt = modifiedAt;
             O365TenantId = o365TenantId;

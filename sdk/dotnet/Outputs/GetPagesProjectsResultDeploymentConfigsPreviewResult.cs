@@ -93,6 +93,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// The usage model for Pages Functions.
         /// Available values: "standard", "bundled", "unbound".
         /// </summary>
+        [Obsolete(@"All new projects now use the Standard usage model.")]
         public readonly string UsageModel;
         /// <summary>
         /// Vectorize bindings used for Pages Functions.
@@ -168,7 +169,9 @@ namespace Pulumi.Cloudflare.Outputs
             QueueProducers = queueProducers;
             R2Buckets = r2Buckets;
             Services = services;
+#pragma warning disable CS0618
             UsageModel = usageModel;
+#pragma warning restore CS0618
             VectorizeBindings = vectorizeBindings;
             WranglerConfigHash = wranglerConfigHash;
         }

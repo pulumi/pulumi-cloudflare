@@ -146,6 +146,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// A list of rulesets. The returned information will not include the rules in each ruleset.
         /// </summary>
+        [Obsolete(@"Use rulesets instead. This attribute will be removed in the next major version of the provider.")]
         public readonly ImmutableArray<Outputs.GetRulesetsResultResult> Results;
         /// <summary>
         /// A list of rulesets. The returned information will not include the rules in each ruleset.
@@ -170,7 +171,9 @@ namespace Pulumi.Cloudflare
         {
             AccountId = accountId;
             MaxItems = maxItems;
+#pragma warning disable CS0618
             Results = results;
+#pragma warning restore CS0618
             Rulesets = rulesets;
             ZoneId = zoneId;
         }

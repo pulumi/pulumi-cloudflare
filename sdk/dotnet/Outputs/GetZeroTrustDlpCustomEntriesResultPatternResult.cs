@@ -17,6 +17,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// Available values: "luhn".
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly string Validation;
 
         [OutputConstructor]
@@ -26,7 +27,9 @@ namespace Pulumi.Cloudflare.Outputs
             string validation)
         {
             Regex = regex;
+#pragma warning disable CS0618
             Validation = validation;
+#pragma warning restore CS0618
         }
     }
 }
