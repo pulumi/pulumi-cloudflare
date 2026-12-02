@@ -142,6 +142,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// For `type: custom`: Scan the context of predefined entries to only return matches surrounded by keywords.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly Outputs.GetZeroTrustDlpCustomProfileContextAwarenessResult ContextAwareness;
         /// <summary>
         /// For `type: custom`: When the profile was created.
@@ -159,6 +160,7 @@ namespace Pulumi.Cloudflare
         /// For `type: custom` or `type: integration`: The description of the profile.
         /// </summary>
         public readonly string Description;
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly ImmutableArray<Outputs.GetZeroTrustDlpCustomProfileEntryResult> Entries;
         /// <summary>
         /// The ID of this resource.
@@ -223,12 +225,16 @@ namespace Pulumi.Cloudflare
             AiContextEnabled = aiContextEnabled;
             AllowedMatchCount = allowedMatchCount;
             ConfidenceThreshold = confidenceThreshold;
+#pragma warning disable CS0618
             ContextAwareness = contextAwareness;
+#pragma warning restore CS0618
             CreatedAt = createdAt;
             DataClasses = dataClasses;
             DataTags = dataTags;
             Description = description;
+#pragma warning disable CS0618
             Entries = entries;
+#pragma warning restore CS0618
             Id = id;
             IntegrationId = integrationId;
             Name = name;

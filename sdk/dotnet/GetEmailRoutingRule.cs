@@ -186,6 +186,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Routing rule tag. (Deprecated, replaced by routing rule identifier)
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly string Tag;
         /// <summary>
         /// Identifier.
@@ -225,7 +226,9 @@ namespace Pulumi.Cloudflare
             Priority = priority;
             RuleIdentifier = ruleIdentifier;
             Source = source;
+#pragma warning disable CS0618
             Tag = tag;
+#pragma warning restore CS0618
             ZoneId = zoneId;
         }
     }

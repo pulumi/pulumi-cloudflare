@@ -132,6 +132,7 @@ namespace Pulumi.Cloudflare
         public readonly string AccountId;
         public readonly string CreatedAt;
         public readonly string Description;
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly bool Enabled;
         public readonly string EntryId;
         /// <summary>
@@ -139,6 +140,7 @@ namespace Pulumi.Cloudflare
         /// </summary>
         public readonly string Id;
         public readonly string Name;
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly string ProfileId;
         public readonly string Topic;
         public readonly string UpdatedAt;
@@ -168,11 +170,15 @@ namespace Pulumi.Cloudflare
             AccountId = accountId;
             CreatedAt = createdAt;
             Description = description;
+#pragma warning disable CS0618
             Enabled = enabled;
+#pragma warning restore CS0618
             EntryId = entryId;
             Id = id;
             Name = name;
+#pragma warning disable CS0618
             ProfileId = profileId;
+#pragma warning restore CS0618
             Topic = topic;
             UpdatedAt = updatedAt;
         }

@@ -74,6 +74,7 @@ namespace Pulumi.Cloudflare
         /// If `True`, this virtual network is the default for the account.
         /// </summary>
         [Output("isDefault")]
+        [Obsolete(@"Use the IsDefaultNetwork property instead.")]
         public Output<bool?> IsDefault { get; private set; } = null!;
 
         /// <summary>
@@ -154,6 +155,7 @@ namespace Pulumi.Cloudflare
         /// If `True`, this virtual network is the default for the account.
         /// </summary>
         [Input("isDefault")]
+        [Obsolete(@"Use the IsDefaultNetwork property instead.")]
         public Input<bool>? IsDefault { get; set; }
 
         /// <summary>
@@ -204,6 +206,7 @@ namespace Pulumi.Cloudflare
         /// If `True`, this virtual network is the default for the account.
         /// </summary>
         [Input("isDefault")]
+        [Obsolete(@"Use the IsDefaultNetwork property instead.")]
         public Input<bool>? IsDefault { get; set; }
 
         /// <summary>

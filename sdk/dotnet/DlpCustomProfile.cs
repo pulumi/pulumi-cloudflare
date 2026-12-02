@@ -100,6 +100,7 @@ namespace Pulumi.Cloudflare
         /// Scan the context of predefined entries to only return matches surrounded by keywords.
         /// </summary>
         [Output("contextAwareness")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Output<Outputs.DlpCustomProfileContextAwareness> ContextAwareness { get; private set; } = null!;
 
         /// <summary>
@@ -131,6 +132,7 @@ namespace Pulumi.Cloudflare
         /// If this field is omitted, entries owned by this profile will not be changed.
         /// </summary>
         [Output("entries")]
+        [Obsolete(@"This attribute will be sunset on 01/01/2026")]
         public Output<ImmutableArray<Outputs.DlpCustomProfileEntry>> Entries { get; private set; } = null!;
 
         [Output("integrationId")]
@@ -241,6 +243,7 @@ namespace Pulumi.Cloudflare
         /// Scan the context of predefined entries to only return matches surrounded by keywords.
         /// </summary>
         [Input("contextAwareness")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<Inputs.DlpCustomProfileContextAwarenessArgs>? ContextAwareness { get; set; }
 
         [Input("dataClasses")]
@@ -344,6 +347,7 @@ namespace Pulumi.Cloudflare
         /// Scan the context of predefined entries to only return matches surrounded by keywords.
         /// </summary>
         [Input("contextAwareness")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<Inputs.DlpCustomProfileContextAwarenessGetArgs>? ContextAwareness { get; set; }
 
         /// <summary>

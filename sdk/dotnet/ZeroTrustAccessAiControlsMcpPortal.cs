@@ -85,6 +85,7 @@ namespace Pulumi.Cloudflare
         /// Deprecated: use `CodeMode` for new integrations. `True` maps to any non-off Code Mode policy; `False` maps to `code_mode: off`. If both fields are sent, they must be consistent or the request returns a 400.
         /// </summary>
         [Output("allowCodeMode")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Output<bool> AllowCodeMode { get; private set; } = null!;
 
         /// <summary>
@@ -195,6 +196,7 @@ namespace Pulumi.Cloudflare
         /// Deprecated: use `CodeMode` for new integrations. `True` maps to any non-off Code Mode policy; `False` maps to `code_mode: off`. If both fields are sent, they must be consistent or the request returns a 400.
         /// </summary>
         [Input("allowCodeMode")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<bool>? AllowCodeMode { get; set; }
 
         /// <summary>
@@ -261,6 +263,7 @@ namespace Pulumi.Cloudflare
         /// Deprecated: use `CodeMode` for new integrations. `True` maps to any non-off Code Mode policy; `False` maps to `code_mode: off`. If both fields are sent, they must be consistent or the request returns a 400.
         /// </summary>
         [Input("allowCodeMode")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<bool>? AllowCodeMode { get; set; }
 
         /// <summary>

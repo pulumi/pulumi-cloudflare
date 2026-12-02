@@ -22,18 +22,12 @@ Cloudflare. The provider needs to be configured with the proper credentials
 before it can be used.
 ## Example Usage
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    cloudflare:apiToken:
-        value: 'TODO: var.cloudflare_api_token'
-
+```bash
+pulumi config set --secret cloudflare:apiToken <cloudflare_api_token>
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 import * as cloudflare from "@pulumi/cloudflare";
@@ -44,16 +38,6 @@ const www = new cloudflare.DnsRecord("www", {});
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    cloudflare:apiToken:
-        value: 'TODO: var.cloudflare_api_token'
-
-```
-
 ```python
 import pulumi
 import pulumi_cloudflare as cloudflare
@@ -64,16 +48,6 @@ www = cloudflare.DnsRecord("www")
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    cloudflare:apiToken:
-        value: 'TODO: var.cloudflare_api_token'
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -91,16 +65,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    cloudflare:apiToken:
-        value: 'TODO: var.cloudflare_api_token'
-
-```
-
 ```go
 package main
 
@@ -124,16 +88,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    cloudflare:apiToken:
-        value: 'TODO: var.cloudflare_api_token'
-
-```
-
-```yaml
 resources:
   # Create a DNS record
   www:
@@ -142,16 +96,6 @@ resources:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    cloudflare:apiToken:
-        value: 'TODO: var.cloudflare_api_token'
-
-```
-
 ```java
 package generated_program;
 
@@ -201,6 +145,7 @@ resource "cloudflare_dns_record" "www" {
 {{% /choosable %}}
 {{< /chooser >}}
 ## Configuration Reference
+### Optional
 
 - `apiKey` (String, Sensitive) The API key for operations. Alternatively, can be configured using the `CLOUDFLARE_API_KEY` environment variable. API keys are [now considered legacy by Cloudflare](https://developers.cloudflare.com/fundamentals/api/get-started/keys/#limitations), API tokens should be used instead. Must provide only one of `apiKey`, `apiToken`, `apiUserServiceKey`.
 - `apiToken` (String, Sensitive) The API Token for operations. Alternatively, can be configured using the `CLOUDFLARE_API_TOKEN` environment variable. Must provide only one of `apiKey`, `apiToken`, `apiUserServiceKey`.

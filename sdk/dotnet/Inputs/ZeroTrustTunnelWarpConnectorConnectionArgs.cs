@@ -40,6 +40,7 @@ namespace Pulumi.Cloudflare.Inputs
         /// Cloudflare continues to track connections for several minutes after they disconnect. This is an optimization to improve latency and reliability of reconnecting.  If `True`, the connection has disconnected but is still being tracked. If `False`, the connection is actively serving traffic.
         /// </summary>
         [Input("isPendingReconnect")]
+        [Obsolete(@"This functionality has been removed. The IsPendingReconnect field will now always report false.")]
         public Input<bool>? IsPendingReconnect { get; set; }
 
         /// <summary>

@@ -223,6 +223,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// The number of tables in the D1 database. This count is no longer accurate and should not be relied upon.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly double NumTables;
         /// <summary>
         /// Configuration for D1 read replication.
@@ -271,7 +272,9 @@ namespace Pulumi.Cloudflare
             Id = id;
             Jurisdiction = jurisdiction;
             Name = name;
+#pragma warning disable CS0618
             NumTables = numTables;
+#pragma warning restore CS0618
             ReadReplication = readReplication;
             Uuid = uuid;
             Version = version;

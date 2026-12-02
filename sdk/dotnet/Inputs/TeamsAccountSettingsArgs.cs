@@ -52,6 +52,7 @@ namespace Pulumi.Cloudflare.Inputs
         /// Specify custom certificate settings for BYO-PKI. This field is deprecated; use `Certificate` instead.
         /// </summary>
         [Input("customCertificate")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<Inputs.TeamsAccountSettingsCustomCertificateArgs>? CustomCertificate { get; set; }
 
         /// <summary>

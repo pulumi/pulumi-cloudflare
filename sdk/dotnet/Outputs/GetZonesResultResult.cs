@@ -82,10 +82,15 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// Legacy permissions based on legacy user membership information.
         /// </summary>
+        [Obsolete(@"This has been replaced by Account memberships.")]
         public readonly ImmutableArray<string> Permissions;
         /// <summary>
         /// A Zones subscription information.
         /// </summary>
+        [Obsolete(@"Please use the `/zones/{zone_id}/subscription` API
+to update a zone's plan. Changing this value will create/cancel
+associated subscriptions. To view available plans for this zone,
+see [Zone Plans](https://developers.cloudflare.com/api/resources/zones/subresources/plans/).")]
         public readonly Outputs.GetZonesResultPlanResult Plan;
         /// <summary>
         /// The zone status on Cloudflare.
@@ -178,8 +183,12 @@ namespace Pulumi.Cloudflare.Outputs
             OriginalRegistrar = originalRegistrar;
             Owner = owner;
             Paused = paused;
+#pragma warning disable CS0618
             Permissions = permissions;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             Plan = plan;
+#pragma warning restore CS0618
             Status = status;
             Tenant = tenant;
             TenantUnit = tenantUnit;

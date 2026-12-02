@@ -217,6 +217,7 @@ namespace Pulumi.Cloudflare
         /// List of public domains that Access will secure. This field is deprecated in favor of `Destinations` and will be supported until **November 21, 2025.** If `Destinations` are provided, then `SelfHostedDomains` will be ignored.
         /// </summary>
         [Output("selfHostedDomains")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Output<ImmutableArray<string>> SelfHostedDomains { get; private set; } = null!;
 
         /// <summary>

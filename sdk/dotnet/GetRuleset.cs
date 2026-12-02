@@ -100,6 +100,7 @@ namespace Pulumi.Cloudflare
         /// The unique ID of the ruleset.
         /// </summary>
         [Input("rulesetId")]
+        [Obsolete(@"Configure id instead. This attribute will be removed in the next major version of the provider.")]
         public string? RulesetId { get; set; }
 
         /// <summary>
@@ -132,6 +133,7 @@ namespace Pulumi.Cloudflare
         /// The unique ID of the ruleset.
         /// </summary>
         [Input("rulesetId")]
+        [Obsolete(@"Configure id instead. This attribute will be removed in the next major version of the provider.")]
         public Input<string>? RulesetId { get; set; }
 
         /// <summary>
@@ -187,6 +189,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// The unique ID of the ruleset.
         /// </summary>
+        [Obsolete(@"Configure id instead. This attribute will be removed in the next major version of the provider.")]
         public readonly string? RulesetId;
         /// <summary>
         /// The version of the ruleset.
@@ -229,7 +232,9 @@ namespace Pulumi.Cloudflare
             Name = name;
             Phase = phase;
             Rules = rules;
+#pragma warning disable CS0618
             RulesetId = rulesetId;
+#pragma warning restore CS0618
             Version = version;
             ZoneId = zoneId;
         }

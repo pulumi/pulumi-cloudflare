@@ -116,6 +116,7 @@ namespace Pulumi.Cloudflare
         /// Available values: "standard", "enterprise".
         /// </summary>
         [Output("type")]
+        [Obsolete(@"The 'type' field should no longer be set through the API.")]
         public Output<string> Type { get; private set; } = null!;
 
         /// <summary>
@@ -199,6 +200,7 @@ namespace Pulumi.Cloudflare
         /// Available values: "standard", "enterprise".
         /// </summary>
         [Input("type")]
+        [Obsolete(@"The 'type' field should no longer be set through the API.")]
         public Input<string>? Type { get; set; }
 
         /// <summary>
@@ -256,6 +258,7 @@ namespace Pulumi.Cloudflare
         /// Available values: "standard", "enterprise".
         /// </summary>
         [Input("type")]
+        [Obsolete(@"The 'type' field should no longer be set through the API.")]
         public Input<string>? Type { get; set; }
 
         /// <summary>

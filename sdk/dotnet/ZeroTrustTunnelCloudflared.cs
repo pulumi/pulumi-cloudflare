@@ -72,6 +72,7 @@ namespace Pulumi.Cloudflare
         /// The Cloudflare Tunnel connections between your origin and Cloudflare's edge.
         /// </summary>
         [Output("connections")]
+        [Obsolete(@"This field will start returning an empty array. To fetch the connections of a given tunnel, please use the dedicated endpoint `/accounts/{account_id}/{tunnel_type}/{tunnel_id}/connections`")]
         public Output<ImmutableArray<Outputs.ZeroTrustTunnelCloudflaredConnection>> Connections { get; private set; } = null!;
 
         /// <summary>
@@ -114,6 +115,7 @@ namespace Pulumi.Cloudflare
         /// If `True`, the tunnel can be configured remotely from the Zero Trust dashboard. If `False`, the tunnel must be configured locally on the origin machine.
         /// </summary>
         [Output("remoteConfig")]
+        [Obsolete(@"Use the ConfigSrc field instead.")]
         public Output<bool> RemoteConfig { get; private set; } = null!;
 
         /// <summary>
@@ -305,6 +307,7 @@ namespace Pulumi.Cloudflare
         /// If `True`, the tunnel can be configured remotely from the Zero Trust dashboard. If `False`, the tunnel must be configured locally on the origin machine.
         /// </summary>
         [Input("remoteConfig")]
+        [Obsolete(@"Use the ConfigSrc field instead.")]
         public Input<bool>? RemoteConfig { get; set; }
 
         /// <summary>

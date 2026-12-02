@@ -40,6 +40,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// Routing rule tag. (Deprecated, replaced by routing rule identifier)
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly string Tag;
 
         [OutputConstructor]
@@ -64,7 +65,9 @@ namespace Pulumi.Cloudflare.Outputs
             Matchers = matchers;
             Name = name;
             Priority = priority;
+#pragma warning disable CS0618
             Tag = tag;
+#pragma warning restore CS0618
         }
     }
 }

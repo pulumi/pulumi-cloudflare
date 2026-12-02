@@ -90,6 +90,7 @@ namespace Pulumi.Cloudflare
         /// Deprecated — use IndexMethod instead. Defaults to true for new instances; set false to create a vector-only instance.
         /// </summary>
         [Output("hybridSearchEnabled")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Output<bool> HybridSearchEnabled { get; private set; } = null!;
 
         /// <summary>
@@ -303,6 +304,7 @@ namespace Pulumi.Cloudflare
         /// Deprecated — use IndexMethod instead. Defaults to true for new instances; set false to create a vector-only instance.
         /// </summary>
         [Input("hybridSearchEnabled")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<bool>? HybridSearchEnabled { get; set; }
 
         /// <summary>
@@ -475,6 +477,7 @@ namespace Pulumi.Cloudflare
         /// Deprecated — use IndexMethod instead. Defaults to true for new instances; set false to create a vector-only instance.
         /// </summary>
         [Input("hybridSearchEnabled")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<bool>? HybridSearchEnabled { get; set; }
 
         /// <summary>

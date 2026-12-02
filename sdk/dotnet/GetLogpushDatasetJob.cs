@@ -189,6 +189,7 @@ namespace Pulumi.Cloudflare
         /// This field is deprecated. Please use `max_upload_*` parameters instead. . The frequency at which Cloudflare sends batches of logs to your destination. Setting frequency to high sends your logs in larger quantities of smaller files. Setting frequency to low sends logs in smaller quantities of larger files.
         /// Available values: "high", "low".
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly string Frequency;
         /// <summary>
         /// Unique id of the job.
@@ -210,6 +211,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// This field is deprecated. Use `OutputOptions` instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly string LogpullOptions;
         /// <summary>
         /// The maximum uncompressed file size of a batch of logs. This setting value must be between `5 MB` and `1 GB`, or `0` to disable it. Note that you cannot set a minimum file size; this means that log files may be much smaller than this batch size.
@@ -283,12 +285,16 @@ namespace Pulumi.Cloudflare
             Enabled = enabled;
             ErrorMessage = errorMessage;
             FilterAttackTraffic = filterAttackTraffic;
+#pragma warning disable CS0618
             Frequency = frequency;
+#pragma warning restore CS0618
             Id = id;
             Kind = kind;
             LastComplete = lastComplete;
             LastError = lastError;
+#pragma warning disable CS0618
             LogpullOptions = logpullOptions;
+#pragma warning restore CS0618
             MaxUploadBytes = maxUploadBytes;
             MaxUploadIntervalSeconds = maxUploadIntervalSeconds;
             MaxUploadRecords = maxUploadRecords;

@@ -54,6 +54,7 @@ namespace Pulumi.Cloudflare.Inputs
         /// When true and the incoming request matches an asset, that will be served instead of invoking the Worker script. When false, requests will always invoke the Worker script.
         /// </summary>
         [Input("serveDirectly")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<bool>? ServeDirectly { get; set; }
 
         public WorkerScriptAssetsConfigGetArgs()

@@ -42,6 +42,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// When true and the incoming request matches an asset, that will be served instead of invoking the Worker script. When false, requests will always invoke the Worker script.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly bool? ServeDirectly;
 
         [OutputConstructor]
@@ -66,7 +67,9 @@ namespace Pulumi.Cloudflare.Outputs
             NotFoundHandling = notFoundHandling;
             Redirects = redirects;
             RunWorkerFirst = runWorkerFirst;
+#pragma warning disable CS0618
             ServeDirectly = serveDirectly;
+#pragma warning restore CS0618
         }
     }
 }

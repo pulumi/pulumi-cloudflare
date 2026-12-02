@@ -175,6 +175,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Destination address tag. (Deprecated, replaced by destination address identifier)
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly string Tag;
         /// <summary>
         /// The date and time the destination address has been verified. Null means not verified yet.
@@ -208,7 +209,9 @@ namespace Pulumi.Cloudflare
             Filter = filter;
             Id = id;
             Modified = modified;
+#pragma warning disable CS0618
             Tag = tag;
+#pragma warning restore CS0618
             Verified = verified;
         }
     }

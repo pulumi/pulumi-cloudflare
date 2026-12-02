@@ -96,6 +96,7 @@ namespace Pulumi.Cloudflare
         /// Email Routing settings tag. (Deprecated, replaced by Email Routing settings identifier)
         /// </summary>
         [Output("tag")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Output<string> Tag { get; private set; } = null!;
 
         /// <summary>
@@ -229,6 +230,7 @@ namespace Pulumi.Cloudflare
         /// Email Routing settings tag. (Deprecated, replaced by Email Routing settings identifier)
         /// </summary>
         [Input("tag")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? Tag { get; set; }
 
         /// <summary>

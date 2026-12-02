@@ -94,6 +94,7 @@ namespace Pulumi.Cloudflare
         /// The number of tables in the D1 database. This count is no longer accurate and should not be relied upon.
         /// </summary>
         [Output("numTables")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Output<double> NumTables { get; private set; } = null!;
 
         /// <summary>
@@ -265,6 +266,7 @@ namespace Pulumi.Cloudflare
         /// The number of tables in the D1 database. This count is no longer accurate and should not be relied upon.
         /// </summary>
         [Input("numTables")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<double>? NumTables { get; set; }
 
         /// <summary>

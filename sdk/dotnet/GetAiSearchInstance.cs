@@ -104,6 +104,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Deprecated — use IndexMethod instead. Defaults to true for new instances; set false to create a vector-only instance.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly bool HybridSearchEnabled;
         /// <summary>
         /// The ID of this resource.
@@ -250,7 +251,9 @@ namespace Pulumi.Cloudflare
             EngineVersion = engineVersion;
             Filter = filter;
             FusionMethod = fusionMethod;
+#pragma warning disable CS0618
             HybridSearchEnabled = hybridSearchEnabled;
+#pragma warning restore CS0618
             Id = id;
             IndexMethod = indexMethod;
             IndexingOptions = indexingOptions;

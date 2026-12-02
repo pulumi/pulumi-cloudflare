@@ -87,6 +87,7 @@ namespace Pulumi.Cloudflare
         /// Deprecated. External identifier of the directory node.
         /// </summary>
         [Output("externalDirectoryNodeId")]
+        [Obsolete(@"This field is deprecated.")]
         public Output<string?> ExternalDirectoryNodeId { get; private set; } = null!;
 
         /// <summary>
@@ -99,6 +100,7 @@ namespace Pulumi.Cloudflare
         /// Deprecated, use `ModifiedAt` instead. End of life: November 1, 2026.
         /// </summary>
         [Output("lastModified")]
+        [Obsolete(@"Use `ModifiedAt` instead.")]
         public Output<string> LastModified { get; private set; } = null!;
 
         [Output("modifiedAt")]
@@ -197,6 +199,7 @@ namespace Pulumi.Cloudflare
         /// Deprecated. External identifier of the directory node.
         /// </summary>
         [Input("externalDirectoryNodeId")]
+        [Obsolete(@"This field is deprecated.")]
         public Input<string>? ExternalDirectoryNodeId { get; set; }
 
         /// <summary>
@@ -263,6 +266,7 @@ namespace Pulumi.Cloudflare
         /// Deprecated. External identifier of the directory node.
         /// </summary>
         [Input("externalDirectoryNodeId")]
+        [Obsolete(@"This field is deprecated.")]
         public Input<string>? ExternalDirectoryNodeId { get; set; }
 
         /// <summary>
@@ -275,6 +279,7 @@ namespace Pulumi.Cloudflare
         /// Deprecated, use `ModifiedAt` instead. End of life: November 1, 2026.
         /// </summary>
         [Input("lastModified")]
+        [Obsolete(@"Use `ModifiedAt` instead.")]
         public Input<string>? LastModified { get; set; }
 
         [Input("modifiedAt")]

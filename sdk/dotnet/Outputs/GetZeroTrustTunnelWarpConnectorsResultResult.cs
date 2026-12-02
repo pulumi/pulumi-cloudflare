@@ -20,6 +20,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// The Cloudflare Tunnel connections between your origin and Cloudflare's edge.
         /// </summary>
+        [Obsolete(@"This field will start returning an empty array. To fetch the connections of a given tunnel, please use the dedicated endpoint `/accounts/{account_id}/{tunnel_type}/{tunnel_id}/connections`")]
         public readonly ImmutableArray<Outputs.GetZeroTrustTunnelWarpConnectorsResultConnectionResult> Connections;
         /// <summary>
         /// Timestamp of when the tunnel established at least one connection to Cloudflare's edge. If `Null`, the tunnel is inactive.
@@ -85,7 +86,9 @@ namespace Pulumi.Cloudflare.Outputs
             string tunType)
         {
             AccountTag = accountTag;
+#pragma warning disable CS0618
             Connections = connections;
+#pragma warning restore CS0618
             ConnsActiveAt = connsActiveAt;
             ConnsInactiveAt = connsInactiveAt;
             CreatedAt = createdAt;

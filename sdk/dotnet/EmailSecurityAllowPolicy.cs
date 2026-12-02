@@ -88,6 +88,7 @@ namespace Pulumi.Cloudflare
         /// Deprecated as of July 1, 2025. Use `IsExemptRecipient` instead. End of life: July 1, 2026.
         /// </summary>
         [Output("isRecipient")]
+        [Obsolete(@"Use `IsExemptRecipient` instead.")]
         public Output<bool?> IsRecipient { get; private set; } = null!;
 
         [Output("isRegex")]
@@ -97,12 +98,14 @@ namespace Pulumi.Cloudflare
         /// Deprecated as of July 1, 2025. Use `IsTrustedSender` instead. End of life: July 1, 2026.
         /// </summary>
         [Output("isSender")]
+        [Obsolete(@"Use `IsTrustedSender` instead.")]
         public Output<bool?> IsSender { get; private set; } = null!;
 
         /// <summary>
         /// Deprecated as of July 1, 2025. Use `IsAcceptableSender` instead. End of life: July 1, 2026.
         /// </summary>
         [Output("isSpoof")]
+        [Obsolete(@"Use `IsAcceptableSender` instead.")]
         public Output<bool?> IsSpoof { get; private set; } = null!;
 
         /// <summary>
@@ -115,6 +118,7 @@ namespace Pulumi.Cloudflare
         /// Deprecated, use `ModifiedAt` instead. End of life: November 1, 2026.
         /// </summary>
         [Output("lastModified")]
+        [Obsolete(@"Use `ModifiedAt` instead.")]
         public Output<string> LastModified { get; private set; } = null!;
 
         [Output("modifiedAt")]
@@ -220,6 +224,7 @@ namespace Pulumi.Cloudflare
         /// Deprecated as of July 1, 2025. Use `IsExemptRecipient` instead. End of life: July 1, 2026.
         /// </summary>
         [Input("isRecipient")]
+        [Obsolete(@"Use `IsExemptRecipient` instead.")]
         public Input<bool>? IsRecipient { get; set; }
 
         [Input("isRegex", required: true)]
@@ -229,12 +234,14 @@ namespace Pulumi.Cloudflare
         /// Deprecated as of July 1, 2025. Use `IsTrustedSender` instead. End of life: July 1, 2026.
         /// </summary>
         [Input("isSender")]
+        [Obsolete(@"Use `IsTrustedSender` instead.")]
         public Input<bool>? IsSender { get; set; }
 
         /// <summary>
         /// Deprecated as of July 1, 2025. Use `IsAcceptableSender` instead. End of life: July 1, 2026.
         /// </summary>
         [Input("isSpoof")]
+        [Obsolete(@"Use `IsAcceptableSender` instead.")]
         public Input<bool>? IsSpoof { get; set; }
 
         /// <summary>
@@ -308,6 +315,7 @@ namespace Pulumi.Cloudflare
         /// Deprecated as of July 1, 2025. Use `IsExemptRecipient` instead. End of life: July 1, 2026.
         /// </summary>
         [Input("isRecipient")]
+        [Obsolete(@"Use `IsExemptRecipient` instead.")]
         public Input<bool>? IsRecipient { get; set; }
 
         [Input("isRegex")]
@@ -317,12 +325,14 @@ namespace Pulumi.Cloudflare
         /// Deprecated as of July 1, 2025. Use `IsTrustedSender` instead. End of life: July 1, 2026.
         /// </summary>
         [Input("isSender")]
+        [Obsolete(@"Use `IsTrustedSender` instead.")]
         public Input<bool>? IsSender { get; set; }
 
         /// <summary>
         /// Deprecated as of July 1, 2025. Use `IsAcceptableSender` instead. End of life: July 1, 2026.
         /// </summary>
         [Input("isSpoof")]
+        [Obsolete(@"Use `IsAcceptableSender` instead.")]
         public Input<bool>? IsSpoof { get; set; }
 
         /// <summary>
@@ -335,6 +345,7 @@ namespace Pulumi.Cloudflare
         /// Deprecated, use `ModifiedAt` instead. End of life: November 1, 2026.
         /// </summary>
         [Input("lastModified")]
+        [Obsolete(@"Use `ModifiedAt` instead.")]
         public Input<string>? LastModified { get; set; }
 
         [Input("modifiedAt")]

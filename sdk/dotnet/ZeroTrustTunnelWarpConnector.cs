@@ -62,6 +62,7 @@ namespace Pulumi.Cloudflare
         /// The Cloudflare Tunnel connections between your origin and Cloudflare's edge.
         /// </summary>
         [Output("connections")]
+        [Obsolete(@"This field will start returning an empty array. To fetch the connections of a given tunnel, please use the dedicated endpoint `/accounts/{account_id}/{tunnel_type}/{tunnel_id}/connections`")]
         public Output<ImmutableArray<Outputs.ZeroTrustTunnelWarpConnectorConnection>> Connections { get; private set; } = null!;
 
         /// <summary>

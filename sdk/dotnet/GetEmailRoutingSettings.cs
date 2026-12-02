@@ -158,6 +158,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Email Routing settings tag. (Deprecated, replaced by Email Routing settings identifier)
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly string Tag;
         /// <summary>
         /// Identifier.
@@ -191,7 +192,9 @@ namespace Pulumi.Cloudflare
             Name = name;
             SkipWizard = skipWizard;
             Status = status;
+#pragma warning disable CS0618
             Tag = tag;
+#pragma warning restore CS0618
             ZoneId = zoneId;
         }
     }

@@ -16,15 +16,18 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// An informative description of the ruleset.
         /// </summary>
+        [Obsolete(@"Use rulesets.description instead. This attribute will be removed in the next major version of the provider.")]
         public readonly string Description;
         /// <summary>
         /// The unique ID of the ruleset.
         /// </summary>
+        [Obsolete(@"Use rulesets.id instead. This attribute will be removed in the next major version of the provider.")]
         public readonly string Id;
         /// <summary>
         /// The kind of the ruleset.
         /// Available values: "managed", "custom", "root", "zone".
         /// </summary>
+        [Obsolete(@"Use rulesets.kind instead. This attribute will be removed in the next major version of the provider.")]
         public readonly string Kind;
         /// <summary>
         /// The timestamp of when the ruleset was last modified.
@@ -33,11 +36,13 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// The human-readable name of the ruleset.
         /// </summary>
+        [Obsolete(@"Use rulesets.name instead. This attribute will be removed in the next major version of the provider.")]
         public readonly string Name;
         /// <summary>
         /// The phase of the ruleset.
         /// Available values: "ddos*l4", "ddos*l7", "http*config*settings", "http*custom*errors", "http*log*custom*fields", "http*ratelimit", "http*request*cache*settings", "http*request*dynamic*redirect", "http*request*firewall*custom", "http*request*firewall*managed", "http*request*late*transform", "http*request*origin", "http*request*redirect", "http*request*sanitize", "http*request*sbfm", "http*request*transform", "http*response*compression", "http*response*firewall*managed", "http*response*headers*transform", "magic*transit", "magic*transit*ids*managed", "magic*transit*managed", "magic*transit_ratelimit".
         /// </summary>
+        [Obsolete(@"Use rulesets.phase instead. This attribute will be removed in the next major version of the provider.")]
         public readonly string Phase;
         /// <summary>
         /// The version of the ruleset.
@@ -60,12 +65,22 @@ namespace Pulumi.Cloudflare.Outputs
 
             string version)
         {
+#pragma warning disable CS0618
             Description = description;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             Id = id;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             Kind = kind;
+#pragma warning restore CS0618
             LastUpdated = lastUpdated;
+#pragma warning disable CS0618
             Name = name;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             Phase = phase;
+#pragma warning restore CS0618
             Version = version;
         }
     }
