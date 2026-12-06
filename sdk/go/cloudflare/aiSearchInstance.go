@@ -12,6 +12,14 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+// Accepted Permissions
+//
+// - `AI Search Metadata Read`
+// - `AI Search Read`
+// - `AI Search Write`
+// - `Auto Rag Read`
+// - `Auto Rag Write`
+//
 // ## Import
 //
 // ```sh
@@ -66,21 +74,31 @@ type AiSearchInstance struct {
 	RewriteModel pulumi.StringOutput `pulumi:"rewriteModel"`
 	RewriteQuery pulumi.BoolOutput   `pulumi:"rewriteQuery"`
 	// Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
-	ScoreThreshold     pulumi.Float64Output               `pulumi:"scoreThreshold"`
-	Source             pulumi.StringPtrOutput             `pulumi:"source"`
-	SourceParams       AiSearchInstanceSourceParamsOutput `pulumi:"sourceParams"`
-	Status             pulumi.StringOutput                `pulumi:"status"`
-	Summarization      pulumi.BoolOutput                  `pulumi:"summarization"`
-	SummarizationModel pulumi.StringPtrOutput             `pulumi:"summarizationModel"`
+	ScoreThreshold pulumi.Float64Output `pulumi:"scoreThreshold"`
+	// The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+	Source       pulumi.StringPtrOutput             `pulumi:"source"`
+	SourceParams AiSearchInstanceSourceParamsOutput `pulumi:"sourceParams"`
+	Status       pulumi.StringOutput                `pulumi:"status"`
+	// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
+	Summarization pulumi.BoolOutput `pulumi:"summarization"`
+	// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
+	SummarizationModel pulumi.StringPtrOutput `pulumi:"summarizationModel"`
 	// Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h).
 	// Available values: 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400.
-	SyncInterval                   pulumi.Float64Output   `pulumi:"syncInterval"`
-	SystemPromptAisearch           pulumi.StringPtrOutput `pulumi:"systemPromptAisearch"`
+	SyncInterval         pulumi.Float64Output   `pulumi:"syncInterval"`
+	SystemPromptAisearch pulumi.StringPtrOutput `pulumi:"systemPromptAisearch"`
+	// Deprecated and has no effect. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
 	SystemPromptIndexSummarization pulumi.StringPtrOutput `pulumi:"systemPromptIndexSummarization"`
 	SystemPromptRewriteQuery       pulumi.StringPtrOutput `pulumi:"systemPromptRewriteQuery"`
 	TokenId                        pulumi.StringOutput    `pulumi:"tokenId"`
-	// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-	// Available values: "r2", "web-crawler".
+	// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+	// Available values: "r2", "web-crawler", "d1".
 	Type pulumi.StringOutput `pulumi:"type"`
 }
 
@@ -166,21 +184,31 @@ type aiSearchInstanceState struct {
 	RewriteModel *string `pulumi:"rewriteModel"`
 	RewriteQuery *bool   `pulumi:"rewriteQuery"`
 	// Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
-	ScoreThreshold     *float64                      `pulumi:"scoreThreshold"`
-	Source             *string                       `pulumi:"source"`
-	SourceParams       *AiSearchInstanceSourceParams `pulumi:"sourceParams"`
-	Status             *string                       `pulumi:"status"`
-	Summarization      *bool                         `pulumi:"summarization"`
-	SummarizationModel *string                       `pulumi:"summarizationModel"`
+	ScoreThreshold *float64 `pulumi:"scoreThreshold"`
+	// The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+	Source       *string                       `pulumi:"source"`
+	SourceParams *AiSearchInstanceSourceParams `pulumi:"sourceParams"`
+	Status       *string                       `pulumi:"status"`
+	// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
+	Summarization *bool `pulumi:"summarization"`
+	// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
+	SummarizationModel *string `pulumi:"summarizationModel"`
 	// Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h).
 	// Available values: 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400.
-	SyncInterval                   *float64 `pulumi:"syncInterval"`
-	SystemPromptAisearch           *string  `pulumi:"systemPromptAisearch"`
-	SystemPromptIndexSummarization *string  `pulumi:"systemPromptIndexSummarization"`
-	SystemPromptRewriteQuery       *string  `pulumi:"systemPromptRewriteQuery"`
-	TokenId                        *string  `pulumi:"tokenId"`
-	// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-	// Available values: "r2", "web-crawler".
+	SyncInterval         *float64 `pulumi:"syncInterval"`
+	SystemPromptAisearch *string  `pulumi:"systemPromptAisearch"`
+	// Deprecated and has no effect. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
+	SystemPromptIndexSummarization *string `pulumi:"systemPromptIndexSummarization"`
+	SystemPromptRewriteQuery       *string `pulumi:"systemPromptRewriteQuery"`
+	TokenId                        *string `pulumi:"tokenId"`
+	// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+	// Available values: "r2", "web-crawler", "d1".
 	Type *string `pulumi:"type"`
 }
 
@@ -231,21 +259,31 @@ type AiSearchInstanceState struct {
 	RewriteModel pulumi.StringPtrInput
 	RewriteQuery pulumi.BoolPtrInput
 	// Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
-	ScoreThreshold     pulumi.Float64PtrInput
-	Source             pulumi.StringPtrInput
-	SourceParams       AiSearchInstanceSourceParamsPtrInput
-	Status             pulumi.StringPtrInput
-	Summarization      pulumi.BoolPtrInput
+	ScoreThreshold pulumi.Float64PtrInput
+	// The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+	Source       pulumi.StringPtrInput
+	SourceParams AiSearchInstanceSourceParamsPtrInput
+	Status       pulumi.StringPtrInput
+	// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
+	Summarization pulumi.BoolPtrInput
+	// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
 	SummarizationModel pulumi.StringPtrInput
 	// Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h).
 	// Available values: 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400.
-	SyncInterval                   pulumi.Float64PtrInput
-	SystemPromptAisearch           pulumi.StringPtrInput
+	SyncInterval         pulumi.Float64PtrInput
+	SystemPromptAisearch pulumi.StringPtrInput
+	// Deprecated and has no effect. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
 	SystemPromptIndexSummarization pulumi.StringPtrInput
 	SystemPromptRewriteQuery       pulumi.StringPtrInput
 	TokenId                        pulumi.StringPtrInput
-	// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-	// Available values: "r2", "web-crawler".
+	// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+	// Available values: "r2", "web-crawler", "d1".
 	Type pulumi.StringPtrInput
 }
 
@@ -298,20 +336,30 @@ type aiSearchInstanceArgs struct {
 	RewriteModel *string `pulumi:"rewriteModel"`
 	RewriteQuery *bool   `pulumi:"rewriteQuery"`
 	// Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
-	ScoreThreshold     *float64                      `pulumi:"scoreThreshold"`
-	Source             *string                       `pulumi:"source"`
-	SourceParams       *AiSearchInstanceSourceParams `pulumi:"sourceParams"`
-	Summarization      *bool                         `pulumi:"summarization"`
-	SummarizationModel *string                       `pulumi:"summarizationModel"`
+	ScoreThreshold *float64 `pulumi:"scoreThreshold"`
+	// The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+	Source       *string                       `pulumi:"source"`
+	SourceParams *AiSearchInstanceSourceParams `pulumi:"sourceParams"`
+	// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
+	Summarization *bool `pulumi:"summarization"`
+	// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
+	SummarizationModel *string `pulumi:"summarizationModel"`
 	// Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h).
 	// Available values: 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400.
-	SyncInterval                   *float64 `pulumi:"syncInterval"`
-	SystemPromptAisearch           *string  `pulumi:"systemPromptAisearch"`
-	SystemPromptIndexSummarization *string  `pulumi:"systemPromptIndexSummarization"`
-	SystemPromptRewriteQuery       *string  `pulumi:"systemPromptRewriteQuery"`
-	TokenId                        *string  `pulumi:"tokenId"`
-	// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-	// Available values: "r2", "web-crawler".
+	SyncInterval         *float64 `pulumi:"syncInterval"`
+	SystemPromptAisearch *string  `pulumi:"systemPromptAisearch"`
+	// Deprecated and has no effect. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
+	SystemPromptIndexSummarization *string `pulumi:"systemPromptIndexSummarization"`
+	SystemPromptRewriteQuery       *string `pulumi:"systemPromptRewriteQuery"`
+	TokenId                        *string `pulumi:"tokenId"`
+	// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+	// Available values: "r2", "web-crawler", "d1".
 	Type *string `pulumi:"type"`
 }
 
@@ -355,20 +403,30 @@ type AiSearchInstanceArgs struct {
 	RewriteModel pulumi.StringPtrInput
 	RewriteQuery pulumi.BoolPtrInput
 	// Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
-	ScoreThreshold     pulumi.Float64PtrInput
-	Source             pulumi.StringPtrInput
-	SourceParams       AiSearchInstanceSourceParamsPtrInput
-	Summarization      pulumi.BoolPtrInput
+	ScoreThreshold pulumi.Float64PtrInput
+	// The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+	Source       pulumi.StringPtrInput
+	SourceParams AiSearchInstanceSourceParamsPtrInput
+	// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
+	Summarization pulumi.BoolPtrInput
+	// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
 	SummarizationModel pulumi.StringPtrInput
 	// Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h).
 	// Available values: 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400.
-	SyncInterval                   pulumi.Float64PtrInput
-	SystemPromptAisearch           pulumi.StringPtrInput
+	SyncInterval         pulumi.Float64PtrInput
+	SystemPromptAisearch pulumi.StringPtrInput
+	// Deprecated and has no effect. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
 	SystemPromptIndexSummarization pulumi.StringPtrInput
 	SystemPromptRewriteQuery       pulumi.StringPtrInput
 	TokenId                        pulumi.StringPtrInput
-	// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-	// Available values: "r2", "web-crawler".
+	// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+	// Available values: "r2", "web-crawler", "d1".
 	Type pulumi.StringPtrInput
 }
 
@@ -611,6 +669,7 @@ func (o AiSearchInstanceOutput) ScoreThreshold() pulumi.Float64Output {
 	return o.ApplyT(func(v *AiSearchInstance) pulumi.Float64Output { return v.ScoreThreshold }).(pulumi.Float64Output)
 }
 
+// The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
 func (o AiSearchInstanceOutput) Source() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AiSearchInstance) pulumi.StringPtrOutput { return v.Source }).(pulumi.StringPtrOutput)
 }
@@ -623,10 +682,16 @@ func (o AiSearchInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AiSearchInstance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
+// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+//
+// Deprecated: This attribute is deprecated.
 func (o AiSearchInstanceOutput) Summarization() pulumi.BoolOutput {
 	return o.ApplyT(func(v *AiSearchInstance) pulumi.BoolOutput { return v.Summarization }).(pulumi.BoolOutput)
 }
 
+// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+//
+// Deprecated: This attribute is deprecated.
 func (o AiSearchInstanceOutput) SummarizationModel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AiSearchInstance) pulumi.StringPtrOutput { return v.SummarizationModel }).(pulumi.StringPtrOutput)
 }
@@ -641,6 +706,9 @@ func (o AiSearchInstanceOutput) SystemPromptAisearch() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AiSearchInstance) pulumi.StringPtrOutput { return v.SystemPromptAisearch }).(pulumi.StringPtrOutput)
 }
 
+// Deprecated and has no effect. Use indexing*options.file*summary instead.
+//
+// Deprecated: This attribute is deprecated.
 func (o AiSearchInstanceOutput) SystemPromptIndexSummarization() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AiSearchInstance) pulumi.StringPtrOutput { return v.SystemPromptIndexSummarization }).(pulumi.StringPtrOutput)
 }
@@ -653,8 +721,8 @@ func (o AiSearchInstanceOutput) TokenId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AiSearchInstance) pulumi.StringOutput { return v.TokenId }).(pulumi.StringOutput)
 }
 
-// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-// Available values: "r2", "web-crawler".
+// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+// Available values: "r2", "web-crawler", "d1".
 func (o AiSearchInstanceOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *AiSearchInstance) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

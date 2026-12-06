@@ -15,7 +15,6 @@ import java.lang.Boolean;
 import java.lang.Object;
 import java.lang.String;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
@@ -235,17 +234,17 @@ public class FlagshipFlag extends com.pulumi.resources.CustomResource {
         return this.updatedBy;
     }
     /**
-     * Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
+     * Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
      * 
      */
-    @Export(name="variations", refs={Map.class,String.class}, tree="[0,1,1]")
-    private Output<Map<String,String>> variations;
+    @Export(name="variations", refs={Object.class}, tree="[0]")
+    private Output<Object> variations;
 
     /**
-     * @return Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
+     * @return Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
      * 
      */
-    public Output<Map<String,String>> variations() {
+    public Output<Object> variations() {
         return this.variations;
     }
 

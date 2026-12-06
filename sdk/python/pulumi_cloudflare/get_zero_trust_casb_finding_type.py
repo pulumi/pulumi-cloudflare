@@ -280,6 +280,8 @@ def get_zero_trust_casb_finding_type(account_id: Optional[_builtins.str] = None,
     """
     Accepted Permissions
 
+    - `CASB Read`
+    - `CASB Write`
     - `Zero Trust Read`
     - `Zero Trust Write`
 
@@ -328,6 +330,8 @@ def get_zero_trust_casb_finding_type_output(account_id: pulumi.Input[Optional[_b
     """
     Accepted Permissions
 
+    - `CASB Read`
+    - `CASB Write`
     - `Zero Trust Read`
     - `Zero Trust Write`
 

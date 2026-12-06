@@ -17,6 +17,11 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
+ * Accepted Permissions
+ * 
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
+ * 
  * ## Example Usage
  * 
  * <pre>

@@ -14,6 +14,7 @@ import (
 
 // Accepted Permissions
 //
+// - `Stream Metadata Read`
 // - `Stream Read`
 // - `Stream Write`
 //
@@ -46,7 +47,7 @@ import (
 // ## Import
 //
 // ```sh
-// $ pulumi import cloudflare:index/streamKey:StreamKey example '<account_id>'
+// $ pulumi import cloudflare:index/streamKey:StreamKey example '<account_id>/<key_id>'
 // ```
 type StreamKey struct {
 	pulumi.CustomResourceState

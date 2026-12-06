@@ -42,7 +42,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// </summary>
         public readonly bool Default;
         /// <summary>
-        /// A description of the policy.
+        /// A description of the profile.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -57,6 +57,10 @@ namespace Pulumi.Cloudflare.Outputs
         /// Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
         /// </summary>
         public readonly bool EnableDeviceCredentialAuthentication;
+        /// <summary>
+        /// Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+        /// </summary>
+        public readonly bool EnableNetbt;
         /// <summary>
         /// Whether the policy will be applied to matching devices.
         /// </summary>
@@ -98,7 +102,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// </summary>
         public readonly double Precedence;
         /// <summary>
-        /// The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+        /// The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
         /// Available values: "warp", "BrowserExtension".
         /// </summary>
         public readonly string ProfileType;
@@ -158,6 +162,8 @@ namespace Pulumi.Cloudflare.Outputs
 
             bool enableDeviceCredentialAuthentication,
 
+            bool enableNetbt,
+
             bool enabled,
 
             bool excludeOfficeIps,
@@ -215,6 +221,7 @@ namespace Pulumi.Cloudflare.Outputs
             DisableAutoFallback = disableAutoFallback;
             DnsSearchSuffixes = dnsSearchSuffixes;
             EnableDeviceCredentialAuthentication = enableDeviceCredentialAuthentication;
+            EnableNetbt = enableNetbt;
             Enabled = enabled;
             ExcludeOfficeIps = excludeOfficeIps;
             Excludes = excludes;

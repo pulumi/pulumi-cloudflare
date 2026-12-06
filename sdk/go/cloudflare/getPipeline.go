@@ -72,6 +72,8 @@ type LookupPipelineResult struct {
 	ModifiedAt string `pulumi:"modifiedAt"`
 	// Indicates the name of the Pipeline.
 	Name string `pulumi:"name"`
+	// Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+	Outdated bool `pulumi:"outdated"`
 	// Specifies the public ID of the pipeline.
 	PipelineId string `pulumi:"pipelineId"`
 	// Specifies SQL for the Pipeline processing flow.
@@ -140,6 +142,11 @@ func (o LookupPipelineResultOutput) ModifiedAt() pulumi.StringOutput {
 // Indicates the name of the Pipeline.
 func (o LookupPipelineResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPipelineResult) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+func (o LookupPipelineResultOutput) Outdated() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupPipelineResult) bool { return v.Outdated }).(pulumi.BoolOutput)
 }
 
 // Specifies the public ID of the pipeline.

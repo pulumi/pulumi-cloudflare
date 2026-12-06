@@ -17,6 +17,7 @@ import javax.annotation.Nullable;
 /**
  * Accepted Permissions
  * 
+ * - `Stream Metadata Read`
  * - `Stream Read`
  * - `Stream Write`
  * 
@@ -56,7 +57,7 @@ import javax.annotation.Nullable;
  * ## Import
  * 
  * ```sh
- * $ pulumi import cloudflare:index/streamKey:StreamKey example &#39;&lt;account_id&gt;&#39;
+ * $ pulumi import cloudflare:index/streamKey:StreamKey example &#39;&lt;account_id&gt;/&lt;key_id&gt;&#39;
  * ```
  * 
  */

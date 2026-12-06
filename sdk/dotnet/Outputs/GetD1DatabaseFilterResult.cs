@@ -14,13 +14,21 @@ namespace Pulumi.Cloudflare.Outputs
     public sealed class GetD1DatabaseFilterResult
     {
         /// <summary>
+        /// Comma-separated list of fields to include for each database. When omitted, every field except `RecommendationCount` is returned.
+        /// </summary>
+        public readonly ImmutableArray<string> Fields;
+        /// <summary>
         /// a database name to search for.
         /// </summary>
         public readonly string? Name;
 
         [OutputConstructor]
-        private GetD1DatabaseFilterResult(string? name)
+        private GetD1DatabaseFilterResult(
+            ImmutableArray<string> fields,
+
+            string? name)
         {
+            Fields = fields;
             Name = name;
         }
     }

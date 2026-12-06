@@ -25,11 +25,15 @@ class ZeroTrustDeviceDefaultProfileArgs:
                  allow_mode_switch: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_updates: pulumi.Input[Optional[_builtins.bool]] = None,
                  allowed_to_leave: pulumi.Input[Optional[_builtins.bool]] = None,
+                 always_excludes: pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
+                 always_includes: pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
                  auto_connect: pulumi.Input[Optional[_builtins.float]] = None,
                  captive_portal: pulumi.Input[Optional[_builtins.float]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
                  disable_auto_fallback: pulumi.Input[Optional[_builtins.bool]] = None,
                  dns_search_suffixes: pulumi.Input[Optional[Sequence[pulumi.Input['ZeroTrustDeviceDefaultProfileDnsSearchSuffixArgs']]]] = None,
                  enable_device_credential_authentication: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_netbt: pulumi.Input[Optional[_builtins.bool]] = None,
                  exclude_office_ips: pulumi.Input[Optional[_builtins.bool]] = None,
                  excludes: pulumi.Input[Optional[Sequence[pulumi.Input['ZeroTrustDeviceDefaultProfileExcludeArgs']]]] = None,
                  global_acceleration: pulumi.Input[Optional['ZeroTrustDeviceDefaultProfileGlobalAccelerationArgs']] = None,
@@ -39,6 +43,7 @@ class ZeroTrustDeviceDefaultProfileArgs:
                  register_interface_ip_with_dns: pulumi.Input[Optional[_builtins.bool]] = None,
                  sccm_vpn_boundary_support: pulumi.Input[Optional[_builtins.bool]] = None,
                  service_mode_v2: pulumi.Input[Optional['ZeroTrustDeviceDefaultProfileServiceModeV2Args']] = None,
+                 speed_test_settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  support_url: pulumi.Input[Optional[_builtins.str]] = None,
                  switch_locked: pulumi.Input[Optional[_builtins.bool]] = None,
                  tunnel_protocol: pulumi.Input[Optional[_builtins.str]] = None,
@@ -50,24 +55,29 @@ class ZeroTrustDeviceDefaultProfileArgs:
         :param pulumi.Input[_builtins.bool] allow_mode_switch: Whether to allow the user to switch WARP between modes.
         :param pulumi.Input[_builtins.bool] allow_updates: Whether to receive update notifications when a new version of the client is available.
         :param pulumi.Input[_builtins.bool] allowed_to_leave: Whether to allow devices to leave the organization.
+        :param pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]] always_excludes: Deprecated and unused. This field is ignored by the server.
+        :param pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]] always_includes: Deprecated and unused. This field is ignored by the server.
         :param pulumi.Input[_builtins.float] auto_connect: The amount of time in seconds to reconnect after having been disabled.
         :param pulumi.Input[_builtins.float] captive_portal: Turn on the captive portal after the specified amount of time.
+        :param pulumi.Input[_builtins.str] description: A description of the profile. Set to null to unset.
         :param pulumi.Input[_builtins.bool] disable_auto_fallback: If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
         :param pulumi.Input[Sequence[pulumi.Input['ZeroTrustDeviceDefaultProfileDnsSearchSuffixArgs']]] dns_search_suffixes: List of DNS search suffixes to apply to clients. Suffixes are evaluated in order. Use an empty array to clear.
         :param pulumi.Input[_builtins.bool] enable_device_credential_authentication: Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
+        :param pulumi.Input[_builtins.bool] enable_netbt: Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
         :param pulumi.Input[_builtins.bool] exclude_office_ips: Whether to add Microsoft IPs to Split Tunnel exclusions.
         :param pulumi.Input[Sequence[pulumi.Input['ZeroTrustDeviceDefaultProfileExcludeArgs']]] excludes: List of routes excluded in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request.
         :param pulumi.Input['ZeroTrustDeviceDefaultProfileGlobalAccelerationArgs'] global_acceleration: Global Acceleration settings for China. When configured, WARP clients connect to the Global Accelerator addresses instead of the default ones. Please contact your account representative to enable this feature on your account. See https://developers.cloudflare.com/china-network/concepts/global-acceleration/.
         :param pulumi.Input[Sequence[pulumi.Input['ZeroTrustDeviceDefaultProfileIncludeArgs']]] includes: List of routes included in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request.
-        :param pulumi.Input[_builtins.float] lan_allow_minutes: The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
-        :param pulumi.Input[_builtins.float] lan_allow_subnet_size: The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+        :param pulumi.Input[_builtins.float] lan_allow_minutes: The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
+        :param pulumi.Input[_builtins.float] lan_allow_subnet_size: The size of the subnet for the local access network. Set to null to unset.
         :param pulumi.Input[_builtins.bool] register_interface_ip_with_dns: Determines if the operating system will register WARP's local interface IP with your on-premises DNS server.
         :param pulumi.Input[_builtins.bool] sccm_vpn_boundary_support: Determines whether the WARP client indicates to SCCM that it is inside a VPN boundary. (Windows only).
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] speed_test_settings: Deprecated and unused. This field is ignored by the server.
         :param pulumi.Input[_builtins.str] support_url: The URL to launch when the Send Feedback button is clicked.
         :param pulumi.Input[_builtins.bool] switch_locked: Whether to allow the user to turn off the WARP switch and disconnect the client.
         :param pulumi.Input[_builtins.str] tunnel_protocol: Determines which tunnel protocol to use.
         :param pulumi.Input[_builtins.bool] uninstall_protection: Determines whether uninstalling the WARP client requires an override code. (Windows only).
-        :param pulumi.Input['ZeroTrustDeviceDefaultProfileVirtualNetworksArgs'] virtual_networks: Virtual network access settings for the device.
+        :param pulumi.Input['ZeroTrustDeviceDefaultProfileVirtualNetworksArgs'] virtual_networks: Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtual_networks` for the first time; either may be omitted when updating an existing configuration.
         """
         pulumi.set(__self__, "account_id", account_id)
         if allow_mode_switch is not None:
@@ -76,16 +86,30 @@ class ZeroTrustDeviceDefaultProfileArgs:
             pulumi.set(__self__, "allow_updates", allow_updates)
         if allowed_to_leave is not None:
             pulumi.set(__self__, "allowed_to_leave", allowed_to_leave)
+        if always_excludes is not None:
+            warnings.warn("""This attribute is deprecated.""", DeprecationWarning)
+            pulumi.log.warn("""always_excludes is deprecated: This attribute is deprecated.""")
+        if always_excludes is not None:
+            pulumi.set(__self__, "always_excludes", always_excludes)
+        if always_includes is not None:
+            warnings.warn("""This attribute is deprecated.""", DeprecationWarning)
+            pulumi.log.warn("""always_includes is deprecated: This attribute is deprecated.""")
+        if always_includes is not None:
+            pulumi.set(__self__, "always_includes", always_includes)
         if auto_connect is not None:
             pulumi.set(__self__, "auto_connect", auto_connect)
         if captive_portal is not None:
             pulumi.set(__self__, "captive_portal", captive_portal)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if disable_auto_fallback is not None:
             pulumi.set(__self__, "disable_auto_fallback", disable_auto_fallback)
         if dns_search_suffixes is not None:
             pulumi.set(__self__, "dns_search_suffixes", dns_search_suffixes)
         if enable_device_credential_authentication is not None:
             pulumi.set(__self__, "enable_device_credential_authentication", enable_device_credential_authentication)
+        if enable_netbt is not None:
+            pulumi.set(__self__, "enable_netbt", enable_netbt)
         if exclude_office_ips is not None:
             pulumi.set(__self__, "exclude_office_ips", exclude_office_ips)
         if excludes is not None:
@@ -104,6 +128,11 @@ class ZeroTrustDeviceDefaultProfileArgs:
             pulumi.set(__self__, "sccm_vpn_boundary_support", sccm_vpn_boundary_support)
         if service_mode_v2 is not None:
             pulumi.set(__self__, "service_mode_v2", service_mode_v2)
+        if speed_test_settings is not None:
+            warnings.warn("""This attribute is deprecated.""", DeprecationWarning)
+            pulumi.log.warn("""speed_test_settings is deprecated: This attribute is deprecated.""")
+        if speed_test_settings is not None:
+            pulumi.set(__self__, "speed_test_settings", speed_test_settings)
         if support_url is not None:
             pulumi.set(__self__, "support_url", support_url)
         if switch_locked is not None:
@@ -161,6 +190,32 @@ class ZeroTrustDeviceDefaultProfileArgs:
         pulumi.set(self, "allowed_to_leave", value)
 
     @_builtins.property
+    @pulumi.getter(name="alwaysExcludes")
+    @_utilities.deprecated("""This attribute is deprecated.""")
+    def always_excludes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]]:
+        """
+        Deprecated and unused. This field is ignored by the server.
+        """
+        return pulumi.get(self, "always_excludes")
+
+    @always_excludes.setter
+    def always_excludes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]]):
+        pulumi.set(self, "always_excludes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysIncludes")
+    @_utilities.deprecated("""This attribute is deprecated.""")
+    def always_includes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]]:
+        """
+        Deprecated and unused. This field is ignored by the server.
+        """
+        return pulumi.get(self, "always_includes")
+
+    @always_includes.setter
+    def always_includes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]]):
+        pulumi.set(self, "always_includes", value)
+
+    @_builtins.property
     @pulumi.getter(name="autoConnect")
     def auto_connect(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
@@ -183,6 +238,18 @@ class ZeroTrustDeviceDefaultProfileArgs:
     @captive_portal.setter
     def captive_portal(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "captive_portal", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A description of the profile. Set to null to unset.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="disableAutoFallback")
@@ -219,6 +286,18 @@ class ZeroTrustDeviceDefaultProfileArgs:
     @enable_device_credential_authentication.setter
     def enable_device_credential_authentication(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enable_device_credential_authentication", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enableNetbt")
+    def enable_netbt(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+        """
+        return pulumi.get(self, "enable_netbt")
+
+    @enable_netbt.setter
+    def enable_netbt(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_netbt", value)
 
     @_builtins.property
     @pulumi.getter(name="excludeOfficeIps")
@@ -272,7 +351,7 @@ class ZeroTrustDeviceDefaultProfileArgs:
     @pulumi.getter(name="lanAllowMinutes")
     def lan_allow_minutes(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+        The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
         """
         return pulumi.get(self, "lan_allow_minutes")
 
@@ -284,7 +363,7 @@ class ZeroTrustDeviceDefaultProfileArgs:
     @pulumi.getter(name="lanAllowSubnetSize")
     def lan_allow_subnet_size(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+        The size of the subnet for the local access network. Set to null to unset.
         """
         return pulumi.get(self, "lan_allow_subnet_size")
 
@@ -324,6 +403,19 @@ class ZeroTrustDeviceDefaultProfileArgs:
     @service_mode_v2.setter
     def service_mode_v2(self, value: pulumi.Input[Optional['ZeroTrustDeviceDefaultProfileServiceModeV2Args']]):
         pulumi.set(self, "service_mode_v2", value)
+
+    @_builtins.property
+    @pulumi.getter(name="speedTestSettings")
+    @_utilities.deprecated("""This attribute is deprecated.""")
+    def speed_test_settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Deprecated and unused. This field is ignored by the server.
+        """
+        return pulumi.get(self, "speed_test_settings")
+
+    @speed_test_settings.setter
+    def speed_test_settings(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "speed_test_settings", value)
 
     @_builtins.property
     @pulumi.getter(name="supportUrl")
@@ -377,7 +469,7 @@ class ZeroTrustDeviceDefaultProfileArgs:
     @pulumi.getter(name="virtualNetworks")
     def virtual_networks(self) -> pulumi.Input[Optional['ZeroTrustDeviceDefaultProfileVirtualNetworksArgs']]:
         """
-        Virtual network access settings for the device.
+        Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtual_networks` for the first time; either may be omitted when updating an existing configuration.
         """
         return pulumi.get(self, "virtual_networks")
 
@@ -393,12 +485,16 @@ class _ZeroTrustDeviceDefaultProfileState:
                  allow_mode_switch: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_updates: pulumi.Input[Optional[_builtins.bool]] = None,
                  allowed_to_leave: pulumi.Input[Optional[_builtins.bool]] = None,
+                 always_excludes: pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
+                 always_includes: pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
                  auto_connect: pulumi.Input[Optional[_builtins.float]] = None,
                  captive_portal: pulumi.Input[Optional[_builtins.float]] = None,
                  default: pulumi.Input[Optional[_builtins.bool]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
                  disable_auto_fallback: pulumi.Input[Optional[_builtins.bool]] = None,
                  dns_search_suffixes: pulumi.Input[Optional[Sequence[pulumi.Input['ZeroTrustDeviceDefaultProfileDnsSearchSuffixArgs']]]] = None,
                  enable_device_credential_authentication: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_netbt: pulumi.Input[Optional[_builtins.bool]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  exclude_office_ips: pulumi.Input[Optional[_builtins.bool]] = None,
                  excludes: pulumi.Input[Optional[Sequence[pulumi.Input['ZeroTrustDeviceDefaultProfileExcludeArgs']]]] = None,
@@ -413,6 +509,7 @@ class _ZeroTrustDeviceDefaultProfileState:
                  register_interface_ip_with_dns: pulumi.Input[Optional[_builtins.bool]] = None,
                  sccm_vpn_boundary_support: pulumi.Input[Optional[_builtins.bool]] = None,
                  service_mode_v2: pulumi.Input[Optional['ZeroTrustDeviceDefaultProfileServiceModeV2Args']] = None,
+                 speed_test_settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  support_url: pulumi.Input[Optional[_builtins.str]] = None,
                  switch_locked: pulumi.Input[Optional[_builtins.bool]] = None,
                  tunnel_protocol: pulumi.Input[Optional[_builtins.str]] = None,
@@ -424,28 +521,33 @@ class _ZeroTrustDeviceDefaultProfileState:
         :param pulumi.Input[_builtins.bool] allow_mode_switch: Whether to allow the user to switch WARP between modes.
         :param pulumi.Input[_builtins.bool] allow_updates: Whether to receive update notifications when a new version of the client is available.
         :param pulumi.Input[_builtins.bool] allowed_to_leave: Whether to allow devices to leave the organization.
+        :param pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]] always_excludes: Deprecated and unused. This field is ignored by the server.
+        :param pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]] always_includes: Deprecated and unused. This field is ignored by the server.
         :param pulumi.Input[_builtins.float] auto_connect: The amount of time in seconds to reconnect after having been disabled.
         :param pulumi.Input[_builtins.float] captive_portal: Turn on the captive portal after the specified amount of time.
         :param pulumi.Input[_builtins.bool] default: Whether the policy will be applied to matching devices.
+        :param pulumi.Input[_builtins.str] description: A description of the profile. Set to null to unset.
         :param pulumi.Input[_builtins.bool] disable_auto_fallback: If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
         :param pulumi.Input[Sequence[pulumi.Input['ZeroTrustDeviceDefaultProfileDnsSearchSuffixArgs']]] dns_search_suffixes: List of DNS search suffixes to apply to clients. Suffixes are evaluated in order. Use an empty array to clear.
         :param pulumi.Input[_builtins.bool] enable_device_credential_authentication: Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
+        :param pulumi.Input[_builtins.bool] enable_netbt: Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
         :param pulumi.Input[_builtins.bool] enabled: Whether the policy will be applied to matching devices.
         :param pulumi.Input[_builtins.bool] exclude_office_ips: Whether to add Microsoft IPs to Split Tunnel exclusions.
         :param pulumi.Input[Sequence[pulumi.Input['ZeroTrustDeviceDefaultProfileExcludeArgs']]] excludes: List of routes excluded in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request.
         :param pulumi.Input['ZeroTrustDeviceDefaultProfileGlobalAccelerationArgs'] global_acceleration: Global Acceleration settings for China. When configured, WARP clients connect to the Global Accelerator addresses instead of the default ones. Please contact your account representative to enable this feature on your account. See https://developers.cloudflare.com/china-network/concepts/global-acceleration/.
         :param pulumi.Input[Sequence[pulumi.Input['ZeroTrustDeviceDefaultProfileIncludeArgs']]] includes: List of routes included in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request.
-        :param pulumi.Input[_builtins.float] lan_allow_minutes: The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
-        :param pulumi.Input[_builtins.float] lan_allow_subnet_size: The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
-        :param pulumi.Input[_builtins.str] profile_type: The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+        :param pulumi.Input[_builtins.float] lan_allow_minutes: The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
+        :param pulumi.Input[_builtins.float] lan_allow_subnet_size: The size of the subnet for the local access network. Set to null to unset.
+        :param pulumi.Input[_builtins.str] profile_type: The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
                Available values: "warp", "browser_extension".
         :param pulumi.Input[_builtins.bool] register_interface_ip_with_dns: Determines if the operating system will register WARP's local interface IP with your on-premises DNS server.
         :param pulumi.Input[_builtins.bool] sccm_vpn_boundary_support: Determines whether the WARP client indicates to SCCM that it is inside a VPN boundary. (Windows only).
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] speed_test_settings: Deprecated and unused. This field is ignored by the server.
         :param pulumi.Input[_builtins.str] support_url: The URL to launch when the Send Feedback button is clicked.
         :param pulumi.Input[_builtins.bool] switch_locked: Whether to allow the user to turn off the WARP switch and disconnect the client.
         :param pulumi.Input[_builtins.str] tunnel_protocol: Determines which tunnel protocol to use.
         :param pulumi.Input[_builtins.bool] uninstall_protection: Determines whether uninstalling the WARP client requires an override code. (Windows only).
-        :param pulumi.Input['ZeroTrustDeviceDefaultProfileVirtualNetworksArgs'] virtual_networks: Virtual network access settings for the device.
+        :param pulumi.Input['ZeroTrustDeviceDefaultProfileVirtualNetworksArgs'] virtual_networks: Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtual_networks` for the first time; either may be omitted when updating an existing configuration.
         """
         if account_id is not None:
             pulumi.set(__self__, "account_id", account_id)
@@ -455,18 +557,32 @@ class _ZeroTrustDeviceDefaultProfileState:
             pulumi.set(__self__, "allow_updates", allow_updates)
         if allowed_to_leave is not None:
             pulumi.set(__self__, "allowed_to_leave", allowed_to_leave)
+        if always_excludes is not None:
+            warnings.warn("""This attribute is deprecated.""", DeprecationWarning)
+            pulumi.log.warn("""always_excludes is deprecated: This attribute is deprecated.""")
+        if always_excludes is not None:
+            pulumi.set(__self__, "always_excludes", always_excludes)
+        if always_includes is not None:
+            warnings.warn("""This attribute is deprecated.""", DeprecationWarning)
+            pulumi.log.warn("""always_includes is deprecated: This attribute is deprecated.""")
+        if always_includes is not None:
+            pulumi.set(__self__, "always_includes", always_includes)
         if auto_connect is not None:
             pulumi.set(__self__, "auto_connect", auto_connect)
         if captive_portal is not None:
             pulumi.set(__self__, "captive_portal", captive_portal)
         if default is not None:
             pulumi.set(__self__, "default", default)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if disable_auto_fallback is not None:
             pulumi.set(__self__, "disable_auto_fallback", disable_auto_fallback)
         if dns_search_suffixes is not None:
             pulumi.set(__self__, "dns_search_suffixes", dns_search_suffixes)
         if enable_device_credential_authentication is not None:
             pulumi.set(__self__, "enable_device_credential_authentication", enable_device_credential_authentication)
+        if enable_netbt is not None:
+            pulumi.set(__self__, "enable_netbt", enable_netbt)
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
         if exclude_office_ips is not None:
@@ -495,6 +611,11 @@ class _ZeroTrustDeviceDefaultProfileState:
             pulumi.set(__self__, "sccm_vpn_boundary_support", sccm_vpn_boundary_support)
         if service_mode_v2 is not None:
             pulumi.set(__self__, "service_mode_v2", service_mode_v2)
+        if speed_test_settings is not None:
+            warnings.warn("""This attribute is deprecated.""", DeprecationWarning)
+            pulumi.log.warn("""speed_test_settings is deprecated: This attribute is deprecated.""")
+        if speed_test_settings is not None:
+            pulumi.set(__self__, "speed_test_settings", speed_test_settings)
         if support_url is not None:
             pulumi.set(__self__, "support_url", support_url)
         if switch_locked is not None:
@@ -552,6 +673,32 @@ class _ZeroTrustDeviceDefaultProfileState:
         pulumi.set(self, "allowed_to_leave", value)
 
     @_builtins.property
+    @pulumi.getter(name="alwaysExcludes")
+    @_utilities.deprecated("""This attribute is deprecated.""")
+    def always_excludes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]]:
+        """
+        Deprecated and unused. This field is ignored by the server.
+        """
+        return pulumi.get(self, "always_excludes")
+
+    @always_excludes.setter
+    def always_excludes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]]):
+        pulumi.set(self, "always_excludes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysIncludes")
+    @_utilities.deprecated("""This attribute is deprecated.""")
+    def always_includes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]]:
+        """
+        Deprecated and unused. This field is ignored by the server.
+        """
+        return pulumi.get(self, "always_includes")
+
+    @always_includes.setter
+    def always_includes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]]):
+        pulumi.set(self, "always_includes", value)
+
+    @_builtins.property
     @pulumi.getter(name="autoConnect")
     def auto_connect(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
@@ -588,6 +735,18 @@ class _ZeroTrustDeviceDefaultProfileState:
         pulumi.set(self, "default", value)
 
     @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A description of the profile. Set to null to unset.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
     @pulumi.getter(name="disableAutoFallback")
     def disable_auto_fallback(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -622,6 +781,18 @@ class _ZeroTrustDeviceDefaultProfileState:
     @enable_device_credential_authentication.setter
     def enable_device_credential_authentication(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enable_device_credential_authentication", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enableNetbt")
+    def enable_netbt(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+        """
+        return pulumi.get(self, "enable_netbt")
+
+    @enable_netbt.setter
+    def enable_netbt(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_netbt", value)
 
     @_builtins.property
     @pulumi.getter
@@ -705,7 +876,7 @@ class _ZeroTrustDeviceDefaultProfileState:
     @pulumi.getter(name="lanAllowMinutes")
     def lan_allow_minutes(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+        The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
         """
         return pulumi.get(self, "lan_allow_minutes")
 
@@ -717,7 +888,7 @@ class _ZeroTrustDeviceDefaultProfileState:
     @pulumi.getter(name="lanAllowSubnetSize")
     def lan_allow_subnet_size(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+        The size of the subnet for the local access network. Set to null to unset.
         """
         return pulumi.get(self, "lan_allow_subnet_size")
 
@@ -738,7 +909,7 @@ class _ZeroTrustDeviceDefaultProfileState:
     @pulumi.getter(name="profileType")
     def profile_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+        The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
         Available values: "warp", "browser_extension".
         """
         return pulumi.get(self, "profile_type")
@@ -779,6 +950,19 @@ class _ZeroTrustDeviceDefaultProfileState:
     @service_mode_v2.setter
     def service_mode_v2(self, value: pulumi.Input[Optional['ZeroTrustDeviceDefaultProfileServiceModeV2Args']]):
         pulumi.set(self, "service_mode_v2", value)
+
+    @_builtins.property
+    @pulumi.getter(name="speedTestSettings")
+    @_utilities.deprecated("""This attribute is deprecated.""")
+    def speed_test_settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Deprecated and unused. This field is ignored by the server.
+        """
+        return pulumi.get(self, "speed_test_settings")
+
+    @speed_test_settings.setter
+    def speed_test_settings(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "speed_test_settings", value)
 
     @_builtins.property
     @pulumi.getter(name="supportUrl")
@@ -832,7 +1016,7 @@ class _ZeroTrustDeviceDefaultProfileState:
     @pulumi.getter(name="virtualNetworks")
     def virtual_networks(self) -> pulumi.Input[Optional['ZeroTrustDeviceDefaultProfileVirtualNetworksArgs']]:
         """
-        Virtual network access settings for the device.
+        Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtual_networks` for the first time; either may be omitted when updating an existing configuration.
         """
         return pulumi.get(self, "virtual_networks")
 
@@ -851,11 +1035,15 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
                  allow_mode_switch: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_updates: pulumi.Input[Optional[_builtins.bool]] = None,
                  allowed_to_leave: pulumi.Input[Optional[_builtins.bool]] = None,
+                 always_excludes: pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
+                 always_includes: pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
                  auto_connect: pulumi.Input[Optional[_builtins.float]] = None,
                  captive_portal: pulumi.Input[Optional[_builtins.float]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
                  disable_auto_fallback: pulumi.Input[Optional[_builtins.bool]] = None,
                  dns_search_suffixes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ZeroTrustDeviceDefaultProfileDnsSearchSuffixArgs', 'ZeroTrustDeviceDefaultProfileDnsSearchSuffixArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileDnsSearchSuffix']]]]] = None,
                  enable_device_credential_authentication: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_netbt: pulumi.Input[Optional[_builtins.bool]] = None,
                  exclude_office_ips: pulumi.Input[Optional[_builtins.bool]] = None,
                  excludes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ZeroTrustDeviceDefaultProfileExcludeArgs', 'ZeroTrustDeviceDefaultProfileExcludeArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileExclude']]]]] = None,
                  global_acceleration: pulumi.Input[Optional[Union['ZeroTrustDeviceDefaultProfileGlobalAccelerationArgs', 'ZeroTrustDeviceDefaultProfileGlobalAccelerationArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileGlobalAcceleration']]] = None,
@@ -865,6 +1053,7 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
                  register_interface_ip_with_dns: pulumi.Input[Optional[_builtins.bool]] = None,
                  sccm_vpn_boundary_support: pulumi.Input[Optional[_builtins.bool]] = None,
                  service_mode_v2: pulumi.Input[Optional[Union['ZeroTrustDeviceDefaultProfileServiceModeV2Args', 'ZeroTrustDeviceDefaultProfileServiceModeV2ArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileServiceModeV2']]] = None,
+                 speed_test_settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  support_url: pulumi.Input[Optional[_builtins.str]] = None,
                  switch_locked: pulumi.Input[Optional[_builtins.bool]] = None,
                  tunnel_protocol: pulumi.Input[Optional[_builtins.str]] = None,
@@ -887,14 +1076,22 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
             allow_mode_switch=True,
             allow_updates=True,
             allowed_to_leave=True,
+            always_excludes=[{
+                "foo": "bar",
+            }],
+            always_includes=[{
+                "foo": "bar",
+            }],
             auto_connect=float(0),
             captive_portal=float(180),
+            description="Policy for test teams.",
             disable_auto_fallback=True,
             dns_search_suffixes=[{
                 "suffix": "internal.corp",
                 "description": "Example internal domains",
             }],
             enable_device_credential_authentication=False,
+            enable_netbt=False,
             excludes=[{
                 "address": "192.0.2.0/24",
                 "description": "Exclude testing domains from the tunnel",
@@ -919,6 +1116,9 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
             service_mode_v2={
                 "mode": "proxy",
                 "port": float(3000),
+            },
+            speed_test_settings={
+                "foo": "bar",
             },
             support_url="https://1.1.1.1/help",
             switch_locked=True,
@@ -942,24 +1142,29 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] allow_mode_switch: Whether to allow the user to switch WARP between modes.
         :param pulumi.Input[_builtins.bool] allow_updates: Whether to receive update notifications when a new version of the client is available.
         :param pulumi.Input[_builtins.bool] allowed_to_leave: Whether to allow devices to leave the organization.
+        :param pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]] always_excludes: Deprecated and unused. This field is ignored by the server.
+        :param pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]] always_includes: Deprecated and unused. This field is ignored by the server.
         :param pulumi.Input[_builtins.float] auto_connect: The amount of time in seconds to reconnect after having been disabled.
         :param pulumi.Input[_builtins.float] captive_portal: Turn on the captive portal after the specified amount of time.
+        :param pulumi.Input[_builtins.str] description: A description of the profile. Set to null to unset.
         :param pulumi.Input[_builtins.bool] disable_auto_fallback: If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ZeroTrustDeviceDefaultProfileDnsSearchSuffixArgs', 'ZeroTrustDeviceDefaultProfileDnsSearchSuffixArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileDnsSearchSuffix']]]] dns_search_suffixes: List of DNS search suffixes to apply to clients. Suffixes are evaluated in order. Use an empty array to clear.
         :param pulumi.Input[_builtins.bool] enable_device_credential_authentication: Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
+        :param pulumi.Input[_builtins.bool] enable_netbt: Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
         :param pulumi.Input[_builtins.bool] exclude_office_ips: Whether to add Microsoft IPs to Split Tunnel exclusions.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ZeroTrustDeviceDefaultProfileExcludeArgs', 'ZeroTrustDeviceDefaultProfileExcludeArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileExclude']]]] excludes: List of routes excluded in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request.
         :param pulumi.Input[Union['ZeroTrustDeviceDefaultProfileGlobalAccelerationArgs', 'ZeroTrustDeviceDefaultProfileGlobalAccelerationArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileGlobalAcceleration']] global_acceleration: Global Acceleration settings for China. When configured, WARP clients connect to the Global Accelerator addresses instead of the default ones. Please contact your account representative to enable this feature on your account. See https://developers.cloudflare.com/china-network/concepts/global-acceleration/.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ZeroTrustDeviceDefaultProfileIncludeArgs', 'ZeroTrustDeviceDefaultProfileIncludeArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileInclude']]]] includes: List of routes included in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request.
-        :param pulumi.Input[_builtins.float] lan_allow_minutes: The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
-        :param pulumi.Input[_builtins.float] lan_allow_subnet_size: The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+        :param pulumi.Input[_builtins.float] lan_allow_minutes: The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
+        :param pulumi.Input[_builtins.float] lan_allow_subnet_size: The size of the subnet for the local access network. Set to null to unset.
         :param pulumi.Input[_builtins.bool] register_interface_ip_with_dns: Determines if the operating system will register WARP's local interface IP with your on-premises DNS server.
         :param pulumi.Input[_builtins.bool] sccm_vpn_boundary_support: Determines whether the WARP client indicates to SCCM that it is inside a VPN boundary. (Windows only).
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] speed_test_settings: Deprecated and unused. This field is ignored by the server.
         :param pulumi.Input[_builtins.str] support_url: The URL to launch when the Send Feedback button is clicked.
         :param pulumi.Input[_builtins.bool] switch_locked: Whether to allow the user to turn off the WARP switch and disconnect the client.
         :param pulumi.Input[_builtins.str] tunnel_protocol: Determines which tunnel protocol to use.
         :param pulumi.Input[_builtins.bool] uninstall_protection: Determines whether uninstalling the WARP client requires an override code. (Windows only).
-        :param pulumi.Input[Union['ZeroTrustDeviceDefaultProfileVirtualNetworksArgs', 'ZeroTrustDeviceDefaultProfileVirtualNetworksArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileVirtualNetworks']] virtual_networks: Virtual network access settings for the device.
+        :param pulumi.Input[Union['ZeroTrustDeviceDefaultProfileVirtualNetworksArgs', 'ZeroTrustDeviceDefaultProfileVirtualNetworksArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileVirtualNetworks']] virtual_networks: Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtual_networks` for the first time; either may be omitted when updating an existing configuration.
         """
         ...
     @overload
@@ -983,14 +1188,22 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
             allow_mode_switch=True,
             allow_updates=True,
             allowed_to_leave=True,
+            always_excludes=[{
+                "foo": "bar",
+            }],
+            always_includes=[{
+                "foo": "bar",
+            }],
             auto_connect=float(0),
             captive_portal=float(180),
+            description="Policy for test teams.",
             disable_auto_fallback=True,
             dns_search_suffixes=[{
                 "suffix": "internal.corp",
                 "description": "Example internal domains",
             }],
             enable_device_credential_authentication=False,
+            enable_netbt=False,
             excludes=[{
                 "address": "192.0.2.0/24",
                 "description": "Exclude testing domains from the tunnel",
@@ -1015,6 +1228,9 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
             service_mode_v2={
                 "mode": "proxy",
                 "port": float(3000),
+            },
+            speed_test_settings={
+                "foo": "bar",
             },
             support_url="https://1.1.1.1/help",
             switch_locked=True,
@@ -1052,11 +1268,15 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
                  allow_mode_switch: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_updates: pulumi.Input[Optional[_builtins.bool]] = None,
                  allowed_to_leave: pulumi.Input[Optional[_builtins.bool]] = None,
+                 always_excludes: pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
+                 always_includes: pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
                  auto_connect: pulumi.Input[Optional[_builtins.float]] = None,
                  captive_portal: pulumi.Input[Optional[_builtins.float]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
                  disable_auto_fallback: pulumi.Input[Optional[_builtins.bool]] = None,
                  dns_search_suffixes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ZeroTrustDeviceDefaultProfileDnsSearchSuffixArgs', 'ZeroTrustDeviceDefaultProfileDnsSearchSuffixArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileDnsSearchSuffix']]]]] = None,
                  enable_device_credential_authentication: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_netbt: pulumi.Input[Optional[_builtins.bool]] = None,
                  exclude_office_ips: pulumi.Input[Optional[_builtins.bool]] = None,
                  excludes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ZeroTrustDeviceDefaultProfileExcludeArgs', 'ZeroTrustDeviceDefaultProfileExcludeArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileExclude']]]]] = None,
                  global_acceleration: pulumi.Input[Optional[Union['ZeroTrustDeviceDefaultProfileGlobalAccelerationArgs', 'ZeroTrustDeviceDefaultProfileGlobalAccelerationArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileGlobalAcceleration']]] = None,
@@ -1066,6 +1286,7 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
                  register_interface_ip_with_dns: pulumi.Input[Optional[_builtins.bool]] = None,
                  sccm_vpn_boundary_support: pulumi.Input[Optional[_builtins.bool]] = None,
                  service_mode_v2: pulumi.Input[Optional[Union['ZeroTrustDeviceDefaultProfileServiceModeV2Args', 'ZeroTrustDeviceDefaultProfileServiceModeV2ArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileServiceModeV2']]] = None,
+                 speed_test_settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  support_url: pulumi.Input[Optional[_builtins.str]] = None,
                  switch_locked: pulumi.Input[Optional[_builtins.bool]] = None,
                  tunnel_protocol: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1086,11 +1307,15 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
             __props__.__dict__["allow_mode_switch"] = allow_mode_switch
             __props__.__dict__["allow_updates"] = allow_updates
             __props__.__dict__["allowed_to_leave"] = allowed_to_leave
+            __props__.__dict__["always_excludes"] = always_excludes
+            __props__.__dict__["always_includes"] = always_includes
             __props__.__dict__["auto_connect"] = auto_connect
             __props__.__dict__["captive_portal"] = captive_portal
+            __props__.__dict__["description"] = description
             __props__.__dict__["disable_auto_fallback"] = disable_auto_fallback
             __props__.__dict__["dns_search_suffixes"] = dns_search_suffixes
             __props__.__dict__["enable_device_credential_authentication"] = enable_device_credential_authentication
+            __props__.__dict__["enable_netbt"] = enable_netbt
             __props__.__dict__["exclude_office_ips"] = exclude_office_ips
             __props__.__dict__["excludes"] = excludes
             __props__.__dict__["global_acceleration"] = global_acceleration
@@ -1100,6 +1325,7 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
             __props__.__dict__["register_interface_ip_with_dns"] = register_interface_ip_with_dns
             __props__.__dict__["sccm_vpn_boundary_support"] = sccm_vpn_boundary_support
             __props__.__dict__["service_mode_v2"] = service_mode_v2
+            __props__.__dict__["speed_test_settings"] = speed_test_settings
             __props__.__dict__["support_url"] = support_url
             __props__.__dict__["switch_locked"] = switch_locked
             __props__.__dict__["tunnel_protocol"] = tunnel_protocol
@@ -1127,12 +1353,16 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
             allow_mode_switch: pulumi.Input[Optional[_builtins.bool]] = None,
             allow_updates: pulumi.Input[Optional[_builtins.bool]] = None,
             allowed_to_leave: pulumi.Input[Optional[_builtins.bool]] = None,
+            always_excludes: pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
+            always_includes: pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
             auto_connect: pulumi.Input[Optional[_builtins.float]] = None,
             captive_portal: pulumi.Input[Optional[_builtins.float]] = None,
             default: pulumi.Input[Optional[_builtins.bool]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
             disable_auto_fallback: pulumi.Input[Optional[_builtins.bool]] = None,
             dns_search_suffixes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ZeroTrustDeviceDefaultProfileDnsSearchSuffixArgs', 'ZeroTrustDeviceDefaultProfileDnsSearchSuffixArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileDnsSearchSuffix']]]]] = None,
             enable_device_credential_authentication: pulumi.Input[Optional[_builtins.bool]] = None,
+            enable_netbt: pulumi.Input[Optional[_builtins.bool]] = None,
             enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             exclude_office_ips: pulumi.Input[Optional[_builtins.bool]] = None,
             excludes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ZeroTrustDeviceDefaultProfileExcludeArgs', 'ZeroTrustDeviceDefaultProfileExcludeArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileExclude']]]]] = None,
@@ -1147,6 +1377,7 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
             register_interface_ip_with_dns: pulumi.Input[Optional[_builtins.bool]] = None,
             sccm_vpn_boundary_support: pulumi.Input[Optional[_builtins.bool]] = None,
             service_mode_v2: pulumi.Input[Optional[Union['ZeroTrustDeviceDefaultProfileServiceModeV2Args', 'ZeroTrustDeviceDefaultProfileServiceModeV2ArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileServiceModeV2']]] = None,
+            speed_test_settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             support_url: pulumi.Input[Optional[_builtins.str]] = None,
             switch_locked: pulumi.Input[Optional[_builtins.bool]] = None,
             tunnel_protocol: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1162,28 +1393,33 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] allow_mode_switch: Whether to allow the user to switch WARP between modes.
         :param pulumi.Input[_builtins.bool] allow_updates: Whether to receive update notifications when a new version of the client is available.
         :param pulumi.Input[_builtins.bool] allowed_to_leave: Whether to allow devices to leave the organization.
+        :param pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]] always_excludes: Deprecated and unused. This field is ignored by the server.
+        :param pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]] always_includes: Deprecated and unused. This field is ignored by the server.
         :param pulumi.Input[_builtins.float] auto_connect: The amount of time in seconds to reconnect after having been disabled.
         :param pulumi.Input[_builtins.float] captive_portal: Turn on the captive portal after the specified amount of time.
         :param pulumi.Input[_builtins.bool] default: Whether the policy will be applied to matching devices.
+        :param pulumi.Input[_builtins.str] description: A description of the profile. Set to null to unset.
         :param pulumi.Input[_builtins.bool] disable_auto_fallback: If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ZeroTrustDeviceDefaultProfileDnsSearchSuffixArgs', 'ZeroTrustDeviceDefaultProfileDnsSearchSuffixArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileDnsSearchSuffix']]]] dns_search_suffixes: List of DNS search suffixes to apply to clients. Suffixes are evaluated in order. Use an empty array to clear.
         :param pulumi.Input[_builtins.bool] enable_device_credential_authentication: Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
+        :param pulumi.Input[_builtins.bool] enable_netbt: Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
         :param pulumi.Input[_builtins.bool] enabled: Whether the policy will be applied to matching devices.
         :param pulumi.Input[_builtins.bool] exclude_office_ips: Whether to add Microsoft IPs to Split Tunnel exclusions.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ZeroTrustDeviceDefaultProfileExcludeArgs', 'ZeroTrustDeviceDefaultProfileExcludeArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileExclude']]]] excludes: List of routes excluded in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request.
         :param pulumi.Input[Union['ZeroTrustDeviceDefaultProfileGlobalAccelerationArgs', 'ZeroTrustDeviceDefaultProfileGlobalAccelerationArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileGlobalAcceleration']] global_acceleration: Global Acceleration settings for China. When configured, WARP clients connect to the Global Accelerator addresses instead of the default ones. Please contact your account representative to enable this feature on your account. See https://developers.cloudflare.com/china-network/concepts/global-acceleration/.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ZeroTrustDeviceDefaultProfileIncludeArgs', 'ZeroTrustDeviceDefaultProfileIncludeArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileInclude']]]] includes: List of routes included in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request.
-        :param pulumi.Input[_builtins.float] lan_allow_minutes: The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
-        :param pulumi.Input[_builtins.float] lan_allow_subnet_size: The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
-        :param pulumi.Input[_builtins.str] profile_type: The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+        :param pulumi.Input[_builtins.float] lan_allow_minutes: The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
+        :param pulumi.Input[_builtins.float] lan_allow_subnet_size: The size of the subnet for the local access network. Set to null to unset.
+        :param pulumi.Input[_builtins.str] profile_type: The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
                Available values: "warp", "browser_extension".
         :param pulumi.Input[_builtins.bool] register_interface_ip_with_dns: Determines if the operating system will register WARP's local interface IP with your on-premises DNS server.
         :param pulumi.Input[_builtins.bool] sccm_vpn_boundary_support: Determines whether the WARP client indicates to SCCM that it is inside a VPN boundary. (Windows only).
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] speed_test_settings: Deprecated and unused. This field is ignored by the server.
         :param pulumi.Input[_builtins.str] support_url: The URL to launch when the Send Feedback button is clicked.
         :param pulumi.Input[_builtins.bool] switch_locked: Whether to allow the user to turn off the WARP switch and disconnect the client.
         :param pulumi.Input[_builtins.str] tunnel_protocol: Determines which tunnel protocol to use.
         :param pulumi.Input[_builtins.bool] uninstall_protection: Determines whether uninstalling the WARP client requires an override code. (Windows only).
-        :param pulumi.Input[Union['ZeroTrustDeviceDefaultProfileVirtualNetworksArgs', 'ZeroTrustDeviceDefaultProfileVirtualNetworksArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileVirtualNetworks']] virtual_networks: Virtual network access settings for the device.
+        :param pulumi.Input[Union['ZeroTrustDeviceDefaultProfileVirtualNetworksArgs', 'ZeroTrustDeviceDefaultProfileVirtualNetworksArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileVirtualNetworks']] virtual_networks: Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtual_networks` for the first time; either may be omitted when updating an existing configuration.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1193,12 +1429,16 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
         __props__.__dict__["allow_mode_switch"] = allow_mode_switch
         __props__.__dict__["allow_updates"] = allow_updates
         __props__.__dict__["allowed_to_leave"] = allowed_to_leave
+        __props__.__dict__["always_excludes"] = always_excludes
+        __props__.__dict__["always_includes"] = always_includes
         __props__.__dict__["auto_connect"] = auto_connect
         __props__.__dict__["captive_portal"] = captive_portal
         __props__.__dict__["default"] = default
+        __props__.__dict__["description"] = description
         __props__.__dict__["disable_auto_fallback"] = disable_auto_fallback
         __props__.__dict__["dns_search_suffixes"] = dns_search_suffixes
         __props__.__dict__["enable_device_credential_authentication"] = enable_device_credential_authentication
+        __props__.__dict__["enable_netbt"] = enable_netbt
         __props__.__dict__["enabled"] = enabled
         __props__.__dict__["exclude_office_ips"] = exclude_office_ips
         __props__.__dict__["excludes"] = excludes
@@ -1213,6 +1453,7 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
         __props__.__dict__["register_interface_ip_with_dns"] = register_interface_ip_with_dns
         __props__.__dict__["sccm_vpn_boundary_support"] = sccm_vpn_boundary_support
         __props__.__dict__["service_mode_v2"] = service_mode_v2
+        __props__.__dict__["speed_test_settings"] = speed_test_settings
         __props__.__dict__["support_url"] = support_url
         __props__.__dict__["switch_locked"] = switch_locked
         __props__.__dict__["tunnel_protocol"] = tunnel_protocol
@@ -1227,12 +1468,16 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
             allow_mode_switch: pulumi.Input[Optional[_builtins.bool]] = None,
             allow_updates: pulumi.Input[Optional[_builtins.bool]] = None,
             allowed_to_leave: pulumi.Input[Optional[_builtins.bool]] = None,
+            always_excludes: pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
+            always_includes: pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
             auto_connect: pulumi.Input[Optional[_builtins.float]] = None,
             captive_portal: pulumi.Input[Optional[_builtins.float]] = None,
             default: pulumi.Input[Optional[_builtins.bool]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
             disable_auto_fallback: pulumi.Input[Optional[_builtins.bool]] = None,
             dns_search_suffixes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ZeroTrustDeviceDefaultProfileDnsSearchSuffixArgs', 'ZeroTrustDeviceDefaultProfileDnsSearchSuffixArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileDnsSearchSuffix']]]]] = None,
             enable_device_credential_authentication: pulumi.Input[Optional[_builtins.bool]] = None,
+            enable_netbt: pulumi.Input[Optional[_builtins.bool]] = None,
             enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             exclude_office_ips: pulumi.Input[Optional[_builtins.bool]] = None,
             excludes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ZeroTrustDeviceDefaultProfileExcludeArgs', 'ZeroTrustDeviceDefaultProfileExcludeArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileExclude']]]]] = None,
@@ -1247,6 +1492,7 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
             register_interface_ip_with_dns: pulumi.Input[Optional[_builtins.bool]] = None,
             sccm_vpn_boundary_support: pulumi.Input[Optional[_builtins.bool]] = None,
             service_mode_v2: pulumi.Input[Optional[Union['ZeroTrustDeviceDefaultProfileServiceModeV2Args', 'ZeroTrustDeviceDefaultProfileServiceModeV2ArgsDict', 'outputs.ZeroTrustDeviceDefaultProfileServiceModeV2']]] = None,
+            speed_test_settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             support_url: pulumi.Input[Optional[_builtins.str]] = None,
             switch_locked: pulumi.Input[Optional[_builtins.bool]] = None,
             tunnel_protocol: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1257,12 +1503,16 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
         __props__["allowModeSwitch"] = allow_mode_switch
         __props__["allowUpdates"] = allow_updates
         __props__["allowedToLeave"] = allowed_to_leave
+        __props__["alwaysExcludes"] = always_excludes
+        __props__["alwaysIncludes"] = always_includes
         __props__["autoConnect"] = auto_connect
         __props__["captivePortal"] = captive_portal
         __props__["default"] = default
+        __props__["description"] = description
         __props__["disableAutoFallback"] = disable_auto_fallback
         __props__["dnsSearchSuffixes"] = dns_search_suffixes
         __props__["enableDeviceCredentialAuthentication"] = enable_device_credential_authentication
+        __props__["enableNetbt"] = enable_netbt
         __props__["enabled"] = enabled
         __props__["excludeOfficeIps"] = exclude_office_ips
         __props__["excludes"] = excludes
@@ -1277,6 +1527,7 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
         __props__["registerInterfaceIpWithDns"] = register_interface_ip_with_dns
         __props__["sccmVpnBoundarySupport"] = sccm_vpn_boundary_support
         __props__["serviceModeV2"] = service_mode_v2
+        __props__["speedTestSettings"] = speed_test_settings
         __props__["supportUrl"] = support_url
         __props__["switchLocked"] = switch_locked
         __props__["tunnelProtocol"] = tunnel_protocol
@@ -1314,6 +1565,24 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
         return pulumi.get(self, "allowed_to_leave")
 
     @_builtins.property
+    @pulumi.getter(name="alwaysExcludes")
+    @_utilities.deprecated("""This attribute is deprecated.""")
+    def always_excludes(self) -> pulumi.Output[Optional[Sequence[Mapping[str, _builtins.str]]]]:
+        """
+        Deprecated and unused. This field is ignored by the server.
+        """
+        return pulumi.get(self, "always_excludes")
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysIncludes")
+    @_utilities.deprecated("""This attribute is deprecated.""")
+    def always_includes(self) -> pulumi.Output[Optional[Sequence[Mapping[str, _builtins.str]]]]:
+        """
+        Deprecated and unused. This field is ignored by the server.
+        """
+        return pulumi.get(self, "always_includes")
+
+    @_builtins.property
     @pulumi.getter(name="autoConnect")
     def auto_connect(self) -> pulumi.Output[_builtins.float]:
         """
@@ -1338,6 +1607,14 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
         return pulumi.get(self, "default")
 
     @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        A description of the profile. Set to null to unset.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
     @pulumi.getter(name="disableAutoFallback")
     def disable_auto_fallback(self) -> pulumi.Output[_builtins.bool]:
         """
@@ -1360,6 +1637,14 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
         Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
         """
         return pulumi.get(self, "enable_device_credential_authentication")
+
+    @_builtins.property
+    @pulumi.getter(name="enableNetbt")
+    def enable_netbt(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+        """
+        return pulumi.get(self, "enable_netbt")
 
     @_builtins.property
     @pulumi.getter
@@ -1415,7 +1700,7 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
     @pulumi.getter(name="lanAllowMinutes")
     def lan_allow_minutes(self) -> pulumi.Output[Optional[_builtins.float]]:
         """
-        The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+        The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
         """
         return pulumi.get(self, "lan_allow_minutes")
 
@@ -1423,7 +1708,7 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
     @pulumi.getter(name="lanAllowSubnetSize")
     def lan_allow_subnet_size(self) -> pulumi.Output[Optional[_builtins.float]]:
         """
-        The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+        The size of the subnet for the local access network. Set to null to unset.
         """
         return pulumi.get(self, "lan_allow_subnet_size")
 
@@ -1436,7 +1721,7 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
     @pulumi.getter(name="profileType")
     def profile_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+        The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
         Available values: "warp", "browser_extension".
         """
         return pulumi.get(self, "profile_type")
@@ -1461,6 +1746,15 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
     @pulumi.getter(name="serviceModeV2")
     def service_mode_v2(self) -> pulumi.Output['outputs.ZeroTrustDeviceDefaultProfileServiceModeV2']:
         return pulumi.get(self, "service_mode_v2")
+
+    @_builtins.property
+    @pulumi.getter(name="speedTestSettings")
+    @_utilities.deprecated("""This attribute is deprecated.""")
+    def speed_test_settings(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
+        """
+        Deprecated and unused. This field is ignored by the server.
+        """
+        return pulumi.get(self, "speed_test_settings")
 
     @_builtins.property
     @pulumi.getter(name="supportUrl")
@@ -1498,7 +1792,7 @@ class ZeroTrustDeviceDefaultProfile(pulumi.CustomResource):
     @pulumi.getter(name="virtualNetworks")
     def virtual_networks(self) -> pulumi.Output[Optional['outputs.ZeroTrustDeviceDefaultProfileVirtualNetworks']]:
         """
-        Virtual network access settings for the device.
+        Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtual_networks` for the first time; either may be omitted when updating an existing configuration.
         """
         return pulumi.get(self, "virtual_networks")
 

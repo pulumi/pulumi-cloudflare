@@ -86,6 +86,7 @@ def get_image_variant(account_id: Optional[_builtins.str] = None,
     """
     Accepted Permissions
 
+    - `Images Metadata Read`
     - `Images Read`
     - `Images Write`
 
@@ -119,6 +120,7 @@ def get_image_variant_output(account_id: pulumi.Input[Optional[Optional[_builtin
     """
     Accepted Permissions
 
+    - `Images Metadata Read`
     - `Images Read`
     - `Images Write`
 

@@ -39,7 +39,7 @@ namespace Pulumi.Cloudflare.Outputs
         public readonly string Cn;
         /// <summary>
         /// Compliance Status.
-        /// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+        /// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
         /// </summary>
         public readonly string ComplianceStatus;
         /// <summary>

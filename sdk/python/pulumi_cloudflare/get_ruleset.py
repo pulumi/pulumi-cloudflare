@@ -27,7 +27,7 @@ class GetRulesetResult:
     """
     A collection of values returned by getRuleset.
     """
-    def __init__(__self__, account_id=None, description=None, id=None, kind=None, last_updated=None, name=None, phase=None, rules=None, ruleset_id=None, version=None, zone_id=None):
+    def __init__(__self__, account_id=None, description=None, id=None, include_rules=None, kind=None, last_updated=None, name=None, phase=None, rules=None, ruleset_id=None, version=None, zone_id=None):
         if account_id and not isinstance(account_id, str):
             raise TypeError("Expected argument 'account_id' to be a str")
         pulumi.set(__self__, "account_id", account_id)
@@ -37,6 +37,9 @@ class GetRulesetResult:
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
+        if include_rules and not isinstance(include_rules, bool):
+            raise TypeError("Expected argument 'include_rules' to be a bool")
+        pulumi.set(__self__, "include_rules", include_rules)
         if kind and not isinstance(kind, str):
             raise TypeError("Expected argument 'kind' to be a str")
         pulumi.set(__self__, "kind", kind)
@@ -85,6 +88,14 @@ class GetRulesetResult:
         The unique ID of the ruleset.
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="includeRules")
+    def include_rules(self) -> Optional[_builtins.bool]:
+        """
+        Whether to store the ruleset's rules in `rules`. Defaults to `true`. Set to `false` when you only need the ruleset's other attributes, such as its ID. A managed ruleset can have thousands of rules, which makes the state large and plans slow.
+        """
+        return pulumi.get(self, "include_rules")
 
     @_builtins.property
     @pulumi.getter
@@ -163,6 +174,7 @@ class AwaitableGetRulesetResult(GetRulesetResult):
             account_id=self.account_id,
             description=self.description,
             id=self.id,
+            include_rules=self.include_rules,
             kind=self.kind,
             last_updated=self.last_updated,
             name=self.name,
@@ -175,10 +187,13 @@ class AwaitableGetRulesetResult(GetRulesetResult):
 
 def get_ruleset(account_id: Optional[_builtins.str] = None,
                 id: Optional[_builtins.str] = None,
+                include_rules: Optional[_builtins.bool] = None,
                 ruleset_id: Optional[_builtins.str] = None,
                 zone_id: Optional[_builtins.str] = None,
                 opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetRulesetResult:
     """
+    > By default, this data source stores every rule of the ruleset in `rules`. A managed ruleset can have thousands of rules, which makes the state large and plans slow. Set `include_rules = false` when you only need the ruleset's other attributes, such as its ID to deploy a managed ruleset. To look up the IDs of all the rulesets in an account or zone, use the `get_rulesets` data source instead, which never includes rules.
+
     ## Example Usage
 
     ```python
@@ -189,15 +204,28 @@ def get_ruleset(account_id: Optional[_builtins.str] = None,
         id="2f2feab2026849078ba485f918791bdc")
     ```
 
+    ### Without rules
+
+    ```python
+    import pulumi
+    import pulumi_cloudflare as cloudflare
+
+    managed = cloudflare.get_ruleset(zone_id="9f1839b6152d298aca64c4e906b6d074",
+        id="efb7b8c949ac4650a09736fc376e9aee",
+        include_rules=False)
+    ```
+
 
     :param _builtins.str account_id: The unique ID of the account.
     :param _builtins.str id: The unique ID of the ruleset.
+    :param _builtins.bool include_rules: Whether to store the ruleset's rules in `rules`. Defaults to `true`. Set to `false` when you only need the ruleset's other attributes, such as its ID. A managed ruleset can have thousands of rules, which makes the state large and plans slow.
     :param _builtins.str ruleset_id: The unique ID of the ruleset.
     :param _builtins.str zone_id: The unique ID of the zone.
     """
     __args__ = dict()
     __args__['accountId'] = account_id
     __args__['id'] = id
+    __args__['includeRules'] = include_rules
     __args__['rulesetId'] = ruleset_id
     __args__['zoneId'] = zone_id
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
@@ -207,6 +235,7 @@ def get_ruleset(account_id: Optional[_builtins.str] = None,
         account_id=pulumi.get(__ret__, 'account_id'),
         description=pulumi.get(__ret__, 'description'),
         id=pulumi.get(__ret__, 'id'),
+        include_rules=pulumi.get(__ret__, 'include_rules'),
         kind=pulumi.get(__ret__, 'kind'),
         last_updated=pulumi.get(__ret__, 'last_updated'),
         name=pulumi.get(__ret__, 'name'),
@@ -217,10 +246,13 @@ def get_ruleset(account_id: Optional[_builtins.str] = None,
         zone_id=pulumi.get(__ret__, 'zone_id'))
 def get_ruleset_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                        id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                       include_rules: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
                        ruleset_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                        zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRulesetResult]:
     """
+    > By default, this data source stores every rule of the ruleset in `rules`. A managed ruleset can have thousands of rules, which makes the state large and plans slow. Set `include_rules = false` when you only need the ruleset's other attributes, such as its ID to deploy a managed ruleset. To look up the IDs of all the rulesets in an account or zone, use the `get_rulesets` data source instead, which never includes rules.
+
     ## Example Usage
 
     ```python
@@ -231,15 +263,28 @@ def get_ruleset_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]
         id="2f2feab2026849078ba485f918791bdc")
     ```
 
+    ### Without rules
+
+    ```python
+    import pulumi
+    import pulumi_cloudflare as cloudflare
+
+    managed = cloudflare.get_ruleset(zone_id="9f1839b6152d298aca64c4e906b6d074",
+        id="efb7b8c949ac4650a09736fc376e9aee",
+        include_rules=False)
+    ```
+
 
     :param _builtins.str account_id: The unique ID of the account.
     :param _builtins.str id: The unique ID of the ruleset.
+    :param _builtins.bool include_rules: Whether to store the ruleset's rules in `rules`. Defaults to `true`. Set to `false` when you only need the ruleset's other attributes, such as its ID. A managed ruleset can have thousands of rules, which makes the state large and plans slow.
     :param _builtins.str ruleset_id: The unique ID of the ruleset.
     :param _builtins.str zone_id: The unique ID of the zone.
     """
     __args__ = dict()
     __args__['accountId'] = account_id
     __args__['id'] = id
+    __args__['includeRules'] = include_rules
     __args__['rulesetId'] = ruleset_id
     __args__['zoneId'] = zone_id
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
@@ -248,6 +293,7 @@ def get_ruleset_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]
         account_id=pulumi.get(__response__, 'account_id'),
         description=pulumi.get(__response__, 'description'),
         id=pulumi.get(__response__, 'id'),
+        include_rules=pulumi.get(__response__, 'include_rules'),
         kind=pulumi.get(__response__, 'kind'),
         last_updated=pulumi.get(__response__, 'last_updated'),
         name=pulumi.get(__response__, 'name'),

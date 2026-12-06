@@ -182,6 +182,12 @@ def get_connectivity_directory_service(account_id: Optional[_builtins.str] = Non
                                        service_id: Optional[_builtins.str] = None,
                                        opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetConnectivityDirectoryServiceResult:
     """
+    Accepted Permissions
+
+    - `Connectivity Directory Admin`
+    - `Connectivity Directory Bind`
+    - `Connectivity Directory Read`
+
     ## Example Usage
 
     ```python
@@ -219,6 +225,12 @@ def get_connectivity_directory_service_output(account_id: pulumi.Input[Optional[
                                               service_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConnectivityDirectoryServiceResult]:
     """
+    Accepted Permissions
+
+    - `Connectivity Directory Admin`
+    - `Connectivity Directory Bind`
+    - `Connectivity Directory Read`
+
     ## Example Usage
 
     ```python

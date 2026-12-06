@@ -75,7 +75,7 @@ type EmailRoutingRule struct {
 	Actions EmailRoutingRuleActionArrayOutput `pulumi:"actions"`
 	// Routing rule status.
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
-	// Matching patterns to forward to your actions.
+	// Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
 	Matchers EmailRoutingRuleMatcherArrayOutput `pulumi:"matchers"`
 	// Routing rule name.
 	Name pulumi.StringPtrOutput `pulumi:"name"`
@@ -140,7 +140,7 @@ type emailRoutingRuleState struct {
 	Actions []EmailRoutingRuleAction `pulumi:"actions"`
 	// Routing rule status.
 	Enabled *bool `pulumi:"enabled"`
-	// Matching patterns to forward to your actions.
+	// Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
 	Matchers []EmailRoutingRuleMatcher `pulumi:"matchers"`
 	// Routing rule name.
 	Name *string `pulumi:"name"`
@@ -167,7 +167,7 @@ type EmailRoutingRuleState struct {
 	Actions EmailRoutingRuleActionArrayInput
 	// Routing rule status.
 	Enabled pulumi.BoolPtrInput
-	// Matching patterns to forward to your actions.
+	// Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
 	Matchers EmailRoutingRuleMatcherArrayInput
 	// Routing rule name.
 	Name pulumi.StringPtrInput
@@ -204,7 +204,7 @@ type emailRoutingRuleArgs struct {
 	Actions []EmailRoutingRuleAction `pulumi:"actions"`
 	// Routing rule status.
 	Enabled *bool `pulumi:"enabled"`
-	// Matching patterns to forward to your actions.
+	// Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
 	Matchers []EmailRoutingRuleMatcher `pulumi:"matchers"`
 	// Routing rule name.
 	Name *string `pulumi:"name"`
@@ -228,7 +228,7 @@ type EmailRoutingRuleArgs struct {
 	Actions EmailRoutingRuleActionArrayInput
 	// Routing rule status.
 	Enabled pulumi.BoolPtrInput
-	// Matching patterns to forward to your actions.
+	// Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
 	Matchers EmailRoutingRuleMatcherArrayInput
 	// Routing rule name.
 	Name pulumi.StringPtrInput
@@ -343,7 +343,7 @@ func (o EmailRoutingRuleOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *EmailRoutingRule) pulumi.BoolOutput { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// Matching patterns to forward to your actions.
+// Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
 func (o EmailRoutingRuleOutput) Matchers() EmailRoutingRuleMatcherArrayOutput {
 	return o.ApplyT(func(v *EmailRoutingRule) EmailRoutingRuleMatcherArrayOutput { return v.Matchers }).(EmailRoutingRuleMatcherArrayOutput)
 }

@@ -10,6 +10,11 @@ using Pulumi.Serialization;
 namespace Pulumi.Cloudflare
 {
     /// <summary>
+    /// Accepted Permissions
+    /// 
+    /// - `Zero Trust Read`
+    /// - `Zero Trust Write`
+    /// 
     /// ## Example Usage
     /// 
     /// ```csharp
@@ -95,6 +100,20 @@ namespace Pulumi.Cloudflare
     ///             ProtocolDetection = new Cloudflare.Inputs.ZeroTrustGatewaySettingsSettingsProtocolDetectionArgs
     ///             {
     ///                 Enabled = true,
+    ///             },
+    ///             Regions = 
+    ///             {
+    ///                 { "wnam", new Cloudflare.Inputs.ZeroTrustGatewaySettingsSettingsRegionsArgs
+    ///                 {
+    ///                     TlsDecrypt = new Cloudflare.Inputs.ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs
+    ///                     {
+    ///                         Enabled = true,
+    ///                     },
+    ///                     Certificate = new Cloudflare.Inputs.ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs
+    ///                     {
+    ///                         Id = "d1b364c5-1311-466e-a194-f0e943e0799f",
+    ///                     },
+    ///                 } },
     ///             },
     ///             Sandbox = new Cloudflare.Inputs.ZeroTrustGatewaySettingsSettingsSandboxArgs
     ///             {

@@ -242,8 +242,10 @@ class _StreamState:
                  clipped_from: pulumi.Input[Optional[_builtins.str]] = None,
                  created: pulumi.Input[Optional[_builtins.str]] = None,
                  creator: pulumi.Input[Optional[_builtins.str]] = None,
+                 customer_code: pulumi.Input[Optional[_builtins.str]] = None,
                  direct_user: pulumi.Input[Optional[_builtins.bool]] = None,
                  duration: pulumi.Input[Optional[_builtins.float]] = None,
+                 encoding_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  input: pulumi.Input[Optional['StreamInputArgs']] = None,
                  live_input: pulumi.Input[Optional[_builtins.str]] = None,
@@ -253,6 +255,7 @@ class _StreamState:
                  modified: pulumi.Input[Optional[_builtins.str]] = None,
                  playback: pulumi.Input[Optional['StreamPlaybackArgs']] = None,
                  preview: pulumi.Input[Optional[_builtins.str]] = None,
+                 preview_status: pulumi.Input[Optional[_builtins.str]] = None,
                  public_details: pulumi.Input[Optional['StreamPublicDetailsArgs']] = None,
                  ready_to_stream: pulumi.Input[Optional[_builtins.bool]] = None,
                  ready_to_stream_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -274,8 +277,11 @@ class _StreamState:
         :param pulumi.Input[_builtins.str] clipped_from: The unique identifier of the source video this video was clipped from.
         :param pulumi.Input[_builtins.str] created: The date and time the media item was created.
         :param pulumi.Input[_builtins.str] creator: A user-defined identifier for the media creator.
+        :param pulumi.Input[_builtins.str] customer_code: The account's unique customer code.
         :param pulumi.Input[_builtins.bool] direct_user: Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients.
         :param pulumi.Input[_builtins.float] duration: The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
+        :param pulumi.Input[_builtins.str] encoding_mode: Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+               Available values: "default", "previewFirst".
         :param pulumi.Input[_builtins.str] identifier: A Cloudflare-generated unique identifier for a media item.
         :param pulumi.Input[_builtins.str] live_input: The live input ID used to upload a video with Stream Live.
         :param pulumi.Input[_builtins.int] max_duration_seconds: The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of `-1` means the value is unknown.
@@ -283,6 +289,8 @@ class _StreamState:
         :param pulumi.Input[_builtins.str] meta: A user modifiable key-value store used to reference other systems of record for managing videos.
         :param pulumi.Input[_builtins.str] modified: The date and time the media item was last modified.
         :param pulumi.Input[_builtins.str] preview: The video's preview page URI. This field is omitted until encoding is complete.
+        :param pulumi.Input[_builtins.str] preview_status: Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+               Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
         :param pulumi.Input['StreamPublicDetailsArgs'] public_details: Public details for the video including title, share link, channel link, and logo.
         :param pulumi.Input[_builtins.bool] ready_to_stream: Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
         :param pulumi.Input[_builtins.str] ready_to_stream_at: Indicates the time at which the video became playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
@@ -306,10 +314,14 @@ class _StreamState:
             pulumi.set(__self__, "created", created)
         if creator is not None:
             pulumi.set(__self__, "creator", creator)
+        if customer_code is not None:
+            pulumi.set(__self__, "customer_code", customer_code)
         if direct_user is not None:
             pulumi.set(__self__, "direct_user", direct_user)
         if duration is not None:
             pulumi.set(__self__, "duration", duration)
+        if encoding_mode is not None:
+            pulumi.set(__self__, "encoding_mode", encoding_mode)
         if identifier is not None:
             pulumi.set(__self__, "identifier", identifier)
         if input is not None:
@@ -328,6 +340,8 @@ class _StreamState:
             pulumi.set(__self__, "playback", playback)
         if preview is not None:
             pulumi.set(__self__, "preview", preview)
+        if preview_status is not None:
+            pulumi.set(__self__, "preview_status", preview_status)
         if public_details is not None:
             pulumi.set(__self__, "public_details", public_details)
         if ready_to_stream is not None:
@@ -416,6 +430,18 @@ class _StreamState:
         pulumi.set(self, "creator", value)
 
     @_builtins.property
+    @pulumi.getter(name="customerCode")
+    def customer_code(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The account's unique customer code.
+        """
+        return pulumi.get(self, "customer_code")
+
+    @customer_code.setter
+    def customer_code(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "customer_code", value)
+
+    @_builtins.property
     @pulumi.getter(name="directUser")
     def direct_user(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -438,6 +464,19 @@ class _StreamState:
     @duration.setter
     def duration(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "duration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="encodingMode")
+    def encoding_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+        Available values: "default", "previewFirst".
+        """
+        return pulumi.get(self, "encoding_mode")
+
+    @encoding_mode.setter
+    def encoding_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "encoding_mode", value)
 
     @_builtins.property
     @pulumi.getter
@@ -540,6 +579,19 @@ class _StreamState:
     @preview.setter
     def preview(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "preview", value)
+
+    @_builtins.property
+    @pulumi.getter(name="previewStatus")
+    def preview_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+        Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+        """
+        return pulumi.get(self, "preview_status")
+
+    @preview_status.setter
+    def preview_status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "preview_status", value)
 
     @_builtins.property
     @pulumi.getter(name="publicDetails")
@@ -718,6 +770,8 @@ class Stream(pulumi.CustomResource):
         """
         Accepted Permissions
 
+        - `AI Search Index Engine`
+        - `Stream Metadata Read`
         - `Stream Read`
         - `Stream Write`
 
@@ -760,6 +814,8 @@ class Stream(pulumi.CustomResource):
         """
         Accepted Permissions
 
+        - `AI Search Index Engine`
+        - `Stream Metadata Read`
         - `Stream Read`
         - `Stream Write`
 
@@ -831,13 +887,16 @@ class Stream(pulumi.CustomResource):
             __props__.__dict__["upload_expiry"] = upload_expiry
             __props__.__dict__["clipped_from"] = None
             __props__.__dict__["created"] = None
+            __props__.__dict__["customer_code"] = None
             __props__.__dict__["duration"] = None
+            __props__.__dict__["encoding_mode"] = None
             __props__.__dict__["input"] = None
             __props__.__dict__["live_input"] = None
             __props__.__dict__["max_size_bytes"] = None
             __props__.__dict__["modified"] = None
             __props__.__dict__["playback"] = None
             __props__.__dict__["preview"] = None
+            __props__.__dict__["preview_status"] = None
             __props__.__dict__["ready_to_stream"] = None
             __props__.__dict__["ready_to_stream_at"] = None
             __props__.__dict__["size"] = None
@@ -860,8 +919,10 @@ class Stream(pulumi.CustomResource):
             clipped_from: pulumi.Input[Optional[_builtins.str]] = None,
             created: pulumi.Input[Optional[_builtins.str]] = None,
             creator: pulumi.Input[Optional[_builtins.str]] = None,
+            customer_code: pulumi.Input[Optional[_builtins.str]] = None,
             direct_user: pulumi.Input[Optional[_builtins.bool]] = None,
             duration: pulumi.Input[Optional[_builtins.float]] = None,
+            encoding_mode: pulumi.Input[Optional[_builtins.str]] = None,
             identifier: pulumi.Input[Optional[_builtins.str]] = None,
             input: pulumi.Input[Optional[Union['StreamInputArgs', 'StreamInputArgsDict', 'outputs.StreamInput']]] = None,
             live_input: pulumi.Input[Optional[_builtins.str]] = None,
@@ -871,6 +932,7 @@ class Stream(pulumi.CustomResource):
             modified: pulumi.Input[Optional[_builtins.str]] = None,
             playback: pulumi.Input[Optional[Union['StreamPlaybackArgs', 'StreamPlaybackArgsDict', 'outputs.StreamPlayback']]] = None,
             preview: pulumi.Input[Optional[_builtins.str]] = None,
+            preview_status: pulumi.Input[Optional[_builtins.str]] = None,
             public_details: pulumi.Input[Optional[Union['StreamPublicDetailsArgs', 'StreamPublicDetailsArgsDict', 'outputs.StreamPublicDetails']]] = None,
             ready_to_stream: pulumi.Input[Optional[_builtins.bool]] = None,
             ready_to_stream_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -896,8 +958,11 @@ class Stream(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] clipped_from: The unique identifier of the source video this video was clipped from.
         :param pulumi.Input[_builtins.str] created: The date and time the media item was created.
         :param pulumi.Input[_builtins.str] creator: A user-defined identifier for the media creator.
+        :param pulumi.Input[_builtins.str] customer_code: The account's unique customer code.
         :param pulumi.Input[_builtins.bool] direct_user: Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients.
         :param pulumi.Input[_builtins.float] duration: The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
+        :param pulumi.Input[_builtins.str] encoding_mode: Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+               Available values: "default", "previewFirst".
         :param pulumi.Input[_builtins.str] identifier: A Cloudflare-generated unique identifier for a media item.
         :param pulumi.Input[_builtins.str] live_input: The live input ID used to upload a video with Stream Live.
         :param pulumi.Input[_builtins.int] max_duration_seconds: The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of `-1` means the value is unknown.
@@ -905,6 +970,8 @@ class Stream(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] meta: A user modifiable key-value store used to reference other systems of record for managing videos.
         :param pulumi.Input[_builtins.str] modified: The date and time the media item was last modified.
         :param pulumi.Input[_builtins.str] preview: The video's preview page URI. This field is omitted until encoding is complete.
+        :param pulumi.Input[_builtins.str] preview_status: Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+               Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
         :param pulumi.Input[Union['StreamPublicDetailsArgs', 'StreamPublicDetailsArgsDict', 'outputs.StreamPublicDetails']] public_details: Public details for the video including title, share link, channel link, and logo.
         :param pulumi.Input[_builtins.bool] ready_to_stream: Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
         :param pulumi.Input[_builtins.str] ready_to_stream_at: Indicates the time at which the video became playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
@@ -927,8 +994,10 @@ class Stream(pulumi.CustomResource):
         __props__.__dict__["clipped_from"] = clipped_from
         __props__.__dict__["created"] = created
         __props__.__dict__["creator"] = creator
+        __props__.__dict__["customer_code"] = customer_code
         __props__.__dict__["direct_user"] = direct_user
         __props__.__dict__["duration"] = duration
+        __props__.__dict__["encoding_mode"] = encoding_mode
         __props__.__dict__["identifier"] = identifier
         __props__.__dict__["input"] = input
         __props__.__dict__["live_input"] = live_input
@@ -938,6 +1007,7 @@ class Stream(pulumi.CustomResource):
         __props__.__dict__["modified"] = modified
         __props__.__dict__["playback"] = playback
         __props__.__dict__["preview"] = preview
+        __props__.__dict__["preview_status"] = preview_status
         __props__.__dict__["public_details"] = public_details
         __props__.__dict__["ready_to_stream"] = ready_to_stream
         __props__.__dict__["ready_to_stream_at"] = ready_to_stream_at
@@ -961,8 +1031,10 @@ class Stream(pulumi.CustomResource):
             clipped_from: pulumi.Input[Optional[_builtins.str]] = None,
             created: pulumi.Input[Optional[_builtins.str]] = None,
             creator: pulumi.Input[Optional[_builtins.str]] = None,
+            customer_code: pulumi.Input[Optional[_builtins.str]] = None,
             direct_user: pulumi.Input[Optional[_builtins.bool]] = None,
             duration: pulumi.Input[Optional[_builtins.float]] = None,
+            encoding_mode: pulumi.Input[Optional[_builtins.str]] = None,
             identifier: pulumi.Input[Optional[_builtins.str]] = None,
             input: pulumi.Input[Optional[Union['StreamInputArgs', 'StreamInputArgsDict', 'outputs.StreamInput']]] = None,
             live_input: pulumi.Input[Optional[_builtins.str]] = None,
@@ -972,6 +1044,7 @@ class Stream(pulumi.CustomResource):
             modified: pulumi.Input[Optional[_builtins.str]] = None,
             playback: pulumi.Input[Optional[Union['StreamPlaybackArgs', 'StreamPlaybackArgsDict', 'outputs.StreamPlayback']]] = None,
             preview: pulumi.Input[Optional[_builtins.str]] = None,
+            preview_status: pulumi.Input[Optional[_builtins.str]] = None,
             public_details: pulumi.Input[Optional[Union['StreamPublicDetailsArgs', 'StreamPublicDetailsArgsDict', 'outputs.StreamPublicDetails']]] = None,
             ready_to_stream: pulumi.Input[Optional[_builtins.bool]] = None,
             ready_to_stream_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -991,8 +1064,10 @@ class Stream(pulumi.CustomResource):
         __props__["clippedFrom"] = clipped_from
         __props__["created"] = created
         __props__["creator"] = creator
+        __props__["customerCode"] = customer_code
         __props__["directUser"] = direct_user
         __props__["duration"] = duration
+        __props__["encodingMode"] = encoding_mode
         __props__["identifier"] = identifier
         __props__["input"] = input
         __props__["liveInput"] = live_input
@@ -1002,6 +1077,7 @@ class Stream(pulumi.CustomResource):
         __props__["modified"] = modified
         __props__["playback"] = playback
         __props__["preview"] = preview
+        __props__["previewStatus"] = preview_status
         __props__["publicDetails"] = public_details
         __props__["readyToStream"] = ready_to_stream
         __props__["readyToStreamAt"] = ready_to_stream_at
@@ -1058,6 +1134,14 @@ class Stream(pulumi.CustomResource):
         return pulumi.get(self, "creator")
 
     @_builtins.property
+    @pulumi.getter(name="customerCode")
+    def customer_code(self) -> pulumi.Output[_builtins.str]:
+        """
+        The account's unique customer code.
+        """
+        return pulumi.get(self, "customer_code")
+
+    @_builtins.property
     @pulumi.getter(name="directUser")
     def direct_user(self) -> pulumi.Output[_builtins.bool]:
         """
@@ -1072,6 +1156,15 @@ class Stream(pulumi.CustomResource):
         The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
         """
         return pulumi.get(self, "duration")
+
+    @_builtins.property
+    @pulumi.getter(name="encodingMode")
+    def encoding_mode(self) -> pulumi.Output[_builtins.str]:
+        """
+        Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+        Available values: "default", "previewFirst".
+        """
+        return pulumi.get(self, "encoding_mode")
 
     @_builtins.property
     @pulumi.getter
@@ -1138,6 +1231,15 @@ class Stream(pulumi.CustomResource):
         The video's preview page URI. This field is omitted until encoding is complete.
         """
         return pulumi.get(self, "preview")
+
+    @_builtins.property
+    @pulumi.getter(name="previewStatus")
+    def preview_status(self) -> pulumi.Output[_builtins.str]:
+        """
+        Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+        Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+        """
+        return pulumi.get(self, "preview_status")
 
     @_builtins.property
     @pulumi.getter(name="publicDetails")

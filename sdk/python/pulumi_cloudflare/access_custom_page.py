@@ -250,6 +250,8 @@ class AccessCustomPage(pulumi.CustomResource):
 
         - `Access: Custom Pages Read`
         - `Access: Custom Pages Write`
+        - `Zero Trust Read`
+        - `Zero Trust Write`
 
         ## Example Usage
 
@@ -292,6 +294,8 @@ class AccessCustomPage(pulumi.CustomResource):
 
         - `Access: Custom Pages Read`
         - `Access: Custom Pages Write`
+        - `Zero Trust Read`
+        - `Zero Trust Write`
 
         ## Example Usage
 

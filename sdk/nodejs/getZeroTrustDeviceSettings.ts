@@ -65,6 +65,10 @@ export interface GetZeroTrustDeviceSettingsResult {
      */
     readonly gatewayUdpProxyEnabled: boolean;
     /**
+     * The ID of this resource.
+     */
+    readonly id: string;
+    /**
      * Enable installation of cloudflare managed root certificate.
      */
     readonly rootCertificateInstallationEnabled: boolean;

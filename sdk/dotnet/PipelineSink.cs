@@ -116,6 +116,12 @@ namespace Pulumi.Cloudflare
         [Output("format")]
         public Output<Outputs.PipelineSinkFormat?> Format { get; private set; } = null!;
 
+        /// <summary>
+        /// Indicates the latest version of this sink.
+        /// </summary>
+        [Output("latest")]
+        public Output<int> Latest { get; private set; } = null!;
+
         [Output("modifiedAt")]
         public Output<string> ModifiedAt { get; private set; } = null!;
 
@@ -137,6 +143,18 @@ namespace Pulumi.Cloudflare
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
+
+        /// <summary>
+        /// Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+        /// </summary>
+        [Output("usedBies")]
+        public Output<ImmutableArray<Outputs.PipelineSinkUsedBy>> UsedBies { get; private set; } = null!;
+
+        /// <summary>
+        /// Indicates the version of this sink.
+        /// </summary>
+        [Output("version")]
+        public Output<int> Version { get; private set; } = null!;
 
 
         /// <summary>
@@ -250,6 +268,12 @@ namespace Pulumi.Cloudflare
         [Input("format")]
         public Input<Inputs.PipelineSinkFormatGetArgs>? Format { get; set; }
 
+        /// <summary>
+        /// Indicates the latest version of this sink.
+        /// </summary>
+        [Input("latest")]
+        public Input<int>? Latest { get; set; }
+
         [Input("modifiedAt")]
         public Input<string>? ModifiedAt { get; set; }
 
@@ -271,6 +295,24 @@ namespace Pulumi.Cloudflare
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
+
+        [Input("usedBies")]
+        private InputList<Inputs.PipelineSinkUsedByGetArgs>? _usedBies;
+
+        /// <summary>
+        /// Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+        /// </summary>
+        public InputList<Inputs.PipelineSinkUsedByGetArgs> UsedBies
+        {
+            get => _usedBies ?? (_usedBies = new InputList<Inputs.PipelineSinkUsedByGetArgs>());
+            set => _usedBies = value;
+        }
+
+        /// <summary>
+        /// Indicates the version of this sink.
+        /// </summary>
+        [Input("version")]
+        public Input<int>? Version { get; set; }
 
         public PipelineSinkState()
         {

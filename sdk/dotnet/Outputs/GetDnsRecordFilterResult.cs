@@ -16,6 +16,10 @@ namespace Pulumi.Cloudflare.Outputs
         public readonly Outputs.GetDnsRecordFilterCommentResult? Comment;
         public readonly Outputs.GetDnsRecordFilterContentResult? Content;
         /// <summary>
+        /// Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `Page` and `PrevCursor`.
+        /// </summary>
+        public readonly string? Cursor;
+        /// <summary>
         /// Direction to order DNS records in.
         /// Available values: "asc", "desc".
         /// </summary>
@@ -28,9 +32,13 @@ namespace Pulumi.Cloudflare.Outputs
         public readonly Outputs.GetDnsRecordFilterNameResult? Name;
         /// <summary>
         /// Field to order DNS records by.
-        /// Available values: "type", "name", "content", "ttl", "proxied".
+        /// Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
         /// </summary>
         public readonly string Order;
+        /// <summary>
+        /// Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `Page` and `Cursor`.
+        /// </summary>
+        public readonly string? PrevCursor;
         /// <summary>
         /// Whether the record is receiving the performance and security benefits of Cloudflare.
         /// </summary>
@@ -49,7 +57,7 @@ namespace Pulumi.Cloudflare.Outputs
         public readonly string? ShadowingName;
         public readonly Outputs.GetDnsRecordFilterTagResult? Tag;
         /// <summary>
-        /// Whether to match all tag search requirements or at least one (any). If set to `All`, acts like a logical AND between tag filters. If set to `Any`, acts like a logical OR instead. Note that the regular `Match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+        /// Whether to match all tag search requirements or at least one (any). If set to `All`, acts like a logical AND between tag filters. If set to `Any`, acts like a logical OR instead. Note that the regular `Match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
         /// Available values: "any", "all".
         /// </summary>
         public readonly string TagMatch;
@@ -65,6 +73,8 @@ namespace Pulumi.Cloudflare.Outputs
 
             Outputs.GetDnsRecordFilterContentResult? content,
 
+            string? cursor,
+
             string direction,
 
             string match,
@@ -72,6 +82,8 @@ namespace Pulumi.Cloudflare.Outputs
             Outputs.GetDnsRecordFilterNameResult? name,
 
             string order,
+
+            string? prevCursor,
 
             bool proxied,
 
@@ -89,10 +101,12 @@ namespace Pulumi.Cloudflare.Outputs
         {
             Comment = comment;
             Content = content;
+            Cursor = cursor;
             Direction = direction;
             Match = match;
             Name = name;
             Order = order;
+            PrevCursor = prevCursor;
             Proxied = proxied;
             Search = search;
             ShadowedByName = shadowedByName;

@@ -9,6 +9,8 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `AI Search Index Engine`
+ * - `D1 Metadata Read`
  * - `D1 Read`
  * - `D1 Write`
  *

@@ -67,9 +67,10 @@ class GetGoogleTagGatewayResult:
 
     @_builtins.property
     @pulumi.getter(name="hideOriginalIp")
+    @_utilities.deprecated("""This attribute is deprecated.""")
     def hide_original_ip(self) -> _builtins.bool:
         """
-        Hides the original client IP address from Google when enabled.
+        Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
         """
         return pulumi.get(self, "hide_original_ip")
 

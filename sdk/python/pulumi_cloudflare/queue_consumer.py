@@ -265,8 +265,13 @@ class QueueConsumer(pulumi.CustomResource):
         """
         Accepted Permissions
 
+        - `Queues Metadata Read`
         - `Queues Read`
         - `Queues Write`
+        - `Workers Admin`
+        - `Workers Content Read-Only`
+        - `Workers Editor`
+        - `Workers Metadata Read-Only`
         - `Workers Scripts Read`
         - `Workers Scripts Write`
 
@@ -293,7 +298,9 @@ class QueueConsumer(pulumi.CustomResource):
 
         ## Import
 
-        > This resource does not currently support `pulumi import`.
+        ```sh
+        $ pulumi import cloudflare:index/queueConsumer:QueueConsumer example '<account_id>/<queue_id>/<consumer_id>'
+        ```
 
 
         :param str resource_name: The name of the resource.
@@ -312,8 +319,13 @@ class QueueConsumer(pulumi.CustomResource):
         """
         Accepted Permissions
 
+        - `Queues Metadata Read`
         - `Queues Read`
         - `Queues Write`
+        - `Workers Admin`
+        - `Workers Content Read-Only`
+        - `Workers Editor`
+        - `Workers Metadata Read-Only`
         - `Workers Scripts Read`
         - `Workers Scripts Write`
 
@@ -340,7 +352,9 @@ class QueueConsumer(pulumi.CustomResource):
 
         ## Import
 
-        > This resource does not currently support `pulumi import`.
+        ```sh
+        $ pulumi import cloudflare:index/queueConsumer:QueueConsumer example '<account_id>/<queue_id>/<consumer_id>'
+        ```
 
 
         :param str resource_name: The name of the resource.

@@ -37,6 +37,18 @@ namespace Pulumi.Cloudflare.Inputs
         [Input("mcpServerId")]
         public Input<string>? McpServerId { get; set; }
 
+        [Input("overrides")]
+        private InputList<Inputs.AccessApplicationDestinationOverrideArgs>? _overrides;
+
+        /// <summary>
+        /// Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+        /// </summary>
+        public InputList<Inputs.AccessApplicationDestinationOverrideArgs> Overrides
+        {
+            get => _overrides ?? (_overrides = new InputList<Inputs.AccessApplicationDestinationOverrideArgs>());
+            set => _overrides = value;
+        }
+
         /// <summary>
         /// The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
         /// </summary>

@@ -84,6 +84,8 @@ def get_notification_policies(account_id: Optional[_builtins.str] = None,
     - `Account Settings Write`
     - `Notifications Read`
     - `Notifications Write`
+    - `Observability Read`
+    - `Observability Write`
     - `Zero Trust: PII Read`
 
     ## Example Usage
@@ -119,6 +121,8 @@ def get_notification_policies_output(account_id: pulumi.Input[Optional[Optional[
     - `Account Settings Write`
     - `Notifications Read`
     - `Notifications Write`
+    - `Observability Read`
+    - `Observability Write`
     - `Zero Trust: PII Read`
 
     ## Example Usage

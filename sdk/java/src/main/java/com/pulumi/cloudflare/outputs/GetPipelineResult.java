@@ -6,6 +6,7 @@ package com.pulumi.cloudflare.outputs;
 import com.pulumi.cloudflare.outputs.GetPipelineTable;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -36,6 +37,11 @@ public final class GetPipelineResult {
      * 
      */
     private String name;
+    /**
+     * @return Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+     * 
+     */
+    private Boolean outdated;
     /**
      * @return Specifies the public ID of the pipeline.
      * 
@@ -93,6 +99,13 @@ public final class GetPipelineResult {
         return this.name;
     }
     /**
+     * @return Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+     * 
+     */
+    public Boolean outdated() {
+        return this.outdated;
+    }
+    /**
      * @return Specifies the public ID of the pipeline.
      * 
      */
@@ -136,6 +149,7 @@ public final class GetPipelineResult {
         private String id;
         private String modifiedAt;
         private String name;
+        private Boolean outdated;
         private String pipelineId;
         private String sql;
         private String status;
@@ -149,6 +163,7 @@ public final class GetPipelineResult {
     	      this.id = defaults.id;
     	      this.modifiedAt = defaults.modifiedAt;
     	      this.name = defaults.name;
+    	      this.outdated = defaults.outdated;
     	      this.pipelineId = defaults.pipelineId;
     	      this.sql = defaults.sql;
     	      this.status = defaults.status;
@@ -202,6 +217,14 @@ public final class GetPipelineResult {
             return this;
         }
         @CustomType.Setter
+        public Builder outdated(Boolean outdated) {
+            if (outdated == null) {
+              throw new MissingRequiredPropertyException("GetPipelineResult", "outdated");
+            }
+            this.outdated = outdated;
+            return this;
+        }
+        @CustomType.Setter
         public Builder pipelineId(String pipelineId) {
             if (pipelineId == null) {
               throw new MissingRequiredPropertyException("GetPipelineResult", "pipelineId");
@@ -244,6 +267,7 @@ public final class GetPipelineResult {
             _resultValue.id = id;
             _resultValue.modifiedAt = modifiedAt;
             _resultValue.name = name;
+            _resultValue.outdated = outdated;
             _resultValue.pipelineId = pipelineId;
             _resultValue.sql = sql;
             _resultValue.status = status;

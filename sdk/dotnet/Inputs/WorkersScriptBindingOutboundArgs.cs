@@ -13,14 +13,14 @@ namespace Pulumi.Cloudflare.Inputs
     public sealed class WorkersScriptBindingOutboundArgs : global::Pulumi.ResourceArgs
     {
         [Input("params")]
-        private InputList<string>? _params;
+        private InputList<Inputs.WorkersScriptBindingOutboundParamArgs>? _params;
 
         /// <summary>
         /// Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
         /// </summary>
-        public InputList<string> Params
+        public InputList<Inputs.WorkersScriptBindingOutboundParamArgs> Params
         {
-            get => _params ?? (_params = new InputList<string>());
+            get => _params ?? (_params = new InputList<Inputs.WorkersScriptBindingOutboundParamArgs>());
             set => _params = value;
         }
 

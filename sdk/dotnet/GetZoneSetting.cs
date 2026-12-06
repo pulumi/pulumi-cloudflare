@@ -14,6 +14,12 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `Workers Admin`
+        /// - `Workers Content Read-Only`
+        /// - `Workers Editor`
+        /// - `Workers Metadata Read-Only`
+        /// - `Workers Routes Read`
+        /// - `Workers Routes Write`
         /// - `Zone Settings Read`
         /// - `Zone Settings Write`
         /// 
@@ -26,7 +32,7 @@ namespace Pulumi.Cloudflare
         /// 
         /// | Setting ID | Value Type | Description |
         /// |---|---|---|
-        /// | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. |
+        /// | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. Changing this setting does no... |
         /// | `AdvancedDdos` | `"on"` / `"off"` | Advanced protection from Distributed Denial of Service (DDoS) attacks on your... |
         /// | `Aegis` | Object | Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your... |
         /// | `AlwaysOnline` | `"on"` / `"off"` | When enabled, Cloudflare serves limited copies of web pages available from th... |
@@ -67,7 +73,7 @@ namespace Pulumi.Cloudflare
         /// | `PreRender` | `"on"` / `"off"` | When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI c... |
         /// | `PrefetchPreload` | `"on"` / `"off"` | Cloudflare will prefetch any URLs that are included in the response headers. ... |
         /// | `PrivacyPass` | `"on"` / `"off"` | Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to... |
-        /// | `ProxyReadTimeout` | Number | Maximum time between two read operations from origin. |
+        /// | `ProxyReadTimeout` | String | Maximum time in seconds between two read operations from origin, from `"1"` to `"6000"`. |
         /// | `PseudoIpv4` | `"off"`, `"AddHeader"`, `"OverwriteHeader"` | The value set for the Pseudo IPv4 setting. |
         /// | `RedirectsForAiTraining` | `"on"` / `"off"` | When enabled, Cloudflare will redirect verified AI training crawlers to canon... |
         /// | `ReplaceInsecureJs` | `"on"` / `"off"` | Automatically replace insecure JavaScript libraries with safer and faster alt... |
@@ -82,7 +88,7 @@ namespace Pulumi.Cloudflare
         /// | `Ssl` | `"off"`, `"flexible"`, `"full"`, `"strict"` | SSL encrypts your visitor's connection and safeguards credit card numbers and... |
         /// | `SslRecommender` | Uses `Enabled` attr | Enrollment in the SSL/TLS Recommender service which tries to detect and recom... |
         /// | `Tls12Only` | `"on"` / `"off"` | Only allows TLS1.2. |
-        /// | `Tls13` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. |
+        /// | `Tls13` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. ... |
         /// | `TlsClientAuth` | `"on"` / `"off"` | TLS Client Auth requires Cloudflare to connect to your origin server using a ... |
         /// | `Transformations` | `"on"`, `"off"`, `"open"` | Media Transformations provides on-demand resizing, conversion and optimizatio... |
         /// | `TransformationsAllowedOrigins` | String | Media Transformations Allowed Origins restricts transformations for images an... |
@@ -121,6 +127,12 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `Workers Admin`
+        /// - `Workers Content Read-Only`
+        /// - `Workers Editor`
+        /// - `Workers Metadata Read-Only`
+        /// - `Workers Routes Read`
+        /// - `Workers Routes Write`
         /// - `Zone Settings Read`
         /// - `Zone Settings Write`
         /// 
@@ -133,7 +145,7 @@ namespace Pulumi.Cloudflare
         /// 
         /// | Setting ID | Value Type | Description |
         /// |---|---|---|
-        /// | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. |
+        /// | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. Changing this setting does no... |
         /// | `AdvancedDdos` | `"on"` / `"off"` | Advanced protection from Distributed Denial of Service (DDoS) attacks on your... |
         /// | `Aegis` | Object | Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your... |
         /// | `AlwaysOnline` | `"on"` / `"off"` | When enabled, Cloudflare serves limited copies of web pages available from th... |
@@ -174,7 +186,7 @@ namespace Pulumi.Cloudflare
         /// | `PreRender` | `"on"` / `"off"` | When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI c... |
         /// | `PrefetchPreload` | `"on"` / `"off"` | Cloudflare will prefetch any URLs that are included in the response headers. ... |
         /// | `PrivacyPass` | `"on"` / `"off"` | Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to... |
-        /// | `ProxyReadTimeout` | Number | Maximum time between two read operations from origin. |
+        /// | `ProxyReadTimeout` | String | Maximum time in seconds between two read operations from origin, from `"1"` to `"6000"`. |
         /// | `PseudoIpv4` | `"off"`, `"AddHeader"`, `"OverwriteHeader"` | The value set for the Pseudo IPv4 setting. |
         /// | `RedirectsForAiTraining` | `"on"` / `"off"` | When enabled, Cloudflare will redirect verified AI training crawlers to canon... |
         /// | `ReplaceInsecureJs` | `"on"` / `"off"` | Automatically replace insecure JavaScript libraries with safer and faster alt... |
@@ -189,7 +201,7 @@ namespace Pulumi.Cloudflare
         /// | `Ssl` | `"off"`, `"flexible"`, `"full"`, `"strict"` | SSL encrypts your visitor's connection and safeguards credit card numbers and... |
         /// | `SslRecommender` | Uses `Enabled` attr | Enrollment in the SSL/TLS Recommender service which tries to detect and recom... |
         /// | `Tls12Only` | `"on"` / `"off"` | Only allows TLS1.2. |
-        /// | `Tls13` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. |
+        /// | `Tls13` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. ... |
         /// | `TlsClientAuth` | `"on"` / `"off"` | TLS Client Auth requires Cloudflare to connect to your origin server using a ... |
         /// | `Transformations` | `"on"`, `"off"`, `"open"` | Media Transformations provides on-demand resizing, conversion and optimizatio... |
         /// | `TransformationsAllowedOrigins` | String | Media Transformations Allowed Origins restricts transformations for images an... |
@@ -228,6 +240,12 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `Workers Admin`
+        /// - `Workers Content Read-Only`
+        /// - `Workers Editor`
+        /// - `Workers Metadata Read-Only`
+        /// - `Workers Routes Read`
+        /// - `Workers Routes Write`
         /// - `Zone Settings Read`
         /// - `Zone Settings Write`
         /// 
@@ -240,7 +258,7 @@ namespace Pulumi.Cloudflare
         /// 
         /// | Setting ID | Value Type | Description |
         /// |---|---|---|
-        /// | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. |
+        /// | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. Changing this setting does no... |
         /// | `AdvancedDdos` | `"on"` / `"off"` | Advanced protection from Distributed Denial of Service (DDoS) attacks on your... |
         /// | `Aegis` | Object | Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your... |
         /// | `AlwaysOnline` | `"on"` / `"off"` | When enabled, Cloudflare serves limited copies of web pages available from th... |
@@ -281,7 +299,7 @@ namespace Pulumi.Cloudflare
         /// | `PreRender` | `"on"` / `"off"` | When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI c... |
         /// | `PrefetchPreload` | `"on"` / `"off"` | Cloudflare will prefetch any URLs that are included in the response headers. ... |
         /// | `PrivacyPass` | `"on"` / `"off"` | Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to... |
-        /// | `ProxyReadTimeout` | Number | Maximum time between two read operations from origin. |
+        /// | `ProxyReadTimeout` | String | Maximum time in seconds between two read operations from origin, from `"1"` to `"6000"`. |
         /// | `PseudoIpv4` | `"off"`, `"AddHeader"`, `"OverwriteHeader"` | The value set for the Pseudo IPv4 setting. |
         /// | `RedirectsForAiTraining` | `"on"` / `"off"` | When enabled, Cloudflare will redirect verified AI training crawlers to canon... |
         /// | `ReplaceInsecureJs` | `"on"` / `"off"` | Automatically replace insecure JavaScript libraries with safer and faster alt... |
@@ -296,7 +314,7 @@ namespace Pulumi.Cloudflare
         /// | `Ssl` | `"off"`, `"flexible"`, `"full"`, `"strict"` | SSL encrypts your visitor's connection and safeguards credit card numbers and... |
         /// | `SslRecommender` | Uses `Enabled` attr | Enrollment in the SSL/TLS Recommender service which tries to detect and recom... |
         /// | `Tls12Only` | `"on"` / `"off"` | Only allows TLS1.2. |
-        /// | `Tls13` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. |
+        /// | `Tls13` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. ... |
         /// | `TlsClientAuth` | `"on"` / `"off"` | TLS Client Auth requires Cloudflare to connect to your origin server using a ... |
         /// | `Transformations` | `"on"`, `"off"`, `"open"` | Media Transformations provides on-demand resizing, conversion and optimizatio... |
         /// | `TransformationsAllowedOrigins` | String | Media Transformations Allowed Origins restricts transformations for images an... |
@@ -399,7 +417,7 @@ namespace Pulumi.Cloudflare
         /// </summary>
         public readonly string SettingId;
         public readonly double TimeRemaining;
-        public readonly string Value;
+        public readonly object Value;
         /// <summary>
         /// Identifier
         /// </summary>
@@ -419,7 +437,7 @@ namespace Pulumi.Cloudflare
 
             double timeRemaining,
 
-            string value,
+            object value,
 
             string? zoneId)
         {

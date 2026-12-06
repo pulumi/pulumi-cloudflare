@@ -4,10 +4,11 @@
 package com.pulumi.cloudflare.outputs;
 
 import com.pulumi.core.annotations.CustomType;
-import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class ZeroTrustDeviceDefaultProfileVirtualNetworks {
@@ -15,12 +16,12 @@ public final class ZeroTrustDeviceDefaultProfileVirtualNetworks {
      * @return List of virtual network IDs the device is allowed to access. When virtualNetworks is set, at least one entry is required.
      * 
      */
-    private List<String> alloweds;
+    private @Nullable List<String> alloweds;
     /**
      * @return The default virtual network ID. Must be included in the `allowed` list.
      * 
      */
-    private String default_;
+    private @Nullable String default_;
 
     private ZeroTrustDeviceDefaultProfileVirtualNetworks() {}
     /**
@@ -28,14 +29,14 @@ public final class ZeroTrustDeviceDefaultProfileVirtualNetworks {
      * 
      */
     public List<String> alloweds() {
-        return this.alloweds;
+        return this.alloweds == null ? List.of() : this.alloweds;
     }
     /**
      * @return The default virtual network ID. Must be included in the `allowed` list.
      * 
      */
-    public String default_() {
-        return this.default_;
+    public Optional<String> default_() {
+        return Optional.ofNullable(this.default_);
     }
 
     public static Builder builder() {
@@ -47,8 +48,8 @@ public final class ZeroTrustDeviceDefaultProfileVirtualNetworks {
     }
     @CustomType.Builder
     public static final class Builder {
-        private List<String> alloweds;
-        private String default_;
+        private @Nullable List<String> alloweds;
+        private @Nullable String default_;
         public Builder() {}
         public Builder(ZeroTrustDeviceDefaultProfileVirtualNetworks defaults) {
     	      Objects.requireNonNull(defaults);
@@ -57,10 +58,8 @@ public final class ZeroTrustDeviceDefaultProfileVirtualNetworks {
         }
 
         @CustomType.Setter
-        public Builder alloweds(List<String> alloweds) {
-            if (alloweds == null) {
-              throw new MissingRequiredPropertyException("ZeroTrustDeviceDefaultProfileVirtualNetworks", "alloweds");
-            }
+        public Builder alloweds(@Nullable List<String> alloweds) {
+
             this.alloweds = alloweds;
             return this;
         }
@@ -68,10 +67,8 @@ public final class ZeroTrustDeviceDefaultProfileVirtualNetworks {
             return alloweds(List.of(alloweds));
         }
         @CustomType.Setter("default")
-        public Builder default_(String default_) {
-            if (default_ == null) {
-              throw new MissingRequiredPropertyException("ZeroTrustDeviceDefaultProfileVirtualNetworks", "default_");
-            }
+        public Builder default_(@Nullable String default_) {
+
             this.default_ = default_;
             return this;
         }

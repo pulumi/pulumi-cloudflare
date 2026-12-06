@@ -27,7 +27,7 @@ class GetZeroTrustDeviceDefaultProfileResult:
     """
     A collection of values returned by getZeroTrustDeviceDefaultProfile.
     """
-    def __init__(__self__, account_id=None, allow_mode_switch=None, allow_updates=None, allowed_to_leave=None, auto_connect=None, captive_portal=None, default=None, disable_auto_fallback=None, dns_search_suffixes=None, enable_device_credential_authentication=None, enabled=None, exclude_office_ips=None, excludes=None, fallback_domains=None, gateway_unique_id=None, id=None, includes=None, policy_id=None, profile_type=None, register_interface_ip_with_dns=None, sccm_vpn_boundary_support=None, service_mode_v2=None, support_url=None, switch_locked=None, tunnel_protocol=None, uninstall_protection=None, virtual_networks=None):
+    def __init__(__self__, account_id=None, allow_mode_switch=None, allow_updates=None, allowed_to_leave=None, auto_connect=None, captive_portal=None, default=None, description=None, disable_auto_fallback=None, dns_search_suffixes=None, enable_device_credential_authentication=None, enable_netbt=None, enabled=None, exclude_office_ips=None, excludes=None, fallback_domains=None, gateway_unique_id=None, id=None, includes=None, lan_allow_minutes=None, lan_allow_subnet_size=None, policy_id=None, profile_type=None, register_interface_ip_with_dns=None, sccm_vpn_boundary_support=None, service_mode_v2=None, support_url=None, switch_locked=None, tunnel_protocol=None, uninstall_protection=None, virtual_networks=None):
         if account_id and not isinstance(account_id, str):
             raise TypeError("Expected argument 'account_id' to be a str")
         pulumi.set(__self__, "account_id", account_id)
@@ -49,6 +49,9 @@ class GetZeroTrustDeviceDefaultProfileResult:
         if default and not isinstance(default, bool):
             raise TypeError("Expected argument 'default' to be a bool")
         pulumi.set(__self__, "default", default)
+        if description and not isinstance(description, str):
+            raise TypeError("Expected argument 'description' to be a str")
+        pulumi.set(__self__, "description", description)
         if disable_auto_fallback and not isinstance(disable_auto_fallback, bool):
             raise TypeError("Expected argument 'disable_auto_fallback' to be a bool")
         pulumi.set(__self__, "disable_auto_fallback", disable_auto_fallback)
@@ -58,6 +61,9 @@ class GetZeroTrustDeviceDefaultProfileResult:
         if enable_device_credential_authentication and not isinstance(enable_device_credential_authentication, bool):
             raise TypeError("Expected argument 'enable_device_credential_authentication' to be a bool")
         pulumi.set(__self__, "enable_device_credential_authentication", enable_device_credential_authentication)
+        if enable_netbt and not isinstance(enable_netbt, bool):
+            raise TypeError("Expected argument 'enable_netbt' to be a bool")
+        pulumi.set(__self__, "enable_netbt", enable_netbt)
         if enabled and not isinstance(enabled, bool):
             raise TypeError("Expected argument 'enabled' to be a bool")
         pulumi.set(__self__, "enabled", enabled)
@@ -79,6 +85,12 @@ class GetZeroTrustDeviceDefaultProfileResult:
         if includes and not isinstance(includes, list):
             raise TypeError("Expected argument 'includes' to be a list")
         pulumi.set(__self__, "includes", includes)
+        if lan_allow_minutes and not isinstance(lan_allow_minutes, float):
+            raise TypeError("Expected argument 'lan_allow_minutes' to be a float")
+        pulumi.set(__self__, "lan_allow_minutes", lan_allow_minutes)
+        if lan_allow_subnet_size and not isinstance(lan_allow_subnet_size, float):
+            raise TypeError("Expected argument 'lan_allow_subnet_size' to be a float")
+        pulumi.set(__self__, "lan_allow_subnet_size", lan_allow_subnet_size)
         if policy_id and not isinstance(policy_id, str):
             raise TypeError("Expected argument 'policy_id' to be a str")
         pulumi.set(__self__, "policy_id", policy_id)
@@ -164,6 +176,14 @@ class GetZeroTrustDeviceDefaultProfileResult:
         return pulumi.get(self, "default")
 
     @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        A description of the profile.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
     @pulumi.getter(name="disableAutoFallback")
     def disable_auto_fallback(self) -> _builtins.bool:
         """
@@ -186,6 +206,14 @@ class GetZeroTrustDeviceDefaultProfileResult:
         Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
         """
         return pulumi.get(self, "enable_device_credential_authentication")
+
+    @_builtins.property
+    @pulumi.getter(name="enableNetbt")
+    def enable_netbt(self) -> _builtins.bool:
+        """
+        Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+        """
+        return pulumi.get(self, "enable_netbt")
 
     @_builtins.property
     @pulumi.getter
@@ -238,6 +266,22 @@ class GetZeroTrustDeviceDefaultProfileResult:
         return pulumi.get(self, "includes")
 
     @_builtins.property
+    @pulumi.getter(name="lanAllowMinutes")
+    def lan_allow_minutes(self) -> _builtins.float:
+        """
+        The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+        """
+        return pulumi.get(self, "lan_allow_minutes")
+
+    @_builtins.property
+    @pulumi.getter(name="lanAllowSubnetSize")
+    def lan_allow_subnet_size(self) -> _builtins.float:
+        """
+        The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+        """
+        return pulumi.get(self, "lan_allow_subnet_size")
+
+    @_builtins.property
     @pulumi.getter(name="policyId")
     def policy_id(self) -> _builtins.str:
         return pulumi.get(self, "policy_id")
@@ -246,7 +290,7 @@ class GetZeroTrustDeviceDefaultProfileResult:
     @pulumi.getter(name="profileType")
     def profile_type(self) -> _builtins.str:
         """
-        The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+        The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
         Available values: "warp", "browser_extension".
         """
         return pulumi.get(self, "profile_type")
@@ -326,9 +370,11 @@ class AwaitableGetZeroTrustDeviceDefaultProfileResult(GetZeroTrustDeviceDefaultP
             auto_connect=self.auto_connect,
             captive_portal=self.captive_portal,
             default=self.default,
+            description=self.description,
             disable_auto_fallback=self.disable_auto_fallback,
             dns_search_suffixes=self.dns_search_suffixes,
             enable_device_credential_authentication=self.enable_device_credential_authentication,
+            enable_netbt=self.enable_netbt,
             enabled=self.enabled,
             exclude_office_ips=self.exclude_office_ips,
             excludes=self.excludes,
@@ -336,6 +382,8 @@ class AwaitableGetZeroTrustDeviceDefaultProfileResult(GetZeroTrustDeviceDefaultP
             gateway_unique_id=self.gateway_unique_id,
             id=self.id,
             includes=self.includes,
+            lan_allow_minutes=self.lan_allow_minutes,
+            lan_allow_subnet_size=self.lan_allow_subnet_size,
             policy_id=self.policy_id,
             profile_type=self.profile_type,
             register_interface_ip_with_dns=self.register_interface_ip_with_dns,
@@ -373,9 +421,11 @@ def get_zero_trust_device_default_profile(account_id: Optional[_builtins.str] = 
         auto_connect=pulumi.get(__ret__, 'auto_connect'),
         captive_portal=pulumi.get(__ret__, 'captive_portal'),
         default=pulumi.get(__ret__, 'default'),
+        description=pulumi.get(__ret__, 'description'),
         disable_auto_fallback=pulumi.get(__ret__, 'disable_auto_fallback'),
         dns_search_suffixes=pulumi.get(__ret__, 'dns_search_suffixes'),
         enable_device_credential_authentication=pulumi.get(__ret__, 'enable_device_credential_authentication'),
+        enable_netbt=pulumi.get(__ret__, 'enable_netbt'),
         enabled=pulumi.get(__ret__, 'enabled'),
         exclude_office_ips=pulumi.get(__ret__, 'exclude_office_ips'),
         excludes=pulumi.get(__ret__, 'excludes'),
@@ -383,6 +433,8 @@ def get_zero_trust_device_default_profile(account_id: Optional[_builtins.str] = 
         gateway_unique_id=pulumi.get(__ret__, 'gateway_unique_id'),
         id=pulumi.get(__ret__, 'id'),
         includes=pulumi.get(__ret__, 'includes'),
+        lan_allow_minutes=pulumi.get(__ret__, 'lan_allow_minutes'),
+        lan_allow_subnet_size=pulumi.get(__ret__, 'lan_allow_subnet_size'),
         policy_id=pulumi.get(__ret__, 'policy_id'),
         profile_type=pulumi.get(__ret__, 'profile_type'),
         register_interface_ip_with_dns=pulumi.get(__ret__, 'register_interface_ip_with_dns'),
@@ -417,9 +469,11 @@ def get_zero_trust_device_default_profile_output(account_id: pulumi.Input[Option
         auto_connect=pulumi.get(__response__, 'auto_connect'),
         captive_portal=pulumi.get(__response__, 'captive_portal'),
         default=pulumi.get(__response__, 'default'),
+        description=pulumi.get(__response__, 'description'),
         disable_auto_fallback=pulumi.get(__response__, 'disable_auto_fallback'),
         dns_search_suffixes=pulumi.get(__response__, 'dns_search_suffixes'),
         enable_device_credential_authentication=pulumi.get(__response__, 'enable_device_credential_authentication'),
+        enable_netbt=pulumi.get(__response__, 'enable_netbt'),
         enabled=pulumi.get(__response__, 'enabled'),
         exclude_office_ips=pulumi.get(__response__, 'exclude_office_ips'),
         excludes=pulumi.get(__response__, 'excludes'),
@@ -427,6 +481,8 @@ def get_zero_trust_device_default_profile_output(account_id: pulumi.Input[Option
         gateway_unique_id=pulumi.get(__response__, 'gateway_unique_id'),
         id=pulumi.get(__response__, 'id'),
         includes=pulumi.get(__response__, 'includes'),
+        lan_allow_minutes=pulumi.get(__response__, 'lan_allow_minutes'),
+        lan_allow_subnet_size=pulumi.get(__response__, 'lan_allow_subnet_size'),
         policy_id=pulumi.get(__response__, 'policy_id'),
         profile_type=pulumi.get(__response__, 'profile_type'),
         register_interface_ip_with_dns=pulumi.get(__response__, 'register_interface_ip_with_dns'),

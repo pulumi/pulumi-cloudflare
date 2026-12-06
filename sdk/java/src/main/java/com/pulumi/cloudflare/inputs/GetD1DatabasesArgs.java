@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -29,6 +30,21 @@ public final class GetD1DatabasesArgs extends com.pulumi.resources.InvokeArgs {
      */
     public Optional<Output<String>> accountId() {
         return Optional.ofNullable(this.accountId);
+    }
+
+    /**
+     * Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+     * 
+     */
+    @Import(name="fields")
+    private @Nullable Output<List<String>> fields;
+
+    /**
+     * @return Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+     * 
+     */
+    public Optional<Output<List<String>>> fields() {
+        return Optional.ofNullable(this.fields);
     }
 
     /**
@@ -65,6 +81,7 @@ public final class GetD1DatabasesArgs extends com.pulumi.resources.InvokeArgs {
 
     private GetD1DatabasesArgs(GetD1DatabasesArgs $) {
         this.accountId = $.accountId;
+        this.fields = $.fields;
         this.maxItems = $.maxItems;
         this.name = $.name;
     }
@@ -106,6 +123,37 @@ public final class GetD1DatabasesArgs extends com.pulumi.resources.InvokeArgs {
          */
         public Builder accountId(String accountId) {
             return accountId(Output.of(accountId));
+        }
+
+        /**
+         * @param fields Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder fields(@Nullable Output<List<String>> fields) {
+            $.fields = fields;
+            return this;
+        }
+
+        /**
+         * @param fields Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder fields(List<String> fields) {
+            return fields(Output.of(fields));
+        }
+
+        /**
+         * @param fields Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder fields(String... fields) {
+            return fields(List.of(fields));
         }
 
         /**

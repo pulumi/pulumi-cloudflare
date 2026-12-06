@@ -191,6 +191,11 @@ class Precursor(pulumi.CustomResource):
                  zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
+        Accepted Permissions
+
+        - `Precursor Read`
+        - `Precursor Write`
+
         ## Example Usage
 
         ```python
@@ -234,6 +239,11 @@ class Precursor(pulumi.CustomResource):
                  args: PrecursorArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
+        Accepted Permissions
+
+        - `Precursor Read`
+        - `Precursor Write`
+
         ## Example Usage
 
         ```python

@@ -14,6 +14,8 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `AI Search Index Engine`
+        /// - `Stream Metadata Read`
         /// - `Stream Read`
         /// - `Stream Write`
         /// 
@@ -42,6 +44,8 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `AI Search Index Engine`
+        /// - `Stream Metadata Read`
         /// - `Stream Read`
         /// - `Stream Write`
         /// 
@@ -70,6 +74,8 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `AI Search Index Engine`
+        /// - `Stream Metadata Read`
         /// - `Stream Read`
         /// - `Stream Write`
         /// 

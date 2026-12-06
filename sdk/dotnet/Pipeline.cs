@@ -69,6 +69,12 @@ namespace Pulumi.Cloudflare
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
+        /// Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+        /// </summary>
+        [Output("outdated")]
+        public Output<bool> Outdated { get; private set; } = null!;
+
+        /// <summary>
         /// Specifies SQL for the Pipeline processing flow.
         /// </summary>
         [Output("sql")]
@@ -181,6 +187,12 @@ namespace Pulumi.Cloudflare
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        /// <summary>
+        /// Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+        /// </summary>
+        [Input("outdated")]
+        public Input<bool>? Outdated { get; set; }
 
         /// <summary>
         /// Specifies SQL for the Pipeline processing flow.

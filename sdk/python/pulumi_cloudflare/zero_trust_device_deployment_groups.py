@@ -197,6 +197,11 @@ class ZeroTrustDeviceDeploymentGroups(pulumi.CustomResource):
                  version_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ZeroTrustDeviceDeploymentGroupsVersionConfigArgs', 'ZeroTrustDeviceDeploymentGroupsVersionConfigArgsDict', 'outputs.ZeroTrustDeviceDeploymentGroupsVersionConfig']]]]] = None,
                  __props__=None):
         """
+        Accepted Permissions
+
+        - `Zero Trust Read`
+        - `Zero Trust Write`
+
         ## Example Usage
 
         ```python
@@ -233,6 +238,11 @@ class ZeroTrustDeviceDeploymentGroups(pulumi.CustomResource):
                  args: ZeroTrustDeviceDeploymentGroupsArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
+        Accepted Permissions
+
+        - `Zero Trust Read`
+        - `Zero Trust Write`
+
         ## Example Usage
 
         ```python

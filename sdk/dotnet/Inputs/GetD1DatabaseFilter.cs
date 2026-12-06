@@ -12,6 +12,18 @@ namespace Pulumi.Cloudflare.Inputs
 
     public sealed class GetD1DatabaseFilterArgs : global::Pulumi.InvokeArgs
     {
+        [Input("fields")]
+        private List<string>? _fields;
+
+        /// <summary>
+        /// Comma-separated list of fields to include for each database. When omitted, every field except `RecommendationCount` is returned.
+        /// </summary>
+        public List<string> Fields
+        {
+            get => _fields ?? (_fields = new List<string>());
+            set => _fields = value;
+        }
+
         /// <summary>
         /// a database name to search for.
         /// </summary>

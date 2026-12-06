@@ -12,6 +12,12 @@ namespace Pulumi.Cloudflare
     public static class GetConnectivityDirectoryService
     {
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Connectivity Directory Admin`
+        /// - `Connectivity Directory Bind`
+        /// - `Connectivity Directory Read`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -35,6 +41,12 @@ namespace Pulumi.Cloudflare
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetConnectivityDirectoryServiceResult>("cloudflare:index/getConnectivityDirectoryService:getConnectivityDirectoryService", args ?? new GetConnectivityDirectoryServiceArgs(), options.WithDefaults());
 
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Connectivity Directory Admin`
+        /// - `Connectivity Directory Bind`
+        /// - `Connectivity Directory Read`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -58,6 +70,12 @@ namespace Pulumi.Cloudflare
             => global::Pulumi.Deployment.Instance.Invoke<GetConnectivityDirectoryServiceResult>("cloudflare:index/getConnectivityDirectoryService:getConnectivityDirectoryService", args ?? new GetConnectivityDirectoryServiceInvokeArgs(), options.WithDefaults());
 
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Connectivity Directory Admin`
+        /// - `Connectivity Directory Bind`
+        /// - `Connectivity Directory Read`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp

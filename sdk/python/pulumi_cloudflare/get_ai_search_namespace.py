@@ -122,7 +122,13 @@ def get_ai_search_namespace(account_id: Optional[_builtins.str] = None,
                             name: Optional[_builtins.str] = None,
                             opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAiSearchNamespaceResult:
     """
-    Use this data source to access information about an existing resource.
+    Accepted Permissions
+
+    - `AI Search Metadata Read`
+    - `AI Search Read`
+    - `AI Search Write`
+    - `Auto Rag Read`
+    - `Auto Rag Write`
     """
     __args__ = dict()
     __args__['accountId'] = account_id
@@ -145,7 +151,13 @@ def get_ai_search_namespace_output(account_id: pulumi.Input[Optional[_builtins.s
                                    name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAiSearchNamespaceResult]:
     """
-    Use this data source to access information about an existing resource.
+    Accepted Permissions
+
+    - `AI Search Metadata Read`
+    - `AI Search Read`
+    - `AI Search Write`
+    - `Auto Rag Read`
+    - `Auto Rag Write`
     """
     __args__ = dict()
     __args__['accountId'] = account_id

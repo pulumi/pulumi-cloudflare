@@ -57,7 +57,7 @@ namespace Pulumi.Cloudflare
         /// An optional description of the hostname route.
         /// </summary>
         [Output("comment")]
-        public Output<string?> Comment { get; private set; } = null!;
+        public Output<string> Comment { get; private set; } = null!;
 
         /// <summary>
         /// Timestamp of when the resource was created.

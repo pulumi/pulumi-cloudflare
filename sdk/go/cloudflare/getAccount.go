@@ -13,10 +13,17 @@ import (
 
 // Accepted Permissions
 //
+// - `AI Search Index Engine`
+// - `Account Abuse Protection PII Read`
 // - `Account Firewall Access Rules Read`
 // - `Account Firewall Access Rules Write`
+// - `Account Security Center Insights Read`
+// - `Account Security Center Insights Write`
+// - `Account Security Insights Partner Integrations Read`
+// - `Account Security Insights Partner Integrations Write`
 // - `Account Settings Read`
 // - `Account Settings Write`
+// - `Auto Rag Write Run Engine`
 // - `Billing Read`
 // - `Billing Write`
 // - `DDoS Botnet Feed Read`
@@ -31,11 +38,18 @@ import (
 // - `Load Balancers Account Write`
 // - `Load Balancing: Monitors and Pools Read`
 // - `Load Balancing: Monitors and Pools Write`
+// - `Observability Read`
+// - `Observability Write`
 // - `SCIM Provisioning`
 // - `Trust and Safety Read`
 // - `Trust and Safety Write`
+// - `Workers Admin`
+// - `Workers Content Read-Only`
+// - `Workers Editor`
 // - `Workers KV Storage Read`
 // - `Workers KV Storage Write`
+// - `Workers Metadata Read-Only`
+// - `Workers R2 Storage Metadata Read`
 // - `Workers R2 Storage Read`
 // - `Workers R2 Storage Write`
 // - `Workers Scripts Read`
@@ -98,7 +112,7 @@ type LookupAccountResult struct {
 	LegacyFlags GetAccountLegacyFlags `pulumi:"legacyFlags"`
 	// Parent container details
 	ManagedBy GetAccountManagedBy `pulumi:"managedBy"`
-	// Account name
+	// Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes.
 	Name string `pulumi:"name"`
 	// Account settings
 	Settings GetAccountSettings `pulumi:"settings"`
@@ -166,7 +180,7 @@ func (o LookupAccountResultOutput) ManagedBy() GetAccountManagedByOutput {
 	return o.ApplyT(func(v LookupAccountResult) GetAccountManagedBy { return v.ManagedBy }).(GetAccountManagedByOutput)
 }
 
-// Account name
+// Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes.
 func (o LookupAccountResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAccountResult) string { return v.Name }).(pulumi.StringOutput)
 }

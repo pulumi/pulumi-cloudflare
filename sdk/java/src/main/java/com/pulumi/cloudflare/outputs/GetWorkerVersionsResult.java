@@ -45,7 +45,10 @@ public final class GetWorkerVersionsResult {
      */
     private String authorId;
     /**
-     * @return List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+     * @return Bindings attached to the version, as an array of objects that
+     * each name themselves. A create or patch request can send
+     * `bindings` or `env`, and a read returns both. A request that
+     * sends both fails with error 10021.
      * 
      */
     private List<GetWorkerVersionsResultBinding> bindings;
@@ -198,7 +201,10 @@ public final class GetWorkerVersionsResult {
         return this.authorId;
     }
     /**
-     * @return List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+     * @return Bindings attached to the version, as an array of objects that
+     * each name themselves. A create or patch request can send
+     * `bindings` or `env`, and a read returns both. A request that
+     * sends both fails with error 10021.
      * 
      */
     public List<GetWorkerVersionsResultBinding> bindings() {

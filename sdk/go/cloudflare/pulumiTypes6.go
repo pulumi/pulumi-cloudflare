@@ -13,6 +13,1466 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type GetZeroTrustAccessPoliciesResultExcludeAuthContext struct {
+	// The ACID of an Authentication context.
+	AcId string `pulumi:"acId"`
+	// The ID of an Authentication context.
+	Id string `pulumi:"id"`
+	// The ID of your Azure identity provider.
+	IdentityProviderId string `pulumi:"identityProviderId"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeAuthContextInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeAuthContextArgs and GetZeroTrustAccessPoliciesResultExcludeAuthContextOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeAuthContextInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeAuthContextArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeAuthContextInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeAuthContextOutput() GetZeroTrustAccessPoliciesResultExcludeAuthContextOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeAuthContextOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeAuthContextOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeAuthContextArgs struct {
+	// The ACID of an Authentication context.
+	AcId pulumi.StringInput `pulumi:"acId"`
+	// The ID of an Authentication context.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The ID of your Azure identity provider.
+	IdentityProviderId pulumi.StringInput `pulumi:"identityProviderId"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeAuthContextArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeAuthContext)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeAuthContextArgs) ToGetZeroTrustAccessPoliciesResultExcludeAuthContextOutput() GetZeroTrustAccessPoliciesResultExcludeAuthContextOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeAuthContextOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeAuthContextArgs) ToGetZeroTrustAccessPoliciesResultExcludeAuthContextOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeAuthContextOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeAuthContextOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeAuthContextOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeAuthContextOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeAuthContext)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeAuthContextOutput) ToGetZeroTrustAccessPoliciesResultExcludeAuthContextOutput() GetZeroTrustAccessPoliciesResultExcludeAuthContextOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeAuthContextOutput) ToGetZeroTrustAccessPoliciesResultExcludeAuthContextOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeAuthContextOutput {
+	return o
+}
+
+// The ACID of an Authentication context.
+func (o GetZeroTrustAccessPoliciesResultExcludeAuthContextOutput) AcId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeAuthContext) string { return v.AcId }).(pulumi.StringOutput)
+}
+
+// The ID of an Authentication context.
+func (o GetZeroTrustAccessPoliciesResultExcludeAuthContextOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeAuthContext) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The ID of your Azure identity provider.
+func (o GetZeroTrustAccessPoliciesResultExcludeAuthContextOutput) IdentityProviderId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeAuthContext) string { return v.IdentityProviderId }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeAuthMethod struct {
+	// The type of authentication method https://datatracker.ietf.org/doc/html/rfc8176#section-2.
+	AuthMethod string `pulumi:"authMethod"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeAuthMethodInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeAuthMethodArgs and GetZeroTrustAccessPoliciesResultExcludeAuthMethodOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeAuthMethodInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeAuthMethodArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeAuthMethodInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeAuthMethodOutput() GetZeroTrustAccessPoliciesResultExcludeAuthMethodOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeAuthMethodOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeAuthMethodOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeAuthMethodArgs struct {
+	// The type of authentication method https://datatracker.ietf.org/doc/html/rfc8176#section-2.
+	AuthMethod pulumi.StringInput `pulumi:"authMethod"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeAuthMethodArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeAuthMethod)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeAuthMethodArgs) ToGetZeroTrustAccessPoliciesResultExcludeAuthMethodOutput() GetZeroTrustAccessPoliciesResultExcludeAuthMethodOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeAuthMethodOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeAuthMethodArgs) ToGetZeroTrustAccessPoliciesResultExcludeAuthMethodOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeAuthMethodOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeAuthMethodOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeAuthMethodOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeAuthMethodOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeAuthMethod)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeAuthMethodOutput) ToGetZeroTrustAccessPoliciesResultExcludeAuthMethodOutput() GetZeroTrustAccessPoliciesResultExcludeAuthMethodOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeAuthMethodOutput) ToGetZeroTrustAccessPoliciesResultExcludeAuthMethodOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeAuthMethodOutput {
+	return o
+}
+
+// The type of authentication method https://datatracker.ietf.org/doc/html/rfc8176#section-2.
+func (o GetZeroTrustAccessPoliciesResultExcludeAuthMethodOutput) AuthMethod() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeAuthMethod) string { return v.AuthMethod }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeAzureAd struct {
+	// The ID of an Azure group.
+	Id string `pulumi:"id"`
+	// The ID of your Azure identity provider.
+	IdentityProviderId string `pulumi:"identityProviderId"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeAzureAdInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeAzureAdArgs and GetZeroTrustAccessPoliciesResultExcludeAzureAdOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeAzureAdInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeAzureAdArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeAzureAdInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeAzureAdOutput() GetZeroTrustAccessPoliciesResultExcludeAzureAdOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeAzureAdOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeAzureAdOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeAzureAdArgs struct {
+	// The ID of an Azure group.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The ID of your Azure identity provider.
+	IdentityProviderId pulumi.StringInput `pulumi:"identityProviderId"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeAzureAdArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeAzureAd)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeAzureAdArgs) ToGetZeroTrustAccessPoliciesResultExcludeAzureAdOutput() GetZeroTrustAccessPoliciesResultExcludeAzureAdOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeAzureAdOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeAzureAdArgs) ToGetZeroTrustAccessPoliciesResultExcludeAzureAdOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeAzureAdOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeAzureAdOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeAzureAdOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeAzureAdOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeAzureAd)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeAzureAdOutput) ToGetZeroTrustAccessPoliciesResultExcludeAzureAdOutput() GetZeroTrustAccessPoliciesResultExcludeAzureAdOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeAzureAdOutput) ToGetZeroTrustAccessPoliciesResultExcludeAzureAdOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeAzureAdOutput {
+	return o
+}
+
+// The ID of an Azure group.
+func (o GetZeroTrustAccessPoliciesResultExcludeAzureAdOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeAzureAd) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The ID of your Azure identity provider.
+func (o GetZeroTrustAccessPoliciesResultExcludeAzureAdOutput) IdentityProviderId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeAzureAd) string { return v.IdentityProviderId }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeCertificate struct {
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeCertificateInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeCertificateArgs and GetZeroTrustAccessPoliciesResultExcludeCertificateOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeCertificateInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeCertificateArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeCertificateInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeCertificateOutput() GetZeroTrustAccessPoliciesResultExcludeCertificateOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeCertificateOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeCertificateOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeCertificateArgs struct {
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeCertificateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeCertificate)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeCertificateArgs) ToGetZeroTrustAccessPoliciesResultExcludeCertificateOutput() GetZeroTrustAccessPoliciesResultExcludeCertificateOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeCertificateOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeCertificateArgs) ToGetZeroTrustAccessPoliciesResultExcludeCertificateOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeCertificateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeCertificateOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeCertificateOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeCertificateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeCertificate)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeCertificateOutput) ToGetZeroTrustAccessPoliciesResultExcludeCertificateOutput() GetZeroTrustAccessPoliciesResultExcludeCertificateOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeCertificateOutput) ToGetZeroTrustAccessPoliciesResultExcludeCertificateOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeCertificateOutput {
+	return o
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMember struct {
+	// Identifier.
+	AccountId string `pulumi:"accountId"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberArgs and GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutput() GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberArgs struct {
+	// Identifier.
+	AccountId pulumi.StringInput `pulumi:"accountId"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMember)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberArgs) ToGetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutput() GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberArgs) ToGetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMember)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutput) ToGetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutput() GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutput) ToGetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutput {
+	return o
+}
+
+// Identifier.
+func (o GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutput) AccountId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMember) string { return v.AccountId }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeCommonName struct {
+	// The common name to match.
+	CommonName string `pulumi:"commonName"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeCommonNameInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeCommonNameArgs and GetZeroTrustAccessPoliciesResultExcludeCommonNameOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeCommonNameInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeCommonNameArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeCommonNameInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeCommonNameOutput() GetZeroTrustAccessPoliciesResultExcludeCommonNameOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeCommonNameOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeCommonNameOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeCommonNameArgs struct {
+	// The common name to match.
+	CommonName pulumi.StringInput `pulumi:"commonName"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeCommonNameArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeCommonName)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeCommonNameArgs) ToGetZeroTrustAccessPoliciesResultExcludeCommonNameOutput() GetZeroTrustAccessPoliciesResultExcludeCommonNameOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeCommonNameOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeCommonNameArgs) ToGetZeroTrustAccessPoliciesResultExcludeCommonNameOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeCommonNameOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeCommonNameOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeCommonNameOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeCommonNameOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeCommonName)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeCommonNameOutput) ToGetZeroTrustAccessPoliciesResultExcludeCommonNameOutput() GetZeroTrustAccessPoliciesResultExcludeCommonNameOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeCommonNameOutput) ToGetZeroTrustAccessPoliciesResultExcludeCommonNameOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeCommonNameOutput {
+	return o
+}
+
+// The common name to match.
+func (o GetZeroTrustAccessPoliciesResultExcludeCommonNameOutput) CommonName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeCommonName) string { return v.CommonName }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeDevicePosture struct {
+	// The ID of the account that owns the device posture integration.
+	AccountId string `pulumi:"accountId"`
+	// The ID of a device posture integration.
+	IntegrationUid string `pulumi:"integrationUid"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeDevicePostureInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeDevicePostureArgs and GetZeroTrustAccessPoliciesResultExcludeDevicePostureOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeDevicePostureInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeDevicePostureArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeDevicePostureInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeDevicePostureOutput() GetZeroTrustAccessPoliciesResultExcludeDevicePostureOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeDevicePostureOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeDevicePostureOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeDevicePostureArgs struct {
+	// The ID of the account that owns the device posture integration.
+	AccountId pulumi.StringInput `pulumi:"accountId"`
+	// The ID of a device posture integration.
+	IntegrationUid pulumi.StringInput `pulumi:"integrationUid"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeDevicePostureArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeDevicePosture)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeDevicePostureArgs) ToGetZeroTrustAccessPoliciesResultExcludeDevicePostureOutput() GetZeroTrustAccessPoliciesResultExcludeDevicePostureOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeDevicePostureOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeDevicePostureArgs) ToGetZeroTrustAccessPoliciesResultExcludeDevicePostureOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeDevicePostureOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeDevicePostureOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeDevicePostureOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeDevicePostureOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeDevicePosture)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeDevicePostureOutput) ToGetZeroTrustAccessPoliciesResultExcludeDevicePostureOutput() GetZeroTrustAccessPoliciesResultExcludeDevicePostureOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeDevicePostureOutput) ToGetZeroTrustAccessPoliciesResultExcludeDevicePostureOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeDevicePostureOutput {
+	return o
+}
+
+// The ID of the account that owns the device posture integration.
+func (o GetZeroTrustAccessPoliciesResultExcludeDevicePostureOutput) AccountId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeDevicePosture) string { return v.AccountId }).(pulumi.StringOutput)
+}
+
+// The ID of a device posture integration.
+func (o GetZeroTrustAccessPoliciesResultExcludeDevicePostureOutput) IntegrationUid() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeDevicePosture) string { return v.IntegrationUid }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeEmail struct {
+	// The email of the user.
+	Email string `pulumi:"email"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeEmailInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeEmailArgs and GetZeroTrustAccessPoliciesResultExcludeEmailOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeEmailInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeEmailArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeEmailInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeEmailOutput() GetZeroTrustAccessPoliciesResultExcludeEmailOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeEmailOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeEmailOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeEmailArgs struct {
+	// The email of the user.
+	Email pulumi.StringInput `pulumi:"email"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeEmailArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeEmail)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeEmailArgs) ToGetZeroTrustAccessPoliciesResultExcludeEmailOutput() GetZeroTrustAccessPoliciesResultExcludeEmailOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeEmailOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeEmailArgs) ToGetZeroTrustAccessPoliciesResultExcludeEmailOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeEmailOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeEmailOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeEmailOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeEmailOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeEmail)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeEmailOutput) ToGetZeroTrustAccessPoliciesResultExcludeEmailOutput() GetZeroTrustAccessPoliciesResultExcludeEmailOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeEmailOutput) ToGetZeroTrustAccessPoliciesResultExcludeEmailOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeEmailOutput {
+	return o
+}
+
+// The email of the user.
+func (o GetZeroTrustAccessPoliciesResultExcludeEmailOutput) Email() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeEmail) string { return v.Email }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeEmailDomain struct {
+	// The email domain to match.
+	Domain string `pulumi:"domain"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeEmailDomainInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeEmailDomainArgs and GetZeroTrustAccessPoliciesResultExcludeEmailDomainOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeEmailDomainInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeEmailDomainArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeEmailDomainInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeEmailDomainOutput() GetZeroTrustAccessPoliciesResultExcludeEmailDomainOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeEmailDomainOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeEmailDomainOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeEmailDomainArgs struct {
+	// The email domain to match.
+	Domain pulumi.StringInput `pulumi:"domain"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeEmailDomainArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeEmailDomain)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeEmailDomainArgs) ToGetZeroTrustAccessPoliciesResultExcludeEmailDomainOutput() GetZeroTrustAccessPoliciesResultExcludeEmailDomainOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeEmailDomainOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeEmailDomainArgs) ToGetZeroTrustAccessPoliciesResultExcludeEmailDomainOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeEmailDomainOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeEmailDomainOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeEmailDomainOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeEmailDomainOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeEmailDomain)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeEmailDomainOutput) ToGetZeroTrustAccessPoliciesResultExcludeEmailDomainOutput() GetZeroTrustAccessPoliciesResultExcludeEmailDomainOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeEmailDomainOutput) ToGetZeroTrustAccessPoliciesResultExcludeEmailDomainOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeEmailDomainOutput {
+	return o
+}
+
+// The email domain to match.
+func (o GetZeroTrustAccessPoliciesResultExcludeEmailDomainOutput) Domain() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeEmailDomain) string { return v.Domain }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeEmailList struct {
+	// The ID of a previously created email list.
+	Id string `pulumi:"id"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeEmailListInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeEmailListArgs and GetZeroTrustAccessPoliciesResultExcludeEmailListOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeEmailListInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeEmailListArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeEmailListInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeEmailListOutput() GetZeroTrustAccessPoliciesResultExcludeEmailListOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeEmailListOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeEmailListOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeEmailListArgs struct {
+	// The ID of a previously created email list.
+	Id pulumi.StringInput `pulumi:"id"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeEmailListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeEmailList)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeEmailListArgs) ToGetZeroTrustAccessPoliciesResultExcludeEmailListOutput() GetZeroTrustAccessPoliciesResultExcludeEmailListOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeEmailListOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeEmailListArgs) ToGetZeroTrustAccessPoliciesResultExcludeEmailListOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeEmailListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeEmailListOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeEmailListOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeEmailListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeEmailList)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeEmailListOutput) ToGetZeroTrustAccessPoliciesResultExcludeEmailListOutput() GetZeroTrustAccessPoliciesResultExcludeEmailListOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeEmailListOutput) ToGetZeroTrustAccessPoliciesResultExcludeEmailListOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeEmailListOutput {
+	return o
+}
+
+// The ID of a previously created email list.
+func (o GetZeroTrustAccessPoliciesResultExcludeEmailListOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeEmailList) string { return v.Id }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeEveryone struct {
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeEveryoneInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeEveryoneArgs and GetZeroTrustAccessPoliciesResultExcludeEveryoneOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeEveryoneInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeEveryoneArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeEveryoneInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeEveryoneOutput() GetZeroTrustAccessPoliciesResultExcludeEveryoneOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeEveryoneOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeEveryoneOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeEveryoneArgs struct {
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeEveryoneArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeEveryone)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeEveryoneArgs) ToGetZeroTrustAccessPoliciesResultExcludeEveryoneOutput() GetZeroTrustAccessPoliciesResultExcludeEveryoneOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeEveryoneOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeEveryoneArgs) ToGetZeroTrustAccessPoliciesResultExcludeEveryoneOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeEveryoneOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeEveryoneOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeEveryoneOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeEveryoneOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeEveryone)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeEveryoneOutput) ToGetZeroTrustAccessPoliciesResultExcludeEveryoneOutput() GetZeroTrustAccessPoliciesResultExcludeEveryoneOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeEveryoneOutput) ToGetZeroTrustAccessPoliciesResultExcludeEveryoneOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeEveryoneOutput {
+	return o
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeExternalEvaluation struct {
+	// The API endpoint containing your business logic.
+	EvaluateUrl string `pulumi:"evaluateUrl"`
+	// The API endpoint containing the key that Access uses to verify that the response came from your API.
+	KeysUrl string `pulumi:"keysUrl"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationArgs and GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutput() GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationArgs struct {
+	// The API endpoint containing your business logic.
+	EvaluateUrl pulumi.StringInput `pulumi:"evaluateUrl"`
+	// The API endpoint containing the key that Access uses to verify that the response came from your API.
+	KeysUrl pulumi.StringInput `pulumi:"keysUrl"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeExternalEvaluation)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationArgs) ToGetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutput() GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationArgs) ToGetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeExternalEvaluation)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutput) ToGetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutput() GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutput) ToGetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutput {
+	return o
+}
+
+// The API endpoint containing your business logic.
+func (o GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutput) EvaluateUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeExternalEvaluation) string { return v.EvaluateUrl }).(pulumi.StringOutput)
+}
+
+// The API endpoint containing the key that Access uses to verify that the response came from your API.
+func (o GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutput) KeysUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeExternalEvaluation) string { return v.KeysUrl }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeGeo struct {
+	// The country code that should be matched.
+	CountryCode string `pulumi:"countryCode"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeGeoInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeGeoArgs and GetZeroTrustAccessPoliciesResultExcludeGeoOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeGeoInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeGeoArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeGeoInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeGeoOutput() GetZeroTrustAccessPoliciesResultExcludeGeoOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeGeoOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeGeoOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeGeoArgs struct {
+	// The country code that should be matched.
+	CountryCode pulumi.StringInput `pulumi:"countryCode"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeGeoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeGeo)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeGeoArgs) ToGetZeroTrustAccessPoliciesResultExcludeGeoOutput() GetZeroTrustAccessPoliciesResultExcludeGeoOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeGeoOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeGeoArgs) ToGetZeroTrustAccessPoliciesResultExcludeGeoOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeGeoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeGeoOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeGeoOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeGeoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeGeo)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeGeoOutput) ToGetZeroTrustAccessPoliciesResultExcludeGeoOutput() GetZeroTrustAccessPoliciesResultExcludeGeoOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeGeoOutput) ToGetZeroTrustAccessPoliciesResultExcludeGeoOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeGeoOutput {
+	return o
+}
+
+// The country code that should be matched.
+func (o GetZeroTrustAccessPoliciesResultExcludeGeoOutput) CountryCode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeGeo) string { return v.CountryCode }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeGithubOrganization struct {
+	// The ID of your Github identity provider.
+	IdentityProviderId string `pulumi:"identityProviderId"`
+	// The name of the organization.
+	Name string `pulumi:"name"`
+	// The name of the team
+	Team string `pulumi:"team"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationArgs and GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutput() GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationArgs struct {
+	// The ID of your Github identity provider.
+	IdentityProviderId pulumi.StringInput `pulumi:"identityProviderId"`
+	// The name of the organization.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The name of the team
+	Team pulumi.StringInput `pulumi:"team"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeGithubOrganization)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationArgs) ToGetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutput() GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationArgs) ToGetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeGithubOrganization)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutput) ToGetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutput() GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutput) ToGetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutput {
+	return o
+}
+
+// The ID of your Github identity provider.
+func (o GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutput) IdentityProviderId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeGithubOrganization) string { return v.IdentityProviderId }).(pulumi.StringOutput)
+}
+
+// The name of the organization.
+func (o GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeGithubOrganization) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The name of the team
+func (o GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutput) Team() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeGithubOrganization) string { return v.Team }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeGroup struct {
+	// The ID of a previously created Access group.
+	Id string `pulumi:"id"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeGroupInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeGroupArgs and GetZeroTrustAccessPoliciesResultExcludeGroupOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeGroupInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeGroupArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeGroupInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeGroupOutput() GetZeroTrustAccessPoliciesResultExcludeGroupOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeGroupOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeGroupOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeGroupArgs struct {
+	// The ID of a previously created Access group.
+	Id pulumi.StringInput `pulumi:"id"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeGroupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeGroup)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeGroupArgs) ToGetZeroTrustAccessPoliciesResultExcludeGroupOutput() GetZeroTrustAccessPoliciesResultExcludeGroupOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeGroupOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeGroupArgs) ToGetZeroTrustAccessPoliciesResultExcludeGroupOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeGroupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeGroupOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeGroupOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeGroupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeGroup)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeGroupOutput) ToGetZeroTrustAccessPoliciesResultExcludeGroupOutput() GetZeroTrustAccessPoliciesResultExcludeGroupOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeGroupOutput) ToGetZeroTrustAccessPoliciesResultExcludeGroupOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeGroupOutput {
+	return o
+}
+
+// The ID of a previously created Access group.
+func (o GetZeroTrustAccessPoliciesResultExcludeGroupOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeGroup) string { return v.Id }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeGsuite struct {
+	// The email of the Google Workspace group.
+	Email string `pulumi:"email"`
+	// The ID of your Google Workspace identity provider.
+	IdentityProviderId string `pulumi:"identityProviderId"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeGsuiteInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeGsuiteArgs and GetZeroTrustAccessPoliciesResultExcludeGsuiteOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeGsuiteInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeGsuiteArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeGsuiteInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeGsuiteOutput() GetZeroTrustAccessPoliciesResultExcludeGsuiteOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeGsuiteOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeGsuiteOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeGsuiteArgs struct {
+	// The email of the Google Workspace group.
+	Email pulumi.StringInput `pulumi:"email"`
+	// The ID of your Google Workspace identity provider.
+	IdentityProviderId pulumi.StringInput `pulumi:"identityProviderId"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeGsuiteArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeGsuite)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeGsuiteArgs) ToGetZeroTrustAccessPoliciesResultExcludeGsuiteOutput() GetZeroTrustAccessPoliciesResultExcludeGsuiteOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeGsuiteOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeGsuiteArgs) ToGetZeroTrustAccessPoliciesResultExcludeGsuiteOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeGsuiteOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeGsuiteOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeGsuiteOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeGsuiteOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeGsuite)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeGsuiteOutput) ToGetZeroTrustAccessPoliciesResultExcludeGsuiteOutput() GetZeroTrustAccessPoliciesResultExcludeGsuiteOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeGsuiteOutput) ToGetZeroTrustAccessPoliciesResultExcludeGsuiteOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeGsuiteOutput {
+	return o
+}
+
+// The email of the Google Workspace group.
+func (o GetZeroTrustAccessPoliciesResultExcludeGsuiteOutput) Email() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeGsuite) string { return v.Email }).(pulumi.StringOutput)
+}
+
+// The ID of your Google Workspace identity provider.
+func (o GetZeroTrustAccessPoliciesResultExcludeGsuiteOutput) IdentityProviderId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeGsuite) string { return v.IdentityProviderId }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeIp struct {
+	// An IPv4 or IPv6 CIDR block.
+	Ip string `pulumi:"ip"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeIpInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeIpArgs and GetZeroTrustAccessPoliciesResultExcludeIpOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeIpInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeIpArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeIpInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeIpOutput() GetZeroTrustAccessPoliciesResultExcludeIpOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeIpOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeIpOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeIpArgs struct {
+	// An IPv4 or IPv6 CIDR block.
+	Ip pulumi.StringInput `pulumi:"ip"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeIp)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeIpArgs) ToGetZeroTrustAccessPoliciesResultExcludeIpOutput() GetZeroTrustAccessPoliciesResultExcludeIpOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeIpOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeIpArgs) ToGetZeroTrustAccessPoliciesResultExcludeIpOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeIpOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeIpOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeIp)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeIpOutput) ToGetZeroTrustAccessPoliciesResultExcludeIpOutput() GetZeroTrustAccessPoliciesResultExcludeIpOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeIpOutput) ToGetZeroTrustAccessPoliciesResultExcludeIpOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeIpOutput {
+	return o
+}
+
+// An IPv4 or IPv6 CIDR block.
+func (o GetZeroTrustAccessPoliciesResultExcludeIpOutput) Ip() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeIp) string { return v.Ip }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeIpList struct {
+	// The ID of a previously created IP list.
+	Id string `pulumi:"id"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeIpListInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeIpListArgs and GetZeroTrustAccessPoliciesResultExcludeIpListOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeIpListInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeIpListArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeIpListInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeIpListOutput() GetZeroTrustAccessPoliciesResultExcludeIpListOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeIpListOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeIpListOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeIpListArgs struct {
+	// The ID of a previously created IP list.
+	Id pulumi.StringInput `pulumi:"id"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeIpListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeIpList)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeIpListArgs) ToGetZeroTrustAccessPoliciesResultExcludeIpListOutput() GetZeroTrustAccessPoliciesResultExcludeIpListOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeIpListOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeIpListArgs) ToGetZeroTrustAccessPoliciesResultExcludeIpListOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeIpListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeIpListOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeIpListOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeIpListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeIpList)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeIpListOutput) ToGetZeroTrustAccessPoliciesResultExcludeIpListOutput() GetZeroTrustAccessPoliciesResultExcludeIpListOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeIpListOutput) ToGetZeroTrustAccessPoliciesResultExcludeIpListOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeIpListOutput {
+	return o
+}
+
+// The ID of a previously created IP list.
+func (o GetZeroTrustAccessPoliciesResultExcludeIpListOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeIpList) string { return v.Id }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeLinkedAppToken struct {
+	// The ID of an Access OIDC SaaS application
+	AppUid string `pulumi:"appUid"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenArgs and GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutput() GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenArgs struct {
+	// The ID of an Access OIDC SaaS application
+	AppUid pulumi.StringInput `pulumi:"appUid"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeLinkedAppToken)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenArgs) ToGetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutput() GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenArgs) ToGetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeLinkedAppToken)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutput) ToGetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutput() GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutput) ToGetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutput {
+	return o
+}
+
+// The ID of an Access OIDC SaaS application
+func (o GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutput) AppUid() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeLinkedAppToken) string { return v.AppUid }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeLoginMethod struct {
+	// The ID of an identity provider.
+	Id string `pulumi:"id"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeLoginMethodInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeLoginMethodArgs and GetZeroTrustAccessPoliciesResultExcludeLoginMethodOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeLoginMethodInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeLoginMethodArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeLoginMethodInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeLoginMethodOutput() GetZeroTrustAccessPoliciesResultExcludeLoginMethodOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeLoginMethodOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeLoginMethodOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeLoginMethodArgs struct {
+	// The ID of an identity provider.
+	Id pulumi.StringInput `pulumi:"id"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeLoginMethodArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeLoginMethod)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeLoginMethodArgs) ToGetZeroTrustAccessPoliciesResultExcludeLoginMethodOutput() GetZeroTrustAccessPoliciesResultExcludeLoginMethodOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeLoginMethodOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeLoginMethodArgs) ToGetZeroTrustAccessPoliciesResultExcludeLoginMethodOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeLoginMethodOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeLoginMethodOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeLoginMethodOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeLoginMethodOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeLoginMethod)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeLoginMethodOutput) ToGetZeroTrustAccessPoliciesResultExcludeLoginMethodOutput() GetZeroTrustAccessPoliciesResultExcludeLoginMethodOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeLoginMethodOutput) ToGetZeroTrustAccessPoliciesResultExcludeLoginMethodOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeLoginMethodOutput {
+	return o
+}
+
+// The ID of an identity provider.
+func (o GetZeroTrustAccessPoliciesResultExcludeLoginMethodOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeLoginMethod) string { return v.Id }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeOidc struct {
+	// The name of the OIDC claim.
+	ClaimName string `pulumi:"claimName"`
+	// The OIDC claim value to look for.
+	ClaimValue string `pulumi:"claimValue"`
+	// The ID of your OIDC identity provider.
+	IdentityProviderId string `pulumi:"identityProviderId"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeOidcInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeOidcArgs and GetZeroTrustAccessPoliciesResultExcludeOidcOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeOidcInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeOidcArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeOidcInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeOidcOutput() GetZeroTrustAccessPoliciesResultExcludeOidcOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeOidcOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeOidcOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeOidcArgs struct {
+	// The name of the OIDC claim.
+	ClaimName pulumi.StringInput `pulumi:"claimName"`
+	// The OIDC claim value to look for.
+	ClaimValue pulumi.StringInput `pulumi:"claimValue"`
+	// The ID of your OIDC identity provider.
+	IdentityProviderId pulumi.StringInput `pulumi:"identityProviderId"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeOidcArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeOidc)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeOidcArgs) ToGetZeroTrustAccessPoliciesResultExcludeOidcOutput() GetZeroTrustAccessPoliciesResultExcludeOidcOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeOidcOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeOidcArgs) ToGetZeroTrustAccessPoliciesResultExcludeOidcOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeOidcOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeOidcOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeOidcOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeOidcOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeOidc)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeOidcOutput) ToGetZeroTrustAccessPoliciesResultExcludeOidcOutput() GetZeroTrustAccessPoliciesResultExcludeOidcOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeOidcOutput) ToGetZeroTrustAccessPoliciesResultExcludeOidcOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeOidcOutput {
+	return o
+}
+
+// The name of the OIDC claim.
+func (o GetZeroTrustAccessPoliciesResultExcludeOidcOutput) ClaimName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeOidc) string { return v.ClaimName }).(pulumi.StringOutput)
+}
+
+// The OIDC claim value to look for.
+func (o GetZeroTrustAccessPoliciesResultExcludeOidcOutput) ClaimValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeOidc) string { return v.ClaimValue }).(pulumi.StringOutput)
+}
+
+// The ID of your OIDC identity provider.
+func (o GetZeroTrustAccessPoliciesResultExcludeOidcOutput) IdentityProviderId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeOidc) string { return v.IdentityProviderId }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeOkta struct {
+	// The ID of your Okta identity provider.
+	IdentityProviderId string `pulumi:"identityProviderId"`
+	// The name of the Okta group.
+	Name string `pulumi:"name"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeOktaInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeOktaArgs and GetZeroTrustAccessPoliciesResultExcludeOktaOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeOktaInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeOktaArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeOktaInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeOktaOutput() GetZeroTrustAccessPoliciesResultExcludeOktaOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeOktaOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeOktaOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeOktaArgs struct {
+	// The ID of your Okta identity provider.
+	IdentityProviderId pulumi.StringInput `pulumi:"identityProviderId"`
+	// The name of the Okta group.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeOktaArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeOkta)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeOktaArgs) ToGetZeroTrustAccessPoliciesResultExcludeOktaOutput() GetZeroTrustAccessPoliciesResultExcludeOktaOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeOktaOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeOktaArgs) ToGetZeroTrustAccessPoliciesResultExcludeOktaOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeOktaOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeOktaOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeOktaOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeOktaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeOkta)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeOktaOutput) ToGetZeroTrustAccessPoliciesResultExcludeOktaOutput() GetZeroTrustAccessPoliciesResultExcludeOktaOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeOktaOutput) ToGetZeroTrustAccessPoliciesResultExcludeOktaOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeOktaOutput {
+	return o
+}
+
+// The ID of your Okta identity provider.
+func (o GetZeroTrustAccessPoliciesResultExcludeOktaOutput) IdentityProviderId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeOkta) string { return v.IdentityProviderId }).(pulumi.StringOutput)
+}
+
+// The name of the Okta group.
+func (o GetZeroTrustAccessPoliciesResultExcludeOktaOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeOkta) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeSaml struct {
+	// The name of the SAML attribute.
+	AttributeName string `pulumi:"attributeName"`
+	// The SAML attribute value to look for.
+	AttributeValue string `pulumi:"attributeValue"`
+	// The ID of your SAML identity provider.
+	IdentityProviderId string `pulumi:"identityProviderId"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeSamlInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeSamlArgs and GetZeroTrustAccessPoliciesResultExcludeSamlOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeSamlInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeSamlArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeSamlInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeSamlOutput() GetZeroTrustAccessPoliciesResultExcludeSamlOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeSamlOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeSamlOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeSamlArgs struct {
+	// The name of the SAML attribute.
+	AttributeName pulumi.StringInput `pulumi:"attributeName"`
+	// The SAML attribute value to look for.
+	AttributeValue pulumi.StringInput `pulumi:"attributeValue"`
+	// The ID of your SAML identity provider.
+	IdentityProviderId pulumi.StringInput `pulumi:"identityProviderId"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeSamlArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeSaml)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeSamlArgs) ToGetZeroTrustAccessPoliciesResultExcludeSamlOutput() GetZeroTrustAccessPoliciesResultExcludeSamlOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeSamlOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeSamlArgs) ToGetZeroTrustAccessPoliciesResultExcludeSamlOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeSamlOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeSamlOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeSamlOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeSamlOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeSaml)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeSamlOutput) ToGetZeroTrustAccessPoliciesResultExcludeSamlOutput() GetZeroTrustAccessPoliciesResultExcludeSamlOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeSamlOutput) ToGetZeroTrustAccessPoliciesResultExcludeSamlOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeSamlOutput {
+	return o
+}
+
+// The name of the SAML attribute.
+func (o GetZeroTrustAccessPoliciesResultExcludeSamlOutput) AttributeName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeSaml) string { return v.AttributeName }).(pulumi.StringOutput)
+}
+
+// The SAML attribute value to look for.
+func (o GetZeroTrustAccessPoliciesResultExcludeSamlOutput) AttributeValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeSaml) string { return v.AttributeValue }).(pulumi.StringOutput)
+}
+
+// The ID of your SAML identity provider.
+func (o GetZeroTrustAccessPoliciesResultExcludeSamlOutput) IdentityProviderId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeSaml) string { return v.IdentityProviderId }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeServiceToken struct {
+	// The ID of a Service Token.
+	TokenId string `pulumi:"tokenId"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeServiceTokenInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeServiceTokenArgs and GetZeroTrustAccessPoliciesResultExcludeServiceTokenOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeServiceTokenInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeServiceTokenArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeServiceTokenInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeServiceTokenOutput() GetZeroTrustAccessPoliciesResultExcludeServiceTokenOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeServiceTokenOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeServiceTokenOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeServiceTokenArgs struct {
+	// The ID of a Service Token.
+	TokenId pulumi.StringInput `pulumi:"tokenId"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeServiceTokenArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeServiceToken)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeServiceTokenArgs) ToGetZeroTrustAccessPoliciesResultExcludeServiceTokenOutput() GetZeroTrustAccessPoliciesResultExcludeServiceTokenOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeServiceTokenOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeServiceTokenArgs) ToGetZeroTrustAccessPoliciesResultExcludeServiceTokenOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeServiceTokenOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeServiceTokenOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeServiceTokenOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeServiceTokenOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeServiceToken)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeServiceTokenOutput) ToGetZeroTrustAccessPoliciesResultExcludeServiceTokenOutput() GetZeroTrustAccessPoliciesResultExcludeServiceTokenOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeServiceTokenOutput) ToGetZeroTrustAccessPoliciesResultExcludeServiceTokenOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeServiceTokenOutput {
+	return o
+}
+
+// The ID of a Service Token.
+func (o GetZeroTrustAccessPoliciesResultExcludeServiceTokenOutput) TokenId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeServiceToken) string { return v.TokenId }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeServiceTokenTag struct {
+	// The tag key to match. Keys are case-sensitive and may contain Unicode letters and digits, underscores, periods, and hyphens.
+	Key string `pulumi:"key"`
+	// The tag value to match. Values are case-sensitive, preserve whitespace, and must not contain NUL characters.
+	Value string `pulumi:"value"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagArgs and GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutput() GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagArgs struct {
+	// The tag key to match. Keys are case-sensitive and may contain Unicode letters and digits, underscores, periods, and hyphens.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The tag value to match. Values are case-sensitive, preserve whitespace, and must not contain NUL characters.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeServiceTokenTag)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagArgs) ToGetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutput() GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagArgs) ToGetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeServiceTokenTag)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutput) ToGetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutput() GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutput) ToGetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutput {
+	return o
+}
+
+// The tag key to match. Keys are case-sensitive and may contain Unicode letters and digits, underscores, periods, and hyphens.
+func (o GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeServiceTokenTag) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// The tag value to match. Values are case-sensitive, preserve whitespace, and must not contain NUL characters.
+func (o GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeServiceTokenTag) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeUserRiskScore struct {
+	// A list of risk score levels to match. Values can be low, medium, high, or unscored.
+	UserRiskScores []string `pulumi:"userRiskScores"`
+}
+
+// GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreInput is an input type that accepts GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreArgs and GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutput values.
+// You can construct a concrete instance of `GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreInput` via:
+//
+//	GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreArgs{...}
+type GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutput() GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutput
+	ToGetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutputWithContext(context.Context) GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutput
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreArgs struct {
+	// A list of risk score levels to match. Values can be low, medium, high, or unscored.
+	UserRiskScores pulumi.StringArrayInput `pulumi:"userRiskScores"`
+}
+
+func (GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeUserRiskScore)(nil)).Elem()
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreArgs) ToGetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutput() GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutput {
+	return i.ToGetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreArgs) ToGetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutput)
+}
+
+type GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeUserRiskScore)(nil)).Elem()
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutput) ToGetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutput() GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutput {
+	return o
+}
+
+func (o GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutput) ToGetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutputWithContext(ctx context.Context) GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutput {
+	return o
+}
+
+// A list of risk score levels to match. Values can be low, medium, high, or unscored.
+func (o GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutput) UserRiskScores() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetZeroTrustAccessPoliciesResultExcludeUserRiskScore) []string { return v.UserRiskScores }).(pulumi.StringArrayOutput)
+}
+
 type GetZeroTrustAccessPoliciesResultInclude struct {
 	// An empty object which matches on all service tokens.
 	AnyValidServiceToken    GetZeroTrustAccessPoliciesResultIncludeAnyValidServiceToken    `pulumi:"anyValidServiceToken"`
@@ -17478,7 +18938,7 @@ type GetZeroTrustDeviceCustomProfilesResult struct {
 	CaptivePortal float64 `pulumi:"captivePortal"`
 	// Whether the policy is the account default. WARP group profiles cannot set this field.
 	Default bool `pulumi:"default"`
-	// A description of the policy.
+	// A description of the profile.
 	Description string `pulumi:"description"`
 	// If the `dnsServer` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
 	DisableAutoFallback bool `pulumi:"disableAutoFallback"`
@@ -17486,6 +18946,8 @@ type GetZeroTrustDeviceCustomProfilesResult struct {
 	DnsSearchSuffixes []GetZeroTrustDeviceCustomProfilesResultDnsSearchSuffix `pulumi:"dnsSearchSuffixes"`
 	// Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
 	EnableDeviceCredentialAuthentication bool `pulumi:"enableDeviceCredentialAuthentication"`
+	// Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+	EnableNetbt bool `pulumi:"enableNetbt"`
 	// Whether the policy will be applied to matching devices.
 	Enabled bool `pulumi:"enabled"`
 	// Whether to add Microsoft IPs to Split Tunnel exclusions.
@@ -17508,7 +18970,7 @@ type GetZeroTrustDeviceCustomProfilesResult struct {
 	PolicyId string `pulumi:"policyId"`
 	// The precedence of the policy. Lower values indicate higher precedence. Policies will be evaluated in ascending order of this field.
 	Precedence float64 `pulumi:"precedence"`
-	// The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+	// The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 	// Available values: "warp", "browserExtension".
 	ProfileType string `pulumi:"profileType"`
 	// Determines if the operating system will register WARP's local interface IP with your on-premises DNS server.
@@ -17556,7 +19018,7 @@ type GetZeroTrustDeviceCustomProfilesResultArgs struct {
 	CaptivePortal pulumi.Float64Input `pulumi:"captivePortal"`
 	// Whether the policy is the account default. WARP group profiles cannot set this field.
 	Default pulumi.BoolInput `pulumi:"default"`
-	// A description of the policy.
+	// A description of the profile.
 	Description pulumi.StringInput `pulumi:"description"`
 	// If the `dnsServer` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
 	DisableAutoFallback pulumi.BoolInput `pulumi:"disableAutoFallback"`
@@ -17564,6 +19026,8 @@ type GetZeroTrustDeviceCustomProfilesResultArgs struct {
 	DnsSearchSuffixes GetZeroTrustDeviceCustomProfilesResultDnsSearchSuffixArrayInput `pulumi:"dnsSearchSuffixes"`
 	// Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
 	EnableDeviceCredentialAuthentication pulumi.BoolInput `pulumi:"enableDeviceCredentialAuthentication"`
+	// Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+	EnableNetbt pulumi.BoolInput `pulumi:"enableNetbt"`
 	// Whether the policy will be applied to matching devices.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 	// Whether to add Microsoft IPs to Split Tunnel exclusions.
@@ -17586,7 +19050,7 @@ type GetZeroTrustDeviceCustomProfilesResultArgs struct {
 	PolicyId pulumi.StringInput `pulumi:"policyId"`
 	// The precedence of the policy. Lower values indicate higher precedence. Policies will be evaluated in ascending order of this field.
 	Precedence pulumi.Float64Input `pulumi:"precedence"`
-	// The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+	// The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 	// Available values: "warp", "browserExtension".
 	ProfileType pulumi.StringInput `pulumi:"profileType"`
 	// Determines if the operating system will register WARP's local interface IP with your on-premises DNS server.
@@ -17696,7 +19160,7 @@ func (o GetZeroTrustDeviceCustomProfilesResultOutput) Default() pulumi.BoolOutpu
 	return o.ApplyT(func(v GetZeroTrustDeviceCustomProfilesResult) bool { return v.Default }).(pulumi.BoolOutput)
 }
 
-// A description of the policy.
+// A description of the profile.
 func (o GetZeroTrustDeviceCustomProfilesResultOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZeroTrustDeviceCustomProfilesResult) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -17716,6 +19180,11 @@ func (o GetZeroTrustDeviceCustomProfilesResultOutput) DnsSearchSuffixes() GetZer
 // Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
 func (o GetZeroTrustDeviceCustomProfilesResultOutput) EnableDeviceCredentialAuthentication() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetZeroTrustDeviceCustomProfilesResult) bool { return v.EnableDeviceCredentialAuthentication }).(pulumi.BoolOutput)
+}
+
+// Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+func (o GetZeroTrustDeviceCustomProfilesResultOutput) EnableNetbt() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetZeroTrustDeviceCustomProfilesResult) bool { return v.EnableNetbt }).(pulumi.BoolOutput)
 }
 
 // Whether the policy will be applied to matching devices.
@@ -17785,7 +19254,7 @@ func (o GetZeroTrustDeviceCustomProfilesResultOutput) Precedence() pulumi.Float6
 	return o.ApplyT(func(v GetZeroTrustDeviceCustomProfilesResult) float64 { return v.Precedence }).(pulumi.Float64Output)
 }
 
-// The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+// The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 // Available values: "warp", "browserExtension".
 func (o GetZeroTrustDeviceCustomProfilesResultOutput) ProfileType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZeroTrustDeviceCustomProfilesResult) string { return v.ProfileType }).(pulumi.StringOutput)
@@ -20391,7 +21860,7 @@ type GetZeroTrustDevicePostureRuleInput struct {
 	// Common Name that is protected by the certificate.
 	Cn string `pulumi:"cn"`
 	// Compliance Status.
-	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
 	ComplianceStatus string `pulumi:"complianceStatus"`
 	// Posture Integration ID.
 	ConnectionId string `pulumi:"connectionId"`
@@ -20508,7 +21977,7 @@ type GetZeroTrustDevicePostureRuleInputArgs struct {
 	// Common Name that is protected by the certificate.
 	Cn pulumi.StringInput `pulumi:"cn"`
 	// Compliance Status.
-	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
 	ComplianceStatus pulumi.StringInput `pulumi:"complianceStatus"`
 	// Posture Integration ID.
 	ConnectionId pulumi.StringInput `pulumi:"connectionId"`
@@ -20657,7 +22126,7 @@ func (o GetZeroTrustDevicePostureRuleInputOutput) Cn() pulumi.StringOutput {
 }
 
 // Compliance Status.
-// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
 func (o GetZeroTrustDevicePostureRuleInputOutput) ComplianceStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZeroTrustDevicePostureRuleInput) string { return v.ComplianceStatus }).(pulumi.StringOutput)
 }
@@ -21208,7 +22677,7 @@ type GetZeroTrustDevicePostureRulesResultInputType struct {
 	// Common Name that is protected by the certificate.
 	Cn string `pulumi:"cn"`
 	// Compliance Status.
-	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
 	ComplianceStatus string `pulumi:"complianceStatus"`
 	// Posture Integration ID.
 	ConnectionId string `pulumi:"connectionId"`
@@ -21327,7 +22796,7 @@ type GetZeroTrustDevicePostureRulesResultInputTypeArgs struct {
 	// Common Name that is protected by the certificate.
 	Cn pulumi.StringInput `pulumi:"cn"`
 	// Compliance Status.
-	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
 	ComplianceStatus pulumi.StringInput `pulumi:"complianceStatus"`
 	// Posture Integration ID.
 	ConnectionId pulumi.StringInput `pulumi:"connectionId"`
@@ -21478,7 +22947,7 @@ func (o GetZeroTrustDevicePostureRulesResultInputTypeOutput) Cn() pulumi.StringO
 }
 
 // Compliance Status.
-// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
 func (o GetZeroTrustDevicePostureRulesResultInputTypeOutput) ComplianceStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZeroTrustDevicePostureRulesResultInputType) string { return v.ComplianceStatus }).(pulumi.StringOutput)
 }
@@ -32984,7 +34453,7 @@ type GetZeroTrustGatewayCertificatesResult struct {
 	IssuerOrg string `pulumi:"issuerOrg"`
 	// Provide the entire issuer field of the certificate (read-only).
 	IssuerRaw string `pulumi:"issuerRaw"`
-	// Indicate the read-only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
+	// Indicate the read-only Data Localization Suite region the certificate authority's key material is pinned to. This corresponds to one of the regions selected for the account via the account region setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates that were created without a region.
 	Region string `pulumi:"region"`
 	// Indicate the read-only certificate type, BYO-PKI (custom) or Gateway-managed.
 	// Available values: "custom", "gatewayManaged".
@@ -33022,7 +34491,7 @@ type GetZeroTrustGatewayCertificatesResultArgs struct {
 	IssuerOrg pulumi.StringInput `pulumi:"issuerOrg"`
 	// Provide the entire issuer field of the certificate (read-only).
 	IssuerRaw pulumi.StringInput `pulumi:"issuerRaw"`
-	// Indicate the read-only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
+	// Indicate the read-only Data Localization Suite region the certificate authority's key material is pinned to. This corresponds to one of the regions selected for the account via the account region setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates that were created without a region.
 	Region pulumi.StringInput `pulumi:"region"`
 	// Indicate the read-only certificate type, BYO-PKI (custom) or Gateway-managed.
 	// Available values: "custom", "gatewayManaged".
@@ -33126,7 +34595,7 @@ func (o GetZeroTrustGatewayCertificatesResultOutput) IssuerRaw() pulumi.StringOu
 	return o.ApplyT(func(v GetZeroTrustGatewayCertificatesResult) string { return v.IssuerRaw }).(pulumi.StringOutput)
 }
 
-// Indicate the read-only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
+// Indicate the read-only Data Localization Suite region the certificate authority's key material is pinned to. This corresponds to one of the regions selected for the account via the account region setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates that were created without a region.
 func (o GetZeroTrustGatewayCertificatesResultOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZeroTrustGatewayCertificatesResult) string { return v.Region }).(pulumi.StringOutput)
 }
@@ -33697,7 +35166,7 @@ type GetZeroTrustGatewayPoliciesResult struct {
 	DevicePosture string `pulumi:"devicePosture"`
 	// Specify whether the rule is enabled.
 	Enabled bool `pulumi:"enabled"`
-	// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+	// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
 	Expiration GetZeroTrustGatewayPoliciesResultExpiration `pulumi:"expiration"`
 	// Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
 	Filters []string `pulumi:"filters"`
@@ -33752,7 +35221,7 @@ type GetZeroTrustGatewayPoliciesResultArgs struct {
 	DevicePosture pulumi.StringInput `pulumi:"devicePosture"`
 	// Specify whether the rule is enabled.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+	// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
 	Expiration GetZeroTrustGatewayPoliciesResultExpirationInput `pulumi:"expiration"`
 	// Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
 	Filters pulumi.StringArrayInput `pulumi:"filters"`
@@ -33864,7 +35333,7 @@ func (o GetZeroTrustGatewayPoliciesResultOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetZeroTrustGatewayPoliciesResult) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
 func (o GetZeroTrustGatewayPoliciesResultOutput) Expiration() GetZeroTrustGatewayPoliciesResultExpirationOutput {
 	return o.ApplyT(func(v GetZeroTrustGatewayPoliciesResult) GetZeroTrustGatewayPoliciesResultExpiration {
 		return v.Expiration
@@ -33967,7 +35436,7 @@ type GetZeroTrustGatewayPoliciesResultExpiration struct {
 	Duration int `pulumi:"duration"`
 	// Indicates whether the policy is expired.
 	Expired bool `pulumi:"expired"`
-	// Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expiresAt time.
+	// Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expiresAt time.
 	ExpiresAt string `pulumi:"expiresAt"`
 }
 
@@ -33987,7 +35456,7 @@ type GetZeroTrustGatewayPoliciesResultExpirationArgs struct {
 	Duration pulumi.IntInput `pulumi:"duration"`
 	// Indicates whether the policy is expired.
 	Expired pulumi.BoolInput `pulumi:"expired"`
-	// Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expiresAt time.
+	// Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expiresAt time.
 	ExpiresAt pulumi.StringInput `pulumi:"expiresAt"`
 }
 
@@ -34027,7 +35496,7 @@ func (o GetZeroTrustGatewayPoliciesResultExpirationOutput) Expired() pulumi.Bool
 	return o.ApplyT(func(v GetZeroTrustGatewayPoliciesResultExpiration) bool { return v.Expired }).(pulumi.BoolOutput)
 }
 
-// Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expiresAt time.
+// Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expiresAt time.
 func (o GetZeroTrustGatewayPoliciesResultExpirationOutput) ExpiresAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZeroTrustGatewayPoliciesResultExpiration) string { return v.ExpiresAt }).(pulumi.StringOutput)
 }
@@ -35698,7 +37167,7 @@ type GetZeroTrustGatewayPolicyExpiration struct {
 	Duration int `pulumi:"duration"`
 	// Indicates whether the policy is expired.
 	Expired bool `pulumi:"expired"`
-	// Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expiresAt time.
+	// Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expiresAt time.
 	ExpiresAt string `pulumi:"expiresAt"`
 }
 
@@ -35718,7 +37187,7 @@ type GetZeroTrustGatewayPolicyExpirationArgs struct {
 	Duration pulumi.IntInput `pulumi:"duration"`
 	// Indicates whether the policy is expired.
 	Expired pulumi.BoolInput `pulumi:"expired"`
-	// Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expiresAt time.
+	// Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expiresAt time.
 	ExpiresAt pulumi.StringInput `pulumi:"expiresAt"`
 }
 
@@ -35758,7 +37227,7 @@ func (o GetZeroTrustGatewayPolicyExpirationOutput) Expired() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetZeroTrustGatewayPolicyExpiration) bool { return v.Expired }).(pulumi.BoolOutput)
 }
 
-// Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expiresAt time.
+// Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expiresAt time.
 func (o GetZeroTrustGatewayPolicyExpirationOutput) ExpiresAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZeroTrustGatewayPolicyExpiration) string { return v.ExpiresAt }).(pulumi.StringOutput)
 }
@@ -38100,6 +39569,8 @@ type GetZeroTrustGatewaySettingsSettings struct {
 	MaxTtlSecs int `pulumi:"maxTtlSecs"`
 	// Specify whether to detect protocols from the initial bytes of client traffic.
 	ProtocolDetection GetZeroTrustGatewaySettingsSettingsProtocolDetection `pulumi:"protocolDetection"`
+	// Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+	Regions map[string]GetZeroTrustGatewaySettingsSettingsRegions `pulumi:"regions"`
 	// Specify whether to enable the sandbox.
 	Sandbox GetZeroTrustGatewaySettingsSettingsSandbox `pulumi:"sandbox"`
 	// Specify whether to inspect encrypted HTTP traffic.
@@ -38146,6 +39617,8 @@ type GetZeroTrustGatewaySettingsSettingsArgs struct {
 	MaxTtlSecs pulumi.IntInput `pulumi:"maxTtlSecs"`
 	// Specify whether to detect protocols from the initial bytes of client traffic.
 	ProtocolDetection GetZeroTrustGatewaySettingsSettingsProtocolDetectionInput `pulumi:"protocolDetection"`
+	// Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+	Regions GetZeroTrustGatewaySettingsSettingsRegionsMapInput `pulumi:"regions"`
 	// Specify whether to enable the sandbox.
 	Sandbox GetZeroTrustGatewaySettingsSettingsSandboxInput `pulumi:"sandbox"`
 	// Specify whether to inspect encrypted HTTP traffic.
@@ -38265,6 +39738,13 @@ func (o GetZeroTrustGatewaySettingsSettingsOutput) ProtocolDetection() GetZeroTr
 	return o.ApplyT(func(v GetZeroTrustGatewaySettingsSettings) GetZeroTrustGatewaySettingsSettingsProtocolDetection {
 		return v.ProtocolDetection
 	}).(GetZeroTrustGatewaySettingsSettingsProtocolDetectionOutput)
+}
+
+// Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+func (o GetZeroTrustGatewaySettingsSettingsOutput) Regions() GetZeroTrustGatewaySettingsSettingsRegionsMapOutput {
+	return o.ApplyT(func(v GetZeroTrustGatewaySettingsSettings) map[string]GetZeroTrustGatewaySettingsSettingsRegions {
+		return v.Regions
+	}).(GetZeroTrustGatewaySettingsSettingsRegionsMapOutput)
 }
 
 // Specify whether to enable the sandbox.
@@ -39102,7 +40582,7 @@ func (o GetZeroTrustGatewaySettingsSettingsHostSelectorOutput) Enabled() pulumi.
 }
 
 type GetZeroTrustGatewaySettingsSettingsInspection struct {
-	// Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+	// Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
 	// Available values: "static", "dynamic".
 	Mode string `pulumi:"mode"`
 }
@@ -39119,7 +40599,7 @@ type GetZeroTrustGatewaySettingsSettingsInspectionInput interface {
 }
 
 type GetZeroTrustGatewaySettingsSettingsInspectionArgs struct {
-	// Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+	// Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
 	// Available values: "static", "dynamic".
 	Mode pulumi.StringInput `pulumi:"mode"`
 }
@@ -39150,7 +40630,7 @@ func (o GetZeroTrustGatewaySettingsSettingsInspectionOutput) ToGetZeroTrustGatew
 	return o
 }
 
-// Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+// Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
 // Available values: "static", "dynamic".
 func (o GetZeroTrustGatewaySettingsSettingsInspectionOutput) Mode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZeroTrustGatewaySettingsSettingsInspection) string { return v.Mode }).(pulumi.StringOutput)
@@ -39206,6 +40686,220 @@ func (o GetZeroTrustGatewaySettingsSettingsProtocolDetectionOutput) ToGetZeroTru
 // Specify whether to detect protocols from the initial bytes of client traffic.
 func (o GetZeroTrustGatewaySettingsSettingsProtocolDetectionOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetZeroTrustGatewaySettingsSettingsProtocolDetection) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+type GetZeroTrustGatewaySettingsSettingsRegions struct {
+	// Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+	Certificate GetZeroTrustGatewaySettingsSettingsRegionsCertificate `pulumi:"certificate"`
+	// Specify whether to inspect encrypted HTTP traffic.
+	TlsDecrypt GetZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt `pulumi:"tlsDecrypt"`
+}
+
+// GetZeroTrustGatewaySettingsSettingsRegionsInput is an input type that accepts GetZeroTrustGatewaySettingsSettingsRegionsArgs and GetZeroTrustGatewaySettingsSettingsRegionsOutput values.
+// You can construct a concrete instance of `GetZeroTrustGatewaySettingsSettingsRegionsInput` via:
+//
+//	GetZeroTrustGatewaySettingsSettingsRegionsArgs{...}
+type GetZeroTrustGatewaySettingsSettingsRegionsInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustGatewaySettingsSettingsRegionsOutput() GetZeroTrustGatewaySettingsSettingsRegionsOutput
+	ToGetZeroTrustGatewaySettingsSettingsRegionsOutputWithContext(context.Context) GetZeroTrustGatewaySettingsSettingsRegionsOutput
+}
+
+type GetZeroTrustGatewaySettingsSettingsRegionsArgs struct {
+	// Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+	Certificate GetZeroTrustGatewaySettingsSettingsRegionsCertificateInput `pulumi:"certificate"`
+	// Specify whether to inspect encrypted HTTP traffic.
+	TlsDecrypt GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptInput `pulumi:"tlsDecrypt"`
+}
+
+func (GetZeroTrustGatewaySettingsSettingsRegionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustGatewaySettingsSettingsRegions)(nil)).Elem()
+}
+
+func (i GetZeroTrustGatewaySettingsSettingsRegionsArgs) ToGetZeroTrustGatewaySettingsSettingsRegionsOutput() GetZeroTrustGatewaySettingsSettingsRegionsOutput {
+	return i.ToGetZeroTrustGatewaySettingsSettingsRegionsOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustGatewaySettingsSettingsRegionsArgs) ToGetZeroTrustGatewaySettingsSettingsRegionsOutputWithContext(ctx context.Context) GetZeroTrustGatewaySettingsSettingsRegionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustGatewaySettingsSettingsRegionsOutput)
+}
+
+// GetZeroTrustGatewaySettingsSettingsRegionsMapInput is an input type that accepts GetZeroTrustGatewaySettingsSettingsRegionsMap and GetZeroTrustGatewaySettingsSettingsRegionsMapOutput values.
+// You can construct a concrete instance of `GetZeroTrustGatewaySettingsSettingsRegionsMapInput` via:
+//
+//	GetZeroTrustGatewaySettingsSettingsRegionsMap{ "key": GetZeroTrustGatewaySettingsSettingsRegionsArgs{...} }
+type GetZeroTrustGatewaySettingsSettingsRegionsMapInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustGatewaySettingsSettingsRegionsMapOutput() GetZeroTrustGatewaySettingsSettingsRegionsMapOutput
+	ToGetZeroTrustGatewaySettingsSettingsRegionsMapOutputWithContext(context.Context) GetZeroTrustGatewaySettingsSettingsRegionsMapOutput
+}
+
+type GetZeroTrustGatewaySettingsSettingsRegionsMap map[string]GetZeroTrustGatewaySettingsSettingsRegionsInput
+
+func (GetZeroTrustGatewaySettingsSettingsRegionsMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]GetZeroTrustGatewaySettingsSettingsRegions)(nil)).Elem()
+}
+
+func (i GetZeroTrustGatewaySettingsSettingsRegionsMap) ToGetZeroTrustGatewaySettingsSettingsRegionsMapOutput() GetZeroTrustGatewaySettingsSettingsRegionsMapOutput {
+	return i.ToGetZeroTrustGatewaySettingsSettingsRegionsMapOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustGatewaySettingsSettingsRegionsMap) ToGetZeroTrustGatewaySettingsSettingsRegionsMapOutputWithContext(ctx context.Context) GetZeroTrustGatewaySettingsSettingsRegionsMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustGatewaySettingsSettingsRegionsMapOutput)
+}
+
+type GetZeroTrustGatewaySettingsSettingsRegionsOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustGatewaySettingsSettingsRegionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustGatewaySettingsSettingsRegions)(nil)).Elem()
+}
+
+func (o GetZeroTrustGatewaySettingsSettingsRegionsOutput) ToGetZeroTrustGatewaySettingsSettingsRegionsOutput() GetZeroTrustGatewaySettingsSettingsRegionsOutput {
+	return o
+}
+
+func (o GetZeroTrustGatewaySettingsSettingsRegionsOutput) ToGetZeroTrustGatewaySettingsSettingsRegionsOutputWithContext(ctx context.Context) GetZeroTrustGatewaySettingsSettingsRegionsOutput {
+	return o
+}
+
+// Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+func (o GetZeroTrustGatewaySettingsSettingsRegionsOutput) Certificate() GetZeroTrustGatewaySettingsSettingsRegionsCertificateOutput {
+	return o.ApplyT(func(v GetZeroTrustGatewaySettingsSettingsRegions) GetZeroTrustGatewaySettingsSettingsRegionsCertificate {
+		return v.Certificate
+	}).(GetZeroTrustGatewaySettingsSettingsRegionsCertificateOutput)
+}
+
+// Specify whether to inspect encrypted HTTP traffic.
+func (o GetZeroTrustGatewaySettingsSettingsRegionsOutput) TlsDecrypt() GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput {
+	return o.ApplyT(func(v GetZeroTrustGatewaySettingsSettingsRegions) GetZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt {
+		return v.TlsDecrypt
+	}).(GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput)
+}
+
+type GetZeroTrustGatewaySettingsSettingsRegionsMapOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustGatewaySettingsSettingsRegionsMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]GetZeroTrustGatewaySettingsSettingsRegions)(nil)).Elem()
+}
+
+func (o GetZeroTrustGatewaySettingsSettingsRegionsMapOutput) ToGetZeroTrustGatewaySettingsSettingsRegionsMapOutput() GetZeroTrustGatewaySettingsSettingsRegionsMapOutput {
+	return o
+}
+
+func (o GetZeroTrustGatewaySettingsSettingsRegionsMapOutput) ToGetZeroTrustGatewaySettingsSettingsRegionsMapOutputWithContext(ctx context.Context) GetZeroTrustGatewaySettingsSettingsRegionsMapOutput {
+	return o
+}
+
+func (o GetZeroTrustGatewaySettingsSettingsRegionsMapOutput) MapIndex(k pulumi.StringInput) GetZeroTrustGatewaySettingsSettingsRegionsOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) GetZeroTrustGatewaySettingsSettingsRegions {
+		return vs[0].(map[string]GetZeroTrustGatewaySettingsSettingsRegions)[vs[1].(string)]
+	}).(GetZeroTrustGatewaySettingsSettingsRegionsOutput)
+}
+
+type GetZeroTrustGatewaySettingsSettingsRegionsCertificate struct {
+	// Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+	Id string `pulumi:"id"`
+}
+
+// GetZeroTrustGatewaySettingsSettingsRegionsCertificateInput is an input type that accepts GetZeroTrustGatewaySettingsSettingsRegionsCertificateArgs and GetZeroTrustGatewaySettingsSettingsRegionsCertificateOutput values.
+// You can construct a concrete instance of `GetZeroTrustGatewaySettingsSettingsRegionsCertificateInput` via:
+//
+//	GetZeroTrustGatewaySettingsSettingsRegionsCertificateArgs{...}
+type GetZeroTrustGatewaySettingsSettingsRegionsCertificateInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustGatewaySettingsSettingsRegionsCertificateOutput() GetZeroTrustGatewaySettingsSettingsRegionsCertificateOutput
+	ToGetZeroTrustGatewaySettingsSettingsRegionsCertificateOutputWithContext(context.Context) GetZeroTrustGatewaySettingsSettingsRegionsCertificateOutput
+}
+
+type GetZeroTrustGatewaySettingsSettingsRegionsCertificateArgs struct {
+	// Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+	Id pulumi.StringInput `pulumi:"id"`
+}
+
+func (GetZeroTrustGatewaySettingsSettingsRegionsCertificateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustGatewaySettingsSettingsRegionsCertificate)(nil)).Elem()
+}
+
+func (i GetZeroTrustGatewaySettingsSettingsRegionsCertificateArgs) ToGetZeroTrustGatewaySettingsSettingsRegionsCertificateOutput() GetZeroTrustGatewaySettingsSettingsRegionsCertificateOutput {
+	return i.ToGetZeroTrustGatewaySettingsSettingsRegionsCertificateOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustGatewaySettingsSettingsRegionsCertificateArgs) ToGetZeroTrustGatewaySettingsSettingsRegionsCertificateOutputWithContext(ctx context.Context) GetZeroTrustGatewaySettingsSettingsRegionsCertificateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustGatewaySettingsSettingsRegionsCertificateOutput)
+}
+
+type GetZeroTrustGatewaySettingsSettingsRegionsCertificateOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustGatewaySettingsSettingsRegionsCertificateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustGatewaySettingsSettingsRegionsCertificate)(nil)).Elem()
+}
+
+func (o GetZeroTrustGatewaySettingsSettingsRegionsCertificateOutput) ToGetZeroTrustGatewaySettingsSettingsRegionsCertificateOutput() GetZeroTrustGatewaySettingsSettingsRegionsCertificateOutput {
+	return o
+}
+
+func (o GetZeroTrustGatewaySettingsSettingsRegionsCertificateOutput) ToGetZeroTrustGatewaySettingsSettingsRegionsCertificateOutputWithContext(ctx context.Context) GetZeroTrustGatewaySettingsSettingsRegionsCertificateOutput {
+	return o
+}
+
+// Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+func (o GetZeroTrustGatewaySettingsSettingsRegionsCertificateOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZeroTrustGatewaySettingsSettingsRegionsCertificate) string { return v.Id }).(pulumi.StringOutput)
+}
+
+type GetZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt struct {
+	// Specify whether to inspect encrypted HTTP traffic.
+	Enabled bool `pulumi:"enabled"`
+}
+
+// GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptInput is an input type that accepts GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs and GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput values.
+// You can construct a concrete instance of `GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptInput` via:
+//
+//	GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs{...}
+type GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptInput interface {
+	pulumi.Input
+
+	ToGetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput() GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput
+	ToGetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutputWithContext(context.Context) GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput
+}
+
+type GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs struct {
+	// Specify whether to inspect encrypted HTTP traffic.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+}
+
+func (GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt)(nil)).Elem()
+}
+
+func (i GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs) ToGetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput() GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput {
+	return i.ToGetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutputWithContext(context.Background())
+}
+
+func (i GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs) ToGetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutputWithContext(ctx context.Context) GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput)
+}
+
+type GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput struct{ *pulumi.OutputState }
+
+func (GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt)(nil)).Elem()
+}
+
+func (o GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput) ToGetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput() GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput {
+	return o
+}
+
+func (o GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput) ToGetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutputWithContext(ctx context.Context) GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput {
+	return o
+}
+
+// Specify whether to inspect encrypted HTTP traffic.
+func (o GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
 type GetZeroTrustGatewaySettingsSettingsSandbox struct {
@@ -41566,9 +43260,15 @@ func (o GetZeroTrustResourceLibraryCategoriesResultArrayOutput) Index(i pulumi.I
 }
 
 type GetZeroTrustRiskBehaviorBehaviors struct {
+	// Explains what the behavior detects.
 	Description string `pulumi:"description"`
-	Enabled     bool   `pulumi:"enabled"`
-	Name        string `pulumi:"name"`
+	// Whether the behavior counts toward the risk score.
+	Enabled bool `pulumi:"enabled"`
+	// Display name of the behavior.
+	Name string `pulumi:"name"`
+	// Risk score points of a behavior.
+	Points int `pulumi:"points"`
+	// Risk level of a behavior or an event.
 	// Available values: "info", "low", "medium", "high".
 	RiskLevel string `pulumi:"riskLevel"`
 }
@@ -41585,9 +43285,15 @@ type GetZeroTrustRiskBehaviorBehaviorsInput interface {
 }
 
 type GetZeroTrustRiskBehaviorBehaviorsArgs struct {
+	// Explains what the behavior detects.
 	Description pulumi.StringInput `pulumi:"description"`
-	Enabled     pulumi.BoolInput   `pulumi:"enabled"`
-	Name        pulumi.StringInput `pulumi:"name"`
+	// Whether the behavior counts toward the risk score.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Display name of the behavior.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Risk score points of a behavior.
+	Points pulumi.IntInput `pulumi:"points"`
+	// Risk level of a behavior or an event.
 	// Available values: "info", "low", "medium", "high".
 	RiskLevel pulumi.StringInput `pulumi:"riskLevel"`
 }
@@ -41643,18 +43349,27 @@ func (o GetZeroTrustRiskBehaviorBehaviorsOutput) ToGetZeroTrustRiskBehaviorBehav
 	return o
 }
 
+// Explains what the behavior detects.
 func (o GetZeroTrustRiskBehaviorBehaviorsOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZeroTrustRiskBehaviorBehaviors) string { return v.Description }).(pulumi.StringOutput)
 }
 
+// Whether the behavior counts toward the risk score.
 func (o GetZeroTrustRiskBehaviorBehaviorsOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetZeroTrustRiskBehaviorBehaviors) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
+// Display name of the behavior.
 func (o GetZeroTrustRiskBehaviorBehaviorsOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZeroTrustRiskBehaviorBehaviors) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// Risk score points of a behavior.
+func (o GetZeroTrustRiskBehaviorBehaviorsOutput) Points() pulumi.IntOutput {
+	return o.ApplyT(func(v GetZeroTrustRiskBehaviorBehaviors) int { return v.Points }).(pulumi.IntOutput)
+}
+
+// Risk level of a behavior or an event.
 // Available values: "info", "low", "medium", "high".
 func (o GetZeroTrustRiskBehaviorBehaviorsOutput) RiskLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZeroTrustRiskBehaviorBehaviors) string { return v.RiskLevel }).(pulumi.StringOutput)
@@ -48441,120 +50156,33 @@ func (o GetZonesResultPlanOutput) Price() pulumi.Float64Output {
 	return o.ApplyT(func(v GetZonesResultPlan) float64 { return v.Price }).(pulumi.Float64Output)
 }
 
-type GetZonesResultTenant struct {
-	// Identifier
-	Id string `pulumi:"id"`
-	// The name of the Tenant account.
-	Name string `pulumi:"name"`
-}
-
-// GetZonesResultTenantInput is an input type that accepts GetZonesResultTenantArgs and GetZonesResultTenantOutput values.
-// You can construct a concrete instance of `GetZonesResultTenantInput` via:
-//
-//	GetZonesResultTenantArgs{...}
-type GetZonesResultTenantInput interface {
-	pulumi.Input
-
-	ToGetZonesResultTenantOutput() GetZonesResultTenantOutput
-	ToGetZonesResultTenantOutputWithContext(context.Context) GetZonesResultTenantOutput
-}
-
-type GetZonesResultTenantArgs struct {
-	// Identifier
-	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the Tenant account.
-	Name pulumi.StringInput `pulumi:"name"`
-}
-
-func (GetZonesResultTenantArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZonesResultTenant)(nil)).Elem()
-}
-
-func (i GetZonesResultTenantArgs) ToGetZonesResultTenantOutput() GetZonesResultTenantOutput {
-	return i.ToGetZonesResultTenantOutputWithContext(context.Background())
-}
-
-func (i GetZonesResultTenantArgs) ToGetZonesResultTenantOutputWithContext(ctx context.Context) GetZonesResultTenantOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZonesResultTenantOutput)
-}
-
-type GetZonesResultTenantOutput struct{ *pulumi.OutputState }
-
-func (GetZonesResultTenantOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZonesResultTenant)(nil)).Elem()
-}
-
-func (o GetZonesResultTenantOutput) ToGetZonesResultTenantOutput() GetZonesResultTenantOutput {
-	return o
-}
-
-func (o GetZonesResultTenantOutput) ToGetZonesResultTenantOutputWithContext(ctx context.Context) GetZonesResultTenantOutput {
-	return o
-}
-
-// Identifier
-func (o GetZonesResultTenantOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZonesResultTenant) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// The name of the Tenant account.
-func (o GetZonesResultTenantOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZonesResultTenant) string { return v.Name }).(pulumi.StringOutput)
-}
-
-type GetZonesResultTenantUnit struct {
-	// Identifier
-	Id string `pulumi:"id"`
-}
-
-// GetZonesResultTenantUnitInput is an input type that accepts GetZonesResultTenantUnitArgs and GetZonesResultTenantUnitOutput values.
-// You can construct a concrete instance of `GetZonesResultTenantUnitInput` via:
-//
-//	GetZonesResultTenantUnitArgs{...}
-type GetZonesResultTenantUnitInput interface {
-	pulumi.Input
-
-	ToGetZonesResultTenantUnitOutput() GetZonesResultTenantUnitOutput
-	ToGetZonesResultTenantUnitOutputWithContext(context.Context) GetZonesResultTenantUnitOutput
-}
-
-type GetZonesResultTenantUnitArgs struct {
-	// Identifier
-	Id pulumi.StringInput `pulumi:"id"`
-}
-
-func (GetZonesResultTenantUnitArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZonesResultTenantUnit)(nil)).Elem()
-}
-
-func (i GetZonesResultTenantUnitArgs) ToGetZonesResultTenantUnitOutput() GetZonesResultTenantUnitOutput {
-	return i.ToGetZonesResultTenantUnitOutputWithContext(context.Background())
-}
-
-func (i GetZonesResultTenantUnitArgs) ToGetZonesResultTenantUnitOutputWithContext(ctx context.Context) GetZonesResultTenantUnitOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZonesResultTenantUnitOutput)
-}
-
-type GetZonesResultTenantUnitOutput struct{ *pulumi.OutputState }
-
-func (GetZonesResultTenantUnitOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZonesResultTenantUnit)(nil)).Elem()
-}
-
-func (o GetZonesResultTenantUnitOutput) ToGetZonesResultTenantUnitOutput() GetZonesResultTenantUnitOutput {
-	return o
-}
-
-func (o GetZonesResultTenantUnitOutput) ToGetZonesResultTenantUnitOutputWithContext(ctx context.Context) GetZonesResultTenantUnitOutput {
-	return o
-}
-
-// Identifier
-func (o GetZonesResultTenantUnitOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZonesResultTenantUnit) string { return v.Id }).(pulumi.StringOutput)
-}
-
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeAuthContextInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeAuthContextArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeAuthMethodInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeAuthMethodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeAzureAdInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeAzureAdArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeCertificateInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeCertificateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeCommonNameInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeCommonNameArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeDevicePostureInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeDevicePostureArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeEmailInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeEmailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeEmailDomainInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeEmailDomainArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeEmailListInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeEmailListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeEveryoneInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeEveryoneArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeGeoInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeGeoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeGroupInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeGroupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeGsuiteInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeGsuiteArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeIpInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeIpListInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeIpListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeLoginMethodInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeLoginMethodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeOidcInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeOidcArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeOktaInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeOktaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeSamlInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeSamlArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeServiceTokenInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeServiceTokenArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultIncludeInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultIncludeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultIncludeArrayInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultIncludeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessPoliciesResultIncludeAnyValidServiceTokenInput)(nil)).Elem(), GetZeroTrustAccessPoliciesResultIncludeAnyValidServiceTokenArgs{})
@@ -49102,6 +50730,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustGatewaySettingsSettingsHostSelectorInput)(nil)).Elem(), GetZeroTrustGatewaySettingsSettingsHostSelectorArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustGatewaySettingsSettingsInspectionInput)(nil)).Elem(), GetZeroTrustGatewaySettingsSettingsInspectionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustGatewaySettingsSettingsProtocolDetectionInput)(nil)).Elem(), GetZeroTrustGatewaySettingsSettingsProtocolDetectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustGatewaySettingsSettingsRegionsInput)(nil)).Elem(), GetZeroTrustGatewaySettingsSettingsRegionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustGatewaySettingsSettingsRegionsMapInput)(nil)).Elem(), GetZeroTrustGatewaySettingsSettingsRegionsMap{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustGatewaySettingsSettingsRegionsCertificateInput)(nil)).Elem(), GetZeroTrustGatewaySettingsSettingsRegionsCertificateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptInput)(nil)).Elem(), GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustGatewaySettingsSettingsSandboxInput)(nil)).Elem(), GetZeroTrustGatewaySettingsSettingsSandboxArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustGatewaySettingsSettingsTlsDecryptInput)(nil)).Elem(), GetZeroTrustGatewaySettingsSettingsTlsDecryptArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustListFilterInput)(nil)).Elem(), GetZeroTrustListFilterArgs{})
@@ -49201,8 +50833,32 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZonesResultMetaInput)(nil)).Elem(), GetZonesResultMetaArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZonesResultOwnerInput)(nil)).Elem(), GetZonesResultOwnerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZonesResultPlanInput)(nil)).Elem(), GetZonesResultPlanArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZonesResultTenantInput)(nil)).Elem(), GetZonesResultTenantArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZonesResultTenantUnitInput)(nil)).Elem(), GetZonesResultTenantUnitArgs{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeAuthContextOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeAuthMethodOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeAzureAdOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeCertificateOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeCloudflareAccountMemberOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeCommonNameOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeDevicePostureOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeEmailOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeEmailDomainOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeEmailListOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeEveryoneOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeExternalEvaluationOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeGeoOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeGithubOrganizationOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeGroupOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeGsuiteOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeIpOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeIpListOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeLinkedAppTokenOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeLoginMethodOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeOidcOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeOktaOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeSamlOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeServiceTokenOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeServiceTokenTagOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultExcludeUserRiskScoreOutput{})
 	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultIncludeOutput{})
 	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultIncludeArrayOutput{})
 	pulumi.RegisterOutputType(GetZeroTrustAccessPoliciesResultIncludeAnyValidServiceTokenOutput{})
@@ -49750,6 +51406,10 @@ func init() {
 	pulumi.RegisterOutputType(GetZeroTrustGatewaySettingsSettingsHostSelectorOutput{})
 	pulumi.RegisterOutputType(GetZeroTrustGatewaySettingsSettingsInspectionOutput{})
 	pulumi.RegisterOutputType(GetZeroTrustGatewaySettingsSettingsProtocolDetectionOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustGatewaySettingsSettingsRegionsOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustGatewaySettingsSettingsRegionsMapOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustGatewaySettingsSettingsRegionsCertificateOutput{})
+	pulumi.RegisterOutputType(GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput{})
 	pulumi.RegisterOutputType(GetZeroTrustGatewaySettingsSettingsSandboxOutput{})
 	pulumi.RegisterOutputType(GetZeroTrustGatewaySettingsSettingsTlsDecryptOutput{})
 	pulumi.RegisterOutputType(GetZeroTrustListFilterOutput{})
@@ -49849,6 +51509,4 @@ func init() {
 	pulumi.RegisterOutputType(GetZonesResultMetaOutput{})
 	pulumi.RegisterOutputType(GetZonesResultOwnerOutput{})
 	pulumi.RegisterOutputType(GetZonesResultPlanOutput{})
-	pulumi.RegisterOutputType(GetZonesResultTenantOutput{})
-	pulumi.RegisterOutputType(GetZonesResultTenantUnitOutput{})
 }

@@ -31,7 +31,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := cloudflare.GetZeroTrustRiskBehavior(ctx, &cloudflare.LookupZeroTrustRiskBehaviorArgs{
-//				AccountId: pulumi.StringRef("account_id"),
+//				AccountId: "0ee7ea44703746e777422a5a11d797b9",
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -53,12 +53,13 @@ func LookupZeroTrustRiskBehavior(ctx *pulumi.Context, args *LookupZeroTrustRiskB
 
 // A collection of arguments for invoking getZeroTrustRiskBehavior.
 type LookupZeroTrustRiskBehaviorArgs struct {
-	AccountId *string `pulumi:"accountId"`
+	AccountId string `pulumi:"accountId"`
 }
 
 // A collection of values returned by getZeroTrustRiskBehavior.
 type LookupZeroTrustRiskBehaviorResult struct {
-	AccountId *string                                      `pulumi:"accountId"`
+	AccountId string `pulumi:"accountId"`
+	// Risk behaviors, keyed by behavior ID.
 	Behaviors map[string]GetZeroTrustRiskBehaviorBehaviors `pulumi:"behaviors"`
 }
 
@@ -69,7 +70,7 @@ func LookupZeroTrustRiskBehaviorOutput(ctx *pulumi.Context, args LookupZeroTrust
 
 // A collection of arguments for invoking getZeroTrustRiskBehavior.
 type LookupZeroTrustRiskBehaviorOutputArgs struct {
-	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
+	AccountId pulumi.StringInput `pulumi:"accountId"`
 }
 
 func (LookupZeroTrustRiskBehaviorOutputArgs) ElementType() reflect.Type {
@@ -91,10 +92,11 @@ func (o LookupZeroTrustRiskBehaviorResultOutput) ToLookupZeroTrustRiskBehaviorRe
 	return o
 }
 
-func (o LookupZeroTrustRiskBehaviorResultOutput) AccountId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v LookupZeroTrustRiskBehaviorResult) *string { return v.AccountId }).(pulumi.StringPtrOutput)
+func (o LookupZeroTrustRiskBehaviorResultOutput) AccountId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupZeroTrustRiskBehaviorResult) string { return v.AccountId }).(pulumi.StringOutput)
 }
 
+// Risk behaviors, keyed by behavior ID.
 func (o LookupZeroTrustRiskBehaviorResultOutput) Behaviors() GetZeroTrustRiskBehaviorBehaviorsMapOutput {
 	return o.ApplyT(func(v LookupZeroTrustRiskBehaviorResult) map[string]GetZeroTrustRiskBehaviorBehaviors {
 		return v.Behaviors

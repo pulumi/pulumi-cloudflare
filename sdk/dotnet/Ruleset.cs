@@ -42,6 +42,47 @@ namespace Pulumi.Cloudflare
     /// });
     /// ```
     /// 
+    /// ## Rules passed through a module variable
+    /// 
+    /// When `Rules` reach this resource through a module variable with an object type,
+    /// Terraform silently drops every attribute the type doesn't declare. Those fields
+    /// arrive as `Null`, and the plan shows them being removed, even right after
+    /// `pulumi import`. Fields often missed this way include
+    /// `action_parameters.phases`, `Products`, `Ruleset`, `Rulesets` and `Rules`, and
+    /// `ratelimit.counting_expression`.
+    /// 
+    /// &gt; Don't apply a plan that shows these removals. The apply removes the fields
+    ///    from the live rules.
+    /// 
+    /// Declare every attribute your rules use in the variable's type:
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var config = new Config();
+    ///     var rules = config.RequireObject&lt;Rules[]&gt;("rules");
+    /// });
+    /// 
+    /// public class Rules
+    /// {
+    ///     public string action { get; set; }
+    ///     public dynamic actionParameters { get; set; }
+    ///     public string description { get; set; }
+    ///     public bool enabled { get; set; }
+    ///     public string expression { get; set; }
+    ///     public dynamic ratelimit { get; set; }
+    ///     public string ref { get; set; }
+    /// }
+    /// ```
+    /// 
+    /// Or use `type = any` for the variable. To check, evaluate the rules value the
+    /// module passes to this resource in `terraform console`. Dropped fields are
+    /// missing from it.
+    /// 
     /// ## Import
     /// 
     /// ```sh

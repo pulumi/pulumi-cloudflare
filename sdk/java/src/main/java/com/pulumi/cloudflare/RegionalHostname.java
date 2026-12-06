@@ -16,6 +16,8 @@ import javax.annotation.Nullable;
 /**
  * Accepted Permissions
  * 
+ * - `DLS: Read`
+ * - `DLS: Write`
  * - `DNS Read`
  * - `DNS Write`
  * 

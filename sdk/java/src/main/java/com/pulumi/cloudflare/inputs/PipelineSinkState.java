@@ -6,9 +6,12 @@ package com.pulumi.cloudflare.inputs;
 import com.pulumi.cloudflare.inputs.PipelineSinkConfigArgs;
 import com.pulumi.cloudflare.inputs.PipelineSinkFormatArgs;
 import com.pulumi.cloudflare.inputs.PipelineSinkSchemaArgs;
+import com.pulumi.cloudflare.inputs.PipelineSinkUsedByArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -70,6 +73,21 @@ public final class PipelineSinkState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.format);
     }
 
+    /**
+     * Indicates the latest version of this sink.
+     * 
+     */
+    @Import(name="latest")
+    private @Nullable Output<Integer> latest;
+
+    /**
+     * @return Indicates the latest version of this sink.
+     * 
+     */
+    public Optional<Output<Integer>> latest() {
+        return Optional.ofNullable(this.latest);
+    }
+
     @Import(name="modifiedAt")
     private @Nullable Output<String> modifiedAt;
 
@@ -124,6 +142,36 @@ public final class PipelineSinkState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.type);
     }
 
+    /**
+     * Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+     * 
+     */
+    @Import(name="usedBies")
+    private @Nullable Output<List<PipelineSinkUsedByArgs>> usedBies;
+
+    /**
+     * @return Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+     * 
+     */
+    public Optional<Output<List<PipelineSinkUsedByArgs>>> usedBies() {
+        return Optional.ofNullable(this.usedBies);
+    }
+
+    /**
+     * Indicates the version of this sink.
+     * 
+     */
+    @Import(name="version")
+    private @Nullable Output<Integer> version;
+
+    /**
+     * @return Indicates the version of this sink.
+     * 
+     */
+    public Optional<Output<Integer>> version() {
+        return Optional.ofNullable(this.version);
+    }
+
     private PipelineSinkState() {}
 
     private PipelineSinkState(PipelineSinkState $) {
@@ -131,10 +179,13 @@ public final class PipelineSinkState extends com.pulumi.resources.ResourceArgs {
         this.config = $.config;
         this.createdAt = $.createdAt;
         this.format = $.format;
+        this.latest = $.latest;
         this.modifiedAt = $.modifiedAt;
         this.name = $.name;
         this.schema = $.schema;
         this.type = $.type;
+        this.usedBies = $.usedBies;
+        this.version = $.version;
     }
 
     public static Builder builder() {
@@ -227,6 +278,27 @@ public final class PipelineSinkState extends com.pulumi.resources.ResourceArgs {
             return format(Output.of(format));
         }
 
+        /**
+         * @param latest Indicates the latest version of this sink.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder latest(@Nullable Output<Integer> latest) {
+            $.latest = latest;
+            return this;
+        }
+
+        /**
+         * @param latest Indicates the latest version of this sink.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder latest(Integer latest) {
+            return latest(Output.of(latest));
+        }
+
         public Builder modifiedAt(@Nullable Output<String> modifiedAt) {
             $.modifiedAt = modifiedAt;
             return this;
@@ -299,6 +371,58 @@ public final class PipelineSinkState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder type(String type) {
             return type(Output.of(type));
+        }
+
+        /**
+         * @param usedBies Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder usedBies(@Nullable Output<List<PipelineSinkUsedByArgs>> usedBies) {
+            $.usedBies = usedBies;
+            return this;
+        }
+
+        /**
+         * @param usedBies Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder usedBies(List<PipelineSinkUsedByArgs> usedBies) {
+            return usedBies(Output.of(usedBies));
+        }
+
+        /**
+         * @param usedBies Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder usedBies(PipelineSinkUsedByArgs... usedBies) {
+            return usedBies(List.of(usedBies));
+        }
+
+        /**
+         * @param version Indicates the version of this sink.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder version(@Nullable Output<Integer> version) {
+            $.version = version;
+            return this;
+        }
+
+        /**
+         * @param version Indicates the version of this sink.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder version(Integer version) {
+            return version(Output.of(version));
         }
 
         public PipelineSinkState build() {

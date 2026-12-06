@@ -3,6 +3,7 @@
 
 package com.pulumi.cloudflare.outputs;
 
+import com.pulumi.cloudflare.outputs.WorkersScriptObservabilityAgents;
 import com.pulumi.cloudflare.outputs.WorkersScriptObservabilityIssues;
 import com.pulumi.cloudflare.outputs.WorkersScriptObservabilityLogs;
 import com.pulumi.cloudflare.outputs.WorkersScriptObservabilityTraces;
@@ -16,6 +17,11 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class WorkersScriptObservability {
+    /**
+     * @return Agents observability settings for the Worker.
+     * 
+     */
+    private @Nullable WorkersScriptObservabilityAgents agents;
     /**
      * @return Whether observability is enabled for the Worker.
      * 
@@ -37,12 +43,24 @@ public final class WorkersScriptObservability {
      */
     private @Nullable WorkersScriptObservabilityLogs logs;
     /**
+     * @return Whether query strings are removed from request URLs in logs and traces.
+     * 
+     */
+    private @Nullable Boolean redactQueryString;
+    /**
      * @return Trace settings for the Worker.
      * 
      */
     private @Nullable WorkersScriptObservabilityTraces traces;
 
     private WorkersScriptObservability() {}
+    /**
+     * @return Agents observability settings for the Worker.
+     * 
+     */
+    public Optional<WorkersScriptObservabilityAgents> agents() {
+        return Optional.ofNullable(this.agents);
+    }
     /**
      * @return Whether observability is enabled for the Worker.
      * 
@@ -72,6 +90,13 @@ public final class WorkersScriptObservability {
         return Optional.ofNullable(this.logs);
     }
     /**
+     * @return Whether query strings are removed from request URLs in logs and traces.
+     * 
+     */
+    public Optional<Boolean> redactQueryString() {
+        return Optional.ofNullable(this.redactQueryString);
+    }
+    /**
      * @return Trace settings for the Worker.
      * 
      */
@@ -88,21 +113,31 @@ public final class WorkersScriptObservability {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable WorkersScriptObservabilityAgents agents;
         private Boolean enabled;
         private @Nullable Double headSamplingRate;
         private @Nullable WorkersScriptObservabilityIssues issues;
         private @Nullable WorkersScriptObservabilityLogs logs;
+        private @Nullable Boolean redactQueryString;
         private @Nullable WorkersScriptObservabilityTraces traces;
         public Builder() {}
         public Builder(WorkersScriptObservability defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.agents = defaults.agents;
     	      this.enabled = defaults.enabled;
     	      this.headSamplingRate = defaults.headSamplingRate;
     	      this.issues = defaults.issues;
     	      this.logs = defaults.logs;
+    	      this.redactQueryString = defaults.redactQueryString;
     	      this.traces = defaults.traces;
         }
 
+        @CustomType.Setter
+        public Builder agents(@Nullable WorkersScriptObservabilityAgents agents) {
+
+            this.agents = agents;
+            return this;
+        }
         @CustomType.Setter
         public Builder enabled(Boolean enabled) {
             if (enabled == null) {
@@ -130,6 +165,12 @@ public final class WorkersScriptObservability {
             return this;
         }
         @CustomType.Setter
+        public Builder redactQueryString(@Nullable Boolean redactQueryString) {
+
+            this.redactQueryString = redactQueryString;
+            return this;
+        }
+        @CustomType.Setter
         public Builder traces(@Nullable WorkersScriptObservabilityTraces traces) {
 
             this.traces = traces;
@@ -137,10 +178,12 @@ public final class WorkersScriptObservability {
         }
         public WorkersScriptObservability build() {
             final var _resultValue = new WorkersScriptObservability();
+            _resultValue.agents = agents;
             _resultValue.enabled = enabled;
             _resultValue.headSamplingRate = headSamplingRate;
             _resultValue.issues = issues;
             _resultValue.logs = logs;
+            _resultValue.redactQueryString = redactQueryString;
             _resultValue.traces = traces;
             return _resultValue;
         }

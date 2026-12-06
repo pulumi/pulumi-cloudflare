@@ -22,9 +22,12 @@ public final class GetGoogleTagGatewayResult {
      */
     private String endpoint;
     /**
-     * @return Hides the original client IP address from Google when enabled.
+     * @return Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+     * 
+     * @deprecated This attribute is deprecated.
      * 
      */
+    @Deprecated
     private Boolean hideOriginalIp;
     /**
      * @return Identifier.
@@ -63,9 +66,12 @@ public final class GetGoogleTagGatewayResult {
         return this.endpoint;
     }
     /**
-     * @return Hides the original client IP address from Google when enabled.
+     * @return Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+     * 
+     * @deprecated This attribute is deprecated.
      * 
      */
+    @Deprecated
     public Boolean hideOriginalIp() {
         return this.hideOriginalIp;
     }

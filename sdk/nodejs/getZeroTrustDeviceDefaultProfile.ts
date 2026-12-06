@@ -63,6 +63,10 @@ export interface GetZeroTrustDeviceDefaultProfileResult {
      */
     readonly default: boolean;
     /**
+     * A description of the profile.
+     */
+    readonly description: string;
+    /**
      * If the `dnsServer` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
      */
     readonly disableAutoFallback: boolean;
@@ -74,6 +78,10 @@ export interface GetZeroTrustDeviceDefaultProfileResult {
      * Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
      */
     readonly enableDeviceCredentialAuthentication: boolean;
+    /**
+     * Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+     */
+    readonly enableNetbt: boolean;
     /**
      * Whether the policy will be applied to matching devices.
      */
@@ -96,9 +104,17 @@ export interface GetZeroTrustDeviceDefaultProfileResult {
      * List of routes included in the WARP client's tunnel.
      */
     readonly includes: outputs.GetZeroTrustDeviceDefaultProfileInclude[];
+    /**
+     * The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+     */
+    readonly lanAllowMinutes: number;
+    /**
+     * The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+     */
+    readonly lanAllowSubnetSize: number;
     readonly policyId: string;
     /**
-     * The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+     * The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
      * Available values: "warp", "browserExtension".
      */
     readonly profileType: string;

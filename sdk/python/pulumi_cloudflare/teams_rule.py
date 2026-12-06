@@ -44,7 +44,7 @@ class TeamsRuleArgs:
         :param pulumi.Input[_builtins.str] description: Specify the rule description.
         :param pulumi.Input[_builtins.str] device_posture: Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
         :param pulumi.Input[_builtins.bool] enabled: Specify whether the rule is enabled.
-        :param pulumi.Input['TeamsRuleExpirationArgs'] expiration: Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+        :param pulumi.Input['TeamsRuleExpirationArgs'] expiration: Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] filters: Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
         :param pulumi.Input[_builtins.str] identity: Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
         :param pulumi.Input[_builtins.int] precedence: Set the order of your rules. Lower values indicate higher precedence. At each processing phase, evaluate applicable rules in ascending order of this value. Refer to Order of enforcement to manage precedence via Terraform.
@@ -153,7 +153,7 @@ class TeamsRuleArgs:
     @pulumi.getter
     def expiration(self) -> pulumi.Input[Optional['TeamsRuleExpirationArgs']]:
         """
-        Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+        Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
         """
         return pulumi.get(self, "expiration")
 
@@ -268,7 +268,7 @@ class _TeamsRuleState:
         :param pulumi.Input[_builtins.str] description: Specify the rule description.
         :param pulumi.Input[_builtins.str] device_posture: Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
         :param pulumi.Input[_builtins.bool] enabled: Specify whether the rule is enabled.
-        :param pulumi.Input['TeamsRuleExpirationArgs'] expiration: Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+        :param pulumi.Input['TeamsRuleExpirationArgs'] expiration: Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] filters: Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
         :param pulumi.Input[_builtins.str] identity: Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
         :param pulumi.Input[_builtins.str] name: Specify the rule name.
@@ -411,7 +411,7 @@ class _TeamsRuleState:
     @pulumi.getter
     def expiration(self) -> pulumi.Input[Optional['TeamsRuleExpirationArgs']]:
         """
-        Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+        Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
         """
         return pulumi.get(self, "expiration")
 
@@ -599,6 +599,11 @@ class TeamsRule(pulumi.CustomResource):
                  traffic: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
+        Accepted Permissions
+
+        - `Zero Trust Read`
+        - `Zero Trust Write`
+
         ## Example Usage
 
         ```python
@@ -753,7 +758,7 @@ class TeamsRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Specify the rule description.
         :param pulumi.Input[_builtins.str] device_posture: Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
         :param pulumi.Input[_builtins.bool] enabled: Specify whether the rule is enabled.
-        :param pulumi.Input[Union['TeamsRuleExpirationArgs', 'TeamsRuleExpirationArgsDict', 'outputs.TeamsRuleExpiration']] expiration: Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+        :param pulumi.Input[Union['TeamsRuleExpirationArgs', 'TeamsRuleExpirationArgsDict', 'outputs.TeamsRuleExpiration']] expiration: Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] filters: Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
         :param pulumi.Input[_builtins.str] identity: Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
         :param pulumi.Input[_builtins.str] name: Specify the rule name.
@@ -769,6 +774,11 @@ class TeamsRule(pulumi.CustomResource):
                  args: TeamsRuleArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
+        Accepted Permissions
+
+        - `Zero Trust Read`
+        - `Zero Trust Write`
+
         ## Example Usage
 
         ```python
@@ -1027,7 +1037,7 @@ class TeamsRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Specify the rule description.
         :param pulumi.Input[_builtins.str] device_posture: Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
         :param pulumi.Input[_builtins.bool] enabled: Specify whether the rule is enabled.
-        :param pulumi.Input[Union['TeamsRuleExpirationArgs', 'TeamsRuleExpirationArgsDict', 'outputs.TeamsRuleExpiration']] expiration: Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+        :param pulumi.Input[Union['TeamsRuleExpirationArgs', 'TeamsRuleExpirationArgsDict', 'outputs.TeamsRuleExpiration']] expiration: Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] filters: Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
         :param pulumi.Input[_builtins.str] identity: Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
         :param pulumi.Input[_builtins.str] name: Specify the rule name.
@@ -1148,7 +1158,7 @@ class TeamsRule(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def description(self) -> pulumi.Output[_builtins.str]:
         """
         Specify the rule description.
         """
@@ -1172,9 +1182,9 @@ class TeamsRule(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def expiration(self) -> pulumi.Output['outputs.TeamsRuleExpiration']:
+    def expiration(self) -> pulumi.Output[Optional['outputs.TeamsRuleExpiration']]:
         """
-        Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+        Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
         """
         return pulumi.get(self, "expiration")
 
@@ -1220,7 +1230,7 @@ class TeamsRule(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="ruleSettings")
-    def rule_settings(self) -> pulumi.Output['outputs.TeamsRuleRuleSettings']:
+    def rule_settings(self) -> pulumi.Output[Optional['outputs.TeamsRuleRuleSettings']]:
         """
         Defines settings for this rule. Settings apply only to specific rule types and must use compatible selectors. If Terraform detects drift, confirm the setting supports your rule type and check whether the API modifies the value. Use API-returned values in your configuration to prevent drift.
         """
@@ -1228,7 +1238,7 @@ class TeamsRule(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def schedule(self) -> pulumi.Output['outputs.TeamsRuleSchedule']:
+    def schedule(self) -> pulumi.Output[Optional['outputs.TeamsRuleSchedule']]:
         """
         Defines the schedule for activating DNS policies. Settable only for `dns` and `dns_resolver` rules.
         """

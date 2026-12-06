@@ -59,7 +59,7 @@ type ZeroTrustNetworkHostnameRoute struct {
 	// Cloudflare account ID
 	AccountId pulumi.StringOutput `pulumi:"accountId"`
 	// An optional description of the hostname route.
-	Comment pulumi.StringPtrOutput `pulumi:"comment"`
+	Comment pulumi.StringOutput `pulumi:"comment"`
 	// Timestamp of when the resource was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
@@ -273,8 +273,8 @@ func (o ZeroTrustNetworkHostnameRouteOutput) AccountId() pulumi.StringOutput {
 }
 
 // An optional description of the hostname route.
-func (o ZeroTrustNetworkHostnameRouteOutput) Comment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ZeroTrustNetworkHostnameRoute) pulumi.StringPtrOutput { return v.Comment }).(pulumi.StringPtrOutput)
+func (o ZeroTrustNetworkHostnameRouteOutput) Comment() pulumi.StringOutput {
+	return o.ApplyT(func(v *ZeroTrustNetworkHostnameRoute) pulumi.StringOutput { return v.Comment }).(pulumi.StringOutput)
 }
 
 // Timestamp of when the resource was created.

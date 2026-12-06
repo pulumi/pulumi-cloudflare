@@ -10,6 +10,11 @@ using Pulumi.Serialization;
 namespace Pulumi.Cloudflare
 {
     /// <summary>
+    /// Accepted Permissions
+    /// 
+    /// - `Zero Trust Read`
+    /// - `Zero Trust Write`
+    /// 
     /// ## Example Usage
     /// 
     /// ```csharp
@@ -23,6 +28,7 @@ namespace Pulumi.Cloudflare
     ///     var exampleZeroTrustGatewayCertificate = new Cloudflare.ZeroTrustGatewayCertificate("example_zero_trust_gateway_certificate", new()
     ///     {
     ///         AccountId = "699d98642c564d2e855e9661899b7252",
+    ///         Region = "wnam",
     ///         ValidityPeriodDays = 1826,
     ///     });
     /// 
@@ -94,7 +100,7 @@ namespace Pulumi.Cloudflare
         public Output<string> IssuerRaw { get; private set; } = null!;
 
         /// <summary>
-        /// Indicate the read-only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
+        /// Pin the generated certificate authority's key material to one of the account's selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
         /// </summary>
         [Output("region")]
         public Output<string> Region { get; private set; } = null!;
@@ -113,7 +119,7 @@ namespace Pulumi.Cloudflare
         public Output<string> UploadedOn { get; private set; } = null!;
 
         /// <summary>
-        /// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+        /// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
         /// </summary>
         [Output("validityPeriodDays")]
         public Output<int?> ValidityPeriodDays { get; private set; } = null!;
@@ -177,7 +183,13 @@ namespace Pulumi.Cloudflare
         public Input<bool>? Activate { get; set; }
 
         /// <summary>
-        /// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+        /// Pin the generated certificate authority's key material to one of the account's selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+        /// </summary>
+        [Input("region")]
+        public Input<string>? Region { get; set; }
+
+        /// <summary>
+        /// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
         /// </summary>
         [Input("validityPeriodDays")]
         public Input<int>? ValidityPeriodDays { get; set; }
@@ -246,7 +258,7 @@ namespace Pulumi.Cloudflare
         public Input<string>? IssuerRaw { get; set; }
 
         /// <summary>
-        /// Indicate the read-only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
+        /// Pin the generated certificate authority's key material to one of the account's selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
         /// </summary>
         [Input("region")]
         public Input<string>? Region { get; set; }
@@ -265,7 +277,7 @@ namespace Pulumi.Cloudflare
         public Input<string>? UploadedOn { get; set; }
 
         /// <summary>
-        /// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+        /// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
         /// </summary>
         [Input("validityPeriodDays")]
         public Input<int>? ValidityPeriodDays { get; set; }

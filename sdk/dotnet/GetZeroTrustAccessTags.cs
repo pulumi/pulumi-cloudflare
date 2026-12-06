@@ -12,6 +12,15 @@ namespace Pulumi.Cloudflare
     public static class GetZeroTrustAccessTags
     {
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Access: Apps and Policies Read`
+        /// - `Access: Apps and Policies Write`
+        /// - `Access: Tags Read`
+        /// - `Access: Tags Write`
+        /// - `Zero Trust Read`
+        /// - `Zero Trust Write`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -34,6 +43,15 @@ namespace Pulumi.Cloudflare
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetZeroTrustAccessTagsResult>("cloudflare:index/getZeroTrustAccessTags:getZeroTrustAccessTags", args ?? new GetZeroTrustAccessTagsArgs(), options.WithDefaults());
 
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Access: Apps and Policies Read`
+        /// - `Access: Apps and Policies Write`
+        /// - `Access: Tags Read`
+        /// - `Access: Tags Write`
+        /// - `Zero Trust Read`
+        /// - `Zero Trust Write`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -56,6 +74,15 @@ namespace Pulumi.Cloudflare
             => global::Pulumi.Deployment.Instance.Invoke<GetZeroTrustAccessTagsResult>("cloudflare:index/getZeroTrustAccessTags:getZeroTrustAccessTags", args ?? new GetZeroTrustAccessTagsInvokeArgs(), options.WithDefaults());
 
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Access: Apps and Policies Read`
+        /// - `Access: Apps and Policies Write`
+        /// - `Access: Tags Read`
+        /// - `Access: Tags Write`
+        /// - `Zero Trust Read`
+        /// - `Zero Trust Write`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp

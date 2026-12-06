@@ -55,13 +55,13 @@ namespace Pulumi.Cloudflare
         /// A flag to enable the ICMP proxy for the account network.
         /// </summary>
         [Output("icmpProxyEnabled")]
-        public Output<bool?> IcmpProxyEnabled { get; private set; } = null!;
+        public Output<bool> IcmpProxyEnabled { get; private set; } = null!;
 
         /// <summary>
         /// A flag to enable WARP to WARP traffic.
         /// </summary>
         [Output("offrampWarpEnabled")]
-        public Output<bool?> OfframpWarpEnabled { get; private set; } = null!;
+        public Output<bool> OfframpWarpEnabled { get; private set; } = null!;
 
 
         /// <summary>

@@ -10,6 +10,11 @@ using Pulumi.Serialization;
 namespace Pulumi.Cloudflare
 {
     /// <summary>
+    /// Accepted Permissions
+    /// 
+    /// - `Email Sending Read`
+    /// - `Email Sending Write`
+    /// 
     /// ## Example Usage
     /// 
     /// ```csharp

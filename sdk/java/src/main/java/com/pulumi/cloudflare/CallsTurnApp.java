@@ -19,6 +19,9 @@ import javax.annotation.Nullable;
  * 
  * - `Calls Read`
  * - `Calls Write`
+ * - `Realtime`
+ * - `Realtime Admin`
+ * - `Realtime Read`
  * 
  * ## Example Usage
  * 

@@ -20,7 +20,7 @@ public final class GetZoneHoldResult {
      * 
      */
     private String id;
-    private String includeSubdomains;
+    private Boolean includeSubdomains;
     /**
      * @return Identifier.
      * 
@@ -41,7 +41,7 @@ public final class GetZoneHoldResult {
     public String id() {
         return this.id;
     }
-    public String includeSubdomains() {
+    public Boolean includeSubdomains() {
         return this.includeSubdomains;
     }
     /**
@@ -64,7 +64,7 @@ public final class GetZoneHoldResult {
         private Boolean hold;
         private String holdAfter;
         private String id;
-        private String includeSubdomains;
+        private Boolean includeSubdomains;
         private @Nullable String zoneId;
         public Builder() {}
         public Builder(GetZoneHoldResult defaults) {
@@ -101,7 +101,7 @@ public final class GetZoneHoldResult {
             return this;
         }
         @CustomType.Setter
-        public Builder includeSubdomains(String includeSubdomains) {
+        public Builder includeSubdomains(Boolean includeSubdomains) {
             if (includeSubdomains == null) {
               throw new MissingRequiredPropertyException("GetZoneHoldResult", "includeSubdomains");
             }

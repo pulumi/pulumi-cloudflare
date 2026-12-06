@@ -106,6 +106,15 @@ class ZeroTrustAccessTag(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
+        Accepted Permissions
+
+        - `Access: Apps and Policies Read`
+        - `Access: Apps and Policies Write`
+        - `Access: Tags Read`
+        - `Access: Tags Write`
+        - `Zero Trust Read`
+        - `Zero Trust Write`
+
         ## Example Usage
 
         ```python
@@ -136,6 +145,15 @@ class ZeroTrustAccessTag(pulumi.CustomResource):
                  args: ZeroTrustAccessTagArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
+        Accepted Permissions
+
+        - `Access: Apps and Policies Read`
+        - `Access: Apps and Policies Write`
+        - `Access: Tags Read`
+        - `Access: Tags Write`
+        - `Zero Trust Read`
+        - `Zero Trust Write`
+
         ## Example Usage
 
         ```python

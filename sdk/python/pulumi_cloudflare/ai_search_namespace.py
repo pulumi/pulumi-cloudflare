@@ -174,6 +174,14 @@ class AiSearchNamespace(pulumi.CustomResource):
                  public_endpoint_params: pulumi.Input[Optional[Union['AiSearchNamespacePublicEndpointParamsArgs', 'AiSearchNamespacePublicEndpointParamsArgsDict', 'outputs.AiSearchNamespacePublicEndpointParams']]] = None,
                  __props__=None):
         """
+        Accepted Permissions
+
+        - `AI Search Metadata Read`
+        - `AI Search Read`
+        - `AI Search Write`
+        - `Auto Rag Read`
+        - `Auto Rag Write`
+
         ## Import
 
         > This resource does not currently support `pulumi import`.
@@ -190,6 +198,14 @@ class AiSearchNamespace(pulumi.CustomResource):
                  args: AiSearchNamespaceArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
+        Accepted Permissions
+
+        - `AI Search Metadata Read`
+        - `AI Search Read`
+        - `AI Search Write`
+        - `Auto Rag Read`
+        - `Auto Rag Write`
+
         ## Import
 
         > This resource does not currently support `pulumi import`.

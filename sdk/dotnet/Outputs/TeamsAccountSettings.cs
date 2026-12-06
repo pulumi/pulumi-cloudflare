@@ -67,6 +67,10 @@ namespace Pulumi.Cloudflare.Outputs
         /// </summary>
         public readonly Outputs.TeamsAccountSettingsProtocolDetection? ProtocolDetection;
         /// <summary>
+        /// Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+        /// </summary>
+        public readonly ImmutableDictionary<string, Outputs.TeamsAccountSettingsRegions>? Regions;
+        /// <summary>
         /// Specify whether to enable the sandbox.
         /// </summary>
         public readonly Outputs.TeamsAccountSettingsSandbox? Sandbox;
@@ -103,6 +107,8 @@ namespace Pulumi.Cloudflare.Outputs
 
             Outputs.TeamsAccountSettingsProtocolDetection? protocolDetection,
 
+            ImmutableDictionary<string, Outputs.TeamsAccountSettingsRegions>? regions,
+
             Outputs.TeamsAccountSettingsSandbox? sandbox,
 
             Outputs.TeamsAccountSettingsTlsDecrypt? tlsDecrypt)
@@ -122,6 +128,7 @@ namespace Pulumi.Cloudflare.Outputs
             Inspection = inspection;
             MaxTtlSecs = maxTtlSecs;
             ProtocolDetection = protocolDetection;
+            Regions = regions;
             Sandbox = sandbox;
             TlsDecrypt = tlsDecrypt;
         }

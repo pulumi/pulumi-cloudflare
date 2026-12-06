@@ -6,6 +6,15 @@ import * as inputs from "./types/input";
 import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
+/**
+ * Accepted Permissions
+ *
+ * - `AI Search Metadata Read`
+ * - `AI Search Read`
+ * - `AI Search Write`
+ * - `Auto Rag Read`
+ * - `Auto Rag Write`
+ */
 export function getAiSearchNamespace(args: GetAiSearchNamespaceArgs, opts?: pulumi.InvokeOptions): Promise<GetAiSearchNamespaceResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("cloudflare:index/getAiSearchNamespace:getAiSearchNamespace", {
@@ -43,6 +52,15 @@ export interface GetAiSearchNamespaceResult {
     readonly publicEndpointId: string;
     readonly publicEndpointParams: outputs.GetAiSearchNamespacePublicEndpointParams;
 }
+/**
+ * Accepted Permissions
+ *
+ * - `AI Search Metadata Read`
+ * - `AI Search Read`
+ * - `AI Search Write`
+ * - `Auto Rag Read`
+ * - `Auto Rag Write`
+ */
 export function getAiSearchNamespaceOutput(args: GetAiSearchNamespaceOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetAiSearchNamespaceResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("cloudflare:index/getAiSearchNamespace:getAiSearchNamespace", {

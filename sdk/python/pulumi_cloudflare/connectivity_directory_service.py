@@ -333,6 +333,12 @@ class ConnectivityDirectoryService(pulumi.CustomResource):
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
+        Accepted Permissions
+
+        - `Connectivity Directory Admin`
+        - `Connectivity Directory Bind`
+        - `Connectivity Directory Read`
+
         ## Example Usage
 
         ```python
@@ -379,6 +385,12 @@ class ConnectivityDirectoryService(pulumi.CustomResource):
                  args: ConnectivityDirectoryServiceArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
+        Accepted Permissions
+
+        - `Connectivity Directory Admin`
+        - `Connectivity Directory Bind`
+        - `Connectivity Directory Read`
+
         ## Example Usage
 
         ```python

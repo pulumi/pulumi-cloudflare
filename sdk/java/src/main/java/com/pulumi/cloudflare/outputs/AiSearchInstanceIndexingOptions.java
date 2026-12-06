@@ -13,7 +13,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AiSearchInstanceIndexingOptions {
     /**
-     * @return Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+     * @return Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item&#39;s context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance&#39;s AI Gateway. Changing this triggers a full re-index. Defaults to false.
+     * 
+     */
+    private @Nullable Boolean fileSummary;
+    /**
+     * @return Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
      * Available values: &#34;porter&#34;, &#34;trigram&#34;.
      * 
      */
@@ -26,7 +31,14 @@ public final class AiSearchInstanceIndexingOptions {
 
     private AiSearchInstanceIndexingOptions() {}
     /**
-     * @return Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+     * @return Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item&#39;s context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance&#39;s AI Gateway. Changing this triggers a full re-index. Defaults to false.
+     * 
+     */
+    public Optional<Boolean> fileSummary() {
+        return Optional.ofNullable(this.fileSummary);
+    }
+    /**
+     * @return Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
      * Available values: &#34;porter&#34;, &#34;trigram&#34;.
      * 
      */
@@ -50,15 +62,23 @@ public final class AiSearchInstanceIndexingOptions {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable Boolean fileSummary;
         private @Nullable String keywordTokenizer;
         private @Nullable Boolean useOcr;
         public Builder() {}
         public Builder(AiSearchInstanceIndexingOptions defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.fileSummary = defaults.fileSummary;
     	      this.keywordTokenizer = defaults.keywordTokenizer;
     	      this.useOcr = defaults.useOcr;
         }
 
+        @CustomType.Setter
+        public Builder fileSummary(@Nullable Boolean fileSummary) {
+
+            this.fileSummary = fileSummary;
+            return this;
+        }
         @CustomType.Setter
         public Builder keywordTokenizer(@Nullable String keywordTokenizer) {
 
@@ -73,6 +93,7 @@ public final class AiSearchInstanceIndexingOptions {
         }
         public AiSearchInstanceIndexingOptions build() {
             final var _resultValue = new AiSearchInstanceIndexingOptions();
+            _resultValue.fileSummary = fileSummary;
             _resultValue.keywordTokenizer = keywordTokenizer;
             _resultValue.useOcr = useOcr;
             return _resultValue;

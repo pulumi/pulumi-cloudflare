@@ -13,9 +13,14 @@ import (
 
 // Accepted Permissions
 //
+// - `Access: Organizations Read`
+// - `Access: Organizations Revoke`
+// - `Access: Organizations Write`
 // - `Access: Organizations, Identity Providers, and Groups Read`
 // - `Access: Organizations, Identity Providers, and Groups Revoke`
 // - `Access: Organizations, Identity Providers, and Groups Write`
+// - `Zero Trust Read`
+// - `Zero Trust Write`
 //
 // ## Example Usage
 //

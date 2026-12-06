@@ -13,6 +13,8 @@ import (
 
 // Accepted Permissions
 //
+// - `AI Search Index Engine`
+// - `Stream Metadata Read`
 // - `Stream Read`
 // - `Stream Write`
 //
@@ -72,8 +74,13 @@ type LookupStreamResult struct {
 	Created string `pulumi:"created"`
 	// A user-defined identifier for the media creator.
 	Creator string `pulumi:"creator"`
+	// The account's unique customer code.
+	CustomerCode string `pulumi:"customerCode"`
 	// The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
 	Duration float64 `pulumi:"duration"`
+	// Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+	// Available values: "default", "previewFirst".
+	EncodingMode string `pulumi:"encodingMode"`
 	// A Cloudflare-generated unique identifier for a media item.
 	Identifier string         `pulumi:"identifier"`
 	Input      GetStreamInput `pulumi:"input"`
@@ -90,6 +97,9 @@ type LookupStreamResult struct {
 	Playback GetStreamPlayback `pulumi:"playback"`
 	// The video's preview page URI. This field is omitted until encoding is complete.
 	Preview string `pulumi:"preview"`
+	// Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+	// Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+	PreviewStatus string `pulumi:"previewStatus"`
 	// Public details for the video including title, share link, channel link, and logo.
 	PublicDetails GetStreamPublicDetails `pulumi:"publicDetails"`
 	// Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
@@ -174,9 +184,20 @@ func (o LookupStreamResultOutput) Creator() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStreamResult) string { return v.Creator }).(pulumi.StringOutput)
 }
 
+// The account's unique customer code.
+func (o LookupStreamResultOutput) CustomerCode() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupStreamResult) string { return v.CustomerCode }).(pulumi.StringOutput)
+}
+
 // The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
 func (o LookupStreamResultOutput) Duration() pulumi.Float64Output {
 	return o.ApplyT(func(v LookupStreamResult) float64 { return v.Duration }).(pulumi.Float64Output)
+}
+
+// Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+// Available values: "default", "previewFirst".
+func (o LookupStreamResultOutput) EncodingMode() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupStreamResult) string { return v.EncodingMode }).(pulumi.StringOutput)
 }
 
 // A Cloudflare-generated unique identifier for a media item.
@@ -220,6 +241,12 @@ func (o LookupStreamResultOutput) Playback() GetStreamPlaybackOutput {
 // The video's preview page URI. This field is omitted until encoding is complete.
 func (o LookupStreamResultOutput) Preview() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStreamResult) string { return v.Preview }).(pulumi.StringOutput)
+}
+
+// Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+// Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+func (o LookupStreamResultOutput) PreviewStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupStreamResult) string { return v.PreviewStatus }).(pulumi.StringOutput)
 }
 
 // Public details for the video including title, share link, channel link, and logo.

@@ -13,7 +13,7 @@ namespace Pulumi.Cloudflare.Inputs
     public sealed class EmailRoutingRuleMatcherGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Field for type matcher.
+        /// Field for type matcher. Required for `Literal` matchers, and must be `To`.
         /// Available values: "to".
         /// </summary>
         [Input("field")]

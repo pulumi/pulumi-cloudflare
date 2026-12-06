@@ -67,7 +67,7 @@ export interface GetEmailRoutingRuleResult {
      */
     readonly id: string;
     /**
-     * Matching patterns to forward to your actions.
+     * Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
      */
     readonly matchers: outputs.GetEmailRoutingRuleMatcher[];
     /**

@@ -9,6 +9,8 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `AI Search Index Engine`
+ * - `D1 Metadata Read`
  * - `D1 Read`
  * - `D1 Write`
  *
@@ -20,6 +22,7 @@ import * as utilities from "./utilities";
  *
  * const exampleD1Databases = cloudflare.getD1Databases({
  *     accountId: "023e105f4ecef8ad9ca31a8372d0c353",
+ *     fields: ["uuid"],
  *     name: "name",
  * });
  * ```
@@ -29,6 +32,7 @@ export function getD1Databases(args?: GetD1DatabasesArgs, opts?: pulumi.InvokeOp
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("cloudflare:index/getD1Databases:getD1Databases", {
         "accountId": args.accountId,
+        "fields": args.fields,
         "maxItems": args.maxItems,
         "name": args.name,
     }, opts);
@@ -42,6 +46,10 @@ export interface GetD1DatabasesArgs {
      * Account identifier tag.
      */
     accountId?: string;
+    /**
+     * Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+     */
+    fields?: string[];
     /**
      * Max items to fetch, default: 1000
      */
@@ -61,6 +69,10 @@ export interface GetD1DatabasesResult {
      */
     readonly accountId?: string;
     /**
+     * Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+     */
+    readonly fields?: string[];
+    /**
      * Max items to fetch, default: 1000
      */
     readonly maxItems?: number;
@@ -76,6 +88,8 @@ export interface GetD1DatabasesResult {
 /**
  * Accepted Permissions
  *
+ * - `AI Search Index Engine`
+ * - `D1 Metadata Read`
  * - `D1 Read`
  * - `D1 Write`
  *
@@ -87,6 +101,7 @@ export interface GetD1DatabasesResult {
  *
  * const exampleD1Databases = cloudflare.getD1Databases({
  *     accountId: "023e105f4ecef8ad9ca31a8372d0c353",
+ *     fields: ["uuid"],
  *     name: "name",
  * });
  * ```
@@ -96,6 +111,7 @@ export function getD1DatabasesOutput(args?: GetD1DatabasesOutputArgs, opts?: pul
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("cloudflare:index/getD1Databases:getD1Databases", {
         "accountId": args.accountId,
+        "fields": args.fields,
         "maxItems": args.maxItems,
         "name": args.name,
     }, opts);
@@ -109,6 +125,10 @@ export interface GetD1DatabasesOutputArgs {
      * Account identifier tag.
      */
     accountId?: pulumi.Input<string | undefined>;
+    /**
+     * Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+     */
+    fields?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Max items to fetch, default: 1000
      */

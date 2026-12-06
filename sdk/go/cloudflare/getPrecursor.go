@@ -11,6 +11,11 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+// Accepted Permissions
+//
+// - `Precursor Read`
+// - `Precursor Write`
+//
 // ## Example Usage
 //
 // ```go

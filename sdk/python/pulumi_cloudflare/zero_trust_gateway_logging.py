@@ -142,6 +142,11 @@ class ZeroTrustGatewayLogging(pulumi.CustomResource):
                  settings_by_rule_type: pulumi.Input[Optional[Union['ZeroTrustGatewayLoggingSettingsByRuleTypeArgs', 'ZeroTrustGatewayLoggingSettingsByRuleTypeArgsDict', 'outputs.ZeroTrustGatewayLoggingSettingsByRuleType']]] = None,
                  __props__=None):
         """
+        Accepted Permissions
+
+        - `Zero Trust Read`
+        - `Zero Trust Write`
+
         ## Example Usage
 
         ```python
@@ -187,6 +192,11 @@ class ZeroTrustGatewayLogging(pulumi.CustomResource):
                  args: ZeroTrustGatewayLoggingArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
+        Accepted Permissions
+
+        - `Zero Trust Read`
+        - `Zero Trust Write`
+
         ## Example Usage
 
         ```python

@@ -11,6 +11,7 @@ import * as utilities from "./utilities";
  *
  * - `Workers R2 Data Catalog Read`
  * - `Workers R2 Data Catalog Write`
+ * - `Workers R2 SQL Read`
  *
  * ## Example Usage
  *
@@ -85,6 +86,10 @@ export class R2DataCatalog extends pulumi.CustomResource {
      */
     declare public readonly bucketName: pulumi.Output<string>;
     /**
+     * Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+     */
+    declare public /*out*/ readonly catalogUri: pulumi.Output<string>;
+    /**
      * Contains request to store catalog credentials.
      */
     declare public readonly credential: pulumi.Output<outputs.R2DataCatalogCredential | undefined>;
@@ -127,6 +132,7 @@ export class R2DataCatalog extends pulumi.CustomResource {
             resourceInputs["accountId"] = state?.accountId;
             resourceInputs["bucket"] = state?.bucket;
             resourceInputs["bucketName"] = state?.bucketName;
+            resourceInputs["catalogUri"] = state?.catalogUri;
             resourceInputs["credential"] = state?.credential;
             resourceInputs["credentialStatus"] = state?.credentialStatus;
             resourceInputs["jurisdiction"] = state?.jurisdiction;
@@ -145,6 +151,7 @@ export class R2DataCatalog extends pulumi.CustomResource {
             resourceInputs["bucketName"] = args?.bucketName;
             resourceInputs["credential"] = args?.credential;
             resourceInputs["bucket"] = undefined /*out*/;
+            resourceInputs["catalogUri"] = undefined /*out*/;
             resourceInputs["credentialStatus"] = undefined /*out*/;
             resourceInputs["jurisdiction"] = undefined /*out*/;
             resourceInputs["maintenanceConfig"] = undefined /*out*/;
@@ -172,6 +179,10 @@ export interface R2DataCatalogState {
      * Specifies the R2 bucket name.
      */
     bucketName?: pulumi.Input<string | undefined>;
+    /**
+     * Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+     */
+    catalogUri?: pulumi.Input<string | undefined>;
     /**
      * Contains request to store catalog credentials.
      */

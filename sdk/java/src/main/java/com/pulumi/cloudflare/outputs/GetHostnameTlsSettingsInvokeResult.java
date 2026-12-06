@@ -16,10 +16,20 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetHostnameTlsSettingsInvokeResult {
     /**
+     * @return Alias for per*page. Defaults to 50 when neither per*page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000.
+     * 
+     */
+    private @Nullable Integer limit;
+    /**
      * @return Max items to fetch, default: 1000
      * 
      */
     private @Nullable Integer maxItems;
+    /**
+     * @return Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0.
+     * 
+     */
+    private @Nullable Integer offset;
     /**
      * @return The items returned by the data source
      * 
@@ -39,11 +49,25 @@ public final class GetHostnameTlsSettingsInvokeResult {
 
     private GetHostnameTlsSettingsInvokeResult() {}
     /**
+     * @return Alias for per*page. Defaults to 50 when neither per*page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000.
+     * 
+     */
+    public Optional<Integer> limit() {
+        return Optional.ofNullable(this.limit);
+    }
+    /**
      * @return Max items to fetch, default: 1000
      * 
      */
     public Optional<Integer> maxItems() {
         return Optional.ofNullable(this.maxItems);
+    }
+    /**
+     * @return Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0.
+     * 
+     */
+    public Optional<Integer> offset() {
+        return Optional.ofNullable(this.offset);
     }
     /**
      * @return The items returned by the data source
@@ -77,23 +101,39 @@ public final class GetHostnameTlsSettingsInvokeResult {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable Integer limit;
         private @Nullable Integer maxItems;
+        private @Nullable Integer offset;
         private List<GetHostnameTlsSettingsResult> results;
         private String settingId;
         private String zoneId;
         public Builder() {}
         public Builder(GetHostnameTlsSettingsInvokeResult defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.limit = defaults.limit;
     	      this.maxItems = defaults.maxItems;
+    	      this.offset = defaults.offset;
     	      this.results = defaults.results;
     	      this.settingId = defaults.settingId;
     	      this.zoneId = defaults.zoneId;
         }
 
         @CustomType.Setter
+        public Builder limit(@Nullable Integer limit) {
+
+            this.limit = limit;
+            return this;
+        }
+        @CustomType.Setter
         public Builder maxItems(@Nullable Integer maxItems) {
 
             this.maxItems = maxItems;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder offset(@Nullable Integer offset) {
+
+            this.offset = offset;
             return this;
         }
         @CustomType.Setter
@@ -125,7 +165,9 @@ public final class GetHostnameTlsSettingsInvokeResult {
         }
         public GetHostnameTlsSettingsInvokeResult build() {
             final var _resultValue = new GetHostnameTlsSettingsInvokeResult();
+            _resultValue.limit = limit;
             _resultValue.maxItems = maxItems;
+            _resultValue.offset = offset;
             _resultValue.results = results;
             _resultValue.settingId = settingId;
             _resultValue.zoneId = zoneId;

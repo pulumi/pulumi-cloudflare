@@ -69,6 +69,10 @@ export interface GetLogpushJobResult {
      */
     readonly destinationConf: string;
     /**
+     * Sanitized destination descriptor with credentials removed.
+     */
+    readonly destinationName: string;
+    /**
      * Flag that indicates if the job is enabled.
      */
     readonly enabled: boolean;

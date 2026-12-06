@@ -13,7 +13,7 @@ namespace Pulumi.Cloudflare.Inputs
     public sealed class ZeroTrustDeviceCustomProfileLocalDomainFallbackDomainArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// A description of the fallback domain, displayed in the client UI.
+        /// A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -22,7 +22,7 @@ namespace Pulumi.Cloudflare.Inputs
         private InputList<string>? _dnsServers;
 
         /// <summary>
-        /// A list of IP addresses to handle domain resolution.
+        /// A list of IP addresses to handle domain resolution. Null is treated as an empty list.
         /// </summary>
         public InputList<string> DnsServers
         {

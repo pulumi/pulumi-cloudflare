@@ -13,12 +13,23 @@ namespace Pulumi.Cloudflare.Outputs
     [OutputType]
     public sealed class GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptResult
     {
+        /// <summary>
+        /// Effective availability of the capability: the portal-level value when set, otherwise the server-level value.
+        /// </summary>
         public readonly bool Enabled;
         public readonly string Name;
         public readonly string PortalAlias;
         public readonly string PortalDescription;
+        /// <summary>
+        /// Availability set on this portal. Absent when the portal does not set it.
+        /// </summary>
+        public readonly bool PortalEnabled;
         public readonly string ServerAlias;
         public readonly string ServerDescription;
+        /// <summary>
+        /// Availability set on the MCP server. Absent when the server does not set it.
+        /// </summary>
+        public readonly bool ServerEnabled;
 
         [OutputConstructor]
         private GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptResult(
@@ -30,16 +41,22 @@ namespace Pulumi.Cloudflare.Outputs
 
             string portalDescription,
 
+            bool portalEnabled,
+
             string serverAlias,
 
-            string serverDescription)
+            string serverDescription,
+
+            bool serverEnabled)
         {
             Enabled = enabled;
             Name = name;
             PortalAlias = portalAlias;
             PortalDescription = portalDescription;
+            PortalEnabled = portalEnabled;
             ServerAlias = serverAlias;
             ServerDescription = serverDescription;
+            ServerEnabled = serverEnabled;
         }
     }
 }

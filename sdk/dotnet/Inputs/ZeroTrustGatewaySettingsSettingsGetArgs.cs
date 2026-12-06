@@ -91,6 +91,18 @@ namespace Pulumi.Cloudflare.Inputs
         [Input("protocolDetection")]
         public Input<Inputs.ZeroTrustGatewaySettingsSettingsProtocolDetectionGetArgs>? ProtocolDetection { get; set; }
 
+        [Input("regions")]
+        private InputMap<Inputs.ZeroTrustGatewaySettingsSettingsRegionsGetArgs>? _regions;
+
+        /// <summary>
+        /// Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+        /// </summary>
+        public InputMap<Inputs.ZeroTrustGatewaySettingsSettingsRegionsGetArgs> Regions
+        {
+            get => _regions ?? (_regions = new InputMap<Inputs.ZeroTrustGatewaySettingsSettingsRegionsGetArgs>());
+            set => _regions = value;
+        }
+
         /// <summary>
         /// Specify whether to enable the sandbox.
         /// </summary>

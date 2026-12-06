@@ -95,6 +95,12 @@ namespace Pulumi.Cloudflare
         public Output<string> DestinationConf { get; private set; } = null!;
 
         /// <summary>
+        /// Sanitized destination descriptor with credentials removed.
+        /// </summary>
+        [Output("destinationName")]
+        public Output<string> DestinationName { get; private set; } = null!;
+
+        /// <summary>
         /// Flag that indicates if the job is enabled.
         /// </summary>
         [Output("enabled")]
@@ -402,6 +408,12 @@ namespace Pulumi.Cloudflare
                 _destinationConf = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        /// <summary>
+        /// Sanitized destination descriptor with credentials removed.
+        /// </summary>
+        [Input("destinationName")]
+        public Input<string>? DestinationName { get; set; }
 
         /// <summary>
         /// Flag that indicates if the job is enabled.

@@ -160,6 +160,10 @@ namespace Pulumi.Cloudflare
         /// </summary>
         public readonly string Name;
         /// <summary>
+        /// Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+        /// </summary>
+        public readonly bool Outdated;
+        /// <summary>
         /// Specifies the public ID of the pipeline.
         /// </summary>
         public readonly string PipelineId;
@@ -190,6 +194,8 @@ namespace Pulumi.Cloudflare
 
             string name,
 
+            bool outdated,
+
             string pipelineId,
 
             string sql,
@@ -204,6 +210,7 @@ namespace Pulumi.Cloudflare
             Id = id;
             ModifiedAt = modifiedAt;
             Name = name;
+            Outdated = outdated;
             PipelineId = pipelineId;
             Sql = sql;
             Status = status;

@@ -186,7 +186,10 @@ export class WorkerVersion extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly authorId: pulumi.Output<string>;
     /**
-     * List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+     * Bindings attached to the version, as an array of objects that
+     * each name themselves. A create or patch request can send
+     * `bindings` or `env`, and a read returns both. A request that
+     * sends both fails with error 10021.
      */
     declare public readonly bindings: pulumi.Output<outputs.WorkerVersionBinding[] | undefined>;
     /**
@@ -416,7 +419,10 @@ export interface WorkerVersionState {
      */
     authorId?: pulumi.Input<string | undefined>;
     /**
-     * List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+     * Bindings attached to the version, as an array of objects that
+     * each name themselves. A create or patch request can send
+     * `bindings` or `env`, and a read returns both. A request that
+     * sends both fails with error 10021.
      */
     bindings?: pulumi.Input<pulumi.Input<inputs.WorkerVersionBinding>[] | undefined>;
     /**
@@ -554,7 +560,10 @@ export interface WorkerVersionArgs {
      */
     assets?: pulumi.Input<inputs.WorkerVersionAssets | undefined>;
     /**
-     * List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+     * Bindings attached to the version, as an array of objects that
+     * each name themselves. A create or patch request can send
+     * `bindings` or `env`, and a read returns both. A request that
+     * sends both fails with error 10021.
      */
     bindings?: pulumi.Input<pulumi.Input<inputs.WorkerVersionBinding>[] | undefined>;
     /**

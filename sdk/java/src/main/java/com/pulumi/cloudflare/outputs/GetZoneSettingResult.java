@@ -7,6 +7,7 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.Double;
+import java.lang.Object;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -40,7 +41,7 @@ public final class GetZoneSettingResult {
      */
     private String settingId;
     private Double timeRemaining;
-    private String value;
+    private Object value;
     /**
      * @return Identifier
      * 
@@ -86,7 +87,7 @@ public final class GetZoneSettingResult {
     public Double timeRemaining() {
         return this.timeRemaining;
     }
-    public String value() {
+    public Object value() {
         return this.value;
     }
     /**
@@ -112,7 +113,7 @@ public final class GetZoneSettingResult {
         private String modifiedOn;
         private String settingId;
         private Double timeRemaining;
-        private String value;
+        private Object value;
         private @Nullable String zoneId;
         public Builder() {}
         public Builder(GetZoneSettingResult defaults) {
@@ -176,7 +177,7 @@ public final class GetZoneSettingResult {
             return this;
         }
         @CustomType.Setter
-        public Builder value(String value) {
+        public Builder value(Object value) {
             if (value == null) {
               throw new MissingRequiredPropertyException("GetZoneSettingResult", "value");
             }

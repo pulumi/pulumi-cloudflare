@@ -67,6 +67,8 @@ def get_stream_download(account_id: Optional[_builtins.str] = None,
     """
     Accepted Permissions
 
+    - `AI Search Index Engine`
+    - `Stream Metadata Read`
     - `Stream Read`
     - `Stream Write`
 
@@ -99,6 +101,8 @@ def get_stream_download_output(account_id: pulumi.Input[Optional[_builtins.str]]
     """
     Accepted Permissions
 
+    - `AI Search Index Engine`
+    - `Stream Metadata Read`
     - `Stream Read`
     - `Stream Write`
 

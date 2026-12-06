@@ -16,6 +16,7 @@ namespace Pulumi.Cloudflare
         /// 
         /// - `Workers R2 Data Catalog Read`
         /// - `Workers R2 Data Catalog Write`
+        /// - `Workers R2 SQL Read`
         /// 
         /// ## Example Usage
         /// 
@@ -44,6 +45,7 @@ namespace Pulumi.Cloudflare
         /// 
         /// - `Workers R2 Data Catalog Read`
         /// - `Workers R2 Data Catalog Write`
+        /// - `Workers R2 SQL Read`
         /// 
         /// ## Example Usage
         /// 
@@ -72,6 +74,7 @@ namespace Pulumi.Cloudflare
         /// 
         /// - `Workers R2 Data Catalog Read`
         /// - `Workers R2 Data Catalog Write`
+        /// - `Workers R2 SQL Read`
         /// 
         /// ## Example Usage
         /// 
@@ -154,6 +157,10 @@ namespace Pulumi.Cloudflare
         /// </summary>
         public readonly string BucketName;
         /// <summary>
+        /// Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+        /// </summary>
+        public readonly string CatalogUri;
+        /// <summary>
         /// Shows the credential configuration status.
         /// Available values: "present", "absent".
         /// </summary>
@@ -188,6 +195,8 @@ namespace Pulumi.Cloudflare
 
             string bucketName,
 
+            string catalogUri,
+
             string credentialStatus,
 
             string id,
@@ -203,6 +212,7 @@ namespace Pulumi.Cloudflare
             AccountId = accountId;
             Bucket = bucket;
             BucketName = bucketName;
+            CatalogUri = catalogUri;
             CredentialStatus = credentialStatus;
             Id = id;
             Jurisdiction = jurisdiction;

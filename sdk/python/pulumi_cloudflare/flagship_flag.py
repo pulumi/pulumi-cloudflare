@@ -27,7 +27,7 @@ class FlagshipFlagArgs:
                  enabled: pulumi.Input[_builtins.bool],
                  key: pulumi.Input[_builtins.str],
                  rules: pulumi.Input[Sequence[pulumi.Input['FlagshipFlagRuleArgs']]],
-                 variations: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
+                 variations: Any,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  metadata: Optional[Any] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None):
@@ -40,7 +40,7 @@ class FlagshipFlagArgs:
         :param pulumi.Input[_builtins.bool] enabled: When false, the flag bypasses all rules and always serves `default_variation`.
         :param pulumi.Input[_builtins.str] key: Unique identifier for the flag within an app. Used in all evaluation and SDK calls.
         :param pulumi.Input[Sequence[pulumi.Input['FlagshipFlagRuleArgs']]] rules: Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] variations: Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
+        :param Any variations: Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
         :param pulumi.Input[_builtins.str] description: Optional operator-facing description. It does not affect flag evaluation.
         :param Any metadata: Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it).
         :param pulumi.Input[_builtins.str] type: Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations.
@@ -137,14 +137,14 @@ class FlagshipFlagArgs:
 
     @_builtins.property
     @pulumi.getter
-    def variations(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
+    def variations(self) -> Any:
         """
-        Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
+        Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
         """
         return pulumi.get(self, "variations")
 
     @variations.setter
-    def variations(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+    def variations(self, value: Any):
         pulumi.set(self, "variations", value)
 
     @_builtins.property
@@ -200,7 +200,7 @@ class _FlagshipFlagState:
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None,
                  updated_by: pulumi.Input[Optional[_builtins.str]] = None,
-                 variations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 variations: Optional[Any] = None):
         """
         Input properties used for looking up and filtering FlagshipFlag resources.
 
@@ -214,7 +214,7 @@ class _FlagshipFlagState:
         :param pulumi.Input[Sequence[pulumi.Input['FlagshipFlagRuleArgs']]] rules: Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.
         :param pulumi.Input[_builtins.str] type: Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations.
                Available values: "boolean", "string", "number", "json".
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] variations: Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
+        :param Any variations: Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
         """
         if account_id is not None:
             pulumi.set(__self__, "account_id", account_id)
@@ -374,14 +374,14 @@ class _FlagshipFlagState:
 
     @_builtins.property
     @pulumi.getter
-    def variations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def variations(self) -> Optional[Any]:
         """
-        Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
+        Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
         """
         return pulumi.get(self, "variations")
 
     @variations.setter
-    def variations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def variations(self, value: Optional[Any]):
         pulumi.set(self, "variations", value)
 
 
@@ -400,7 +400,7 @@ class FlagshipFlag(pulumi.CustomResource):
                  metadata: Optional[Any] = None,
                  rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['FlagshipFlagRuleArgs', 'FlagshipFlagRuleArgsDict', 'outputs.FlagshipFlagRule']]]]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None,
-                 variations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 variations: Optional[Any] = None,
                  __props__=None):
         """
         Accepted Permissions
@@ -462,7 +462,7 @@ class FlagshipFlag(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['FlagshipFlagRuleArgs', 'FlagshipFlagRuleArgsDict', 'outputs.FlagshipFlagRule']]]] rules: Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.
         :param pulumi.Input[_builtins.str] type: Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations.
                Available values: "boolean", "string", "number", "json".
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] variations: Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
+        :param Any variations: Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
         """
         ...
     @overload
@@ -542,7 +542,7 @@ class FlagshipFlag(pulumi.CustomResource):
                  metadata: Optional[Any] = None,
                  rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['FlagshipFlagRuleArgs', 'FlagshipFlagRuleArgsDict', 'outputs.FlagshipFlagRule']]]]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None,
-                 variations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 variations: Optional[Any] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -599,7 +599,7 @@ class FlagshipFlag(pulumi.CustomResource):
             type: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
             updated_by: pulumi.Input[Optional[_builtins.str]] = None,
-            variations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> 'FlagshipFlag':
+            variations: Optional[Any] = None) -> 'FlagshipFlag':
         """
         Get an existing FlagshipFlag resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -617,7 +617,7 @@ class FlagshipFlag(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['FlagshipFlagRuleArgs', 'FlagshipFlagRuleArgsDict', 'outputs.FlagshipFlagRule']]]] rules: Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.
         :param pulumi.Input[_builtins.str] type: Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations.
                Available values: "boolean", "string", "number", "json".
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] variations: Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
+        :param Any variations: Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -651,7 +651,7 @@ class FlagshipFlag(pulumi.CustomResource):
             type: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
             updated_by: pulumi.Input[Optional[_builtins.str]] = None,
-            variations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
+            variations: Optional[Any] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["accountId"] = account_id
         __props__["appId"] = app_id
@@ -753,9 +753,9 @@ class FlagshipFlag(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def variations(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
+    def variations(self) -> pulumi.Output[Any]:
         """
-        Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
+        Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
         """
         return pulumi.get(self, "variations")
 

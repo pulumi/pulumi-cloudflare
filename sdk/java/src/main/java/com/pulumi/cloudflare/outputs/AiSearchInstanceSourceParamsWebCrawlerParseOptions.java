@@ -16,6 +16,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AiSearchInstanceSourceParamsWebCrawlerParseOptions {
     /**
+     * @return Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `useBrowserRendering` is false.
+     * Available values: &#34;load&#34;, &#34;domcontentloaded&#34;, &#34;networkidle0&#34;, &#34;networkidle2&#34;.
+     * 
+     */
+    private @Nullable String browserRenderingWaitUntil;
+    /**
      * @return List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.
      * 
      */
@@ -34,6 +40,14 @@ public final class AiSearchInstanceSourceParamsWebCrawlerParseOptions {
     private @Nullable Boolean useBrowserRendering;
 
     private AiSearchInstanceSourceParamsWebCrawlerParseOptions() {}
+    /**
+     * @return Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `useBrowserRendering` is false.
+     * Available values: &#34;load&#34;, &#34;domcontentloaded&#34;, &#34;networkidle0&#34;, &#34;networkidle2&#34;.
+     * 
+     */
+    public Optional<String> browserRenderingWaitUntil() {
+        return Optional.ofNullable(this.browserRenderingWaitUntil);
+    }
     /**
      * @return List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.
      * 
@@ -71,6 +85,7 @@ public final class AiSearchInstanceSourceParamsWebCrawlerParseOptions {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable String browserRenderingWaitUntil;
         private @Nullable List<AiSearchInstanceSourceParamsWebCrawlerParseOptionsContentSelector> contentSelectors;
         private @Nullable Map<String,String> includeHeaders;
         private @Nullable Boolean includeImages;
@@ -79,6 +94,7 @@ public final class AiSearchInstanceSourceParamsWebCrawlerParseOptions {
         public Builder() {}
         public Builder(AiSearchInstanceSourceParamsWebCrawlerParseOptions defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.browserRenderingWaitUntil = defaults.browserRenderingWaitUntil;
     	      this.contentSelectors = defaults.contentSelectors;
     	      this.includeHeaders = defaults.includeHeaders;
     	      this.includeImages = defaults.includeImages;
@@ -86,6 +102,12 @@ public final class AiSearchInstanceSourceParamsWebCrawlerParseOptions {
     	      this.useBrowserRendering = defaults.useBrowserRendering;
         }
 
+        @CustomType.Setter
+        public Builder browserRenderingWaitUntil(@Nullable String browserRenderingWaitUntil) {
+
+            this.browserRenderingWaitUntil = browserRenderingWaitUntil;
+            return this;
+        }
         @CustomType.Setter
         public Builder contentSelectors(@Nullable List<AiSearchInstanceSourceParamsWebCrawlerParseOptionsContentSelector> contentSelectors) {
 
@@ -124,6 +146,7 @@ public final class AiSearchInstanceSourceParamsWebCrawlerParseOptions {
         }
         public AiSearchInstanceSourceParamsWebCrawlerParseOptions build() {
             final var _resultValue = new AiSearchInstanceSourceParamsWebCrawlerParseOptions();
+            _resultValue.browserRenderingWaitUntil = browserRenderingWaitUntil;
             _resultValue.contentSelectors = contentSelectors;
             _resultValue.includeHeaders = includeHeaders;
             _resultValue.includeImages = includeImages;

@@ -16,6 +16,11 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 /**
+ * Accepted Permissions
+ * 
+ * - `Load Balancing: Monitors and Pools Read`
+ * - `Load Balancing: Monitors and Pools Write`
+ * 
  * ## Example Usage
  * 
  * <pre>

@@ -10,6 +10,11 @@ using Pulumi.Serialization;
 namespace Pulumi.Cloudflare
 {
     /// <summary>
+    /// Accepted Permissions
+    /// 
+    /// - `Load Balancing: Monitors and Pools Read`
+    /// - `Load Balancing: Monitors and Pools Write`
+    /// 
     /// ## Example Usage
     /// 
     /// ```csharp

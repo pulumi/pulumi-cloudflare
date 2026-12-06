@@ -31,8 +31,8 @@ namespace Pulumi.Cloudflare
     ///         ZoneId = "023e105f4ecef8ad9ca31a8372d0c353",
     ///         Enabled = true,
     ///         Endpoint = "/metrics",
-    ///         HideOriginalIp = true,
     ///         MeasurementId = "GTM-P2F3N47Q",
+    ///         HideOriginalIp = true,
     ///         SetUpTag = true,
     ///     });
     /// 
@@ -61,9 +61,10 @@ namespace Pulumi.Cloudflare
         public Output<string> Endpoint { get; private set; } = null!;
 
         /// <summary>
-        /// Hides the original client IP address from Google when enabled.
+        /// Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
         /// </summary>
         [Output("hideOriginalIp")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Output<bool> HideOriginalIp { get; private set; } = null!;
 
         /// <summary>
@@ -143,10 +144,11 @@ namespace Pulumi.Cloudflare
         public Input<string> Endpoint { get; set; } = null!;
 
         /// <summary>
-        /// Hides the original client IP address from Google when enabled.
+        /// Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
         /// </summary>
-        [Input("hideOriginalIp", required: true)]
-        public Input<bool> HideOriginalIp { get; set; } = null!;
+        [Input("hideOriginalIp")]
+        [Obsolete(@"This attribute is deprecated.")]
+        public Input<bool>? HideOriginalIp { get; set; }
 
         /// <summary>
         /// Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX).
@@ -187,9 +189,10 @@ namespace Pulumi.Cloudflare
         public Input<string>? Endpoint { get; set; }
 
         /// <summary>
-        /// Hides the original client IP address from Google when enabled.
+        /// Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
         /// </summary>
         [Input("hideOriginalIp")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<bool>? HideOriginalIp { get; set; }
 
         /// <summary>

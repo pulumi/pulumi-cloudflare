@@ -25,8 +25,11 @@ import javax.annotation.Nullable;
 /**
  * Accepted Permissions
  * 
+ * - `AI Gateway Metadata Read`
  * - `AI Gateway Read`
  * - `AI Gateway Write`
+ * - `AI Search Index Engine`
+ * - `Auto Rag Write Run Engine`
  * 
  * ## Example Usage
  * 
@@ -120,6 +123,7 @@ import javax.annotation.Nullable;
  *             .logManagementStrategy("STOP_INSERTING")
  *             .logpush(true)
  *             .logpushPublicKey("xxxxxxxxxxxxxxxx")
+ *             .multiproviderEnabled(true)
  *             .otels(AiGatewayOtelArgs.builder()
  *                 .headers(Map.of("foo", "string"))
  *                 .url("https://example.com")
@@ -293,6 +297,20 @@ public class AiGateway extends com.pulumi.resources.CustomResource {
     public Output<Optional<AiGatewayGuardrails>> guardrails() {
         return Codegen.optional(this.guardrails);
     }
+    /**
+     * Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+     * 
+     */
+    @Export(name="internalId", refs={String.class}, tree="[0]")
+    private Output<String> internalId;
+
+    /**
+     * @return Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+     * 
+     */
+    public Output<String> internalId() {
+        return this.internalId;
+    }
     @Export(name="isDefault", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> isDefault;
 
@@ -342,6 +360,20 @@ public class AiGateway extends com.pulumi.resources.CustomResource {
 
     public Output<String> modifiedAt() {
         return this.modifiedAt;
+    }
+    /**
+     * Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+     * 
+     */
+    @Export(name="multiproviderEnabled", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> multiproviderEnabled;
+
+    /**
+     * @return Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+     * 
+     */
+    public Output<Boolean> multiproviderEnabled() {
+        return this.multiproviderEnabled;
     }
     @Export(name="otels", refs={List.class,AiGatewayOtel.class}, tree="[0,1]")
     private Output<List<AiGatewayOtel>> otels;

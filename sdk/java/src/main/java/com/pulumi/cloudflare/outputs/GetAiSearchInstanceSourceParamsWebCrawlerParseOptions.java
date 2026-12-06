@@ -15,6 +15,12 @@ import java.util.Objects;
 @CustomType
 public final class GetAiSearchInstanceSourceParamsWebCrawlerParseOptions {
     /**
+     * @return Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `useBrowserRendering` is false.
+     * Available values: &#34;load&#34;, &#34;domcontentloaded&#34;, &#34;networkidle0&#34;, &#34;networkidle2&#34;.
+     * 
+     */
+    private String browserRenderingWaitUntil;
+    /**
      * @return List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.
      * 
      */
@@ -33,6 +39,14 @@ public final class GetAiSearchInstanceSourceParamsWebCrawlerParseOptions {
     private Boolean useBrowserRendering;
 
     private GetAiSearchInstanceSourceParamsWebCrawlerParseOptions() {}
+    /**
+     * @return Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `useBrowserRendering` is false.
+     * Available values: &#34;load&#34;, &#34;domcontentloaded&#34;, &#34;networkidle0&#34;, &#34;networkidle2&#34;.
+     * 
+     */
+    public String browserRenderingWaitUntil() {
+        return this.browserRenderingWaitUntil;
+    }
     /**
      * @return List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.
      * 
@@ -70,6 +84,7 @@ public final class GetAiSearchInstanceSourceParamsWebCrawlerParseOptions {
     }
     @CustomType.Builder
     public static final class Builder {
+        private String browserRenderingWaitUntil;
         private List<GetAiSearchInstanceSourceParamsWebCrawlerParseOptionsContentSelector> contentSelectors;
         private Map<String,String> includeHeaders;
         private Boolean includeImages;
@@ -78,6 +93,7 @@ public final class GetAiSearchInstanceSourceParamsWebCrawlerParseOptions {
         public Builder() {}
         public Builder(GetAiSearchInstanceSourceParamsWebCrawlerParseOptions defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.browserRenderingWaitUntil = defaults.browserRenderingWaitUntil;
     	      this.contentSelectors = defaults.contentSelectors;
     	      this.includeHeaders = defaults.includeHeaders;
     	      this.includeImages = defaults.includeImages;
@@ -85,6 +101,14 @@ public final class GetAiSearchInstanceSourceParamsWebCrawlerParseOptions {
     	      this.useBrowserRendering = defaults.useBrowserRendering;
         }
 
+        @CustomType.Setter
+        public Builder browserRenderingWaitUntil(String browserRenderingWaitUntil) {
+            if (browserRenderingWaitUntil == null) {
+              throw new MissingRequiredPropertyException("GetAiSearchInstanceSourceParamsWebCrawlerParseOptions", "browserRenderingWaitUntil");
+            }
+            this.browserRenderingWaitUntil = browserRenderingWaitUntil;
+            return this;
+        }
         @CustomType.Setter
         public Builder contentSelectors(List<GetAiSearchInstanceSourceParamsWebCrawlerParseOptionsContentSelector> contentSelectors) {
             if (contentSelectors == null) {
@@ -133,6 +157,7 @@ public final class GetAiSearchInstanceSourceParamsWebCrawlerParseOptions {
         }
         public GetAiSearchInstanceSourceParamsWebCrawlerParseOptions build() {
             final var _resultValue = new GetAiSearchInstanceSourceParamsWebCrawlerParseOptions();
+            _resultValue.browserRenderingWaitUntil = browserRenderingWaitUntil;
             _resultValue.contentSelectors = contentSelectors;
             _resultValue.includeHeaders = includeHeaders;
             _resultValue.includeImages = includeImages;

@@ -3,6 +3,7 @@
 
 package com.pulumi.cloudflare.outputs;
 
+import com.pulumi.cloudflare.outputs.GetWorkerPreviewsBaseConfigObservabilityAgents;
 import com.pulumi.cloudflare.outputs.GetWorkerPreviewsBaseConfigObservabilityIssues;
 import com.pulumi.cloudflare.outputs.GetWorkerPreviewsBaseConfigObservabilityLogs;
 import com.pulumi.cloudflare.outputs.GetWorkerPreviewsBaseConfigObservabilityTraces;
@@ -14,6 +15,11 @@ import java.util.Objects;
 
 @CustomType
 public final class GetWorkerPreviewsBaseConfigObservability {
+    /**
+     * @return Agents observability settings for the Worker.
+     * 
+     */
+    private GetWorkerPreviewsBaseConfigObservabilityAgents agents;
     /**
      * @return Whether observability is enabled for the Worker.
      * 
@@ -46,6 +52,13 @@ public final class GetWorkerPreviewsBaseConfigObservability {
     private GetWorkerPreviewsBaseConfigObservabilityTraces traces;
 
     private GetWorkerPreviewsBaseConfigObservability() {}
+    /**
+     * @return Agents observability settings for the Worker.
+     * 
+     */
+    public GetWorkerPreviewsBaseConfigObservabilityAgents agents() {
+        return this.agents;
+    }
     /**
      * @return Whether observability is enabled for the Worker.
      * 
@@ -98,6 +111,7 @@ public final class GetWorkerPreviewsBaseConfigObservability {
     }
     @CustomType.Builder
     public static final class Builder {
+        private GetWorkerPreviewsBaseConfigObservabilityAgents agents;
         private Boolean enabled;
         private Double headSamplingRate;
         private GetWorkerPreviewsBaseConfigObservabilityIssues issues;
@@ -107,6 +121,7 @@ public final class GetWorkerPreviewsBaseConfigObservability {
         public Builder() {}
         public Builder(GetWorkerPreviewsBaseConfigObservability defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.agents = defaults.agents;
     	      this.enabled = defaults.enabled;
     	      this.headSamplingRate = defaults.headSamplingRate;
     	      this.issues = defaults.issues;
@@ -115,6 +130,14 @@ public final class GetWorkerPreviewsBaseConfigObservability {
     	      this.traces = defaults.traces;
         }
 
+        @CustomType.Setter
+        public Builder agents(GetWorkerPreviewsBaseConfigObservabilityAgents agents) {
+            if (agents == null) {
+              throw new MissingRequiredPropertyException("GetWorkerPreviewsBaseConfigObservability", "agents");
+            }
+            this.agents = agents;
+            return this;
+        }
         @CustomType.Setter
         public Builder enabled(Boolean enabled) {
             if (enabled == null) {
@@ -165,6 +188,7 @@ public final class GetWorkerPreviewsBaseConfigObservability {
         }
         public GetWorkerPreviewsBaseConfigObservability build() {
             final var _resultValue = new GetWorkerPreviewsBaseConfigObservability();
+            _resultValue.agents = agents;
             _resultValue.enabled = enabled;
             _resultValue.headSamplingRate = headSamplingRate;
             _resultValue.issues = issues;

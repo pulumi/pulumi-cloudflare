@@ -86,14 +86,14 @@ public class ZeroTrustNetworkHostnameRoute extends com.pulumi.resources.CustomRe
      * 
      */
     @Export(name="comment", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> comment;
+    private Output<String> comment;
 
     /**
      * @return An optional description of the hostname route.
      * 
      */
-    public Output<Optional<String>> comment() {
-        return Codegen.optional(this.comment);
+    public Output<String> comment() {
+        return this.comment;
     }
     /**
      * Timestamp of when the resource was created.

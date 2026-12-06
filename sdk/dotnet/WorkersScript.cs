@@ -160,6 +160,12 @@ namespace Pulumi.Cloudflare
     ///         Observability = new Cloudflare.Inputs.WorkersScriptObservabilityArgs
     ///         {
     ///             Enabled = true,
+    ///             Agents = new Cloudflare.Inputs.WorkersScriptObservabilityAgentsArgs
+    ///             {
+    ///                 Enabled = true,
+    ///                 HeadSamplingRate = 0.1,
+    ///                 Persist = true,
+    ///             },
     ///             HeadSamplingRate = 0.1,
     ///             Issues = new Cloudflare.Inputs.WorkersScriptObservabilityIssuesArgs
     ///             {
@@ -446,7 +452,7 @@ namespace Pulumi.Cloudflare
         public Output<ImmutableArray<Outputs.WorkersScriptPackageDependency>> PackageDependencies { get; private set; } = null!;
 
         /// <summary>
-        /// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+        /// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
         /// </summary>
         [Output("placement")]
         public Output<Outputs.WorkersScriptPlacement> Placement { get; private set; } = null!;
@@ -728,7 +734,7 @@ namespace Pulumi.Cloudflare
         }
 
         /// <summary>
-        /// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+        /// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
         /// </summary>
         [Input("placement")]
         public Input<Inputs.WorkersScriptPlacementArgs>? Placement { get; set; }
@@ -1023,7 +1029,7 @@ namespace Pulumi.Cloudflare
         }
 
         /// <summary>
-        /// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+        /// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
         /// </summary>
         [Input("placement")]
         public Input<Inputs.WorkersScriptPlacementGetArgs>? Placement { get; set; }

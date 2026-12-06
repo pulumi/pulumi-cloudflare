@@ -11,6 +11,7 @@ import * as utilities from "./utilities";
  *
  * - `Workers R2 Data Catalog Read`
  * - `Workers R2 Data Catalog Write`
+ * - `Workers R2 SQL Read`
  *
  * ## Example Usage
  *
@@ -63,6 +64,10 @@ export interface GetR2DataCatalogResult {
      */
     readonly bucketName: string;
     /**
+     * Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+     */
+    readonly catalogUri: string;
+    /**
      * Shows the credential configuration status.
      * Available values: "present", "absent".
      */
@@ -94,6 +99,7 @@ export interface GetR2DataCatalogResult {
  *
  * - `Workers R2 Data Catalog Read`
  * - `Workers R2 Data Catalog Write`
+ * - `Workers R2 SQL Read`
  *
  * ## Example Usage
  *

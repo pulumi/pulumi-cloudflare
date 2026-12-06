@@ -10,6 +10,12 @@ using Pulumi.Serialization;
 namespace Pulumi.Cloudflare
 {
     /// <summary>
+    /// Accepted Permissions
+    /// 
+    /// - `Connectivity Directory Admin`
+    /// - `Connectivity Directory Bind`
+    /// - `Connectivity Directory Read`
+    /// 
     /// ## Example Usage
     /// 
     /// ```csharp

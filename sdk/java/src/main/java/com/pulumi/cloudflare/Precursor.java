@@ -18,6 +18,11 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
+ * Accepted Permissions
+ * 
+ * - `Precursor Read`
+ * - `Precursor Write`
+ * 
  * ## Example Usage
  * 
  * <pre>

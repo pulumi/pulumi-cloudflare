@@ -13,6 +13,12 @@ import (
 
 // Accepted Permissions
 //
+// - `Workers Admin`
+// - `Workers Content Read-Only`
+// - `Workers Editor`
+// - `Workers Metadata Read-Only`
+// - `Workers Routes Read`
+// - `Workers Routes Write`
 // - `Zone Settings Read`
 // - `Zone Settings Write`
 //
@@ -25,7 +31,7 @@ import (
 //
 // | Setting ID | Value Type | Description |
 // |---|---|---|
-// | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. |
+// | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. Changing this setting does no... |
 // | `advancedDdos` | `"on"` / `"off"` | Advanced protection from Distributed Denial of Service (DDoS) attacks on your... |
 // | `aegis` | Object | Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your... |
 // | `alwaysOnline` | `"on"` / `"off"` | When enabled, Cloudflare serves limited copies of web pages available from th... |
@@ -66,7 +72,7 @@ import (
 // | `preRender` | `"on"` / `"off"` | When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI c... |
 // | `prefetchPreload` | `"on"` / `"off"` | Cloudflare will prefetch any URLs that are included in the response headers. ... |
 // | `privacyPass` | `"on"` / `"off"` | Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to... |
-// | `proxyReadTimeout` | Number | Maximum time between two read operations from origin. |
+// | `proxyReadTimeout` | String | Maximum time in seconds between two read operations from origin, from `"1"` to `"6000"`. |
 // | `pseudoIpv4` | `"off"`, `"addHeader"`, `"overwriteHeader"` | The value set for the Pseudo IPv4 setting. |
 // | `redirectsForAiTraining` | `"on"` / `"off"` | When enabled, Cloudflare will redirect verified AI training crawlers to canon... |
 // | `replaceInsecureJs` | `"on"` / `"off"` | Automatically replace insecure JavaScript libraries with safer and faster alt... |
@@ -81,7 +87,7 @@ import (
 // | `ssl` | `"off"`, `"flexible"`, `"full"`, `"strict"` | SSL encrypts your visitor's connection and safeguards credit card numbers and... |
 // | `sslRecommender` | Uses `enabled` attr | Enrollment in the SSL/TLS Recommender service which tries to detect and recom... |
 // | `tls12Only` | `"on"` / `"off"` | Only allows TLS1.2. |
-// | `tls13` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. |
+// | `tls13` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. ... |
 // | `tlsClientAuth` | `"on"` / `"off"` | TLS Client Auth requires Cloudflare to connect to your origin server using a ... |
 // | `transformations` | `"on"`, `"off"`, `"open"` | Media Transformations provides on-demand resizing, conversion and optimizatio... |
 // | `transformationsAllowedOrigins` | String | Media Transformations Allowed Origins restricts transformations for images an... |
@@ -150,9 +156,9 @@ type LookupZoneSettingResult struct {
 	// For `id: 0rtt` or `id: advancedDdos` or `id: alwaysOnline` or `id: alwaysUseHttps` or `id: automaticHttpsRewrites` or `id: brotli` or `id: browserCacheTtl` or `id: browserCheck` or `id: cacheLevel` or `id: challengeTtl` or `id: chinaNetworkEnabled` or `id: contentConverter` or `id: ciphers` or `id: cnameFlattening` or `id: developmentMode` or `id: earlyHints` or `id: edgeCacheTtl` or `id: emailObfuscation` or `id: h2Prioritization` or `id: hotlinkProtection` or `id: http2` or `id: http3` or `id: imageResizing` or `id: ipGeolocation` or `id: ipv6` or `id: maxUpload` or `id: minTlsVersion` or `id: mirage` or `id: nel` or `id: opportunisticEncryption` or `id: opportunisticOnion` or `id: orangeToOrange` or `id: originErrorPagePassThru` or `id: polish` or `id: prefetchPreload` or `id: preRender` or `id: privacyPass` or `id: proxyReadTimeout` or `id: pseudoIpv4` or `id: redirectsForAiTraining` or `id: replaceInsecureJs` or `id: responseBuffering` or `id: rocketLoader` or `id: automaticPlatformOptimization` or `id: searchForAgents` or `id: securityHeader` or `id: securityLevel` or `id: serverSideExclude` or `id: sha1Support` or `id: sortQueryStringForCache` or `id: ssl` or `id: tls12Only` or `id: tls13` or `id: tlsClientAuth` or `id: transformations` or `id: transformationsAllowedOrigins` or `id: trueClientIpHeader` or `id: waf` or `id: webmcpEnabled` or `id: webmcpMcpUrl` or `id: webmcpPacks` or `id: webp` or `id: avif` or `id: websockets`: last time this setting was modified.
 	ModifiedOn string `pulumi:"modifiedOn"`
 	// Setting name
-	SettingId     string  `pulumi:"settingId"`
-	TimeRemaining float64 `pulumi:"timeRemaining"`
-	Value         string  `pulumi:"value"`
+	SettingId     string      `pulumi:"settingId"`
+	TimeRemaining float64     `pulumi:"timeRemaining"`
+	Value         interface{} `pulumi:"value"`
 	// Identifier
 	ZoneId *string `pulumi:"zoneId"`
 }
@@ -218,8 +224,8 @@ func (o LookupZoneSettingResultOutput) TimeRemaining() pulumi.Float64Output {
 	return o.ApplyT(func(v LookupZoneSettingResult) float64 { return v.TimeRemaining }).(pulumi.Float64Output)
 }
 
-func (o LookupZoneSettingResultOutput) Value() pulumi.StringOutput {
-	return o.ApplyT(func(v LookupZoneSettingResult) string { return v.Value }).(pulumi.StringOutput)
+func (o LookupZoneSettingResultOutput) Value() pulumi.AnyOutput {
+	return o.ApplyT(func(v LookupZoneSettingResult) interface{} { return v.Value }).(pulumi.AnyOutput)
 }
 
 // Identifier

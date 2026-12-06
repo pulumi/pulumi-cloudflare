@@ -14,6 +14,11 @@ import java.util.Objects;
 
 @CustomType
 public final class GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptions {
+    /**
+     * @return Available values: &#34;load&#34;, &#34;domcontentloaded&#34;, &#34;networkidle0&#34;, &#34;networkidle2&#34;.
+     * 
+     */
+    private String browserRenderingWaitUntil;
     private List<GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsContentSelector> contentSelectors;
     private Map<String,String> includeHeaders;
     private Boolean includeImages;
@@ -21,6 +26,13 @@ public final class GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptions 
     private Boolean useBrowserRendering;
 
     private GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptions() {}
+    /**
+     * @return Available values: &#34;load&#34;, &#34;domcontentloaded&#34;, &#34;networkidle0&#34;, &#34;networkidle2&#34;.
+     * 
+     */
+    public String browserRenderingWaitUntil() {
+        return this.browserRenderingWaitUntil;
+    }
     public List<GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsContentSelector> contentSelectors() {
         return this.contentSelectors;
     }
@@ -46,6 +58,7 @@ public final class GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptions 
     }
     @CustomType.Builder
     public static final class Builder {
+        private String browserRenderingWaitUntil;
         private List<GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsContentSelector> contentSelectors;
         private Map<String,String> includeHeaders;
         private Boolean includeImages;
@@ -54,6 +67,7 @@ public final class GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptions 
         public Builder() {}
         public Builder(GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptions defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.browserRenderingWaitUntil = defaults.browserRenderingWaitUntil;
     	      this.contentSelectors = defaults.contentSelectors;
     	      this.includeHeaders = defaults.includeHeaders;
     	      this.includeImages = defaults.includeImages;
@@ -61,6 +75,14 @@ public final class GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptions 
     	      this.useBrowserRendering = defaults.useBrowserRendering;
         }
 
+        @CustomType.Setter
+        public Builder browserRenderingWaitUntil(String browserRenderingWaitUntil) {
+            if (browserRenderingWaitUntil == null) {
+              throw new MissingRequiredPropertyException("GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptions", "browserRenderingWaitUntil");
+            }
+            this.browserRenderingWaitUntil = browserRenderingWaitUntil;
+            return this;
+        }
         @CustomType.Setter
         public Builder contentSelectors(List<GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsContentSelector> contentSelectors) {
             if (contentSelectors == null) {
@@ -109,6 +131,7 @@ public final class GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptions 
         }
         public GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptions build() {
             final var _resultValue = new GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptions();
+            _resultValue.browserRenderingWaitUntil = browserRenderingWaitUntil;
             _resultValue.contentSelectors = contentSelectors;
             _resultValue.includeHeaders = includeHeaders;
             _resultValue.includeImages = includeImages;

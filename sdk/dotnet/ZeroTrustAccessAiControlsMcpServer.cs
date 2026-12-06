@@ -168,6 +168,10 @@ namespace Pulumi.Cloudflare
         [Output("secureWebGateway")]
         public Output<bool> SecureWebGateway { get; private set; } = null!;
 
+        /// <summary>
+        /// Current sync state of the server
+        /// Available values: "waiting", "ready", "stale", "error".
+        /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
@@ -476,6 +480,10 @@ namespace Pulumi.Cloudflare
         [Input("secureWebGateway")]
         public Input<bool>? SecureWebGateway { get; set; }
 
+        /// <summary>
+        /// Current sync state of the server
+        /// Available values: "waiting", "ready", "stale", "error".
+        /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 

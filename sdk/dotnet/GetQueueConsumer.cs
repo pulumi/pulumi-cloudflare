@@ -14,8 +14,13 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `Queues Metadata Read`
         /// - `Queues Read`
         /// - `Queues Write`
+        /// - `Workers Admin`
+        /// - `Workers Content Read-Only`
+        /// - `Workers Editor`
+        /// - `Workers Metadata Read-Only`
         /// - `Workers Scripts Read`
         /// - `Workers Scripts Write`
         /// 
@@ -45,8 +50,13 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `Queues Metadata Read`
         /// - `Queues Read`
         /// - `Queues Write`
+        /// - `Workers Admin`
+        /// - `Workers Content Read-Only`
+        /// - `Workers Editor`
+        /// - `Workers Metadata Read-Only`
         /// - `Workers Scripts Read`
         /// - `Workers Scripts Write`
         /// 
@@ -76,8 +86,13 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `Queues Metadata Read`
         /// - `Queues Read`
         /// - `Queues Write`
+        /// - `Workers Admin`
+        /// - `Workers Content Read-Only`
+        /// - `Workers Editor`
+        /// - `Workers Metadata Read-Only`
         /// - `Workers Scripts Read`
         /// - `Workers Scripts Write`
         /// 
@@ -117,6 +132,12 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// A Resource identifier.
         /// </summary>
+        [Input("consumerId", required: true)]
+        public string ConsumerId { get; set; } = null!;
+
+        /// <summary>
+        /// A Resource identifier.
+        /// </summary>
         [Input("queueId", required: true)]
         public string QueueId { get; set; } = null!;
 
@@ -133,6 +154,12 @@ namespace Pulumi.Cloudflare
         /// </summary>
         [Input("accountId", required: true)]
         public Input<string> AccountId { get; set; } = null!;
+
+        /// <summary>
+        /// A Resource identifier.
+        /// </summary>
+        [Input("consumerId", required: true)]
+        public Input<string> ConsumerId { get; set; } = null!;
 
         /// <summary>
         /// A Resource identifier.
@@ -166,6 +193,10 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// A Resource identifier.
         /// </summary>
+        public readonly string Id;
+        /// <summary>
+        /// A Resource identifier.
+        /// </summary>
         public readonly string QueueId;
         public readonly string QueueName;
         /// <summary>
@@ -188,6 +219,8 @@ namespace Pulumi.Cloudflare
 
             string deadLetterQueue,
 
+            string id,
+
             string queueId,
 
             string queueName,
@@ -202,6 +235,7 @@ namespace Pulumi.Cloudflare
             ConsumerId = consumerId;
             CreatedOn = createdOn;
             DeadLetterQueue = deadLetterQueue;
+            Id = id;
             QueueId = queueId;
             QueueName = queueName;
             ScriptName = scriptName;

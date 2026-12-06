@@ -7,6 +7,11 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
+ * Accepted Permissions
+ *
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -75,7 +80,7 @@ export interface GetZeroTrustGatewayPolicyResult {
      */
     readonly enabled: boolean;
     /**
-     * Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+     * Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
      */
     readonly expiration: outputs.GetZeroTrustGatewayPolicyExpiration;
     readonly filter?: outputs.GetZeroTrustGatewayPolicyFilter;
@@ -138,6 +143,11 @@ export interface GetZeroTrustGatewayPolicyResult {
     readonly warningStatus: string;
 }
 /**
+ * Accepted Permissions
+ *
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
+ *
  * ## Example Usage
  *
  * ```typescript

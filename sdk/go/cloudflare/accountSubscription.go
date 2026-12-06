@@ -34,7 +34,7 @@ import (
 //				AccountId: pulumi.String("account_id"),
 //				Frequency: pulumi.String("monthly"),
 //				RatePlan: &cloudflare.AccountSubscriptionRatePlanArgs{
-//					Id:                pulumi.String("free"),
+//					Id:                pulumi.String("business"),
 //					Currency:          pulumi.String("USD"),
 //					ExternallyManaged: pulumi.Bool(false),
 //					IsContract:        pulumi.Bool(false),

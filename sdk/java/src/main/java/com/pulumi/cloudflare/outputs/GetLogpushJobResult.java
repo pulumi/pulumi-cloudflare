@@ -32,6 +32,11 @@ public final class GetLogpushJobResult {
      */
     private String destinationConf;
     /**
+     * @return Sanitized destination descriptor with credentials removed.
+     * 
+     */
+    private String destinationName;
+    /**
      * @return Flag that indicates if the job is enabled.
      * 
      */
@@ -142,6 +147,13 @@ public final class GetLogpushJobResult {
      */
     public String destinationConf() {
         return this.destinationConf;
+    }
+    /**
+     * @return Sanitized destination descriptor with credentials removed.
+     * 
+     */
+    public String destinationName() {
+        return this.destinationName;
     }
     /**
      * @return Flag that indicates if the job is enabled.
@@ -276,6 +288,7 @@ public final class GetLogpushJobResult {
         private @Nullable String accountId;
         private String dataset;
         private String destinationConf;
+        private String destinationName;
         private Boolean enabled;
         private String errorMessage;
         private Boolean filterAttackTraffic;
@@ -298,6 +311,7 @@ public final class GetLogpushJobResult {
     	      this.accountId = defaults.accountId;
     	      this.dataset = defaults.dataset;
     	      this.destinationConf = defaults.destinationConf;
+    	      this.destinationName = defaults.destinationName;
     	      this.enabled = defaults.enabled;
     	      this.errorMessage = defaults.errorMessage;
     	      this.filterAttackTraffic = defaults.filterAttackTraffic;
@@ -336,6 +350,14 @@ public final class GetLogpushJobResult {
               throw new MissingRequiredPropertyException("GetLogpushJobResult", "destinationConf");
             }
             this.destinationConf = destinationConf;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder destinationName(String destinationName) {
+            if (destinationName == null) {
+              throw new MissingRequiredPropertyException("GetLogpushJobResult", "destinationName");
+            }
+            this.destinationName = destinationName;
             return this;
         }
         @CustomType.Setter
@@ -469,6 +491,7 @@ public final class GetLogpushJobResult {
             _resultValue.accountId = accountId;
             _resultValue.dataset = dataset;
             _resultValue.destinationConf = destinationConf;
+            _resultValue.destinationName = destinationName;
             _resultValue.enabled = enabled;
             _resultValue.errorMessage = errorMessage;
             _resultValue.filterAttackTraffic = filterAttackTraffic;

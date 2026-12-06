@@ -183,6 +183,9 @@ namespace Pulumi.Cloudflare
         /// Name of the script.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// The script of a Worker in service worker syntax.
+        /// </summary>
         public readonly string Script;
         /// <summary>
         /// Name of the script.

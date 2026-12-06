@@ -7,6 +7,7 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `Stream Metadata Read`
  * - `Stream Read`
  * - `Stream Write`
  *
@@ -22,7 +23,7 @@ import * as utilities from "./utilities";
  * ## Import
  *
  * ```sh
- * $ pulumi import cloudflare:index/streamKey:StreamKey example '<account_id>'
+ * $ pulumi import cloudflare:index/streamKey:StreamKey example '<account_id>/<key_id>'
  * ```
  */
 export class StreamKey extends pulumi.CustomResource {

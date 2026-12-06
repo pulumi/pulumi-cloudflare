@@ -76,9 +76,13 @@ export interface GetWorkerResult {
     readonly deployedOn: string;
     readonly filter?: outputs.GetWorkerFilter;
     /**
-     * Identifier for the Worker, which can be ID or name.
+     * Lookup identifier for the Worker, which can be ID or name. Use immutableId for the immutable Worker ID returned by the API.
      */
     readonly id: string;
+    /**
+     * Immutable ID of the Worker returned by the API, independent of whether workerId is an ID or name. Use this ID when scoping account API tokens to the Worker.
+     */
+    readonly immutableId: string;
     /**
      * Whether logpush is enabled for the Worker.
      */

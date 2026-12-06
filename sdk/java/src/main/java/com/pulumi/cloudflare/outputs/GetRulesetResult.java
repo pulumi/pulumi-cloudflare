@@ -6,6 +6,7 @@ package com.pulumi.cloudflare.outputs;
 import com.pulumi.cloudflare.outputs.GetRulesetRule;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -29,6 +30,11 @@ public final class GetRulesetResult {
      * 
      */
     private @Nullable String id;
+    /**
+     * @return Whether to store the ruleset&#39;s rules in `rules`. Defaults to `true`. Set to `false` when you only need the ruleset&#39;s other attributes, such as its ID. A managed ruleset can have thousands of rules, which makes the state large and plans slow.
+     * 
+     */
+    private @Nullable Boolean includeRules;
     /**
      * @return The kind of the ruleset.
      * Available values: &#34;managed&#34;, &#34;custom&#34;, &#34;root&#34;, &#34;zone&#34;.
@@ -96,6 +102,13 @@ public final class GetRulesetResult {
      */
     public Optional<String> id() {
         return Optional.ofNullable(this.id);
+    }
+    /**
+     * @return Whether to store the ruleset&#39;s rules in `rules`. Defaults to `true`. Set to `false` when you only need the ruleset&#39;s other attributes, such as its ID. A managed ruleset can have thousands of rules, which makes the state large and plans slow.
+     * 
+     */
+    public Optional<Boolean> includeRules() {
+        return Optional.ofNullable(this.includeRules);
     }
     /**
      * @return The kind of the ruleset.
@@ -171,6 +184,7 @@ public final class GetRulesetResult {
         private @Nullable String accountId;
         private String description;
         private @Nullable String id;
+        private @Nullable Boolean includeRules;
         private String kind;
         private String lastUpdated;
         private String name;
@@ -185,6 +199,7 @@ public final class GetRulesetResult {
     	      this.accountId = defaults.accountId;
     	      this.description = defaults.description;
     	      this.id = defaults.id;
+    	      this.includeRules = defaults.includeRules;
     	      this.kind = defaults.kind;
     	      this.lastUpdated = defaults.lastUpdated;
     	      this.name = defaults.name;
@@ -213,6 +228,12 @@ public final class GetRulesetResult {
         public Builder id(@Nullable String id) {
 
             this.id = id;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder includeRules(@Nullable Boolean includeRules) {
+
+            this.includeRules = includeRules;
             return this;
         }
         @CustomType.Setter
@@ -283,6 +304,7 @@ public final class GetRulesetResult {
             _resultValue.accountId = accountId;
             _resultValue.description = description;
             _resultValue.id = id;
+            _resultValue.includeRules = includeRules;
             _resultValue.kind = kind;
             _resultValue.lastUpdated = lastUpdated;
             _resultValue.name = name;

@@ -9,6 +9,10 @@ import * as utilities from "./utilities";
  *
  * - `Access: Service Tokens Read`
  * - `Access: Service Tokens Write`
+ * - `Individual Access Service Token Admin`
+ * - `Individual Access Service Token Read`
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
  *
  * ## Example Usage
  *

@@ -109,6 +109,11 @@ def get_zero_trust_gateway_proxy_endpoints(account_id: Optional[_builtins.str] =
                                            search: Optional[_builtins.str] = None,
                                            opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetZeroTrustGatewayProxyEndpointsResult:
     """
+    Accepted Permissions
+
+    - `Zero Trust Read`
+    - `Zero Trust Write`
+
     ## Example Usage
 
     ```python
@@ -148,6 +153,11 @@ def get_zero_trust_gateway_proxy_endpoints_output(account_id: pulumi.Input[Optio
                                                   search: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustGatewayProxyEndpointsResult]:
     """
+    Accepted Permissions
+
+    - `Zero Trust Read`
+    - `Zero Trust Write`
+
     ## Example Usage
 
     ```python

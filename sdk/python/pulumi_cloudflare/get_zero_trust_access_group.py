@@ -164,8 +164,12 @@ def get_zero_trust_access_group(account_id: Optional[_builtins.str] = None,
     """
     Accepted Permissions
 
+    - `Access: Groups Read`
+    - `Access: Groups Write`
     - `Access: Organizations, Identity Providers, and Groups Read`
     - `Access: Organizations, Identity Providers, and Groups Write`
+    - `Zero Trust Read`
+    - `Zero Trust Write`
 
     ## Example Usage
 
@@ -210,8 +214,12 @@ def get_zero_trust_access_group_output(account_id: pulumi.Input[Optional[Optiona
     """
     Accepted Permissions
 
+    - `Access: Groups Read`
+    - `Access: Groups Write`
     - `Access: Organizations, Identity Providers, and Groups Read`
     - `Access: Organizations, Identity Providers, and Groups Write`
+    - `Zero Trust Read`
+    - `Zero Trust Write`
 
     ## Example Usage
 

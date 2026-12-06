@@ -28,7 +28,7 @@ public final class GetStreamKeyResult {
      */
     private String id;
     /**
-     * @return The unique identifier for the signing key.
+     * @return The unique identifier for the signing key. Set it to select a key of the account. When it is not set, the account&#39;s only key is used. It is required when the account has several keys, since none is preferred.
      * 
      */
     private String keyId;
@@ -56,7 +56,7 @@ public final class GetStreamKeyResult {
         return this.id;
     }
     /**
-     * @return The unique identifier for the signing key.
+     * @return The unique identifier for the signing key. Set it to select a key of the account. When it is not set, the account&#39;s only key is used. It is required when the account has several keys, since none is preferred.
      * 
      */
     public String keyId() {

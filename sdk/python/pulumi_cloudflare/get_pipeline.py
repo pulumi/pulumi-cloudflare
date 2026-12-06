@@ -27,7 +27,7 @@ class GetPipelineResult:
     """
     A collection of values returned by getPipeline.
     """
-    def __init__(__self__, account_id=None, created_at=None, failure_reason=None, id=None, modified_at=None, name=None, pipeline_id=None, sql=None, status=None, tables=None):
+    def __init__(__self__, account_id=None, created_at=None, failure_reason=None, id=None, modified_at=None, name=None, outdated=None, pipeline_id=None, sql=None, status=None, tables=None):
         if account_id and not isinstance(account_id, str):
             raise TypeError("Expected argument 'account_id' to be a str")
         pulumi.set(__self__, "account_id", account_id)
@@ -46,6 +46,9 @@ class GetPipelineResult:
         if name and not isinstance(name, str):
             raise TypeError("Expected argument 'name' to be a str")
         pulumi.set(__self__, "name", name)
+        if outdated and not isinstance(outdated, bool):
+            raise TypeError("Expected argument 'outdated' to be a bool")
+        pulumi.set(__self__, "outdated", outdated)
         if pipeline_id and not isinstance(pipeline_id, str):
             raise TypeError("Expected argument 'pipeline_id' to be a str")
         pulumi.set(__self__, "pipeline_id", pipeline_id)
@@ -102,6 +105,14 @@ class GetPipelineResult:
         return pulumi.get(self, "name")
 
     @_builtins.property
+    @pulumi.getter
+    def outdated(self) -> _builtins.bool:
+        """
+        Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+        """
+        return pulumi.get(self, "outdated")
+
+    @_builtins.property
     @pulumi.getter(name="pipelineId")
     def pipeline_id(self) -> _builtins.str:
         """
@@ -146,6 +157,7 @@ class AwaitableGetPipelineResult(GetPipelineResult):
             id=self.id,
             modified_at=self.modified_at,
             name=self.name,
+            outdated=self.outdated,
             pipeline_id=self.pipeline_id,
             sql=self.sql,
             status=self.status,
@@ -188,6 +200,7 @@ def get_pipeline(account_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         modified_at=pulumi.get(__ret__, 'modified_at'),
         name=pulumi.get(__ret__, 'name'),
+        outdated=pulumi.get(__ret__, 'outdated'),
         pipeline_id=pulumi.get(__ret__, 'pipeline_id'),
         sql=pulumi.get(__ret__, 'sql'),
         status=pulumi.get(__ret__, 'status'),
@@ -227,6 +240,7 @@ def get_pipeline_output(account_id: pulumi.Input[Optional[Optional[_builtins.str
         id=pulumi.get(__response__, 'id'),
         modified_at=pulumi.get(__response__, 'modified_at'),
         name=pulumi.get(__response__, 'name'),
+        outdated=pulumi.get(__response__, 'outdated'),
         pipeline_id=pulumi.get(__response__, 'pipeline_id'),
         sql=pulumi.get(__response__, 'sql'),
         status=pulumi.get(__response__, 'status'),

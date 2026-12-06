@@ -112,14 +112,14 @@ public class EmailRoutingRule extends com.pulumi.resources.CustomResource {
         return this.enabled;
     }
     /**
-     * Matching patterns to forward to your actions.
+     * Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
      * 
      */
     @Export(name="matchers", refs={List.class,EmailRoutingRuleMatcher.class}, tree="[0,1]")
     private Output<List<EmailRoutingRuleMatcher>> matchers;
 
     /**
-     * @return Matching patterns to forward to your actions.
+     * @return Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
      * 
      */
     public Output<List<EmailRoutingRuleMatcher>> matchers() {

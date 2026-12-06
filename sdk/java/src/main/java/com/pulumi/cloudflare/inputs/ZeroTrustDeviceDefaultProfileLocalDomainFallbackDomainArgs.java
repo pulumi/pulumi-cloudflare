@@ -18,14 +18,14 @@ public final class ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomainArgs ex
     public static final ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomainArgs Empty = new ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomainArgs();
 
     /**
-     * A description of the fallback domain, displayed in the client UI.
+     * A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return A description of the fallback domain, displayed in the client UI.
+     * @return A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
      * 
      */
     public Optional<Output<String>> description() {
@@ -33,14 +33,14 @@ public final class ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomainArgs ex
     }
 
     /**
-     * A list of IP addresses to handle domain resolution.
+     * A list of IP addresses to handle domain resolution. Null is treated as an empty list.
      * 
      */
     @Import(name="dnsServers")
     private @Nullable Output<List<String>> dnsServers;
 
     /**
-     * @return A list of IP addresses to handle domain resolution.
+     * @return A list of IP addresses to handle domain resolution. Null is treated as an empty list.
      * 
      */
     public Optional<Output<List<String>>> dnsServers() {
@@ -89,7 +89,7 @@ public final class ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomainArgs ex
         }
 
         /**
-         * @param description A description of the fallback domain, displayed in the client UI.
+         * @param description A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomainArgs ex
         }
 
         /**
-         * @param description A description of the fallback domain, displayed in the client UI.
+         * @param description A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
          * 
          * @return builder
          * 
@@ -110,7 +110,7 @@ public final class ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomainArgs ex
         }
 
         /**
-         * @param dnsServers A list of IP addresses to handle domain resolution.
+         * @param dnsServers A list of IP addresses to handle domain resolution. Null is treated as an empty list.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomainArgs ex
         }
 
         /**
-         * @param dnsServers A list of IP addresses to handle domain resolution.
+         * @param dnsServers A list of IP addresses to handle domain resolution. Null is treated as an empty list.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomainArgs ex
         }
 
         /**
-         * @param dnsServers A list of IP addresses to handle domain resolution.
+         * @param dnsServers A list of IP addresses to handle domain resolution. Null is treated as an empty list.
          * 
          * @return builder
          * 

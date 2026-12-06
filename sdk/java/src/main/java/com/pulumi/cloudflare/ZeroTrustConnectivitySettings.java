@@ -12,7 +12,6 @@ import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.Boolean;
 import java.lang.String;
-import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
@@ -85,28 +84,28 @@ public class ZeroTrustConnectivitySettings extends com.pulumi.resources.CustomRe
      * 
      */
     @Export(name="icmpProxyEnabled", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> icmpProxyEnabled;
+    private Output<Boolean> icmpProxyEnabled;
 
     /**
      * @return A flag to enable the ICMP proxy for the account network.
      * 
      */
-    public Output<Optional<Boolean>> icmpProxyEnabled() {
-        return Codegen.optional(this.icmpProxyEnabled);
+    public Output<Boolean> icmpProxyEnabled() {
+        return this.icmpProxyEnabled;
     }
     /**
      * A flag to enable WARP to WARP traffic.
      * 
      */
     @Export(name="offrampWarpEnabled", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> offrampWarpEnabled;
+    private Output<Boolean> offrampWarpEnabled;
 
     /**
      * @return A flag to enable WARP to WARP traffic.
      * 
      */
-    public Output<Optional<Boolean>> offrampWarpEnabled() {
-        return Codegen.optional(this.offrampWarpEnabled);
+    public Output<Boolean> offrampWarpEnabled() {
+        return this.offrampWarpEnabled;
     }
 
     /**

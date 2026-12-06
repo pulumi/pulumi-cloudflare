@@ -146,7 +146,14 @@ def get_ai_search_token(account_id: Optional[_builtins.str] = None,
                         id: Optional[_builtins.str] = None,
                         opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAiSearchTokenResult:
     """
-    Use this data source to access information about an existing resource.
+    Accepted Permissions
+
+    - `AI Search Metadata Read`
+    - `AI Search Read`
+    - `AI Search Write`
+    - `Auto Rag Read`
+    - `Auto Rag Write`
+
 
     :param _builtins.str id: The ID of this resource.
     """
@@ -174,7 +181,14 @@ def get_ai_search_token_output(account_id: pulumi.Input[Optional[Optional[_built
                                id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAiSearchTokenResult]:
     """
-    Use this data source to access information about an existing resource.
+    Accepted Permissions
+
+    - `AI Search Metadata Read`
+    - `AI Search Read`
+    - `AI Search Write`
+    - `Auto Rag Read`
+    - `Auto Rag Write`
+
 
     :param _builtins.str id: The ID of this resource.
     """

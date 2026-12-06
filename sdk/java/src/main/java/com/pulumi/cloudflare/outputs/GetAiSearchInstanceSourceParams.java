@@ -3,6 +3,7 @@
 
 package com.pulumi.cloudflare.outputs;
 
+import com.pulumi.cloudflare.outputs.GetAiSearchInstanceSourceParamsD1;
 import com.pulumi.cloudflare.outputs.GetAiSearchInstanceSourceParamsWebCrawler;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -12,6 +13,11 @@ import java.util.Objects;
 
 @CustomType
 public final class GetAiSearchInstanceSourceParams {
+    /**
+     * @return D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row&#39;s item key, `&lt;id&gt;.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+     * 
+     */
+    private GetAiSearchInstanceSourceParamsD1 d1;
     /**
      * @return List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
      * 
@@ -27,6 +33,13 @@ public final class GetAiSearchInstanceSourceParams {
     private GetAiSearchInstanceSourceParamsWebCrawler webCrawler;
 
     private GetAiSearchInstanceSourceParams() {}
+    /**
+     * @return D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row&#39;s item key, `&lt;id&gt;.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+     * 
+     */
+    public GetAiSearchInstanceSourceParamsD1 d1() {
+        return this.d1;
+    }
     /**
      * @return List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
      * 
@@ -60,6 +73,7 @@ public final class GetAiSearchInstanceSourceParams {
     }
     @CustomType.Builder
     public static final class Builder {
+        private GetAiSearchInstanceSourceParamsD1 d1;
         private List<String> excludeItems;
         private List<String> includeItems;
         private String prefix;
@@ -68,6 +82,7 @@ public final class GetAiSearchInstanceSourceParams {
         public Builder() {}
         public Builder(GetAiSearchInstanceSourceParams defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.d1 = defaults.d1;
     	      this.excludeItems = defaults.excludeItems;
     	      this.includeItems = defaults.includeItems;
     	      this.prefix = defaults.prefix;
@@ -75,6 +90,14 @@ public final class GetAiSearchInstanceSourceParams {
     	      this.webCrawler = defaults.webCrawler;
         }
 
+        @CustomType.Setter
+        public Builder d1(GetAiSearchInstanceSourceParamsD1 d1) {
+            if (d1 == null) {
+              throw new MissingRequiredPropertyException("GetAiSearchInstanceSourceParams", "d1");
+            }
+            this.d1 = d1;
+            return this;
+        }
         @CustomType.Setter
         public Builder excludeItems(List<String> excludeItems) {
             if (excludeItems == null) {
@@ -123,6 +146,7 @@ public final class GetAiSearchInstanceSourceParams {
         }
         public GetAiSearchInstanceSourceParams build() {
             final var _resultValue = new GetAiSearchInstanceSourceParams();
+            _resultValue.d1 = d1;
             _resultValue.excludeItems = excludeItems;
             _resultValue.includeItems = includeItems;
             _resultValue.prefix = prefix;

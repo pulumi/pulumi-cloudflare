@@ -131,6 +131,10 @@ namespace Pulumi.Cloudflare
         /// </summary>
         public readonly bool Default;
         /// <summary>
+        /// A description of the profile.
+        /// </summary>
+        public readonly string Description;
+        /// <summary>
         /// If the `DnsServer` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `True`.
         /// </summary>
         public readonly bool DisableAutoFallback;
@@ -142,6 +146,10 @@ namespace Pulumi.Cloudflare
         /// Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
         /// </summary>
         public readonly bool EnableDeviceCredentialAuthentication;
+        /// <summary>
+        /// Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+        /// </summary>
+        public readonly bool EnableNetbt;
         /// <summary>
         /// Whether the policy will be applied to matching devices.
         /// </summary>
@@ -164,9 +172,17 @@ namespace Pulumi.Cloudflare
         /// List of routes included in the WARP client's tunnel.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetZeroTrustDeviceDefaultProfileIncludeResult> Includes;
+        /// <summary>
+        /// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+        /// </summary>
+        public readonly double LanAllowMinutes;
+        /// <summary>
+        /// The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+        /// </summary>
+        public readonly double LanAllowSubnetSize;
         public readonly string PolicyId;
         /// <summary>
-        /// The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+        /// The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
         /// Available values: "warp", "BrowserExtension".
         /// </summary>
         public readonly string ProfileType;
@@ -216,11 +232,15 @@ namespace Pulumi.Cloudflare
 
             bool @default,
 
+            string description,
+
             bool disableAutoFallback,
 
             ImmutableArray<Outputs.GetZeroTrustDeviceDefaultProfileDnsSearchSuffixResult> dnsSearchSuffixes,
 
             bool enableDeviceCredentialAuthentication,
+
+            bool enableNetbt,
 
             bool enabled,
 
@@ -235,6 +255,10 @@ namespace Pulumi.Cloudflare
             string id,
 
             ImmutableArray<Outputs.GetZeroTrustDeviceDefaultProfileIncludeResult> includes,
+
+            double lanAllowMinutes,
+
+            double lanAllowSubnetSize,
 
             string policyId,
 
@@ -263,9 +287,11 @@ namespace Pulumi.Cloudflare
             AutoConnect = autoConnect;
             CaptivePortal = captivePortal;
             Default = @default;
+            Description = description;
             DisableAutoFallback = disableAutoFallback;
             DnsSearchSuffixes = dnsSearchSuffixes;
             EnableDeviceCredentialAuthentication = enableDeviceCredentialAuthentication;
+            EnableNetbt = enableNetbt;
             Enabled = enabled;
             ExcludeOfficeIps = excludeOfficeIps;
             Excludes = excludes;
@@ -273,6 +299,8 @@ namespace Pulumi.Cloudflare
             GatewayUniqueId = gatewayUniqueId;
             Id = id;
             Includes = includes;
+            LanAllowMinutes = lanAllowMinutes;
+            LanAllowSubnetSize = lanAllowSubnetSize;
             PolicyId = policyId;
             ProfileType = profileType;
             RegisterInterfaceIpWithDns = registerInterfaceIpWithDns;

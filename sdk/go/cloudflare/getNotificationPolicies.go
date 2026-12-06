@@ -17,6 +17,8 @@ import (
 // - `Account Settings Write`
 // - `Notifications Read`
 // - `Notifications Write`
+// - `Observability Read`
+// - `Observability Write`
 // - `Zero Trust: PII Read`
 //
 // ## Example Usage

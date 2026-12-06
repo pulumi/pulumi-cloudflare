@@ -9,6 +9,8 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `CASB Read`
+ * - `CASB Write`
  * - `Zero Trust Read`
  * - `Zero Trust Write`
  *
@@ -124,6 +126,8 @@ export interface GetZeroTrustCasbFindingTypeResult {
 /**
  * Accepted Permissions
  *
+ * - `CASB Read`
+ * - `CASB Write`
  * - `Zero Trust Read`
  * - `Zero Trust Write`
  *

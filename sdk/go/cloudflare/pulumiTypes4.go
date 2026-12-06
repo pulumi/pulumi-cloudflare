@@ -13,6 +13,2340 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type GetOrganizationsResultProfile struct {
+	BusinessAddress  string `pulumi:"businessAddress"`
+	BusinessEmail    string `pulumi:"businessEmail"`
+	BusinessName     string `pulumi:"businessName"`
+	BusinessPhone    string `pulumi:"businessPhone"`
+	ExternalMetadata string `pulumi:"externalMetadata"`
+}
+
+// GetOrganizationsResultProfileInput is an input type that accepts GetOrganizationsResultProfileArgs and GetOrganizationsResultProfileOutput values.
+// You can construct a concrete instance of `GetOrganizationsResultProfileInput` via:
+//
+//	GetOrganizationsResultProfileArgs{...}
+type GetOrganizationsResultProfileInput interface {
+	pulumi.Input
+
+	ToGetOrganizationsResultProfileOutput() GetOrganizationsResultProfileOutput
+	ToGetOrganizationsResultProfileOutputWithContext(context.Context) GetOrganizationsResultProfileOutput
+}
+
+type GetOrganizationsResultProfileArgs struct {
+	BusinessAddress  pulumi.StringInput `pulumi:"businessAddress"`
+	BusinessEmail    pulumi.StringInput `pulumi:"businessEmail"`
+	BusinessName     pulumi.StringInput `pulumi:"businessName"`
+	BusinessPhone    pulumi.StringInput `pulumi:"businessPhone"`
+	ExternalMetadata pulumi.StringInput `pulumi:"externalMetadata"`
+}
+
+func (GetOrganizationsResultProfileArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOrganizationsResultProfile)(nil)).Elem()
+}
+
+func (i GetOrganizationsResultProfileArgs) ToGetOrganizationsResultProfileOutput() GetOrganizationsResultProfileOutput {
+	return i.ToGetOrganizationsResultProfileOutputWithContext(context.Background())
+}
+
+func (i GetOrganizationsResultProfileArgs) ToGetOrganizationsResultProfileOutputWithContext(ctx context.Context) GetOrganizationsResultProfileOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationsResultProfileOutput)
+}
+
+type GetOrganizationsResultProfileOutput struct{ *pulumi.OutputState }
+
+func (GetOrganizationsResultProfileOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOrganizationsResultProfile)(nil)).Elem()
+}
+
+func (o GetOrganizationsResultProfileOutput) ToGetOrganizationsResultProfileOutput() GetOrganizationsResultProfileOutput {
+	return o
+}
+
+func (o GetOrganizationsResultProfileOutput) ToGetOrganizationsResultProfileOutputWithContext(ctx context.Context) GetOrganizationsResultProfileOutput {
+	return o
+}
+
+func (o GetOrganizationsResultProfileOutput) BusinessAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationsResultProfile) string { return v.BusinessAddress }).(pulumi.StringOutput)
+}
+
+func (o GetOrganizationsResultProfileOutput) BusinessEmail() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationsResultProfile) string { return v.BusinessEmail }).(pulumi.StringOutput)
+}
+
+func (o GetOrganizationsResultProfileOutput) BusinessName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationsResultProfile) string { return v.BusinessName }).(pulumi.StringOutput)
+}
+
+func (o GetOrganizationsResultProfileOutput) BusinessPhone() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationsResultProfile) string { return v.BusinessPhone }).(pulumi.StringOutput)
+}
+
+func (o GetOrganizationsResultProfileOutput) ExternalMetadata() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationsResultProfile) string { return v.ExternalMetadata }).(pulumi.StringOutput)
+}
+
+type GetOriginCaCertificateFilter struct {
+	// Identifier.
+	ZoneId string `pulumi:"zoneId"`
+}
+
+// GetOriginCaCertificateFilterInput is an input type that accepts GetOriginCaCertificateFilterArgs and GetOriginCaCertificateFilterOutput values.
+// You can construct a concrete instance of `GetOriginCaCertificateFilterInput` via:
+//
+//	GetOriginCaCertificateFilterArgs{...}
+type GetOriginCaCertificateFilterInput interface {
+	pulumi.Input
+
+	ToGetOriginCaCertificateFilterOutput() GetOriginCaCertificateFilterOutput
+	ToGetOriginCaCertificateFilterOutputWithContext(context.Context) GetOriginCaCertificateFilterOutput
+}
+
+type GetOriginCaCertificateFilterArgs struct {
+	// Identifier.
+	ZoneId pulumi.StringInput `pulumi:"zoneId"`
+}
+
+func (GetOriginCaCertificateFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOriginCaCertificateFilter)(nil)).Elem()
+}
+
+func (i GetOriginCaCertificateFilterArgs) ToGetOriginCaCertificateFilterOutput() GetOriginCaCertificateFilterOutput {
+	return i.ToGetOriginCaCertificateFilterOutputWithContext(context.Background())
+}
+
+func (i GetOriginCaCertificateFilterArgs) ToGetOriginCaCertificateFilterOutputWithContext(ctx context.Context) GetOriginCaCertificateFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOriginCaCertificateFilterOutput)
+}
+
+func (i GetOriginCaCertificateFilterArgs) ToGetOriginCaCertificateFilterPtrOutput() GetOriginCaCertificateFilterPtrOutput {
+	return i.ToGetOriginCaCertificateFilterPtrOutputWithContext(context.Background())
+}
+
+func (i GetOriginCaCertificateFilterArgs) ToGetOriginCaCertificateFilterPtrOutputWithContext(ctx context.Context) GetOriginCaCertificateFilterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOriginCaCertificateFilterOutput).ToGetOriginCaCertificateFilterPtrOutputWithContext(ctx)
+}
+
+// GetOriginCaCertificateFilterPtrInput is an input type that accepts GetOriginCaCertificateFilterArgs, GetOriginCaCertificateFilterPtr and GetOriginCaCertificateFilterPtrOutput values.
+// You can construct a concrete instance of `GetOriginCaCertificateFilterPtrInput` via:
+//
+//	        GetOriginCaCertificateFilterArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetOriginCaCertificateFilterPtrInput interface {
+	pulumi.Input
+
+	ToGetOriginCaCertificateFilterPtrOutput() GetOriginCaCertificateFilterPtrOutput
+	ToGetOriginCaCertificateFilterPtrOutputWithContext(context.Context) GetOriginCaCertificateFilterPtrOutput
+}
+
+type getOriginCaCertificateFilterPtrType GetOriginCaCertificateFilterArgs
+
+func GetOriginCaCertificateFilterPtr(v *GetOriginCaCertificateFilterArgs) GetOriginCaCertificateFilterPtrInput {
+	return (*getOriginCaCertificateFilterPtrType)(v)
+}
+
+func (*getOriginCaCertificateFilterPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetOriginCaCertificateFilter)(nil)).Elem()
+}
+
+func (i *getOriginCaCertificateFilterPtrType) ToGetOriginCaCertificateFilterPtrOutput() GetOriginCaCertificateFilterPtrOutput {
+	return i.ToGetOriginCaCertificateFilterPtrOutputWithContext(context.Background())
+}
+
+func (i *getOriginCaCertificateFilterPtrType) ToGetOriginCaCertificateFilterPtrOutputWithContext(ctx context.Context) GetOriginCaCertificateFilterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOriginCaCertificateFilterPtrOutput)
+}
+
+type GetOriginCaCertificateFilterOutput struct{ *pulumi.OutputState }
+
+func (GetOriginCaCertificateFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOriginCaCertificateFilter)(nil)).Elem()
+}
+
+func (o GetOriginCaCertificateFilterOutput) ToGetOriginCaCertificateFilterOutput() GetOriginCaCertificateFilterOutput {
+	return o
+}
+
+func (o GetOriginCaCertificateFilterOutput) ToGetOriginCaCertificateFilterOutputWithContext(ctx context.Context) GetOriginCaCertificateFilterOutput {
+	return o
+}
+
+func (o GetOriginCaCertificateFilterOutput) ToGetOriginCaCertificateFilterPtrOutput() GetOriginCaCertificateFilterPtrOutput {
+	return o.ToGetOriginCaCertificateFilterPtrOutputWithContext(context.Background())
+}
+
+func (o GetOriginCaCertificateFilterOutput) ToGetOriginCaCertificateFilterPtrOutputWithContext(ctx context.Context) GetOriginCaCertificateFilterPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetOriginCaCertificateFilter) *GetOriginCaCertificateFilter {
+		return &v
+	}).(GetOriginCaCertificateFilterPtrOutput)
+}
+
+// Identifier.
+func (o GetOriginCaCertificateFilterOutput) ZoneId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOriginCaCertificateFilter) string { return v.ZoneId }).(pulumi.StringOutput)
+}
+
+type GetOriginCaCertificateFilterPtrOutput struct{ *pulumi.OutputState }
+
+func (GetOriginCaCertificateFilterPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetOriginCaCertificateFilter)(nil)).Elem()
+}
+
+func (o GetOriginCaCertificateFilterPtrOutput) ToGetOriginCaCertificateFilterPtrOutput() GetOriginCaCertificateFilterPtrOutput {
+	return o
+}
+
+func (o GetOriginCaCertificateFilterPtrOutput) ToGetOriginCaCertificateFilterPtrOutputWithContext(ctx context.Context) GetOriginCaCertificateFilterPtrOutput {
+	return o
+}
+
+func (o GetOriginCaCertificateFilterPtrOutput) Elem() GetOriginCaCertificateFilterOutput {
+	return o.ApplyT(func(v *GetOriginCaCertificateFilter) GetOriginCaCertificateFilter {
+		if v != nil {
+			return *v
+		}
+		var ret GetOriginCaCertificateFilter
+		return ret
+	}).(GetOriginCaCertificateFilterOutput)
+}
+
+// Identifier.
+func (o GetOriginCaCertificateFilterPtrOutput) ZoneId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetOriginCaCertificateFilter) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ZoneId
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetOriginCaCertificatesResult struct {
+	// The Origin CA certificate. Will be newline-encoded.
+	Certificate string `pulumi:"certificate"`
+	// The Certificate Signing Request (CSR). Must be newline-encoded.
+	Csr string `pulumi:"csr"`
+	// When the certificate will expire.
+	ExpiresOn string `pulumi:"expiresOn"`
+	// Array of hostnames or wildcard names bound to the certificate.
+	// Hostnames must be fully qualified domain names (FQDNs) belonging to zones on your account (e.g., `example.com` or `sub.example.com`). Wildcards are supported only as a `*.` prefix for a single level (e.g., `*.example.com`). Double wildcards (`*.*.example.com`) and interior wildcards (`foo.*.example.com`) are not allowed. The wildcard suffix must be a multi-label domain (`*.example.com` is valid, but `*.com` is not). Unicode/IDN hostnames are accepted and automatically converted to punycode.
+	Hostnames []string `pulumi:"hostnames"`
+	// The x509 serial number of the Origin CA certificate.
+	Id string `pulumi:"id"`
+	// Signature type desired on certificate ("origin-rsa" (rsa), "origin-ecc" (ecdsa), or "keyless-certificate" (for Keyless SSL servers).
+	// Available values: "origin-rsa", "origin-ecc", "keyless-certificate".
+	RequestType string `pulumi:"requestType"`
+	// The number of days for which the certificate was requested to be valid. Only returned in the Create Certificate response, where it echoes the requested value. Not returned when getting or listing certificates.
+	// Available values: 7, 30, 90, 365, 730, 1095, 5475.
+	RequestedValidity float64 `pulumi:"requestedValidity"`
+	// When the certificate was revoked.
+	RevokedAt string `pulumi:"revokedAt"`
+}
+
+// GetOriginCaCertificatesResultInput is an input type that accepts GetOriginCaCertificatesResultArgs and GetOriginCaCertificatesResultOutput values.
+// You can construct a concrete instance of `GetOriginCaCertificatesResultInput` via:
+//
+//	GetOriginCaCertificatesResultArgs{...}
+type GetOriginCaCertificatesResultInput interface {
+	pulumi.Input
+
+	ToGetOriginCaCertificatesResultOutput() GetOriginCaCertificatesResultOutput
+	ToGetOriginCaCertificatesResultOutputWithContext(context.Context) GetOriginCaCertificatesResultOutput
+}
+
+type GetOriginCaCertificatesResultArgs struct {
+	// The Origin CA certificate. Will be newline-encoded.
+	Certificate pulumi.StringInput `pulumi:"certificate"`
+	// The Certificate Signing Request (CSR). Must be newline-encoded.
+	Csr pulumi.StringInput `pulumi:"csr"`
+	// When the certificate will expire.
+	ExpiresOn pulumi.StringInput `pulumi:"expiresOn"`
+	// Array of hostnames or wildcard names bound to the certificate.
+	// Hostnames must be fully qualified domain names (FQDNs) belonging to zones on your account (e.g., `example.com` or `sub.example.com`). Wildcards are supported only as a `*.` prefix for a single level (e.g., `*.example.com`). Double wildcards (`*.*.example.com`) and interior wildcards (`foo.*.example.com`) are not allowed. The wildcard suffix must be a multi-label domain (`*.example.com` is valid, but `*.com` is not). Unicode/IDN hostnames are accepted and automatically converted to punycode.
+	Hostnames pulumi.StringArrayInput `pulumi:"hostnames"`
+	// The x509 serial number of the Origin CA certificate.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Signature type desired on certificate ("origin-rsa" (rsa), "origin-ecc" (ecdsa), or "keyless-certificate" (for Keyless SSL servers).
+	// Available values: "origin-rsa", "origin-ecc", "keyless-certificate".
+	RequestType pulumi.StringInput `pulumi:"requestType"`
+	// The number of days for which the certificate was requested to be valid. Only returned in the Create Certificate response, where it echoes the requested value. Not returned when getting or listing certificates.
+	// Available values: 7, 30, 90, 365, 730, 1095, 5475.
+	RequestedValidity pulumi.Float64Input `pulumi:"requestedValidity"`
+	// When the certificate was revoked.
+	RevokedAt pulumi.StringInput `pulumi:"revokedAt"`
+}
+
+func (GetOriginCaCertificatesResultArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOriginCaCertificatesResult)(nil)).Elem()
+}
+
+func (i GetOriginCaCertificatesResultArgs) ToGetOriginCaCertificatesResultOutput() GetOriginCaCertificatesResultOutput {
+	return i.ToGetOriginCaCertificatesResultOutputWithContext(context.Background())
+}
+
+func (i GetOriginCaCertificatesResultArgs) ToGetOriginCaCertificatesResultOutputWithContext(ctx context.Context) GetOriginCaCertificatesResultOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOriginCaCertificatesResultOutput)
+}
+
+// GetOriginCaCertificatesResultArrayInput is an input type that accepts GetOriginCaCertificatesResultArray and GetOriginCaCertificatesResultArrayOutput values.
+// You can construct a concrete instance of `GetOriginCaCertificatesResultArrayInput` via:
+//
+//	GetOriginCaCertificatesResultArray{ GetOriginCaCertificatesResultArgs{...} }
+type GetOriginCaCertificatesResultArrayInput interface {
+	pulumi.Input
+
+	ToGetOriginCaCertificatesResultArrayOutput() GetOriginCaCertificatesResultArrayOutput
+	ToGetOriginCaCertificatesResultArrayOutputWithContext(context.Context) GetOriginCaCertificatesResultArrayOutput
+}
+
+type GetOriginCaCertificatesResultArray []GetOriginCaCertificatesResultInput
+
+func (GetOriginCaCertificatesResultArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOriginCaCertificatesResult)(nil)).Elem()
+}
+
+func (i GetOriginCaCertificatesResultArray) ToGetOriginCaCertificatesResultArrayOutput() GetOriginCaCertificatesResultArrayOutput {
+	return i.ToGetOriginCaCertificatesResultArrayOutputWithContext(context.Background())
+}
+
+func (i GetOriginCaCertificatesResultArray) ToGetOriginCaCertificatesResultArrayOutputWithContext(ctx context.Context) GetOriginCaCertificatesResultArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOriginCaCertificatesResultArrayOutput)
+}
+
+type GetOriginCaCertificatesResultOutput struct{ *pulumi.OutputState }
+
+func (GetOriginCaCertificatesResultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOriginCaCertificatesResult)(nil)).Elem()
+}
+
+func (o GetOriginCaCertificatesResultOutput) ToGetOriginCaCertificatesResultOutput() GetOriginCaCertificatesResultOutput {
+	return o
+}
+
+func (o GetOriginCaCertificatesResultOutput) ToGetOriginCaCertificatesResultOutputWithContext(ctx context.Context) GetOriginCaCertificatesResultOutput {
+	return o
+}
+
+// The Origin CA certificate. Will be newline-encoded.
+func (o GetOriginCaCertificatesResultOutput) Certificate() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOriginCaCertificatesResult) string { return v.Certificate }).(pulumi.StringOutput)
+}
+
+// The Certificate Signing Request (CSR). Must be newline-encoded.
+func (o GetOriginCaCertificatesResultOutput) Csr() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOriginCaCertificatesResult) string { return v.Csr }).(pulumi.StringOutput)
+}
+
+// When the certificate will expire.
+func (o GetOriginCaCertificatesResultOutput) ExpiresOn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOriginCaCertificatesResult) string { return v.ExpiresOn }).(pulumi.StringOutput)
+}
+
+// Array of hostnames or wildcard names bound to the certificate.
+// Hostnames must be fully qualified domain names (FQDNs) belonging to zones on your account (e.g., `example.com` or `sub.example.com`). Wildcards are supported only as a `*.` prefix for a single level (e.g., `*.example.com`). Double wildcards (`*.*.example.com`) and interior wildcards (`foo.*.example.com`) are not allowed. The wildcard suffix must be a multi-label domain (`*.example.com` is valid, but `*.com` is not). Unicode/IDN hostnames are accepted and automatically converted to punycode.
+func (o GetOriginCaCertificatesResultOutput) Hostnames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetOriginCaCertificatesResult) []string { return v.Hostnames }).(pulumi.StringArrayOutput)
+}
+
+// The x509 serial number of the Origin CA certificate.
+func (o GetOriginCaCertificatesResultOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOriginCaCertificatesResult) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Signature type desired on certificate ("origin-rsa" (rsa), "origin-ecc" (ecdsa), or "keyless-certificate" (for Keyless SSL servers).
+// Available values: "origin-rsa", "origin-ecc", "keyless-certificate".
+func (o GetOriginCaCertificatesResultOutput) RequestType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOriginCaCertificatesResult) string { return v.RequestType }).(pulumi.StringOutput)
+}
+
+// The number of days for which the certificate was requested to be valid. Only returned in the Create Certificate response, where it echoes the requested value. Not returned when getting or listing certificates.
+// Available values: 7, 30, 90, 365, 730, 1095, 5475.
+func (o GetOriginCaCertificatesResultOutput) RequestedValidity() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOriginCaCertificatesResult) float64 { return v.RequestedValidity }).(pulumi.Float64Output)
+}
+
+// When the certificate was revoked.
+func (o GetOriginCaCertificatesResultOutput) RevokedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOriginCaCertificatesResult) string { return v.RevokedAt }).(pulumi.StringOutput)
+}
+
+type GetOriginCaCertificatesResultArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOriginCaCertificatesResultArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOriginCaCertificatesResult)(nil)).Elem()
+}
+
+func (o GetOriginCaCertificatesResultArrayOutput) ToGetOriginCaCertificatesResultArrayOutput() GetOriginCaCertificatesResultArrayOutput {
+	return o
+}
+
+func (o GetOriginCaCertificatesResultArrayOutput) ToGetOriginCaCertificatesResultArrayOutputWithContext(ctx context.Context) GetOriginCaCertificatesResultArrayOutput {
+	return o
+}
+
+func (o GetOriginCaCertificatesResultArrayOutput) Index(i pulumi.IntInput) GetOriginCaCertificatesResultOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOriginCaCertificatesResult {
+		return vs[0].([]GetOriginCaCertificatesResult)[vs[1].(int)]
+	}).(GetOriginCaCertificatesResultOutput)
+}
+
+type GetOriginCloudRegionsResult struct {
+	// The origin IP address (IPv4 or IPv6). Normalized to canonical form (RFC 5952 for IPv6).
+	Id string `pulumi:"id"`
+	// Time this mapping was last modified.
+	ModifiedOn string `pulumi:"modifiedOn"`
+	// The origin IP address (IPv4 or IPv6). Normalized to canonical form (RFC 5952 for IPv6).
+	OriginIp string `pulumi:"originIp"`
+	// Cloud vendor region identifier.
+	Region string `pulumi:"region"`
+	// Cloud vendor hosting the origin.
+	// Available values: "aws", "azure", "gcp", "oci".
+	Vendor string `pulumi:"vendor"`
+}
+
+// GetOriginCloudRegionsResultInput is an input type that accepts GetOriginCloudRegionsResultArgs and GetOriginCloudRegionsResultOutput values.
+// You can construct a concrete instance of `GetOriginCloudRegionsResultInput` via:
+//
+//	GetOriginCloudRegionsResultArgs{...}
+type GetOriginCloudRegionsResultInput interface {
+	pulumi.Input
+
+	ToGetOriginCloudRegionsResultOutput() GetOriginCloudRegionsResultOutput
+	ToGetOriginCloudRegionsResultOutputWithContext(context.Context) GetOriginCloudRegionsResultOutput
+}
+
+type GetOriginCloudRegionsResultArgs struct {
+	// The origin IP address (IPv4 or IPv6). Normalized to canonical form (RFC 5952 for IPv6).
+	Id pulumi.StringInput `pulumi:"id"`
+	// Time this mapping was last modified.
+	ModifiedOn pulumi.StringInput `pulumi:"modifiedOn"`
+	// The origin IP address (IPv4 or IPv6). Normalized to canonical form (RFC 5952 for IPv6).
+	OriginIp pulumi.StringInput `pulumi:"originIp"`
+	// Cloud vendor region identifier.
+	Region pulumi.StringInput `pulumi:"region"`
+	// Cloud vendor hosting the origin.
+	// Available values: "aws", "azure", "gcp", "oci".
+	Vendor pulumi.StringInput `pulumi:"vendor"`
+}
+
+func (GetOriginCloudRegionsResultArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOriginCloudRegionsResult)(nil)).Elem()
+}
+
+func (i GetOriginCloudRegionsResultArgs) ToGetOriginCloudRegionsResultOutput() GetOriginCloudRegionsResultOutput {
+	return i.ToGetOriginCloudRegionsResultOutputWithContext(context.Background())
+}
+
+func (i GetOriginCloudRegionsResultArgs) ToGetOriginCloudRegionsResultOutputWithContext(ctx context.Context) GetOriginCloudRegionsResultOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOriginCloudRegionsResultOutput)
+}
+
+// GetOriginCloudRegionsResultArrayInput is an input type that accepts GetOriginCloudRegionsResultArray and GetOriginCloudRegionsResultArrayOutput values.
+// You can construct a concrete instance of `GetOriginCloudRegionsResultArrayInput` via:
+//
+//	GetOriginCloudRegionsResultArray{ GetOriginCloudRegionsResultArgs{...} }
+type GetOriginCloudRegionsResultArrayInput interface {
+	pulumi.Input
+
+	ToGetOriginCloudRegionsResultArrayOutput() GetOriginCloudRegionsResultArrayOutput
+	ToGetOriginCloudRegionsResultArrayOutputWithContext(context.Context) GetOriginCloudRegionsResultArrayOutput
+}
+
+type GetOriginCloudRegionsResultArray []GetOriginCloudRegionsResultInput
+
+func (GetOriginCloudRegionsResultArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOriginCloudRegionsResult)(nil)).Elem()
+}
+
+func (i GetOriginCloudRegionsResultArray) ToGetOriginCloudRegionsResultArrayOutput() GetOriginCloudRegionsResultArrayOutput {
+	return i.ToGetOriginCloudRegionsResultArrayOutputWithContext(context.Background())
+}
+
+func (i GetOriginCloudRegionsResultArray) ToGetOriginCloudRegionsResultArrayOutputWithContext(ctx context.Context) GetOriginCloudRegionsResultArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOriginCloudRegionsResultArrayOutput)
+}
+
+type GetOriginCloudRegionsResultOutput struct{ *pulumi.OutputState }
+
+func (GetOriginCloudRegionsResultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOriginCloudRegionsResult)(nil)).Elem()
+}
+
+func (o GetOriginCloudRegionsResultOutput) ToGetOriginCloudRegionsResultOutput() GetOriginCloudRegionsResultOutput {
+	return o
+}
+
+func (o GetOriginCloudRegionsResultOutput) ToGetOriginCloudRegionsResultOutputWithContext(ctx context.Context) GetOriginCloudRegionsResultOutput {
+	return o
+}
+
+// The origin IP address (IPv4 or IPv6). Normalized to canonical form (RFC 5952 for IPv6).
+func (o GetOriginCloudRegionsResultOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOriginCloudRegionsResult) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Time this mapping was last modified.
+func (o GetOriginCloudRegionsResultOutput) ModifiedOn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOriginCloudRegionsResult) string { return v.ModifiedOn }).(pulumi.StringOutput)
+}
+
+// The origin IP address (IPv4 or IPv6). Normalized to canonical form (RFC 5952 for IPv6).
+func (o GetOriginCloudRegionsResultOutput) OriginIp() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOriginCloudRegionsResult) string { return v.OriginIp }).(pulumi.StringOutput)
+}
+
+// Cloud vendor region identifier.
+func (o GetOriginCloudRegionsResultOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOriginCloudRegionsResult) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// Cloud vendor hosting the origin.
+// Available values: "aws", "azure", "gcp", "oci".
+func (o GetOriginCloudRegionsResultOutput) Vendor() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOriginCloudRegionsResult) string { return v.Vendor }).(pulumi.StringOutput)
+}
+
+type GetOriginCloudRegionsResultArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOriginCloudRegionsResultArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOriginCloudRegionsResult)(nil)).Elem()
+}
+
+func (o GetOriginCloudRegionsResultArrayOutput) ToGetOriginCloudRegionsResultArrayOutput() GetOriginCloudRegionsResultArrayOutput {
+	return o
+}
+
+func (o GetOriginCloudRegionsResultArrayOutput) ToGetOriginCloudRegionsResultArrayOutputWithContext(ctx context.Context) GetOriginCloudRegionsResultArrayOutput {
+	return o
+}
+
+func (o GetOriginCloudRegionsResultArrayOutput) Index(i pulumi.IntInput) GetOriginCloudRegionsResultOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOriginCloudRegionsResult {
+		return vs[0].([]GetOriginCloudRegionsResult)[vs[1].(int)]
+	}).(GetOriginCloudRegionsResultOutput)
+}
+
+type GetPageShieldConnectionsListResult struct {
+	AddedAt                 string `pulumi:"addedAt"`
+	DomainReportedMalicious bool   `pulumi:"domainReportedMalicious"`
+	FirstPageUrl            string `pulumi:"firstPageUrl"`
+	FirstSeenAt             string `pulumi:"firstSeenAt"`
+	Host                    string `pulumi:"host"`
+	// Identifier
+	Id                        string   `pulumi:"id"`
+	LastSeenAt                string   `pulumi:"lastSeenAt"`
+	MaliciousDomainCategories []string `pulumi:"maliciousDomainCategories"`
+	MaliciousUrlCategories    []string `pulumi:"maliciousUrlCategories"`
+	PageUrls                  []string `pulumi:"pageUrls"`
+	Url                       string   `pulumi:"url"`
+	UrlContainsCdnCgiPath     bool     `pulumi:"urlContainsCdnCgiPath"`
+	UrlReportedMalicious      bool     `pulumi:"urlReportedMalicious"`
+}
+
+// GetPageShieldConnectionsListResultInput is an input type that accepts GetPageShieldConnectionsListResultArgs and GetPageShieldConnectionsListResultOutput values.
+// You can construct a concrete instance of `GetPageShieldConnectionsListResultInput` via:
+//
+//	GetPageShieldConnectionsListResultArgs{...}
+type GetPageShieldConnectionsListResultInput interface {
+	pulumi.Input
+
+	ToGetPageShieldConnectionsListResultOutput() GetPageShieldConnectionsListResultOutput
+	ToGetPageShieldConnectionsListResultOutputWithContext(context.Context) GetPageShieldConnectionsListResultOutput
+}
+
+type GetPageShieldConnectionsListResultArgs struct {
+	AddedAt                 pulumi.StringInput `pulumi:"addedAt"`
+	DomainReportedMalicious pulumi.BoolInput   `pulumi:"domainReportedMalicious"`
+	FirstPageUrl            pulumi.StringInput `pulumi:"firstPageUrl"`
+	FirstSeenAt             pulumi.StringInput `pulumi:"firstSeenAt"`
+	Host                    pulumi.StringInput `pulumi:"host"`
+	// Identifier
+	Id                        pulumi.StringInput      `pulumi:"id"`
+	LastSeenAt                pulumi.StringInput      `pulumi:"lastSeenAt"`
+	MaliciousDomainCategories pulumi.StringArrayInput `pulumi:"maliciousDomainCategories"`
+	MaliciousUrlCategories    pulumi.StringArrayInput `pulumi:"maliciousUrlCategories"`
+	PageUrls                  pulumi.StringArrayInput `pulumi:"pageUrls"`
+	Url                       pulumi.StringInput      `pulumi:"url"`
+	UrlContainsCdnCgiPath     pulumi.BoolInput        `pulumi:"urlContainsCdnCgiPath"`
+	UrlReportedMalicious      pulumi.BoolInput        `pulumi:"urlReportedMalicious"`
+}
+
+func (GetPageShieldConnectionsListResultArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPageShieldConnectionsListResult)(nil)).Elem()
+}
+
+func (i GetPageShieldConnectionsListResultArgs) ToGetPageShieldConnectionsListResultOutput() GetPageShieldConnectionsListResultOutput {
+	return i.ToGetPageShieldConnectionsListResultOutputWithContext(context.Background())
+}
+
+func (i GetPageShieldConnectionsListResultArgs) ToGetPageShieldConnectionsListResultOutputWithContext(ctx context.Context) GetPageShieldConnectionsListResultOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPageShieldConnectionsListResultOutput)
+}
+
+// GetPageShieldConnectionsListResultArrayInput is an input type that accepts GetPageShieldConnectionsListResultArray and GetPageShieldConnectionsListResultArrayOutput values.
+// You can construct a concrete instance of `GetPageShieldConnectionsListResultArrayInput` via:
+//
+//	GetPageShieldConnectionsListResultArray{ GetPageShieldConnectionsListResultArgs{...} }
+type GetPageShieldConnectionsListResultArrayInput interface {
+	pulumi.Input
+
+	ToGetPageShieldConnectionsListResultArrayOutput() GetPageShieldConnectionsListResultArrayOutput
+	ToGetPageShieldConnectionsListResultArrayOutputWithContext(context.Context) GetPageShieldConnectionsListResultArrayOutput
+}
+
+type GetPageShieldConnectionsListResultArray []GetPageShieldConnectionsListResultInput
+
+func (GetPageShieldConnectionsListResultArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPageShieldConnectionsListResult)(nil)).Elem()
+}
+
+func (i GetPageShieldConnectionsListResultArray) ToGetPageShieldConnectionsListResultArrayOutput() GetPageShieldConnectionsListResultArrayOutput {
+	return i.ToGetPageShieldConnectionsListResultArrayOutputWithContext(context.Background())
+}
+
+func (i GetPageShieldConnectionsListResultArray) ToGetPageShieldConnectionsListResultArrayOutputWithContext(ctx context.Context) GetPageShieldConnectionsListResultArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPageShieldConnectionsListResultArrayOutput)
+}
+
+type GetPageShieldConnectionsListResultOutput struct{ *pulumi.OutputState }
+
+func (GetPageShieldConnectionsListResultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPageShieldConnectionsListResult)(nil)).Elem()
+}
+
+func (o GetPageShieldConnectionsListResultOutput) ToGetPageShieldConnectionsListResultOutput() GetPageShieldConnectionsListResultOutput {
+	return o
+}
+
+func (o GetPageShieldConnectionsListResultOutput) ToGetPageShieldConnectionsListResultOutputWithContext(ctx context.Context) GetPageShieldConnectionsListResultOutput {
+	return o
+}
+
+func (o GetPageShieldConnectionsListResultOutput) AddedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldConnectionsListResult) string { return v.AddedAt }).(pulumi.StringOutput)
+}
+
+func (o GetPageShieldConnectionsListResultOutput) DomainReportedMalicious() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPageShieldConnectionsListResult) bool { return v.DomainReportedMalicious }).(pulumi.BoolOutput)
+}
+
+func (o GetPageShieldConnectionsListResultOutput) FirstPageUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldConnectionsListResult) string { return v.FirstPageUrl }).(pulumi.StringOutput)
+}
+
+func (o GetPageShieldConnectionsListResultOutput) FirstSeenAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldConnectionsListResult) string { return v.FirstSeenAt }).(pulumi.StringOutput)
+}
+
+func (o GetPageShieldConnectionsListResultOutput) Host() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldConnectionsListResult) string { return v.Host }).(pulumi.StringOutput)
+}
+
+// Identifier
+func (o GetPageShieldConnectionsListResultOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldConnectionsListResult) string { return v.Id }).(pulumi.StringOutput)
+}
+
+func (o GetPageShieldConnectionsListResultOutput) LastSeenAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldConnectionsListResult) string { return v.LastSeenAt }).(pulumi.StringOutput)
+}
+
+func (o GetPageShieldConnectionsListResultOutput) MaliciousDomainCategories() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPageShieldConnectionsListResult) []string { return v.MaliciousDomainCategories }).(pulumi.StringArrayOutput)
+}
+
+func (o GetPageShieldConnectionsListResultOutput) MaliciousUrlCategories() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPageShieldConnectionsListResult) []string { return v.MaliciousUrlCategories }).(pulumi.StringArrayOutput)
+}
+
+func (o GetPageShieldConnectionsListResultOutput) PageUrls() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPageShieldConnectionsListResult) []string { return v.PageUrls }).(pulumi.StringArrayOutput)
+}
+
+func (o GetPageShieldConnectionsListResultOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldConnectionsListResult) string { return v.Url }).(pulumi.StringOutput)
+}
+
+func (o GetPageShieldConnectionsListResultOutput) UrlContainsCdnCgiPath() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPageShieldConnectionsListResult) bool { return v.UrlContainsCdnCgiPath }).(pulumi.BoolOutput)
+}
+
+func (o GetPageShieldConnectionsListResultOutput) UrlReportedMalicious() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPageShieldConnectionsListResult) bool { return v.UrlReportedMalicious }).(pulumi.BoolOutput)
+}
+
+type GetPageShieldConnectionsListResultArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPageShieldConnectionsListResultArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPageShieldConnectionsListResult)(nil)).Elem()
+}
+
+func (o GetPageShieldConnectionsListResultArrayOutput) ToGetPageShieldConnectionsListResultArrayOutput() GetPageShieldConnectionsListResultArrayOutput {
+	return o
+}
+
+func (o GetPageShieldConnectionsListResultArrayOutput) ToGetPageShieldConnectionsListResultArrayOutputWithContext(ctx context.Context) GetPageShieldConnectionsListResultArrayOutput {
+	return o
+}
+
+func (o GetPageShieldConnectionsListResultArrayOutput) Index(i pulumi.IntInput) GetPageShieldConnectionsListResultOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPageShieldConnectionsListResult {
+		return vs[0].([]GetPageShieldConnectionsListResult)[vs[1].(int)]
+	}).(GetPageShieldConnectionsListResultOutput)
+}
+
+type GetPageShieldCookiesListResult struct {
+	DomainAttribute   string `pulumi:"domainAttribute"`
+	ExpiresAttribute  string `pulumi:"expiresAttribute"`
+	FirstSeenAt       string `pulumi:"firstSeenAt"`
+	Host              string `pulumi:"host"`
+	HttpOnlyAttribute bool   `pulumi:"httpOnlyAttribute"`
+	// Identifier
+	Id              string   `pulumi:"id"`
+	LastSeenAt      string   `pulumi:"lastSeenAt"`
+	MaxAgeAttribute int      `pulumi:"maxAgeAttribute"`
+	Name            string   `pulumi:"name"`
+	PageUrls        []string `pulumi:"pageUrls"`
+	PathAttribute   string   `pulumi:"pathAttribute"`
+	// Available values: "lax", "strict", "none".
+	SameSiteAttribute string `pulumi:"sameSiteAttribute"`
+	SecureAttribute   bool   `pulumi:"secureAttribute"`
+	// Available values: "firstParty", "unknown".
+	Type string `pulumi:"type"`
+}
+
+// GetPageShieldCookiesListResultInput is an input type that accepts GetPageShieldCookiesListResultArgs and GetPageShieldCookiesListResultOutput values.
+// You can construct a concrete instance of `GetPageShieldCookiesListResultInput` via:
+//
+//	GetPageShieldCookiesListResultArgs{...}
+type GetPageShieldCookiesListResultInput interface {
+	pulumi.Input
+
+	ToGetPageShieldCookiesListResultOutput() GetPageShieldCookiesListResultOutput
+	ToGetPageShieldCookiesListResultOutputWithContext(context.Context) GetPageShieldCookiesListResultOutput
+}
+
+type GetPageShieldCookiesListResultArgs struct {
+	DomainAttribute   pulumi.StringInput `pulumi:"domainAttribute"`
+	ExpiresAttribute  pulumi.StringInput `pulumi:"expiresAttribute"`
+	FirstSeenAt       pulumi.StringInput `pulumi:"firstSeenAt"`
+	Host              pulumi.StringInput `pulumi:"host"`
+	HttpOnlyAttribute pulumi.BoolInput   `pulumi:"httpOnlyAttribute"`
+	// Identifier
+	Id              pulumi.StringInput      `pulumi:"id"`
+	LastSeenAt      pulumi.StringInput      `pulumi:"lastSeenAt"`
+	MaxAgeAttribute pulumi.IntInput         `pulumi:"maxAgeAttribute"`
+	Name            pulumi.StringInput      `pulumi:"name"`
+	PageUrls        pulumi.StringArrayInput `pulumi:"pageUrls"`
+	PathAttribute   pulumi.StringInput      `pulumi:"pathAttribute"`
+	// Available values: "lax", "strict", "none".
+	SameSiteAttribute pulumi.StringInput `pulumi:"sameSiteAttribute"`
+	SecureAttribute   pulumi.BoolInput   `pulumi:"secureAttribute"`
+	// Available values: "firstParty", "unknown".
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetPageShieldCookiesListResultArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPageShieldCookiesListResult)(nil)).Elem()
+}
+
+func (i GetPageShieldCookiesListResultArgs) ToGetPageShieldCookiesListResultOutput() GetPageShieldCookiesListResultOutput {
+	return i.ToGetPageShieldCookiesListResultOutputWithContext(context.Background())
+}
+
+func (i GetPageShieldCookiesListResultArgs) ToGetPageShieldCookiesListResultOutputWithContext(ctx context.Context) GetPageShieldCookiesListResultOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPageShieldCookiesListResultOutput)
+}
+
+// GetPageShieldCookiesListResultArrayInput is an input type that accepts GetPageShieldCookiesListResultArray and GetPageShieldCookiesListResultArrayOutput values.
+// You can construct a concrete instance of `GetPageShieldCookiesListResultArrayInput` via:
+//
+//	GetPageShieldCookiesListResultArray{ GetPageShieldCookiesListResultArgs{...} }
+type GetPageShieldCookiesListResultArrayInput interface {
+	pulumi.Input
+
+	ToGetPageShieldCookiesListResultArrayOutput() GetPageShieldCookiesListResultArrayOutput
+	ToGetPageShieldCookiesListResultArrayOutputWithContext(context.Context) GetPageShieldCookiesListResultArrayOutput
+}
+
+type GetPageShieldCookiesListResultArray []GetPageShieldCookiesListResultInput
+
+func (GetPageShieldCookiesListResultArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPageShieldCookiesListResult)(nil)).Elem()
+}
+
+func (i GetPageShieldCookiesListResultArray) ToGetPageShieldCookiesListResultArrayOutput() GetPageShieldCookiesListResultArrayOutput {
+	return i.ToGetPageShieldCookiesListResultArrayOutputWithContext(context.Background())
+}
+
+func (i GetPageShieldCookiesListResultArray) ToGetPageShieldCookiesListResultArrayOutputWithContext(ctx context.Context) GetPageShieldCookiesListResultArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPageShieldCookiesListResultArrayOutput)
+}
+
+type GetPageShieldCookiesListResultOutput struct{ *pulumi.OutputState }
+
+func (GetPageShieldCookiesListResultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPageShieldCookiesListResult)(nil)).Elem()
+}
+
+func (o GetPageShieldCookiesListResultOutput) ToGetPageShieldCookiesListResultOutput() GetPageShieldCookiesListResultOutput {
+	return o
+}
+
+func (o GetPageShieldCookiesListResultOutput) ToGetPageShieldCookiesListResultOutputWithContext(ctx context.Context) GetPageShieldCookiesListResultOutput {
+	return o
+}
+
+func (o GetPageShieldCookiesListResultOutput) DomainAttribute() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldCookiesListResult) string { return v.DomainAttribute }).(pulumi.StringOutput)
+}
+
+func (o GetPageShieldCookiesListResultOutput) ExpiresAttribute() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldCookiesListResult) string { return v.ExpiresAttribute }).(pulumi.StringOutput)
+}
+
+func (o GetPageShieldCookiesListResultOutput) FirstSeenAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldCookiesListResult) string { return v.FirstSeenAt }).(pulumi.StringOutput)
+}
+
+func (o GetPageShieldCookiesListResultOutput) Host() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldCookiesListResult) string { return v.Host }).(pulumi.StringOutput)
+}
+
+func (o GetPageShieldCookiesListResultOutput) HttpOnlyAttribute() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPageShieldCookiesListResult) bool { return v.HttpOnlyAttribute }).(pulumi.BoolOutput)
+}
+
+// Identifier
+func (o GetPageShieldCookiesListResultOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldCookiesListResult) string { return v.Id }).(pulumi.StringOutput)
+}
+
+func (o GetPageShieldCookiesListResultOutput) LastSeenAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldCookiesListResult) string { return v.LastSeenAt }).(pulumi.StringOutput)
+}
+
+func (o GetPageShieldCookiesListResultOutput) MaxAgeAttribute() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPageShieldCookiesListResult) int { return v.MaxAgeAttribute }).(pulumi.IntOutput)
+}
+
+func (o GetPageShieldCookiesListResultOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldCookiesListResult) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetPageShieldCookiesListResultOutput) PageUrls() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPageShieldCookiesListResult) []string { return v.PageUrls }).(pulumi.StringArrayOutput)
+}
+
+func (o GetPageShieldCookiesListResultOutput) PathAttribute() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldCookiesListResult) string { return v.PathAttribute }).(pulumi.StringOutput)
+}
+
+// Available values: "lax", "strict", "none".
+func (o GetPageShieldCookiesListResultOutput) SameSiteAttribute() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldCookiesListResult) string { return v.SameSiteAttribute }).(pulumi.StringOutput)
+}
+
+func (o GetPageShieldCookiesListResultOutput) SecureAttribute() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPageShieldCookiesListResult) bool { return v.SecureAttribute }).(pulumi.BoolOutput)
+}
+
+// Available values: "firstParty", "unknown".
+func (o GetPageShieldCookiesListResultOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldCookiesListResult) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetPageShieldCookiesListResultArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPageShieldCookiesListResultArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPageShieldCookiesListResult)(nil)).Elem()
+}
+
+func (o GetPageShieldCookiesListResultArrayOutput) ToGetPageShieldCookiesListResultArrayOutput() GetPageShieldCookiesListResultArrayOutput {
+	return o
+}
+
+func (o GetPageShieldCookiesListResultArrayOutput) ToGetPageShieldCookiesListResultArrayOutputWithContext(ctx context.Context) GetPageShieldCookiesListResultArrayOutput {
+	return o
+}
+
+func (o GetPageShieldCookiesListResultArrayOutput) Index(i pulumi.IntInput) GetPageShieldCookiesListResultOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPageShieldCookiesListResult {
+		return vs[0].([]GetPageShieldCookiesListResult)[vs[1].(int)]
+	}).(GetPageShieldCookiesListResultOutput)
+}
+
+type GetPageShieldPoliciesResult struct {
+	// The action to take if the expression matches
+	// Available values: "allow", "log", "add*reporting*directives".
+	Action string `pulumi:"action"`
+	// A description for the policy
+	Description string `pulumi:"description"`
+	// Whether the policy is enabled
+	Enabled bool `pulumi:"enabled"`
+	// The expression which must match for the policy to be applied, using the Cloudflare Firewall rule expression syntax
+	Expression string `pulumi:"expression"`
+	// Identifier
+	Id string `pulumi:"id"`
+	// The policy which will be applied
+	Value string `pulumi:"value"`
+}
+
+// GetPageShieldPoliciesResultInput is an input type that accepts GetPageShieldPoliciesResultArgs and GetPageShieldPoliciesResultOutput values.
+// You can construct a concrete instance of `GetPageShieldPoliciesResultInput` via:
+//
+//	GetPageShieldPoliciesResultArgs{...}
+type GetPageShieldPoliciesResultInput interface {
+	pulumi.Input
+
+	ToGetPageShieldPoliciesResultOutput() GetPageShieldPoliciesResultOutput
+	ToGetPageShieldPoliciesResultOutputWithContext(context.Context) GetPageShieldPoliciesResultOutput
+}
+
+type GetPageShieldPoliciesResultArgs struct {
+	// The action to take if the expression matches
+	// Available values: "allow", "log", "add*reporting*directives".
+	Action pulumi.StringInput `pulumi:"action"`
+	// A description for the policy
+	Description pulumi.StringInput `pulumi:"description"`
+	// Whether the policy is enabled
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// The expression which must match for the policy to be applied, using the Cloudflare Firewall rule expression syntax
+	Expression pulumi.StringInput `pulumi:"expression"`
+	// Identifier
+	Id pulumi.StringInput `pulumi:"id"`
+	// The policy which will be applied
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetPageShieldPoliciesResultArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPageShieldPoliciesResult)(nil)).Elem()
+}
+
+func (i GetPageShieldPoliciesResultArgs) ToGetPageShieldPoliciesResultOutput() GetPageShieldPoliciesResultOutput {
+	return i.ToGetPageShieldPoliciesResultOutputWithContext(context.Background())
+}
+
+func (i GetPageShieldPoliciesResultArgs) ToGetPageShieldPoliciesResultOutputWithContext(ctx context.Context) GetPageShieldPoliciesResultOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPageShieldPoliciesResultOutput)
+}
+
+// GetPageShieldPoliciesResultArrayInput is an input type that accepts GetPageShieldPoliciesResultArray and GetPageShieldPoliciesResultArrayOutput values.
+// You can construct a concrete instance of `GetPageShieldPoliciesResultArrayInput` via:
+//
+//	GetPageShieldPoliciesResultArray{ GetPageShieldPoliciesResultArgs{...} }
+type GetPageShieldPoliciesResultArrayInput interface {
+	pulumi.Input
+
+	ToGetPageShieldPoliciesResultArrayOutput() GetPageShieldPoliciesResultArrayOutput
+	ToGetPageShieldPoliciesResultArrayOutputWithContext(context.Context) GetPageShieldPoliciesResultArrayOutput
+}
+
+type GetPageShieldPoliciesResultArray []GetPageShieldPoliciesResultInput
+
+func (GetPageShieldPoliciesResultArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPageShieldPoliciesResult)(nil)).Elem()
+}
+
+func (i GetPageShieldPoliciesResultArray) ToGetPageShieldPoliciesResultArrayOutput() GetPageShieldPoliciesResultArrayOutput {
+	return i.ToGetPageShieldPoliciesResultArrayOutputWithContext(context.Background())
+}
+
+func (i GetPageShieldPoliciesResultArray) ToGetPageShieldPoliciesResultArrayOutputWithContext(ctx context.Context) GetPageShieldPoliciesResultArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPageShieldPoliciesResultArrayOutput)
+}
+
+type GetPageShieldPoliciesResultOutput struct{ *pulumi.OutputState }
+
+func (GetPageShieldPoliciesResultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPageShieldPoliciesResult)(nil)).Elem()
+}
+
+func (o GetPageShieldPoliciesResultOutput) ToGetPageShieldPoliciesResultOutput() GetPageShieldPoliciesResultOutput {
+	return o
+}
+
+func (o GetPageShieldPoliciesResultOutput) ToGetPageShieldPoliciesResultOutputWithContext(ctx context.Context) GetPageShieldPoliciesResultOutput {
+	return o
+}
+
+// The action to take if the expression matches
+// Available values: "allow", "log", "add*reporting*directives".
+func (o GetPageShieldPoliciesResultOutput) Action() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldPoliciesResult) string { return v.Action }).(pulumi.StringOutput)
+}
+
+// A description for the policy
+func (o GetPageShieldPoliciesResultOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldPoliciesResult) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// Whether the policy is enabled
+func (o GetPageShieldPoliciesResultOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPageShieldPoliciesResult) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// The expression which must match for the policy to be applied, using the Cloudflare Firewall rule expression syntax
+func (o GetPageShieldPoliciesResultOutput) Expression() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldPoliciesResult) string { return v.Expression }).(pulumi.StringOutput)
+}
+
+// Identifier
+func (o GetPageShieldPoliciesResultOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldPoliciesResult) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The policy which will be applied
+func (o GetPageShieldPoliciesResultOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldPoliciesResult) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetPageShieldPoliciesResultArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPageShieldPoliciesResultArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPageShieldPoliciesResult)(nil)).Elem()
+}
+
+func (o GetPageShieldPoliciesResultArrayOutput) ToGetPageShieldPoliciesResultArrayOutput() GetPageShieldPoliciesResultArrayOutput {
+	return o
+}
+
+func (o GetPageShieldPoliciesResultArrayOutput) ToGetPageShieldPoliciesResultArrayOutputWithContext(ctx context.Context) GetPageShieldPoliciesResultArrayOutput {
+	return o
+}
+
+func (o GetPageShieldPoliciesResultArrayOutput) Index(i pulumi.IntInput) GetPageShieldPoliciesResultOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPageShieldPoliciesResult {
+		return vs[0].([]GetPageShieldPoliciesResult)[vs[1].(int)]
+	}).(GetPageShieldPoliciesResultOutput)
+}
+
+type GetPageShieldScriptsListResult struct {
+	AddedAt string `pulumi:"addedAt"`
+	// The cryptomining score of the JavaScript content.
+	CryptominingScore int `pulumi:"cryptominingScore"`
+	// The dataflow score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
+	//
+	// Deprecated: This attribute is deprecated.
+	DataflowScore           int  `pulumi:"dataflowScore"`
+	DomainReportedMalicious bool `pulumi:"domainReportedMalicious"`
+	// The timestamp of when the script was last fetched.
+	FetchedAt    string `pulumi:"fetchedAt"`
+	FirstPageUrl string `pulumi:"firstPageUrl"`
+	FirstSeenAt  string `pulumi:"firstSeenAt"`
+	// The computed hash of the analyzed script.
+	Hash string `pulumi:"hash"`
+	Host string `pulumi:"host"`
+	// Identifier
+	Id string `pulumi:"id"`
+	// The integrity score of the JavaScript content.
+	JsIntegrityScore int    `pulumi:"jsIntegrityScore"`
+	LastSeenAt       string `pulumi:"lastSeenAt"`
+	// The magecart score of the JavaScript content.
+	MagecartScore             int      `pulumi:"magecartScore"`
+	MaliciousDomainCategories []string `pulumi:"maliciousDomainCategories"`
+	MaliciousUrlCategories    []string `pulumi:"maliciousUrlCategories"`
+	// The malware score of the JavaScript content.
+	MalwareScore int `pulumi:"malwareScore"`
+	// The obfuscation score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
+	//
+	// Deprecated: This attribute is deprecated.
+	ObfuscationScore      int      `pulumi:"obfuscationScore"`
+	PageUrls              []string `pulumi:"pageUrls"`
+	Url                   string   `pulumi:"url"`
+	UrlContainsCdnCgiPath bool     `pulumi:"urlContainsCdnCgiPath"`
+	UrlReportedMalicious  bool     `pulumi:"urlReportedMalicious"`
+}
+
+// GetPageShieldScriptsListResultInput is an input type that accepts GetPageShieldScriptsListResultArgs and GetPageShieldScriptsListResultOutput values.
+// You can construct a concrete instance of `GetPageShieldScriptsListResultInput` via:
+//
+//	GetPageShieldScriptsListResultArgs{...}
+type GetPageShieldScriptsListResultInput interface {
+	pulumi.Input
+
+	ToGetPageShieldScriptsListResultOutput() GetPageShieldScriptsListResultOutput
+	ToGetPageShieldScriptsListResultOutputWithContext(context.Context) GetPageShieldScriptsListResultOutput
+}
+
+type GetPageShieldScriptsListResultArgs struct {
+	AddedAt pulumi.StringInput `pulumi:"addedAt"`
+	// The cryptomining score of the JavaScript content.
+	CryptominingScore pulumi.IntInput `pulumi:"cryptominingScore"`
+	// The dataflow score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
+	//
+	// Deprecated: This attribute is deprecated.
+	DataflowScore           pulumi.IntInput  `pulumi:"dataflowScore"`
+	DomainReportedMalicious pulumi.BoolInput `pulumi:"domainReportedMalicious"`
+	// The timestamp of when the script was last fetched.
+	FetchedAt    pulumi.StringInput `pulumi:"fetchedAt"`
+	FirstPageUrl pulumi.StringInput `pulumi:"firstPageUrl"`
+	FirstSeenAt  pulumi.StringInput `pulumi:"firstSeenAt"`
+	// The computed hash of the analyzed script.
+	Hash pulumi.StringInput `pulumi:"hash"`
+	Host pulumi.StringInput `pulumi:"host"`
+	// Identifier
+	Id pulumi.StringInput `pulumi:"id"`
+	// The integrity score of the JavaScript content.
+	JsIntegrityScore pulumi.IntInput    `pulumi:"jsIntegrityScore"`
+	LastSeenAt       pulumi.StringInput `pulumi:"lastSeenAt"`
+	// The magecart score of the JavaScript content.
+	MagecartScore             pulumi.IntInput         `pulumi:"magecartScore"`
+	MaliciousDomainCategories pulumi.StringArrayInput `pulumi:"maliciousDomainCategories"`
+	MaliciousUrlCategories    pulumi.StringArrayInput `pulumi:"maliciousUrlCategories"`
+	// The malware score of the JavaScript content.
+	MalwareScore pulumi.IntInput `pulumi:"malwareScore"`
+	// The obfuscation score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
+	//
+	// Deprecated: This attribute is deprecated.
+	ObfuscationScore      pulumi.IntInput         `pulumi:"obfuscationScore"`
+	PageUrls              pulumi.StringArrayInput `pulumi:"pageUrls"`
+	Url                   pulumi.StringInput      `pulumi:"url"`
+	UrlContainsCdnCgiPath pulumi.BoolInput        `pulumi:"urlContainsCdnCgiPath"`
+	UrlReportedMalicious  pulumi.BoolInput        `pulumi:"urlReportedMalicious"`
+}
+
+func (GetPageShieldScriptsListResultArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPageShieldScriptsListResult)(nil)).Elem()
+}
+
+func (i GetPageShieldScriptsListResultArgs) ToGetPageShieldScriptsListResultOutput() GetPageShieldScriptsListResultOutput {
+	return i.ToGetPageShieldScriptsListResultOutputWithContext(context.Background())
+}
+
+func (i GetPageShieldScriptsListResultArgs) ToGetPageShieldScriptsListResultOutputWithContext(ctx context.Context) GetPageShieldScriptsListResultOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPageShieldScriptsListResultOutput)
+}
+
+// GetPageShieldScriptsListResultArrayInput is an input type that accepts GetPageShieldScriptsListResultArray and GetPageShieldScriptsListResultArrayOutput values.
+// You can construct a concrete instance of `GetPageShieldScriptsListResultArrayInput` via:
+//
+//	GetPageShieldScriptsListResultArray{ GetPageShieldScriptsListResultArgs{...} }
+type GetPageShieldScriptsListResultArrayInput interface {
+	pulumi.Input
+
+	ToGetPageShieldScriptsListResultArrayOutput() GetPageShieldScriptsListResultArrayOutput
+	ToGetPageShieldScriptsListResultArrayOutputWithContext(context.Context) GetPageShieldScriptsListResultArrayOutput
+}
+
+type GetPageShieldScriptsListResultArray []GetPageShieldScriptsListResultInput
+
+func (GetPageShieldScriptsListResultArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPageShieldScriptsListResult)(nil)).Elem()
+}
+
+func (i GetPageShieldScriptsListResultArray) ToGetPageShieldScriptsListResultArrayOutput() GetPageShieldScriptsListResultArrayOutput {
+	return i.ToGetPageShieldScriptsListResultArrayOutputWithContext(context.Background())
+}
+
+func (i GetPageShieldScriptsListResultArray) ToGetPageShieldScriptsListResultArrayOutputWithContext(ctx context.Context) GetPageShieldScriptsListResultArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPageShieldScriptsListResultArrayOutput)
+}
+
+type GetPageShieldScriptsListResultOutput struct{ *pulumi.OutputState }
+
+func (GetPageShieldScriptsListResultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPageShieldScriptsListResult)(nil)).Elem()
+}
+
+func (o GetPageShieldScriptsListResultOutput) ToGetPageShieldScriptsListResultOutput() GetPageShieldScriptsListResultOutput {
+	return o
+}
+
+func (o GetPageShieldScriptsListResultOutput) ToGetPageShieldScriptsListResultOutputWithContext(ctx context.Context) GetPageShieldScriptsListResultOutput {
+	return o
+}
+
+func (o GetPageShieldScriptsListResultOutput) AddedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) string { return v.AddedAt }).(pulumi.StringOutput)
+}
+
+// The cryptomining score of the JavaScript content.
+func (o GetPageShieldScriptsListResultOutput) CryptominingScore() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) int { return v.CryptominingScore }).(pulumi.IntOutput)
+}
+
+// The dataflow score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
+//
+// Deprecated: This attribute is deprecated.
+func (o GetPageShieldScriptsListResultOutput) DataflowScore() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) int { return v.DataflowScore }).(pulumi.IntOutput)
+}
+
+func (o GetPageShieldScriptsListResultOutput) DomainReportedMalicious() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) bool { return v.DomainReportedMalicious }).(pulumi.BoolOutput)
+}
+
+// The timestamp of when the script was last fetched.
+func (o GetPageShieldScriptsListResultOutput) FetchedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) string { return v.FetchedAt }).(pulumi.StringOutput)
+}
+
+func (o GetPageShieldScriptsListResultOutput) FirstPageUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) string { return v.FirstPageUrl }).(pulumi.StringOutput)
+}
+
+func (o GetPageShieldScriptsListResultOutput) FirstSeenAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) string { return v.FirstSeenAt }).(pulumi.StringOutput)
+}
+
+// The computed hash of the analyzed script.
+func (o GetPageShieldScriptsListResultOutput) Hash() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) string { return v.Hash }).(pulumi.StringOutput)
+}
+
+func (o GetPageShieldScriptsListResultOutput) Host() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) string { return v.Host }).(pulumi.StringOutput)
+}
+
+// Identifier
+func (o GetPageShieldScriptsListResultOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The integrity score of the JavaScript content.
+func (o GetPageShieldScriptsListResultOutput) JsIntegrityScore() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) int { return v.JsIntegrityScore }).(pulumi.IntOutput)
+}
+
+func (o GetPageShieldScriptsListResultOutput) LastSeenAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) string { return v.LastSeenAt }).(pulumi.StringOutput)
+}
+
+// The magecart score of the JavaScript content.
+func (o GetPageShieldScriptsListResultOutput) MagecartScore() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) int { return v.MagecartScore }).(pulumi.IntOutput)
+}
+
+func (o GetPageShieldScriptsListResultOutput) MaliciousDomainCategories() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) []string { return v.MaliciousDomainCategories }).(pulumi.StringArrayOutput)
+}
+
+func (o GetPageShieldScriptsListResultOutput) MaliciousUrlCategories() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) []string { return v.MaliciousUrlCategories }).(pulumi.StringArrayOutput)
+}
+
+// The malware score of the JavaScript content.
+func (o GetPageShieldScriptsListResultOutput) MalwareScore() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) int { return v.MalwareScore }).(pulumi.IntOutput)
+}
+
+// The obfuscation score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
+//
+// Deprecated: This attribute is deprecated.
+func (o GetPageShieldScriptsListResultOutput) ObfuscationScore() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) int { return v.ObfuscationScore }).(pulumi.IntOutput)
+}
+
+func (o GetPageShieldScriptsListResultOutput) PageUrls() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) []string { return v.PageUrls }).(pulumi.StringArrayOutput)
+}
+
+func (o GetPageShieldScriptsListResultOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) string { return v.Url }).(pulumi.StringOutput)
+}
+
+func (o GetPageShieldScriptsListResultOutput) UrlContainsCdnCgiPath() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) bool { return v.UrlContainsCdnCgiPath }).(pulumi.BoolOutput)
+}
+
+func (o GetPageShieldScriptsListResultOutput) UrlReportedMalicious() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsListResult) bool { return v.UrlReportedMalicious }).(pulumi.BoolOutput)
+}
+
+type GetPageShieldScriptsListResultArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPageShieldScriptsListResultArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPageShieldScriptsListResult)(nil)).Elem()
+}
+
+func (o GetPageShieldScriptsListResultArrayOutput) ToGetPageShieldScriptsListResultArrayOutput() GetPageShieldScriptsListResultArrayOutput {
+	return o
+}
+
+func (o GetPageShieldScriptsListResultArrayOutput) ToGetPageShieldScriptsListResultArrayOutputWithContext(ctx context.Context) GetPageShieldScriptsListResultArrayOutput {
+	return o
+}
+
+func (o GetPageShieldScriptsListResultArrayOutput) Index(i pulumi.IntInput) GetPageShieldScriptsListResultOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPageShieldScriptsListResult {
+		return vs[0].([]GetPageShieldScriptsListResult)[vs[1].(int)]
+	}).(GetPageShieldScriptsListResultOutput)
+}
+
+type GetPageShieldScriptsVersion struct {
+	// The cryptomining score of the JavaScript content.
+	CryptominingScore int `pulumi:"cryptominingScore"`
+	// The dataflow score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
+	//
+	// Deprecated: This attribute is deprecated.
+	DataflowScore int `pulumi:"dataflowScore"`
+	// The timestamp of when the script was last fetched.
+	FetchedAt string `pulumi:"fetchedAt"`
+	// The computed hash of the analyzed script.
+	Hash string `pulumi:"hash"`
+	// The integrity score of the JavaScript content.
+	JsIntegrityScore int `pulumi:"jsIntegrityScore"`
+	// The magecart score of the JavaScript content.
+	MagecartScore int `pulumi:"magecartScore"`
+	// The malware score of the JavaScript content.
+	MalwareScore int `pulumi:"malwareScore"`
+	// The obfuscation score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
+	//
+	// Deprecated: This attribute is deprecated.
+	ObfuscationScore int `pulumi:"obfuscationScore"`
+}
+
+// GetPageShieldScriptsVersionInput is an input type that accepts GetPageShieldScriptsVersionArgs and GetPageShieldScriptsVersionOutput values.
+// You can construct a concrete instance of `GetPageShieldScriptsVersionInput` via:
+//
+//	GetPageShieldScriptsVersionArgs{...}
+type GetPageShieldScriptsVersionInput interface {
+	pulumi.Input
+
+	ToGetPageShieldScriptsVersionOutput() GetPageShieldScriptsVersionOutput
+	ToGetPageShieldScriptsVersionOutputWithContext(context.Context) GetPageShieldScriptsVersionOutput
+}
+
+type GetPageShieldScriptsVersionArgs struct {
+	// The cryptomining score of the JavaScript content.
+	CryptominingScore pulumi.IntInput `pulumi:"cryptominingScore"`
+	// The dataflow score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
+	//
+	// Deprecated: This attribute is deprecated.
+	DataflowScore pulumi.IntInput `pulumi:"dataflowScore"`
+	// The timestamp of when the script was last fetched.
+	FetchedAt pulumi.StringInput `pulumi:"fetchedAt"`
+	// The computed hash of the analyzed script.
+	Hash pulumi.StringInput `pulumi:"hash"`
+	// The integrity score of the JavaScript content.
+	JsIntegrityScore pulumi.IntInput `pulumi:"jsIntegrityScore"`
+	// The magecart score of the JavaScript content.
+	MagecartScore pulumi.IntInput `pulumi:"magecartScore"`
+	// The malware score of the JavaScript content.
+	MalwareScore pulumi.IntInput `pulumi:"malwareScore"`
+	// The obfuscation score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
+	//
+	// Deprecated: This attribute is deprecated.
+	ObfuscationScore pulumi.IntInput `pulumi:"obfuscationScore"`
+}
+
+func (GetPageShieldScriptsVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPageShieldScriptsVersion)(nil)).Elem()
+}
+
+func (i GetPageShieldScriptsVersionArgs) ToGetPageShieldScriptsVersionOutput() GetPageShieldScriptsVersionOutput {
+	return i.ToGetPageShieldScriptsVersionOutputWithContext(context.Background())
+}
+
+func (i GetPageShieldScriptsVersionArgs) ToGetPageShieldScriptsVersionOutputWithContext(ctx context.Context) GetPageShieldScriptsVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPageShieldScriptsVersionOutput)
+}
+
+// GetPageShieldScriptsVersionArrayInput is an input type that accepts GetPageShieldScriptsVersionArray and GetPageShieldScriptsVersionArrayOutput values.
+// You can construct a concrete instance of `GetPageShieldScriptsVersionArrayInput` via:
+//
+//	GetPageShieldScriptsVersionArray{ GetPageShieldScriptsVersionArgs{...} }
+type GetPageShieldScriptsVersionArrayInput interface {
+	pulumi.Input
+
+	ToGetPageShieldScriptsVersionArrayOutput() GetPageShieldScriptsVersionArrayOutput
+	ToGetPageShieldScriptsVersionArrayOutputWithContext(context.Context) GetPageShieldScriptsVersionArrayOutput
+}
+
+type GetPageShieldScriptsVersionArray []GetPageShieldScriptsVersionInput
+
+func (GetPageShieldScriptsVersionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPageShieldScriptsVersion)(nil)).Elem()
+}
+
+func (i GetPageShieldScriptsVersionArray) ToGetPageShieldScriptsVersionArrayOutput() GetPageShieldScriptsVersionArrayOutput {
+	return i.ToGetPageShieldScriptsVersionArrayOutputWithContext(context.Background())
+}
+
+func (i GetPageShieldScriptsVersionArray) ToGetPageShieldScriptsVersionArrayOutputWithContext(ctx context.Context) GetPageShieldScriptsVersionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPageShieldScriptsVersionArrayOutput)
+}
+
+type GetPageShieldScriptsVersionOutput struct{ *pulumi.OutputState }
+
+func (GetPageShieldScriptsVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPageShieldScriptsVersion)(nil)).Elem()
+}
+
+func (o GetPageShieldScriptsVersionOutput) ToGetPageShieldScriptsVersionOutput() GetPageShieldScriptsVersionOutput {
+	return o
+}
+
+func (o GetPageShieldScriptsVersionOutput) ToGetPageShieldScriptsVersionOutputWithContext(ctx context.Context) GetPageShieldScriptsVersionOutput {
+	return o
+}
+
+// The cryptomining score of the JavaScript content.
+func (o GetPageShieldScriptsVersionOutput) CryptominingScore() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsVersion) int { return v.CryptominingScore }).(pulumi.IntOutput)
+}
+
+// The dataflow score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
+//
+// Deprecated: This attribute is deprecated.
+func (o GetPageShieldScriptsVersionOutput) DataflowScore() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsVersion) int { return v.DataflowScore }).(pulumi.IntOutput)
+}
+
+// The timestamp of when the script was last fetched.
+func (o GetPageShieldScriptsVersionOutput) FetchedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsVersion) string { return v.FetchedAt }).(pulumi.StringOutput)
+}
+
+// The computed hash of the analyzed script.
+func (o GetPageShieldScriptsVersionOutput) Hash() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsVersion) string { return v.Hash }).(pulumi.StringOutput)
+}
+
+// The integrity score of the JavaScript content.
+func (o GetPageShieldScriptsVersionOutput) JsIntegrityScore() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsVersion) int { return v.JsIntegrityScore }).(pulumi.IntOutput)
+}
+
+// The magecart score of the JavaScript content.
+func (o GetPageShieldScriptsVersionOutput) MagecartScore() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsVersion) int { return v.MagecartScore }).(pulumi.IntOutput)
+}
+
+// The malware score of the JavaScript content.
+func (o GetPageShieldScriptsVersionOutput) MalwareScore() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsVersion) int { return v.MalwareScore }).(pulumi.IntOutput)
+}
+
+// The obfuscation score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
+//
+// Deprecated: This attribute is deprecated.
+func (o GetPageShieldScriptsVersionOutput) ObfuscationScore() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPageShieldScriptsVersion) int { return v.ObfuscationScore }).(pulumi.IntOutput)
+}
+
+type GetPageShieldScriptsVersionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPageShieldScriptsVersionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPageShieldScriptsVersion)(nil)).Elem()
+}
+
+func (o GetPageShieldScriptsVersionArrayOutput) ToGetPageShieldScriptsVersionArrayOutput() GetPageShieldScriptsVersionArrayOutput {
+	return o
+}
+
+func (o GetPageShieldScriptsVersionArrayOutput) ToGetPageShieldScriptsVersionArrayOutputWithContext(ctx context.Context) GetPageShieldScriptsVersionArrayOutput {
+	return o
+}
+
+func (o GetPageShieldScriptsVersionArrayOutput) Index(i pulumi.IntInput) GetPageShieldScriptsVersionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPageShieldScriptsVersion {
+		return vs[0].([]GetPageShieldScriptsVersion)[vs[1].(int)]
+	}).(GetPageShieldScriptsVersionOutput)
+}
+
+type GetPagesDomainValidationData struct {
+	ErrorMessage string `pulumi:"errorMessage"`
+	// Available values: "http", "txt".
+	Method string `pulumi:"method"`
+	// Available values: "initializing", "pending", "active", "deactivated", "error".
+	Status   string `pulumi:"status"`
+	TxtName  string `pulumi:"txtName"`
+	TxtValue string `pulumi:"txtValue"`
+}
+
+// GetPagesDomainValidationDataInput is an input type that accepts GetPagesDomainValidationDataArgs and GetPagesDomainValidationDataOutput values.
+// You can construct a concrete instance of `GetPagesDomainValidationDataInput` via:
+//
+//	GetPagesDomainValidationDataArgs{...}
+type GetPagesDomainValidationDataInput interface {
+	pulumi.Input
+
+	ToGetPagesDomainValidationDataOutput() GetPagesDomainValidationDataOutput
+	ToGetPagesDomainValidationDataOutputWithContext(context.Context) GetPagesDomainValidationDataOutput
+}
+
+type GetPagesDomainValidationDataArgs struct {
+	ErrorMessage pulumi.StringInput `pulumi:"errorMessage"`
+	// Available values: "http", "txt".
+	Method pulumi.StringInput `pulumi:"method"`
+	// Available values: "initializing", "pending", "active", "deactivated", "error".
+	Status   pulumi.StringInput `pulumi:"status"`
+	TxtName  pulumi.StringInput `pulumi:"txtName"`
+	TxtValue pulumi.StringInput `pulumi:"txtValue"`
+}
+
+func (GetPagesDomainValidationDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPagesDomainValidationData)(nil)).Elem()
+}
+
+func (i GetPagesDomainValidationDataArgs) ToGetPagesDomainValidationDataOutput() GetPagesDomainValidationDataOutput {
+	return i.ToGetPagesDomainValidationDataOutputWithContext(context.Background())
+}
+
+func (i GetPagesDomainValidationDataArgs) ToGetPagesDomainValidationDataOutputWithContext(ctx context.Context) GetPagesDomainValidationDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPagesDomainValidationDataOutput)
+}
+
+type GetPagesDomainValidationDataOutput struct{ *pulumi.OutputState }
+
+func (GetPagesDomainValidationDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPagesDomainValidationData)(nil)).Elem()
+}
+
+func (o GetPagesDomainValidationDataOutput) ToGetPagesDomainValidationDataOutput() GetPagesDomainValidationDataOutput {
+	return o
+}
+
+func (o GetPagesDomainValidationDataOutput) ToGetPagesDomainValidationDataOutputWithContext(ctx context.Context) GetPagesDomainValidationDataOutput {
+	return o
+}
+
+func (o GetPagesDomainValidationDataOutput) ErrorMessage() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainValidationData) string { return v.ErrorMessage }).(pulumi.StringOutput)
+}
+
+// Available values: "http", "txt".
+func (o GetPagesDomainValidationDataOutput) Method() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainValidationData) string { return v.Method }).(pulumi.StringOutput)
+}
+
+// Available values: "initializing", "pending", "active", "deactivated", "error".
+func (o GetPagesDomainValidationDataOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainValidationData) string { return v.Status }).(pulumi.StringOutput)
+}
+
+func (o GetPagesDomainValidationDataOutput) TxtName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainValidationData) string { return v.TxtName }).(pulumi.StringOutput)
+}
+
+func (o GetPagesDomainValidationDataOutput) TxtValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainValidationData) string { return v.TxtValue }).(pulumi.StringOutput)
+}
+
+type GetPagesDomainVerificationData struct {
+	ErrorMessage string `pulumi:"errorMessage"`
+	// Available values: "pending", "active", "deactivated", "blocked", "error".
+	Status string `pulumi:"status"`
+}
+
+// GetPagesDomainVerificationDataInput is an input type that accepts GetPagesDomainVerificationDataArgs and GetPagesDomainVerificationDataOutput values.
+// You can construct a concrete instance of `GetPagesDomainVerificationDataInput` via:
+//
+//	GetPagesDomainVerificationDataArgs{...}
+type GetPagesDomainVerificationDataInput interface {
+	pulumi.Input
+
+	ToGetPagesDomainVerificationDataOutput() GetPagesDomainVerificationDataOutput
+	ToGetPagesDomainVerificationDataOutputWithContext(context.Context) GetPagesDomainVerificationDataOutput
+}
+
+type GetPagesDomainVerificationDataArgs struct {
+	ErrorMessage pulumi.StringInput `pulumi:"errorMessage"`
+	// Available values: "pending", "active", "deactivated", "blocked", "error".
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetPagesDomainVerificationDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPagesDomainVerificationData)(nil)).Elem()
+}
+
+func (i GetPagesDomainVerificationDataArgs) ToGetPagesDomainVerificationDataOutput() GetPagesDomainVerificationDataOutput {
+	return i.ToGetPagesDomainVerificationDataOutputWithContext(context.Background())
+}
+
+func (i GetPagesDomainVerificationDataArgs) ToGetPagesDomainVerificationDataOutputWithContext(ctx context.Context) GetPagesDomainVerificationDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPagesDomainVerificationDataOutput)
+}
+
+type GetPagesDomainVerificationDataOutput struct{ *pulumi.OutputState }
+
+func (GetPagesDomainVerificationDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPagesDomainVerificationData)(nil)).Elem()
+}
+
+func (o GetPagesDomainVerificationDataOutput) ToGetPagesDomainVerificationDataOutput() GetPagesDomainVerificationDataOutput {
+	return o
+}
+
+func (o GetPagesDomainVerificationDataOutput) ToGetPagesDomainVerificationDataOutputWithContext(ctx context.Context) GetPagesDomainVerificationDataOutput {
+	return o
+}
+
+func (o GetPagesDomainVerificationDataOutput) ErrorMessage() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainVerificationData) string { return v.ErrorMessage }).(pulumi.StringOutput)
+}
+
+// Available values: "pending", "active", "deactivated", "blocked", "error".
+func (o GetPagesDomainVerificationDataOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainVerificationData) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetPagesDomainsResult struct {
+	// Available values: "google", "letsEncrypt".
+	CertificateAuthority string `pulumi:"certificateAuthority"`
+	CreatedOn            string `pulumi:"createdOn"`
+	DomainId             string `pulumi:"domainId"`
+	Id                   string `pulumi:"id"`
+	// Fully qualified domain name for the Pages project, such as `example.com`.
+	Name string `pulumi:"name"`
+	// Available values: "initializing", "pending", "active", "deactivated", "blocked", "error".
+	Status           string                                `pulumi:"status"`
+	ValidationData   GetPagesDomainsResultValidationData   `pulumi:"validationData"`
+	VerificationData GetPagesDomainsResultVerificationData `pulumi:"verificationData"`
+	ZoneTag          string                                `pulumi:"zoneTag"`
+}
+
+// GetPagesDomainsResultInput is an input type that accepts GetPagesDomainsResultArgs and GetPagesDomainsResultOutput values.
+// You can construct a concrete instance of `GetPagesDomainsResultInput` via:
+//
+//	GetPagesDomainsResultArgs{...}
+type GetPagesDomainsResultInput interface {
+	pulumi.Input
+
+	ToGetPagesDomainsResultOutput() GetPagesDomainsResultOutput
+	ToGetPagesDomainsResultOutputWithContext(context.Context) GetPagesDomainsResultOutput
+}
+
+type GetPagesDomainsResultArgs struct {
+	// Available values: "google", "letsEncrypt".
+	CertificateAuthority pulumi.StringInput `pulumi:"certificateAuthority"`
+	CreatedOn            pulumi.StringInput `pulumi:"createdOn"`
+	DomainId             pulumi.StringInput `pulumi:"domainId"`
+	Id                   pulumi.StringInput `pulumi:"id"`
+	// Fully qualified domain name for the Pages project, such as `example.com`.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Available values: "initializing", "pending", "active", "deactivated", "blocked", "error".
+	Status           pulumi.StringInput                         `pulumi:"status"`
+	ValidationData   GetPagesDomainsResultValidationDataInput   `pulumi:"validationData"`
+	VerificationData GetPagesDomainsResultVerificationDataInput `pulumi:"verificationData"`
+	ZoneTag          pulumi.StringInput                         `pulumi:"zoneTag"`
+}
+
+func (GetPagesDomainsResultArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPagesDomainsResult)(nil)).Elem()
+}
+
+func (i GetPagesDomainsResultArgs) ToGetPagesDomainsResultOutput() GetPagesDomainsResultOutput {
+	return i.ToGetPagesDomainsResultOutputWithContext(context.Background())
+}
+
+func (i GetPagesDomainsResultArgs) ToGetPagesDomainsResultOutputWithContext(ctx context.Context) GetPagesDomainsResultOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPagesDomainsResultOutput)
+}
+
+// GetPagesDomainsResultArrayInput is an input type that accepts GetPagesDomainsResultArray and GetPagesDomainsResultArrayOutput values.
+// You can construct a concrete instance of `GetPagesDomainsResultArrayInput` via:
+//
+//	GetPagesDomainsResultArray{ GetPagesDomainsResultArgs{...} }
+type GetPagesDomainsResultArrayInput interface {
+	pulumi.Input
+
+	ToGetPagesDomainsResultArrayOutput() GetPagesDomainsResultArrayOutput
+	ToGetPagesDomainsResultArrayOutputWithContext(context.Context) GetPagesDomainsResultArrayOutput
+}
+
+type GetPagesDomainsResultArray []GetPagesDomainsResultInput
+
+func (GetPagesDomainsResultArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPagesDomainsResult)(nil)).Elem()
+}
+
+func (i GetPagesDomainsResultArray) ToGetPagesDomainsResultArrayOutput() GetPagesDomainsResultArrayOutput {
+	return i.ToGetPagesDomainsResultArrayOutputWithContext(context.Background())
+}
+
+func (i GetPagesDomainsResultArray) ToGetPagesDomainsResultArrayOutputWithContext(ctx context.Context) GetPagesDomainsResultArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPagesDomainsResultArrayOutput)
+}
+
+type GetPagesDomainsResultOutput struct{ *pulumi.OutputState }
+
+func (GetPagesDomainsResultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPagesDomainsResult)(nil)).Elem()
+}
+
+func (o GetPagesDomainsResultOutput) ToGetPagesDomainsResultOutput() GetPagesDomainsResultOutput {
+	return o
+}
+
+func (o GetPagesDomainsResultOutput) ToGetPagesDomainsResultOutputWithContext(ctx context.Context) GetPagesDomainsResultOutput {
+	return o
+}
+
+// Available values: "google", "letsEncrypt".
+func (o GetPagesDomainsResultOutput) CertificateAuthority() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainsResult) string { return v.CertificateAuthority }).(pulumi.StringOutput)
+}
+
+func (o GetPagesDomainsResultOutput) CreatedOn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainsResult) string { return v.CreatedOn }).(pulumi.StringOutput)
+}
+
+func (o GetPagesDomainsResultOutput) DomainId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainsResult) string { return v.DomainId }).(pulumi.StringOutput)
+}
+
+func (o GetPagesDomainsResultOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainsResult) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Fully qualified domain name for the Pages project, such as `example.com`.
+func (o GetPagesDomainsResultOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainsResult) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Available values: "initializing", "pending", "active", "deactivated", "blocked", "error".
+func (o GetPagesDomainsResultOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainsResult) string { return v.Status }).(pulumi.StringOutput)
+}
+
+func (o GetPagesDomainsResultOutput) ValidationData() GetPagesDomainsResultValidationDataOutput {
+	return o.ApplyT(func(v GetPagesDomainsResult) GetPagesDomainsResultValidationData { return v.ValidationData }).(GetPagesDomainsResultValidationDataOutput)
+}
+
+func (o GetPagesDomainsResultOutput) VerificationData() GetPagesDomainsResultVerificationDataOutput {
+	return o.ApplyT(func(v GetPagesDomainsResult) GetPagesDomainsResultVerificationData { return v.VerificationData }).(GetPagesDomainsResultVerificationDataOutput)
+}
+
+func (o GetPagesDomainsResultOutput) ZoneTag() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainsResult) string { return v.ZoneTag }).(pulumi.StringOutput)
+}
+
+type GetPagesDomainsResultArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPagesDomainsResultArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPagesDomainsResult)(nil)).Elem()
+}
+
+func (o GetPagesDomainsResultArrayOutput) ToGetPagesDomainsResultArrayOutput() GetPagesDomainsResultArrayOutput {
+	return o
+}
+
+func (o GetPagesDomainsResultArrayOutput) ToGetPagesDomainsResultArrayOutputWithContext(ctx context.Context) GetPagesDomainsResultArrayOutput {
+	return o
+}
+
+func (o GetPagesDomainsResultArrayOutput) Index(i pulumi.IntInput) GetPagesDomainsResultOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPagesDomainsResult {
+		return vs[0].([]GetPagesDomainsResult)[vs[1].(int)]
+	}).(GetPagesDomainsResultOutput)
+}
+
+type GetPagesDomainsResultValidationData struct {
+	ErrorMessage string `pulumi:"errorMessage"`
+	// Available values: "http", "txt".
+	Method string `pulumi:"method"`
+	// Available values: "initializing", "pending", "active", "deactivated", "error".
+	Status   string `pulumi:"status"`
+	TxtName  string `pulumi:"txtName"`
+	TxtValue string `pulumi:"txtValue"`
+}
+
+// GetPagesDomainsResultValidationDataInput is an input type that accepts GetPagesDomainsResultValidationDataArgs and GetPagesDomainsResultValidationDataOutput values.
+// You can construct a concrete instance of `GetPagesDomainsResultValidationDataInput` via:
+//
+//	GetPagesDomainsResultValidationDataArgs{...}
+type GetPagesDomainsResultValidationDataInput interface {
+	pulumi.Input
+
+	ToGetPagesDomainsResultValidationDataOutput() GetPagesDomainsResultValidationDataOutput
+	ToGetPagesDomainsResultValidationDataOutputWithContext(context.Context) GetPagesDomainsResultValidationDataOutput
+}
+
+type GetPagesDomainsResultValidationDataArgs struct {
+	ErrorMessage pulumi.StringInput `pulumi:"errorMessage"`
+	// Available values: "http", "txt".
+	Method pulumi.StringInput `pulumi:"method"`
+	// Available values: "initializing", "pending", "active", "deactivated", "error".
+	Status   pulumi.StringInput `pulumi:"status"`
+	TxtName  pulumi.StringInput `pulumi:"txtName"`
+	TxtValue pulumi.StringInput `pulumi:"txtValue"`
+}
+
+func (GetPagesDomainsResultValidationDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPagesDomainsResultValidationData)(nil)).Elem()
+}
+
+func (i GetPagesDomainsResultValidationDataArgs) ToGetPagesDomainsResultValidationDataOutput() GetPagesDomainsResultValidationDataOutput {
+	return i.ToGetPagesDomainsResultValidationDataOutputWithContext(context.Background())
+}
+
+func (i GetPagesDomainsResultValidationDataArgs) ToGetPagesDomainsResultValidationDataOutputWithContext(ctx context.Context) GetPagesDomainsResultValidationDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPagesDomainsResultValidationDataOutput)
+}
+
+type GetPagesDomainsResultValidationDataOutput struct{ *pulumi.OutputState }
+
+func (GetPagesDomainsResultValidationDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPagesDomainsResultValidationData)(nil)).Elem()
+}
+
+func (o GetPagesDomainsResultValidationDataOutput) ToGetPagesDomainsResultValidationDataOutput() GetPagesDomainsResultValidationDataOutput {
+	return o
+}
+
+func (o GetPagesDomainsResultValidationDataOutput) ToGetPagesDomainsResultValidationDataOutputWithContext(ctx context.Context) GetPagesDomainsResultValidationDataOutput {
+	return o
+}
+
+func (o GetPagesDomainsResultValidationDataOutput) ErrorMessage() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainsResultValidationData) string { return v.ErrorMessage }).(pulumi.StringOutput)
+}
+
+// Available values: "http", "txt".
+func (o GetPagesDomainsResultValidationDataOutput) Method() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainsResultValidationData) string { return v.Method }).(pulumi.StringOutput)
+}
+
+// Available values: "initializing", "pending", "active", "deactivated", "error".
+func (o GetPagesDomainsResultValidationDataOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainsResultValidationData) string { return v.Status }).(pulumi.StringOutput)
+}
+
+func (o GetPagesDomainsResultValidationDataOutput) TxtName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainsResultValidationData) string { return v.TxtName }).(pulumi.StringOutput)
+}
+
+func (o GetPagesDomainsResultValidationDataOutput) TxtValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainsResultValidationData) string { return v.TxtValue }).(pulumi.StringOutput)
+}
+
+type GetPagesDomainsResultVerificationData struct {
+	ErrorMessage string `pulumi:"errorMessage"`
+	// Available values: "pending", "active", "deactivated", "blocked", "error".
+	Status string `pulumi:"status"`
+}
+
+// GetPagesDomainsResultVerificationDataInput is an input type that accepts GetPagesDomainsResultVerificationDataArgs and GetPagesDomainsResultVerificationDataOutput values.
+// You can construct a concrete instance of `GetPagesDomainsResultVerificationDataInput` via:
+//
+//	GetPagesDomainsResultVerificationDataArgs{...}
+type GetPagesDomainsResultVerificationDataInput interface {
+	pulumi.Input
+
+	ToGetPagesDomainsResultVerificationDataOutput() GetPagesDomainsResultVerificationDataOutput
+	ToGetPagesDomainsResultVerificationDataOutputWithContext(context.Context) GetPagesDomainsResultVerificationDataOutput
+}
+
+type GetPagesDomainsResultVerificationDataArgs struct {
+	ErrorMessage pulumi.StringInput `pulumi:"errorMessage"`
+	// Available values: "pending", "active", "deactivated", "blocked", "error".
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetPagesDomainsResultVerificationDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPagesDomainsResultVerificationData)(nil)).Elem()
+}
+
+func (i GetPagesDomainsResultVerificationDataArgs) ToGetPagesDomainsResultVerificationDataOutput() GetPagesDomainsResultVerificationDataOutput {
+	return i.ToGetPagesDomainsResultVerificationDataOutputWithContext(context.Background())
+}
+
+func (i GetPagesDomainsResultVerificationDataArgs) ToGetPagesDomainsResultVerificationDataOutputWithContext(ctx context.Context) GetPagesDomainsResultVerificationDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPagesDomainsResultVerificationDataOutput)
+}
+
+type GetPagesDomainsResultVerificationDataOutput struct{ *pulumi.OutputState }
+
+func (GetPagesDomainsResultVerificationDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPagesDomainsResultVerificationData)(nil)).Elem()
+}
+
+func (o GetPagesDomainsResultVerificationDataOutput) ToGetPagesDomainsResultVerificationDataOutput() GetPagesDomainsResultVerificationDataOutput {
+	return o
+}
+
+func (o GetPagesDomainsResultVerificationDataOutput) ToGetPagesDomainsResultVerificationDataOutputWithContext(ctx context.Context) GetPagesDomainsResultVerificationDataOutput {
+	return o
+}
+
+func (o GetPagesDomainsResultVerificationDataOutput) ErrorMessage() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainsResultVerificationData) string { return v.ErrorMessage }).(pulumi.StringOutput)
+}
+
+// Available values: "pending", "active", "deactivated", "blocked", "error".
+func (o GetPagesDomainsResultVerificationDataOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesDomainsResultVerificationData) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetPagesProjectBuildConfig struct {
+	// Enable build caching for the project.
+	BuildCaching bool `pulumi:"buildCaching"`
+	// Command used to build project.
+	BuildCommand string `pulumi:"buildCommand"`
+	// Assets output directory of the build.
+	DestinationDir string `pulumi:"destinationDir"`
+	// Directory to run the command.
+	RootDir string `pulumi:"rootDir"`
+	// The classifying tag for analytics.
+	WebAnalyticsTag string `pulumi:"webAnalyticsTag"`
+	// The auth token for analytics.
+	WebAnalyticsToken string `pulumi:"webAnalyticsToken"`
+}
+
+// GetPagesProjectBuildConfigInput is an input type that accepts GetPagesProjectBuildConfigArgs and GetPagesProjectBuildConfigOutput values.
+// You can construct a concrete instance of `GetPagesProjectBuildConfigInput` via:
+//
+//	GetPagesProjectBuildConfigArgs{...}
+type GetPagesProjectBuildConfigInput interface {
+	pulumi.Input
+
+	ToGetPagesProjectBuildConfigOutput() GetPagesProjectBuildConfigOutput
+	ToGetPagesProjectBuildConfigOutputWithContext(context.Context) GetPagesProjectBuildConfigOutput
+}
+
+type GetPagesProjectBuildConfigArgs struct {
+	// Enable build caching for the project.
+	BuildCaching pulumi.BoolInput `pulumi:"buildCaching"`
+	// Command used to build project.
+	BuildCommand pulumi.StringInput `pulumi:"buildCommand"`
+	// Assets output directory of the build.
+	DestinationDir pulumi.StringInput `pulumi:"destinationDir"`
+	// Directory to run the command.
+	RootDir pulumi.StringInput `pulumi:"rootDir"`
+	// The classifying tag for analytics.
+	WebAnalyticsTag pulumi.StringInput `pulumi:"webAnalyticsTag"`
+	// The auth token for analytics.
+	WebAnalyticsToken pulumi.StringInput `pulumi:"webAnalyticsToken"`
+}
+
+func (GetPagesProjectBuildConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPagesProjectBuildConfig)(nil)).Elem()
+}
+
+func (i GetPagesProjectBuildConfigArgs) ToGetPagesProjectBuildConfigOutput() GetPagesProjectBuildConfigOutput {
+	return i.ToGetPagesProjectBuildConfigOutputWithContext(context.Background())
+}
+
+func (i GetPagesProjectBuildConfigArgs) ToGetPagesProjectBuildConfigOutputWithContext(ctx context.Context) GetPagesProjectBuildConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPagesProjectBuildConfigOutput)
+}
+
+type GetPagesProjectBuildConfigOutput struct{ *pulumi.OutputState }
+
+func (GetPagesProjectBuildConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPagesProjectBuildConfig)(nil)).Elem()
+}
+
+func (o GetPagesProjectBuildConfigOutput) ToGetPagesProjectBuildConfigOutput() GetPagesProjectBuildConfigOutput {
+	return o
+}
+
+func (o GetPagesProjectBuildConfigOutput) ToGetPagesProjectBuildConfigOutputWithContext(ctx context.Context) GetPagesProjectBuildConfigOutput {
+	return o
+}
+
+// Enable build caching for the project.
+func (o GetPagesProjectBuildConfigOutput) BuildCaching() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPagesProjectBuildConfig) bool { return v.BuildCaching }).(pulumi.BoolOutput)
+}
+
+// Command used to build project.
+func (o GetPagesProjectBuildConfigOutput) BuildCommand() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesProjectBuildConfig) string { return v.BuildCommand }).(pulumi.StringOutput)
+}
+
+// Assets output directory of the build.
+func (o GetPagesProjectBuildConfigOutput) DestinationDir() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesProjectBuildConfig) string { return v.DestinationDir }).(pulumi.StringOutput)
+}
+
+// Directory to run the command.
+func (o GetPagesProjectBuildConfigOutput) RootDir() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesProjectBuildConfig) string { return v.RootDir }).(pulumi.StringOutput)
+}
+
+// The classifying tag for analytics.
+func (o GetPagesProjectBuildConfigOutput) WebAnalyticsTag() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesProjectBuildConfig) string { return v.WebAnalyticsTag }).(pulumi.StringOutput)
+}
+
+// The auth token for analytics.
+func (o GetPagesProjectBuildConfigOutput) WebAnalyticsToken() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesProjectBuildConfig) string { return v.WebAnalyticsToken }).(pulumi.StringOutput)
+}
+
+type GetPagesProjectBuildImageAutoUpgrade struct {
+	// The retired build image major version the project is set to.
+	FromVersion int `pulumi:"fromVersion"`
+	// The build image major version the project's builds run on.
+	ToVersion int `pulumi:"toVersion"`
+}
+
+// GetPagesProjectBuildImageAutoUpgradeInput is an input type that accepts GetPagesProjectBuildImageAutoUpgradeArgs and GetPagesProjectBuildImageAutoUpgradeOutput values.
+// You can construct a concrete instance of `GetPagesProjectBuildImageAutoUpgradeInput` via:
+//
+//	GetPagesProjectBuildImageAutoUpgradeArgs{...}
+type GetPagesProjectBuildImageAutoUpgradeInput interface {
+	pulumi.Input
+
+	ToGetPagesProjectBuildImageAutoUpgradeOutput() GetPagesProjectBuildImageAutoUpgradeOutput
+	ToGetPagesProjectBuildImageAutoUpgradeOutputWithContext(context.Context) GetPagesProjectBuildImageAutoUpgradeOutput
+}
+
+type GetPagesProjectBuildImageAutoUpgradeArgs struct {
+	// The retired build image major version the project is set to.
+	FromVersion pulumi.IntInput `pulumi:"fromVersion"`
+	// The build image major version the project's builds run on.
+	ToVersion pulumi.IntInput `pulumi:"toVersion"`
+}
+
+func (GetPagesProjectBuildImageAutoUpgradeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPagesProjectBuildImageAutoUpgrade)(nil)).Elem()
+}
+
+func (i GetPagesProjectBuildImageAutoUpgradeArgs) ToGetPagesProjectBuildImageAutoUpgradeOutput() GetPagesProjectBuildImageAutoUpgradeOutput {
+	return i.ToGetPagesProjectBuildImageAutoUpgradeOutputWithContext(context.Background())
+}
+
+func (i GetPagesProjectBuildImageAutoUpgradeArgs) ToGetPagesProjectBuildImageAutoUpgradeOutputWithContext(ctx context.Context) GetPagesProjectBuildImageAutoUpgradeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPagesProjectBuildImageAutoUpgradeOutput)
+}
+
+type GetPagesProjectBuildImageAutoUpgradeOutput struct{ *pulumi.OutputState }
+
+func (GetPagesProjectBuildImageAutoUpgradeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPagesProjectBuildImageAutoUpgrade)(nil)).Elem()
+}
+
+func (o GetPagesProjectBuildImageAutoUpgradeOutput) ToGetPagesProjectBuildImageAutoUpgradeOutput() GetPagesProjectBuildImageAutoUpgradeOutput {
+	return o
+}
+
+func (o GetPagesProjectBuildImageAutoUpgradeOutput) ToGetPagesProjectBuildImageAutoUpgradeOutputWithContext(ctx context.Context) GetPagesProjectBuildImageAutoUpgradeOutput {
+	return o
+}
+
+// The retired build image major version the project is set to.
+func (o GetPagesProjectBuildImageAutoUpgradeOutput) FromVersion() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPagesProjectBuildImageAutoUpgrade) int { return v.FromVersion }).(pulumi.IntOutput)
+}
+
+// The build image major version the project's builds run on.
+func (o GetPagesProjectBuildImageAutoUpgradeOutput) ToVersion() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPagesProjectBuildImageAutoUpgrade) int { return v.ToVersion }).(pulumi.IntOutput)
+}
+
+type GetPagesProjectCanonicalDeployment struct {
+	// A list of alias URLs pointing to this deployment.
+	Aliases []string `pulumi:"aliases"`
+	// Configs for the project build process.
+	BuildConfig GetPagesProjectCanonicalDeploymentBuildConfig `pulumi:"buildConfig"`
+	// When the deployment was created.
+	CreatedOn string `pulumi:"createdOn"`
+	// Info about what caused the deployment.
+	DeploymentTrigger GetPagesProjectCanonicalDeploymentDeploymentTrigger `pulumi:"deploymentTrigger"`
+	// Environment variables used for builds and Pages Functions.
+	EnvVars map[string]GetPagesProjectCanonicalDeploymentEnvVars `pulumi:"envVars"`
+	// Type of deploy.
+	// Available values: "preview", "production".
+	Environment string `pulumi:"environment"`
+	// Id of the deployment.
+	Id string `pulumi:"id"`
+	// Whether the deployment was skipped.
+	IsSkipped bool `pulumi:"isSkipped"`
+	// The status of the deployment.
+	LatestStage GetPagesProjectCanonicalDeploymentLatestStage `pulumi:"latestStage"`
+	// When the deployment was last modified.
+	ModifiedOn string `pulumi:"modifiedOn"`
+	// Id of the project.
+	ProjectId string `pulumi:"projectId"`
+	// Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
+	ProjectName string `pulumi:"projectName"`
+	// Short Id (8 character) of the deployment.
+	ShortId string `pulumi:"shortId"`
+	// Why the deployment was skipped.
+	// Available values: "commit*message", "preview*deployments*disabled", "production*deployments*disabled", "path*config", "branch*config", "pages*to*workers*conversion", "superseded*queued*build".
+	SkipReason string `pulumi:"skipReason"`
+	// Configs for the project source control.
+	Source GetPagesProjectCanonicalDeploymentSource `pulumi:"source"`
+	// List of past stages.
+	Stages []GetPagesProjectCanonicalDeploymentStage `pulumi:"stages"`
+	// The live URL to view this deployment.
+	Url string `pulumi:"url"`
+	// Whether the deployment uses functions.
+	UsesFunctions bool `pulumi:"usesFunctions"`
+}
+
+// GetPagesProjectCanonicalDeploymentInput is an input type that accepts GetPagesProjectCanonicalDeploymentArgs and GetPagesProjectCanonicalDeploymentOutput values.
+// You can construct a concrete instance of `GetPagesProjectCanonicalDeploymentInput` via:
+//
+//	GetPagesProjectCanonicalDeploymentArgs{...}
+type GetPagesProjectCanonicalDeploymentInput interface {
+	pulumi.Input
+
+	ToGetPagesProjectCanonicalDeploymentOutput() GetPagesProjectCanonicalDeploymentOutput
+	ToGetPagesProjectCanonicalDeploymentOutputWithContext(context.Context) GetPagesProjectCanonicalDeploymentOutput
+}
+
+type GetPagesProjectCanonicalDeploymentArgs struct {
+	// A list of alias URLs pointing to this deployment.
+	Aliases pulumi.StringArrayInput `pulumi:"aliases"`
+	// Configs for the project build process.
+	BuildConfig GetPagesProjectCanonicalDeploymentBuildConfigInput `pulumi:"buildConfig"`
+	// When the deployment was created.
+	CreatedOn pulumi.StringInput `pulumi:"createdOn"`
+	// Info about what caused the deployment.
+	DeploymentTrigger GetPagesProjectCanonicalDeploymentDeploymentTriggerInput `pulumi:"deploymentTrigger"`
+	// Environment variables used for builds and Pages Functions.
+	EnvVars GetPagesProjectCanonicalDeploymentEnvVarsMapInput `pulumi:"envVars"`
+	// Type of deploy.
+	// Available values: "preview", "production".
+	Environment pulumi.StringInput `pulumi:"environment"`
+	// Id of the deployment.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Whether the deployment was skipped.
+	IsSkipped pulumi.BoolInput `pulumi:"isSkipped"`
+	// The status of the deployment.
+	LatestStage GetPagesProjectCanonicalDeploymentLatestStageInput `pulumi:"latestStage"`
+	// When the deployment was last modified.
+	ModifiedOn pulumi.StringInput `pulumi:"modifiedOn"`
+	// Id of the project.
+	ProjectId pulumi.StringInput `pulumi:"projectId"`
+	// Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
+	ProjectName pulumi.StringInput `pulumi:"projectName"`
+	// Short Id (8 character) of the deployment.
+	ShortId pulumi.StringInput `pulumi:"shortId"`
+	// Why the deployment was skipped.
+	// Available values: "commit*message", "preview*deployments*disabled", "production*deployments*disabled", "path*config", "branch*config", "pages*to*workers*conversion", "superseded*queued*build".
+	SkipReason pulumi.StringInput `pulumi:"skipReason"`
+	// Configs for the project source control.
+	Source GetPagesProjectCanonicalDeploymentSourceInput `pulumi:"source"`
+	// List of past stages.
+	Stages GetPagesProjectCanonicalDeploymentStageArrayInput `pulumi:"stages"`
+	// The live URL to view this deployment.
+	Url pulumi.StringInput `pulumi:"url"`
+	// Whether the deployment uses functions.
+	UsesFunctions pulumi.BoolInput `pulumi:"usesFunctions"`
+}
+
+func (GetPagesProjectCanonicalDeploymentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPagesProjectCanonicalDeployment)(nil)).Elem()
+}
+
+func (i GetPagesProjectCanonicalDeploymentArgs) ToGetPagesProjectCanonicalDeploymentOutput() GetPagesProjectCanonicalDeploymentOutput {
+	return i.ToGetPagesProjectCanonicalDeploymentOutputWithContext(context.Background())
+}
+
+func (i GetPagesProjectCanonicalDeploymentArgs) ToGetPagesProjectCanonicalDeploymentOutputWithContext(ctx context.Context) GetPagesProjectCanonicalDeploymentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPagesProjectCanonicalDeploymentOutput)
+}
+
+type GetPagesProjectCanonicalDeploymentOutput struct{ *pulumi.OutputState }
+
+func (GetPagesProjectCanonicalDeploymentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPagesProjectCanonicalDeployment)(nil)).Elem()
+}
+
+func (o GetPagesProjectCanonicalDeploymentOutput) ToGetPagesProjectCanonicalDeploymentOutput() GetPagesProjectCanonicalDeploymentOutput {
+	return o
+}
+
+func (o GetPagesProjectCanonicalDeploymentOutput) ToGetPagesProjectCanonicalDeploymentOutputWithContext(ctx context.Context) GetPagesProjectCanonicalDeploymentOutput {
+	return o
+}
+
+// A list of alias URLs pointing to this deployment.
+func (o GetPagesProjectCanonicalDeploymentOutput) Aliases() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) []string { return v.Aliases }).(pulumi.StringArrayOutput)
+}
+
+// Configs for the project build process.
+func (o GetPagesProjectCanonicalDeploymentOutput) BuildConfig() GetPagesProjectCanonicalDeploymentBuildConfigOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) GetPagesProjectCanonicalDeploymentBuildConfig {
+		return v.BuildConfig
+	}).(GetPagesProjectCanonicalDeploymentBuildConfigOutput)
+}
+
+// When the deployment was created.
+func (o GetPagesProjectCanonicalDeploymentOutput) CreatedOn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) string { return v.CreatedOn }).(pulumi.StringOutput)
+}
+
+// Info about what caused the deployment.
+func (o GetPagesProjectCanonicalDeploymentOutput) DeploymentTrigger() GetPagesProjectCanonicalDeploymentDeploymentTriggerOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) GetPagesProjectCanonicalDeploymentDeploymentTrigger {
+		return v.DeploymentTrigger
+	}).(GetPagesProjectCanonicalDeploymentDeploymentTriggerOutput)
+}
+
+// Environment variables used for builds and Pages Functions.
+func (o GetPagesProjectCanonicalDeploymentOutput) EnvVars() GetPagesProjectCanonicalDeploymentEnvVarsMapOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) map[string]GetPagesProjectCanonicalDeploymentEnvVars {
+		return v.EnvVars
+	}).(GetPagesProjectCanonicalDeploymentEnvVarsMapOutput)
+}
+
+// Type of deploy.
+// Available values: "preview", "production".
+func (o GetPagesProjectCanonicalDeploymentOutput) Environment() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) string { return v.Environment }).(pulumi.StringOutput)
+}
+
+// Id of the deployment.
+func (o GetPagesProjectCanonicalDeploymentOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Whether the deployment was skipped.
+func (o GetPagesProjectCanonicalDeploymentOutput) IsSkipped() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) bool { return v.IsSkipped }).(pulumi.BoolOutput)
+}
+
+// The status of the deployment.
+func (o GetPagesProjectCanonicalDeploymentOutput) LatestStage() GetPagesProjectCanonicalDeploymentLatestStageOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) GetPagesProjectCanonicalDeploymentLatestStage {
+		return v.LatestStage
+	}).(GetPagesProjectCanonicalDeploymentLatestStageOutput)
+}
+
+// When the deployment was last modified.
+func (o GetPagesProjectCanonicalDeploymentOutput) ModifiedOn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) string { return v.ModifiedOn }).(pulumi.StringOutput)
+}
+
+// Id of the project.
+func (o GetPagesProjectCanonicalDeploymentOutput) ProjectId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) string { return v.ProjectId }).(pulumi.StringOutput)
+}
+
+// Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
+func (o GetPagesProjectCanonicalDeploymentOutput) ProjectName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) string { return v.ProjectName }).(pulumi.StringOutput)
+}
+
+// Short Id (8 character) of the deployment.
+func (o GetPagesProjectCanonicalDeploymentOutput) ShortId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) string { return v.ShortId }).(pulumi.StringOutput)
+}
+
+// Why the deployment was skipped.
+// Available values: "commit*message", "preview*deployments*disabled", "production*deployments*disabled", "path*config", "branch*config", "pages*to*workers*conversion", "superseded*queued*build".
+func (o GetPagesProjectCanonicalDeploymentOutput) SkipReason() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) string { return v.SkipReason }).(pulumi.StringOutput)
+}
+
+// Configs for the project source control.
+func (o GetPagesProjectCanonicalDeploymentOutput) Source() GetPagesProjectCanonicalDeploymentSourceOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) GetPagesProjectCanonicalDeploymentSource { return v.Source }).(GetPagesProjectCanonicalDeploymentSourceOutput)
+}
+
+// List of past stages.
+func (o GetPagesProjectCanonicalDeploymentOutput) Stages() GetPagesProjectCanonicalDeploymentStageArrayOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) []GetPagesProjectCanonicalDeploymentStage { return v.Stages }).(GetPagesProjectCanonicalDeploymentStageArrayOutput)
+}
+
+// The live URL to view this deployment.
+func (o GetPagesProjectCanonicalDeploymentOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) string { return v.Url }).(pulumi.StringOutput)
+}
+
+// Whether the deployment uses functions.
+func (o GetPagesProjectCanonicalDeploymentOutput) UsesFunctions() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) bool { return v.UsesFunctions }).(pulumi.BoolOutput)
+}
+
+type GetPagesProjectCanonicalDeploymentBuildConfig struct {
+	// Enable build caching for the project.
+	BuildCaching bool `pulumi:"buildCaching"`
+	// Command used to build project.
+	BuildCommand string `pulumi:"buildCommand"`
+	// Assets output directory of the build.
+	DestinationDir string `pulumi:"destinationDir"`
+	// Directory to run the command.
+	RootDir string `pulumi:"rootDir"`
+	// The classifying tag for analytics.
+	WebAnalyticsTag string `pulumi:"webAnalyticsTag"`
+	// The auth token for analytics.
+	WebAnalyticsToken string `pulumi:"webAnalyticsToken"`
+}
+
+// GetPagesProjectCanonicalDeploymentBuildConfigInput is an input type that accepts GetPagesProjectCanonicalDeploymentBuildConfigArgs and GetPagesProjectCanonicalDeploymentBuildConfigOutput values.
+// You can construct a concrete instance of `GetPagesProjectCanonicalDeploymentBuildConfigInput` via:
+//
+//	GetPagesProjectCanonicalDeploymentBuildConfigArgs{...}
+type GetPagesProjectCanonicalDeploymentBuildConfigInput interface {
+	pulumi.Input
+
+	ToGetPagesProjectCanonicalDeploymentBuildConfigOutput() GetPagesProjectCanonicalDeploymentBuildConfigOutput
+	ToGetPagesProjectCanonicalDeploymentBuildConfigOutputWithContext(context.Context) GetPagesProjectCanonicalDeploymentBuildConfigOutput
+}
+
+type GetPagesProjectCanonicalDeploymentBuildConfigArgs struct {
+	// Enable build caching for the project.
+	BuildCaching pulumi.BoolInput `pulumi:"buildCaching"`
+	// Command used to build project.
+	BuildCommand pulumi.StringInput `pulumi:"buildCommand"`
+	// Assets output directory of the build.
+	DestinationDir pulumi.StringInput `pulumi:"destinationDir"`
+	// Directory to run the command.
+	RootDir pulumi.StringInput `pulumi:"rootDir"`
+	// The classifying tag for analytics.
+	WebAnalyticsTag pulumi.StringInput `pulumi:"webAnalyticsTag"`
+	// The auth token for analytics.
+	WebAnalyticsToken pulumi.StringInput `pulumi:"webAnalyticsToken"`
+}
+
+func (GetPagesProjectCanonicalDeploymentBuildConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPagesProjectCanonicalDeploymentBuildConfig)(nil)).Elem()
+}
+
+func (i GetPagesProjectCanonicalDeploymentBuildConfigArgs) ToGetPagesProjectCanonicalDeploymentBuildConfigOutput() GetPagesProjectCanonicalDeploymentBuildConfigOutput {
+	return i.ToGetPagesProjectCanonicalDeploymentBuildConfigOutputWithContext(context.Background())
+}
+
+func (i GetPagesProjectCanonicalDeploymentBuildConfigArgs) ToGetPagesProjectCanonicalDeploymentBuildConfigOutputWithContext(ctx context.Context) GetPagesProjectCanonicalDeploymentBuildConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPagesProjectCanonicalDeploymentBuildConfigOutput)
+}
+
+type GetPagesProjectCanonicalDeploymentBuildConfigOutput struct{ *pulumi.OutputState }
+
+func (GetPagesProjectCanonicalDeploymentBuildConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPagesProjectCanonicalDeploymentBuildConfig)(nil)).Elem()
+}
+
+func (o GetPagesProjectCanonicalDeploymentBuildConfigOutput) ToGetPagesProjectCanonicalDeploymentBuildConfigOutput() GetPagesProjectCanonicalDeploymentBuildConfigOutput {
+	return o
+}
+
+func (o GetPagesProjectCanonicalDeploymentBuildConfigOutput) ToGetPagesProjectCanonicalDeploymentBuildConfigOutputWithContext(ctx context.Context) GetPagesProjectCanonicalDeploymentBuildConfigOutput {
+	return o
+}
+
+// Enable build caching for the project.
+func (o GetPagesProjectCanonicalDeploymentBuildConfigOutput) BuildCaching() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeploymentBuildConfig) bool { return v.BuildCaching }).(pulumi.BoolOutput)
+}
+
+// Command used to build project.
+func (o GetPagesProjectCanonicalDeploymentBuildConfigOutput) BuildCommand() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeploymentBuildConfig) string { return v.BuildCommand }).(pulumi.StringOutput)
+}
+
+// Assets output directory of the build.
+func (o GetPagesProjectCanonicalDeploymentBuildConfigOutput) DestinationDir() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeploymentBuildConfig) string { return v.DestinationDir }).(pulumi.StringOutput)
+}
+
+// Directory to run the command.
+func (o GetPagesProjectCanonicalDeploymentBuildConfigOutput) RootDir() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeploymentBuildConfig) string { return v.RootDir }).(pulumi.StringOutput)
+}
+
+// The classifying tag for analytics.
+func (o GetPagesProjectCanonicalDeploymentBuildConfigOutput) WebAnalyticsTag() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeploymentBuildConfig) string { return v.WebAnalyticsTag }).(pulumi.StringOutput)
+}
+
+// The auth token for analytics.
+func (o GetPagesProjectCanonicalDeploymentBuildConfigOutput) WebAnalyticsToken() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPagesProjectCanonicalDeploymentBuildConfig) string { return v.WebAnalyticsToken }).(pulumi.StringOutput)
+}
+
 type GetPagesProjectCanonicalDeploymentDeploymentTrigger struct {
 	// Additional info about the trigger.
 	Metadata GetPagesProjectCanonicalDeploymentDeploymentTriggerMetadata `pulumi:"metadata"`
@@ -12224,6 +14558,124 @@ func (o GetPipelineSinkSchemaFieldArrayOutput) Index(i pulumi.IntInput) GetPipel
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPipelineSinkSchemaField {
 		return vs[0].([]GetPipelineSinkSchemaField)[vs[1].(int)]
 	}).(GetPipelineSinkSchemaFieldOutput)
+}
+
+type GetPipelineSinkUsedBy struct {
+	// Indicates the API URL of the pipeline.
+	Href string `pulumi:"href"`
+	// Indicates the unique identifier of the pipeline.
+	Id string `pulumi:"id"`
+	// Indicates the type of resource using this sink.
+	// Available values: "pipeline".
+	Type string `pulumi:"type"`
+}
+
+// GetPipelineSinkUsedByInput is an input type that accepts GetPipelineSinkUsedByArgs and GetPipelineSinkUsedByOutput values.
+// You can construct a concrete instance of `GetPipelineSinkUsedByInput` via:
+//
+//	GetPipelineSinkUsedByArgs{...}
+type GetPipelineSinkUsedByInput interface {
+	pulumi.Input
+
+	ToGetPipelineSinkUsedByOutput() GetPipelineSinkUsedByOutput
+	ToGetPipelineSinkUsedByOutputWithContext(context.Context) GetPipelineSinkUsedByOutput
+}
+
+type GetPipelineSinkUsedByArgs struct {
+	// Indicates the API URL of the pipeline.
+	Href pulumi.StringInput `pulumi:"href"`
+	// Indicates the unique identifier of the pipeline.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Indicates the type of resource using this sink.
+	// Available values: "pipeline".
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetPipelineSinkUsedByArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPipelineSinkUsedBy)(nil)).Elem()
+}
+
+func (i GetPipelineSinkUsedByArgs) ToGetPipelineSinkUsedByOutput() GetPipelineSinkUsedByOutput {
+	return i.ToGetPipelineSinkUsedByOutputWithContext(context.Background())
+}
+
+func (i GetPipelineSinkUsedByArgs) ToGetPipelineSinkUsedByOutputWithContext(ctx context.Context) GetPipelineSinkUsedByOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPipelineSinkUsedByOutput)
+}
+
+// GetPipelineSinkUsedByArrayInput is an input type that accepts GetPipelineSinkUsedByArray and GetPipelineSinkUsedByArrayOutput values.
+// You can construct a concrete instance of `GetPipelineSinkUsedByArrayInput` via:
+//
+//	GetPipelineSinkUsedByArray{ GetPipelineSinkUsedByArgs{...} }
+type GetPipelineSinkUsedByArrayInput interface {
+	pulumi.Input
+
+	ToGetPipelineSinkUsedByArrayOutput() GetPipelineSinkUsedByArrayOutput
+	ToGetPipelineSinkUsedByArrayOutputWithContext(context.Context) GetPipelineSinkUsedByArrayOutput
+}
+
+type GetPipelineSinkUsedByArray []GetPipelineSinkUsedByInput
+
+func (GetPipelineSinkUsedByArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPipelineSinkUsedBy)(nil)).Elem()
+}
+
+func (i GetPipelineSinkUsedByArray) ToGetPipelineSinkUsedByArrayOutput() GetPipelineSinkUsedByArrayOutput {
+	return i.ToGetPipelineSinkUsedByArrayOutputWithContext(context.Background())
+}
+
+func (i GetPipelineSinkUsedByArray) ToGetPipelineSinkUsedByArrayOutputWithContext(ctx context.Context) GetPipelineSinkUsedByArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPipelineSinkUsedByArrayOutput)
+}
+
+type GetPipelineSinkUsedByOutput struct{ *pulumi.OutputState }
+
+func (GetPipelineSinkUsedByOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPipelineSinkUsedBy)(nil)).Elem()
+}
+
+func (o GetPipelineSinkUsedByOutput) ToGetPipelineSinkUsedByOutput() GetPipelineSinkUsedByOutput {
+	return o
+}
+
+func (o GetPipelineSinkUsedByOutput) ToGetPipelineSinkUsedByOutputWithContext(ctx context.Context) GetPipelineSinkUsedByOutput {
+	return o
+}
+
+// Indicates the API URL of the pipeline.
+func (o GetPipelineSinkUsedByOutput) Href() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPipelineSinkUsedBy) string { return v.Href }).(pulumi.StringOutput)
+}
+
+// Indicates the unique identifier of the pipeline.
+func (o GetPipelineSinkUsedByOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPipelineSinkUsedBy) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Indicates the type of resource using this sink.
+// Available values: "pipeline".
+func (o GetPipelineSinkUsedByOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPipelineSinkUsedBy) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetPipelineSinkUsedByArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPipelineSinkUsedByArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPipelineSinkUsedBy)(nil)).Elem()
+}
+
+func (o GetPipelineSinkUsedByArrayOutput) ToGetPipelineSinkUsedByArrayOutput() GetPipelineSinkUsedByArrayOutput {
+	return o
+}
+
+func (o GetPipelineSinkUsedByArrayOutput) ToGetPipelineSinkUsedByArrayOutputWithContext(ctx context.Context) GetPipelineSinkUsedByArrayOutput {
+	return o
+}
+
+func (o GetPipelineSinkUsedByArrayOutput) Index(i pulumi.IntInput) GetPipelineSinkUsedByOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPipelineSinkUsedBy {
+		return vs[0].([]GetPipelineSinkUsedBy)[vs[1].(int)]
+	}).(GetPipelineSinkUsedByOutput)
 }
 
 type GetPipelineSinksResult struct {
@@ -29796,9 +32248,14 @@ type GetStreamsResult struct {
 	Created string `pulumi:"created"`
 	// A user-defined identifier for the media creator.
 	Creator string `pulumi:"creator"`
+	// The account's unique customer code.
+	CustomerCode string `pulumi:"customerCode"`
 	// The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
-	Duration float64                   `pulumi:"duration"`
-	Input    GetStreamsResultInputType `pulumi:"input"`
+	Duration float64 `pulumi:"duration"`
+	// Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+	// Available values: "default", "previewFirst".
+	EncodingMode string                    `pulumi:"encodingMode"`
+	Input        GetStreamsResultInputType `pulumi:"input"`
 	// The live input ID used to upload a video with Stream Live.
 	LiveInput string `pulumi:"liveInput"`
 	// The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of `-1` means the value is unknown.
@@ -29812,6 +32269,9 @@ type GetStreamsResult struct {
 	Playback GetStreamsResultPlayback `pulumi:"playback"`
 	// The video's preview page URI. This field is omitted until encoding is complete.
 	Preview string `pulumi:"preview"`
+	// Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+	// Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+	PreviewStatus string `pulumi:"previewStatus"`
 	// Public details for the video including title, share link, channel link, and logo.
 	PublicDetails GetStreamsResultPublicDetails `pulumi:"publicDetails"`
 	// Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
@@ -29859,9 +32319,14 @@ type GetStreamsResultArgs struct {
 	Created pulumi.StringInput `pulumi:"created"`
 	// A user-defined identifier for the media creator.
 	Creator pulumi.StringInput `pulumi:"creator"`
+	// The account's unique customer code.
+	CustomerCode pulumi.StringInput `pulumi:"customerCode"`
 	// The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
-	Duration pulumi.Float64Input            `pulumi:"duration"`
-	Input    GetStreamsResultInputTypeInput `pulumi:"input"`
+	Duration pulumi.Float64Input `pulumi:"duration"`
+	// Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+	// Available values: "default", "previewFirst".
+	EncodingMode pulumi.StringInput             `pulumi:"encodingMode"`
+	Input        GetStreamsResultInputTypeInput `pulumi:"input"`
 	// The live input ID used to upload a video with Stream Live.
 	LiveInput pulumi.StringInput `pulumi:"liveInput"`
 	// The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of `-1` means the value is unknown.
@@ -29875,6 +32340,9 @@ type GetStreamsResultArgs struct {
 	Playback GetStreamsResultPlaybackInput `pulumi:"playback"`
 	// The video's preview page URI. This field is omitted until encoding is complete.
 	Preview pulumi.StringInput `pulumi:"preview"`
+	// Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+	// Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+	PreviewStatus pulumi.StringInput `pulumi:"previewStatus"`
 	// Public details for the video including title, share link, channel link, and logo.
 	PublicDetails GetStreamsResultPublicDetailsInput `pulumi:"publicDetails"`
 	// Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
@@ -29973,9 +32441,20 @@ func (o GetStreamsResultOutput) Creator() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStreamsResult) string { return v.Creator }).(pulumi.StringOutput)
 }
 
+// The account's unique customer code.
+func (o GetStreamsResultOutput) CustomerCode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStreamsResult) string { return v.CustomerCode }).(pulumi.StringOutput)
+}
+
 // The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
 func (o GetStreamsResultOutput) Duration() pulumi.Float64Output {
 	return o.ApplyT(func(v GetStreamsResult) float64 { return v.Duration }).(pulumi.Float64Output)
+}
+
+// Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+// Available values: "default", "previewFirst".
+func (o GetStreamsResultOutput) EncodingMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStreamsResult) string { return v.EncodingMode }).(pulumi.StringOutput)
 }
 
 func (o GetStreamsResultOutput) Input() GetStreamsResultInputTypeOutput {
@@ -30014,6 +32493,12 @@ func (o GetStreamsResultOutput) Playback() GetStreamsResultPlaybackOutput {
 // The video's preview page URI. This field is omitted until encoding is complete.
 func (o GetStreamsResultOutput) Preview() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStreamsResult) string { return v.Preview }).(pulumi.StringOutput)
+}
+
+// Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+// Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+func (o GetStreamsResultOutput) PreviewStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v GetStreamsResult) string { return v.PreviewStatus }).(pulumi.StringOutput)
 }
 
 // Public details for the video including title, share link, channel link, and logo.
@@ -37759,6 +40244,8 @@ func (o GetWorkerFilterPtrOutput) OrderBy() pulumi.StringPtrOutput {
 }
 
 type GetWorkerObservability struct {
+	// Agents observability settings for the Worker.
+	Agents GetWorkerObservabilityAgents `pulumi:"agents"`
 	// Whether observability is enabled for the Worker.
 	Enabled bool `pulumi:"enabled"`
 	// The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
@@ -37785,6 +40272,8 @@ type GetWorkerObservabilityInput interface {
 }
 
 type GetWorkerObservabilityArgs struct {
+	// Agents observability settings for the Worker.
+	Agents GetWorkerObservabilityAgentsInput `pulumi:"agents"`
 	// Whether observability is enabled for the Worker.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 	// The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
@@ -37825,6 +40314,11 @@ func (o GetWorkerObservabilityOutput) ToGetWorkerObservabilityOutputWithContext(
 	return o
 }
 
+// Agents observability settings for the Worker.
+func (o GetWorkerObservabilityOutput) Agents() GetWorkerObservabilityAgentsOutput {
+	return o.ApplyT(func(v GetWorkerObservability) GetWorkerObservabilityAgents { return v.Agents }).(GetWorkerObservabilityAgentsOutput)
+}
+
 // Whether observability is enabled for the Worker.
 func (o GetWorkerObservabilityOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetWorkerObservability) bool { return v.Enabled }).(pulumi.BoolOutput)
@@ -37853,6 +40347,76 @@ func (o GetWorkerObservabilityOutput) RedactQueryString() pulumi.BoolOutput {
 // Trace settings for the Worker.
 func (o GetWorkerObservabilityOutput) Traces() GetWorkerObservabilityTracesOutput {
 	return o.ApplyT(func(v GetWorkerObservability) GetWorkerObservabilityTraces { return v.Traces }).(GetWorkerObservabilityTracesOutput)
+}
+
+type GetWorkerObservabilityAgents struct {
+	// Whether Agents observability is enabled for the Worker.
+	Enabled bool `pulumi:"enabled"`
+	// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+	HeadSamplingRate float64 `pulumi:"headSamplingRate"`
+	// Whether Agents observability data is persisted for the Worker.
+	Persist bool `pulumi:"persist"`
+}
+
+// GetWorkerObservabilityAgentsInput is an input type that accepts GetWorkerObservabilityAgentsArgs and GetWorkerObservabilityAgentsOutput values.
+// You can construct a concrete instance of `GetWorkerObservabilityAgentsInput` via:
+//
+//	GetWorkerObservabilityAgentsArgs{...}
+type GetWorkerObservabilityAgentsInput interface {
+	pulumi.Input
+
+	ToGetWorkerObservabilityAgentsOutput() GetWorkerObservabilityAgentsOutput
+	ToGetWorkerObservabilityAgentsOutputWithContext(context.Context) GetWorkerObservabilityAgentsOutput
+}
+
+type GetWorkerObservabilityAgentsArgs struct {
+	// Whether Agents observability is enabled for the Worker.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+	HeadSamplingRate pulumi.Float64Input `pulumi:"headSamplingRate"`
+	// Whether Agents observability data is persisted for the Worker.
+	Persist pulumi.BoolInput `pulumi:"persist"`
+}
+
+func (GetWorkerObservabilityAgentsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkerObservabilityAgents)(nil)).Elem()
+}
+
+func (i GetWorkerObservabilityAgentsArgs) ToGetWorkerObservabilityAgentsOutput() GetWorkerObservabilityAgentsOutput {
+	return i.ToGetWorkerObservabilityAgentsOutputWithContext(context.Background())
+}
+
+func (i GetWorkerObservabilityAgentsArgs) ToGetWorkerObservabilityAgentsOutputWithContext(ctx context.Context) GetWorkerObservabilityAgentsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkerObservabilityAgentsOutput)
+}
+
+type GetWorkerObservabilityAgentsOutput struct{ *pulumi.OutputState }
+
+func (GetWorkerObservabilityAgentsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkerObservabilityAgents)(nil)).Elem()
+}
+
+func (o GetWorkerObservabilityAgentsOutput) ToGetWorkerObservabilityAgentsOutput() GetWorkerObservabilityAgentsOutput {
+	return o
+}
+
+func (o GetWorkerObservabilityAgentsOutput) ToGetWorkerObservabilityAgentsOutputWithContext(ctx context.Context) GetWorkerObservabilityAgentsOutput {
+	return o
+}
+
+// Whether Agents observability is enabled for the Worker.
+func (o GetWorkerObservabilityAgentsOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWorkerObservabilityAgents) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+func (o GetWorkerObservabilityAgentsOutput) HeadSamplingRate() pulumi.Float64Output {
+	return o.ApplyT(func(v GetWorkerObservabilityAgents) float64 { return v.HeadSamplingRate }).(pulumi.Float64Output)
+}
+
+// Whether Agents observability data is persisted for the Worker.
+func (o GetWorkerObservabilityAgentsOutput) Persist() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWorkerObservabilityAgents) bool { return v.Persist }).(pulumi.BoolOutput)
 }
 
 type GetWorkerObservabilityIssues struct {
@@ -38421,6 +40985,8 @@ func (o GetWorkerPreviewsBaseConfigLimitsOutput) Subrequests() pulumi.IntOutput 
 }
 
 type GetWorkerPreviewsBaseConfigObservability struct {
+	// Agents observability settings for the Worker.
+	Agents GetWorkerPreviewsBaseConfigObservabilityAgents `pulumi:"agents"`
 	// Whether observability is enabled for the Worker.
 	Enabled bool `pulumi:"enabled"`
 	// The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
@@ -38447,6 +41013,8 @@ type GetWorkerPreviewsBaseConfigObservabilityInput interface {
 }
 
 type GetWorkerPreviewsBaseConfigObservabilityArgs struct {
+	// Agents observability settings for the Worker.
+	Agents GetWorkerPreviewsBaseConfigObservabilityAgentsInput `pulumi:"agents"`
 	// Whether observability is enabled for the Worker.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 	// The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
@@ -38487,6 +41055,13 @@ func (o GetWorkerPreviewsBaseConfigObservabilityOutput) ToGetWorkerPreviewsBaseC
 	return o
 }
 
+// Agents observability settings for the Worker.
+func (o GetWorkerPreviewsBaseConfigObservabilityOutput) Agents() GetWorkerPreviewsBaseConfigObservabilityAgentsOutput {
+	return o.ApplyT(func(v GetWorkerPreviewsBaseConfigObservability) GetWorkerPreviewsBaseConfigObservabilityAgents {
+		return v.Agents
+	}).(GetWorkerPreviewsBaseConfigObservabilityAgentsOutput)
+}
+
 // Whether observability is enabled for the Worker.
 func (o GetWorkerPreviewsBaseConfigObservabilityOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetWorkerPreviewsBaseConfigObservability) bool { return v.Enabled }).(pulumi.BoolOutput)
@@ -38521,6 +41096,76 @@ func (o GetWorkerPreviewsBaseConfigObservabilityOutput) Traces() GetWorkerPrevie
 	return o.ApplyT(func(v GetWorkerPreviewsBaseConfigObservability) GetWorkerPreviewsBaseConfigObservabilityTraces {
 		return v.Traces
 	}).(GetWorkerPreviewsBaseConfigObservabilityTracesOutput)
+}
+
+type GetWorkerPreviewsBaseConfigObservabilityAgents struct {
+	// Whether Agents observability is enabled for the Worker.
+	Enabled bool `pulumi:"enabled"`
+	// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+	HeadSamplingRate float64 `pulumi:"headSamplingRate"`
+	// Whether Agents observability data is persisted for the Worker.
+	Persist bool `pulumi:"persist"`
+}
+
+// GetWorkerPreviewsBaseConfigObservabilityAgentsInput is an input type that accepts GetWorkerPreviewsBaseConfigObservabilityAgentsArgs and GetWorkerPreviewsBaseConfigObservabilityAgentsOutput values.
+// You can construct a concrete instance of `GetWorkerPreviewsBaseConfigObservabilityAgentsInput` via:
+//
+//	GetWorkerPreviewsBaseConfigObservabilityAgentsArgs{...}
+type GetWorkerPreviewsBaseConfigObservabilityAgentsInput interface {
+	pulumi.Input
+
+	ToGetWorkerPreviewsBaseConfigObservabilityAgentsOutput() GetWorkerPreviewsBaseConfigObservabilityAgentsOutput
+	ToGetWorkerPreviewsBaseConfigObservabilityAgentsOutputWithContext(context.Context) GetWorkerPreviewsBaseConfigObservabilityAgentsOutput
+}
+
+type GetWorkerPreviewsBaseConfigObservabilityAgentsArgs struct {
+	// Whether Agents observability is enabled for the Worker.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+	HeadSamplingRate pulumi.Float64Input `pulumi:"headSamplingRate"`
+	// Whether Agents observability data is persisted for the Worker.
+	Persist pulumi.BoolInput `pulumi:"persist"`
+}
+
+func (GetWorkerPreviewsBaseConfigObservabilityAgentsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkerPreviewsBaseConfigObservabilityAgents)(nil)).Elem()
+}
+
+func (i GetWorkerPreviewsBaseConfigObservabilityAgentsArgs) ToGetWorkerPreviewsBaseConfigObservabilityAgentsOutput() GetWorkerPreviewsBaseConfigObservabilityAgentsOutput {
+	return i.ToGetWorkerPreviewsBaseConfigObservabilityAgentsOutputWithContext(context.Background())
+}
+
+func (i GetWorkerPreviewsBaseConfigObservabilityAgentsArgs) ToGetWorkerPreviewsBaseConfigObservabilityAgentsOutputWithContext(ctx context.Context) GetWorkerPreviewsBaseConfigObservabilityAgentsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkerPreviewsBaseConfigObservabilityAgentsOutput)
+}
+
+type GetWorkerPreviewsBaseConfigObservabilityAgentsOutput struct{ *pulumi.OutputState }
+
+func (GetWorkerPreviewsBaseConfigObservabilityAgentsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkerPreviewsBaseConfigObservabilityAgents)(nil)).Elem()
+}
+
+func (o GetWorkerPreviewsBaseConfigObservabilityAgentsOutput) ToGetWorkerPreviewsBaseConfigObservabilityAgentsOutput() GetWorkerPreviewsBaseConfigObservabilityAgentsOutput {
+	return o
+}
+
+func (o GetWorkerPreviewsBaseConfigObservabilityAgentsOutput) ToGetWorkerPreviewsBaseConfigObservabilityAgentsOutputWithContext(ctx context.Context) GetWorkerPreviewsBaseConfigObservabilityAgentsOutput {
+	return o
+}
+
+// Whether Agents observability is enabled for the Worker.
+func (o GetWorkerPreviewsBaseConfigObservabilityAgentsOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWorkerPreviewsBaseConfigObservabilityAgents) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+func (o GetWorkerPreviewsBaseConfigObservabilityAgentsOutput) HeadSamplingRate() pulumi.Float64Output {
+	return o.ApplyT(func(v GetWorkerPreviewsBaseConfigObservabilityAgents) float64 { return v.HeadSamplingRate }).(pulumi.Float64Output)
+}
+
+// Whether Agents observability data is persisted for the Worker.
+func (o GetWorkerPreviewsBaseConfigObservabilityAgentsOutput) Persist() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWorkerPreviewsBaseConfigObservabilityAgents) bool { return v.Persist }).(pulumi.BoolOutput)
 }
 
 type GetWorkerPreviewsBaseConfigObservabilityIssues struct {
@@ -40225,7 +42870,7 @@ type GetWorkerVersionBinding struct {
 	// UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id.
 	TunnelId string `pulumi:"tunnelId"`
 	// The kind of resource that the binding provides.
-	// Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network".
+	// Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network", "workerLoader".
 	Type string `pulumi:"type"`
 	// Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages).
 	Usages []string `pulumi:"usages"`
@@ -40331,7 +42976,7 @@ type GetWorkerVersionBindingArgs struct {
 	// UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id.
 	TunnelId pulumi.StringInput `pulumi:"tunnelId"`
 	// The kind of resource that the binding provides.
-	// Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network".
+	// Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network", "workerLoader".
 	Type pulumi.StringInput `pulumi:"type"`
 	// Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages).
 	Usages pulumi.StringArrayInput `pulumi:"usages"`
@@ -40596,7 +43241,7 @@ func (o GetWorkerVersionBindingOutput) TunnelId() pulumi.StringOutput {
 }
 
 // The kind of resource that the binding provides.
-// Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network".
+// Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network", "workerLoader".
 func (o GetWorkerVersionBindingOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWorkerVersionBinding) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -42524,7 +45169,10 @@ type GetWorkerVersionsResult struct {
 	AuthorEmail string `pulumi:"authorEmail"`
 	// Identifier of the user who created the version.
 	AuthorId string `pulumi:"authorId"`
-	// List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+	// Bindings attached to the version, as an array of objects that
+	// each name themselves. A create or patch request can send
+	// `bindings` or `env`, and a read returns both. A request that
+	// sends both fails with error 10021.
 	Bindings []GetWorkerVersionsResultBinding `pulumi:"bindings"`
 	// Global CacheW configuration for the Worker. When caching is on,
 	// the platform provisions a `cloudflare.app` zone for the Worker.
@@ -42605,7 +45253,10 @@ type GetWorkerVersionsResultArgs struct {
 	AuthorEmail pulumi.StringInput `pulumi:"authorEmail"`
 	// Identifier of the user who created the version.
 	AuthorId pulumi.StringInput `pulumi:"authorId"`
-	// List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+	// Bindings attached to the version, as an array of objects that
+	// each name themselves. A create or patch request can send
+	// `bindings` or `env`, and a read returns both. A request that
+	// sends both fails with error 10021.
 	Bindings GetWorkerVersionsResultBindingArrayInput `pulumi:"bindings"`
 	// Global CacheW configuration for the Worker. When caching is on,
 	// the platform provisions a `cloudflare.app` zone for the Worker.
@@ -42737,7 +45388,10 @@ func (o GetWorkerVersionsResultOutput) AuthorId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWorkerVersionsResult) string { return v.AuthorId }).(pulumi.StringOutput)
 }
 
-// List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+// Bindings attached to the version, as an array of objects that
+// each name themselves. A create or patch request can send
+// `bindings` or `env`, and a read returns both. A request that
+// sends both fails with error 10021.
 func (o GetWorkerVersionsResultOutput) Bindings() GetWorkerVersionsResultBindingArrayOutput {
 	return o.ApplyT(func(v GetWorkerVersionsResult) []GetWorkerVersionsResultBinding { return v.Bindings }).(GetWorkerVersionsResultBindingArrayOutput)
 }
@@ -43182,7 +45836,7 @@ type GetWorkerVersionsResultBinding struct {
 	// UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id.
 	TunnelId string `pulumi:"tunnelId"`
 	// The kind of resource that the binding provides.
-	// Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network".
+	// Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network", "workerLoader".
 	Type string `pulumi:"type"`
 	// Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages).
 	Usages []string `pulumi:"usages"`
@@ -43288,7 +45942,7 @@ type GetWorkerVersionsResultBindingArgs struct {
 	// UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id.
 	TunnelId pulumi.StringInput `pulumi:"tunnelId"`
 	// The kind of resource that the binding provides.
-	// Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network".
+	// Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network", "workerLoader".
 	Type pulumi.StringInput `pulumi:"type"`
 	// Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages).
 	Usages pulumi.StringArrayInput `pulumi:"usages"`
@@ -43553,7 +46207,7 @@ func (o GetWorkerVersionsResultBindingOutput) TunnelId() pulumi.StringOutput {
 }
 
 // The kind of resource that the binding provides.
-// Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network".
+// Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network", "workerLoader".
 func (o GetWorkerVersionsResultBindingOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWorkerVersionsResultBinding) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -47377,6 +50031,8 @@ func (o GetWorkersResultArrayOutput) Index(i pulumi.IntInput) GetWorkersResultOu
 }
 
 type GetWorkersResultObservability struct {
+	// Agents observability settings for the Worker.
+	Agents GetWorkersResultObservabilityAgents `pulumi:"agents"`
 	// Whether observability is enabled for the Worker.
 	Enabled bool `pulumi:"enabled"`
 	// The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
@@ -47403,6 +50059,8 @@ type GetWorkersResultObservabilityInput interface {
 }
 
 type GetWorkersResultObservabilityArgs struct {
+	// Agents observability settings for the Worker.
+	Agents GetWorkersResultObservabilityAgentsInput `pulumi:"agents"`
 	// Whether observability is enabled for the Worker.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 	// The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
@@ -47443,6 +50101,11 @@ func (o GetWorkersResultObservabilityOutput) ToGetWorkersResultObservabilityOutp
 	return o
 }
 
+// Agents observability settings for the Worker.
+func (o GetWorkersResultObservabilityOutput) Agents() GetWorkersResultObservabilityAgentsOutput {
+	return o.ApplyT(func(v GetWorkersResultObservability) GetWorkersResultObservabilityAgents { return v.Agents }).(GetWorkersResultObservabilityAgentsOutput)
+}
+
 // Whether observability is enabled for the Worker.
 func (o GetWorkersResultObservabilityOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetWorkersResultObservability) bool { return v.Enabled }).(pulumi.BoolOutput)
@@ -47471,6 +50134,76 @@ func (o GetWorkersResultObservabilityOutput) RedactQueryString() pulumi.BoolOutp
 // Trace settings for the Worker.
 func (o GetWorkersResultObservabilityOutput) Traces() GetWorkersResultObservabilityTracesOutput {
 	return o.ApplyT(func(v GetWorkersResultObservability) GetWorkersResultObservabilityTraces { return v.Traces }).(GetWorkersResultObservabilityTracesOutput)
+}
+
+type GetWorkersResultObservabilityAgents struct {
+	// Whether Agents observability is enabled for the Worker.
+	Enabled bool `pulumi:"enabled"`
+	// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+	HeadSamplingRate float64 `pulumi:"headSamplingRate"`
+	// Whether Agents observability data is persisted for the Worker.
+	Persist bool `pulumi:"persist"`
+}
+
+// GetWorkersResultObservabilityAgentsInput is an input type that accepts GetWorkersResultObservabilityAgentsArgs and GetWorkersResultObservabilityAgentsOutput values.
+// You can construct a concrete instance of `GetWorkersResultObservabilityAgentsInput` via:
+//
+//	GetWorkersResultObservabilityAgentsArgs{...}
+type GetWorkersResultObservabilityAgentsInput interface {
+	pulumi.Input
+
+	ToGetWorkersResultObservabilityAgentsOutput() GetWorkersResultObservabilityAgentsOutput
+	ToGetWorkersResultObservabilityAgentsOutputWithContext(context.Context) GetWorkersResultObservabilityAgentsOutput
+}
+
+type GetWorkersResultObservabilityAgentsArgs struct {
+	// Whether Agents observability is enabled for the Worker.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+	HeadSamplingRate pulumi.Float64Input `pulumi:"headSamplingRate"`
+	// Whether Agents observability data is persisted for the Worker.
+	Persist pulumi.BoolInput `pulumi:"persist"`
+}
+
+func (GetWorkersResultObservabilityAgentsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkersResultObservabilityAgents)(nil)).Elem()
+}
+
+func (i GetWorkersResultObservabilityAgentsArgs) ToGetWorkersResultObservabilityAgentsOutput() GetWorkersResultObservabilityAgentsOutput {
+	return i.ToGetWorkersResultObservabilityAgentsOutputWithContext(context.Background())
+}
+
+func (i GetWorkersResultObservabilityAgentsArgs) ToGetWorkersResultObservabilityAgentsOutputWithContext(ctx context.Context) GetWorkersResultObservabilityAgentsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkersResultObservabilityAgentsOutput)
+}
+
+type GetWorkersResultObservabilityAgentsOutput struct{ *pulumi.OutputState }
+
+func (GetWorkersResultObservabilityAgentsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkersResultObservabilityAgents)(nil)).Elem()
+}
+
+func (o GetWorkersResultObservabilityAgentsOutput) ToGetWorkersResultObservabilityAgentsOutput() GetWorkersResultObservabilityAgentsOutput {
+	return o
+}
+
+func (o GetWorkersResultObservabilityAgentsOutput) ToGetWorkersResultObservabilityAgentsOutputWithContext(ctx context.Context) GetWorkersResultObservabilityAgentsOutput {
+	return o
+}
+
+// Whether Agents observability is enabled for the Worker.
+func (o GetWorkersResultObservabilityAgentsOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWorkersResultObservabilityAgents) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+func (o GetWorkersResultObservabilityAgentsOutput) HeadSamplingRate() pulumi.Float64Output {
+	return o.ApplyT(func(v GetWorkersResultObservabilityAgents) float64 { return v.HeadSamplingRate }).(pulumi.Float64Output)
+}
+
+// Whether Agents observability data is persisted for the Worker.
+func (o GetWorkersResultObservabilityAgentsOutput) Persist() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWorkersResultObservabilityAgents) bool { return v.Persist }).(pulumi.BoolOutput)
 }
 
 type GetWorkersResultObservabilityIssues struct {
@@ -48049,6 +50782,8 @@ func (o GetWorkersResultPreviewsBaseConfigLimitsOutput) Subrequests() pulumi.Int
 }
 
 type GetWorkersResultPreviewsBaseConfigObservability struct {
+	// Agents observability settings for the Worker.
+	Agents GetWorkersResultPreviewsBaseConfigObservabilityAgents `pulumi:"agents"`
 	// Whether observability is enabled for the Worker.
 	Enabled bool `pulumi:"enabled"`
 	// The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
@@ -48075,6 +50810,8 @@ type GetWorkersResultPreviewsBaseConfigObservabilityInput interface {
 }
 
 type GetWorkersResultPreviewsBaseConfigObservabilityArgs struct {
+	// Agents observability settings for the Worker.
+	Agents GetWorkersResultPreviewsBaseConfigObservabilityAgentsInput `pulumi:"agents"`
 	// Whether observability is enabled for the Worker.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 	// The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
@@ -48115,6 +50852,13 @@ func (o GetWorkersResultPreviewsBaseConfigObservabilityOutput) ToGetWorkersResul
 	return o
 }
 
+// Agents observability settings for the Worker.
+func (o GetWorkersResultPreviewsBaseConfigObservabilityOutput) Agents() GetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput {
+	return o.ApplyT(func(v GetWorkersResultPreviewsBaseConfigObservability) GetWorkersResultPreviewsBaseConfigObservabilityAgents {
+		return v.Agents
+	}).(GetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput)
+}
+
 // Whether observability is enabled for the Worker.
 func (o GetWorkersResultPreviewsBaseConfigObservabilityOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetWorkersResultPreviewsBaseConfigObservability) bool { return v.Enabled }).(pulumi.BoolOutput)
@@ -48149,6 +50893,76 @@ func (o GetWorkersResultPreviewsBaseConfigObservabilityOutput) Traces() GetWorke
 	return o.ApplyT(func(v GetWorkersResultPreviewsBaseConfigObservability) GetWorkersResultPreviewsBaseConfigObservabilityTraces {
 		return v.Traces
 	}).(GetWorkersResultPreviewsBaseConfigObservabilityTracesOutput)
+}
+
+type GetWorkersResultPreviewsBaseConfigObservabilityAgents struct {
+	// Whether Agents observability is enabled for the Worker.
+	Enabled bool `pulumi:"enabled"`
+	// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+	HeadSamplingRate float64 `pulumi:"headSamplingRate"`
+	// Whether Agents observability data is persisted for the Worker.
+	Persist bool `pulumi:"persist"`
+}
+
+// GetWorkersResultPreviewsBaseConfigObservabilityAgentsInput is an input type that accepts GetWorkersResultPreviewsBaseConfigObservabilityAgentsArgs and GetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput values.
+// You can construct a concrete instance of `GetWorkersResultPreviewsBaseConfigObservabilityAgentsInput` via:
+//
+//	GetWorkersResultPreviewsBaseConfigObservabilityAgentsArgs{...}
+type GetWorkersResultPreviewsBaseConfigObservabilityAgentsInput interface {
+	pulumi.Input
+
+	ToGetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput() GetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput
+	ToGetWorkersResultPreviewsBaseConfigObservabilityAgentsOutputWithContext(context.Context) GetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput
+}
+
+type GetWorkersResultPreviewsBaseConfigObservabilityAgentsArgs struct {
+	// Whether Agents observability is enabled for the Worker.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+	HeadSamplingRate pulumi.Float64Input `pulumi:"headSamplingRate"`
+	// Whether Agents observability data is persisted for the Worker.
+	Persist pulumi.BoolInput `pulumi:"persist"`
+}
+
+func (GetWorkersResultPreviewsBaseConfigObservabilityAgentsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkersResultPreviewsBaseConfigObservabilityAgents)(nil)).Elem()
+}
+
+func (i GetWorkersResultPreviewsBaseConfigObservabilityAgentsArgs) ToGetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput() GetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput {
+	return i.ToGetWorkersResultPreviewsBaseConfigObservabilityAgentsOutputWithContext(context.Background())
+}
+
+func (i GetWorkersResultPreviewsBaseConfigObservabilityAgentsArgs) ToGetWorkersResultPreviewsBaseConfigObservabilityAgentsOutputWithContext(ctx context.Context) GetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput)
+}
+
+type GetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput struct{ *pulumi.OutputState }
+
+func (GetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkersResultPreviewsBaseConfigObservabilityAgents)(nil)).Elem()
+}
+
+func (o GetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput) ToGetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput() GetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput {
+	return o
+}
+
+func (o GetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput) ToGetWorkersResultPreviewsBaseConfigObservabilityAgentsOutputWithContext(ctx context.Context) GetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput {
+	return o
+}
+
+// Whether Agents observability is enabled for the Worker.
+func (o GetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWorkersResultPreviewsBaseConfigObservabilityAgents) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+func (o GetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput) HeadSamplingRate() pulumi.Float64Output {
+	return o.ApplyT(func(v GetWorkersResultPreviewsBaseConfigObservabilityAgents) float64 { return v.HeadSamplingRate }).(pulumi.Float64Output)
+}
+
+// Whether Agents observability data is persisted for the Worker.
+func (o GetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput) Persist() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWorkersResultPreviewsBaseConfigObservabilityAgents) bool { return v.Persist }).(pulumi.BoolOutput)
 }
 
 type GetWorkersResultPreviewsBaseConfigObservabilityIssues struct {
@@ -50584,6 +53398,8 @@ func (o GetWorkersScriptsResultNamedHandlerArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetWorkersScriptsResultObservability struct {
+	// Agents observability settings for the Worker.
+	Agents GetWorkersScriptsResultObservabilityAgents `pulumi:"agents"`
 	// Whether observability is enabled for the Worker.
 	Enabled bool `pulumi:"enabled"`
 	// The sampling rate for incoming requests. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
@@ -50610,6 +53426,8 @@ type GetWorkersScriptsResultObservabilityInput interface {
 }
 
 type GetWorkersScriptsResultObservabilityArgs struct {
+	// Agents observability settings for the Worker.
+	Agents GetWorkersScriptsResultObservabilityAgentsInput `pulumi:"agents"`
 	// Whether observability is enabled for the Worker.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 	// The sampling rate for incoming requests. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
@@ -50650,6 +53468,13 @@ func (o GetWorkersScriptsResultObservabilityOutput) ToGetWorkersScriptsResultObs
 	return o
 }
 
+// Agents observability settings for the Worker.
+func (o GetWorkersScriptsResultObservabilityOutput) Agents() GetWorkersScriptsResultObservabilityAgentsOutput {
+	return o.ApplyT(func(v GetWorkersScriptsResultObservability) GetWorkersScriptsResultObservabilityAgents {
+		return v.Agents
+	}).(GetWorkersScriptsResultObservabilityAgentsOutput)
+}
+
 // Whether observability is enabled for the Worker.
 func (o GetWorkersScriptsResultObservabilityOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetWorkersScriptsResultObservability) bool { return v.Enabled }).(pulumi.BoolOutput)
@@ -50682,6 +53507,76 @@ func (o GetWorkersScriptsResultObservabilityOutput) Traces() GetWorkersScriptsRe
 	return o.ApplyT(func(v GetWorkersScriptsResultObservability) GetWorkersScriptsResultObservabilityTraces {
 		return v.Traces
 	}).(GetWorkersScriptsResultObservabilityTracesOutput)
+}
+
+type GetWorkersScriptsResultObservabilityAgents struct {
+	// Whether Agents observability is enabled for the Worker.
+	Enabled bool `pulumi:"enabled"`
+	// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head*sampling*rate.
+	HeadSamplingRate float64 `pulumi:"headSamplingRate"`
+	// Whether Agents observability data is persisted for the Worker.
+	Persist bool `pulumi:"persist"`
+}
+
+// GetWorkersScriptsResultObservabilityAgentsInput is an input type that accepts GetWorkersScriptsResultObservabilityAgentsArgs and GetWorkersScriptsResultObservabilityAgentsOutput values.
+// You can construct a concrete instance of `GetWorkersScriptsResultObservabilityAgentsInput` via:
+//
+//	GetWorkersScriptsResultObservabilityAgentsArgs{...}
+type GetWorkersScriptsResultObservabilityAgentsInput interface {
+	pulumi.Input
+
+	ToGetWorkersScriptsResultObservabilityAgentsOutput() GetWorkersScriptsResultObservabilityAgentsOutput
+	ToGetWorkersScriptsResultObservabilityAgentsOutputWithContext(context.Context) GetWorkersScriptsResultObservabilityAgentsOutput
+}
+
+type GetWorkersScriptsResultObservabilityAgentsArgs struct {
+	// Whether Agents observability is enabled for the Worker.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head*sampling*rate.
+	HeadSamplingRate pulumi.Float64Input `pulumi:"headSamplingRate"`
+	// Whether Agents observability data is persisted for the Worker.
+	Persist pulumi.BoolInput `pulumi:"persist"`
+}
+
+func (GetWorkersScriptsResultObservabilityAgentsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkersScriptsResultObservabilityAgents)(nil)).Elem()
+}
+
+func (i GetWorkersScriptsResultObservabilityAgentsArgs) ToGetWorkersScriptsResultObservabilityAgentsOutput() GetWorkersScriptsResultObservabilityAgentsOutput {
+	return i.ToGetWorkersScriptsResultObservabilityAgentsOutputWithContext(context.Background())
+}
+
+func (i GetWorkersScriptsResultObservabilityAgentsArgs) ToGetWorkersScriptsResultObservabilityAgentsOutputWithContext(ctx context.Context) GetWorkersScriptsResultObservabilityAgentsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkersScriptsResultObservabilityAgentsOutput)
+}
+
+type GetWorkersScriptsResultObservabilityAgentsOutput struct{ *pulumi.OutputState }
+
+func (GetWorkersScriptsResultObservabilityAgentsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkersScriptsResultObservabilityAgents)(nil)).Elem()
+}
+
+func (o GetWorkersScriptsResultObservabilityAgentsOutput) ToGetWorkersScriptsResultObservabilityAgentsOutput() GetWorkersScriptsResultObservabilityAgentsOutput {
+	return o
+}
+
+func (o GetWorkersScriptsResultObservabilityAgentsOutput) ToGetWorkersScriptsResultObservabilityAgentsOutputWithContext(ctx context.Context) GetWorkersScriptsResultObservabilityAgentsOutput {
+	return o
+}
+
+// Whether Agents observability is enabled for the Worker.
+func (o GetWorkersScriptsResultObservabilityAgentsOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWorkersScriptsResultObservabilityAgents) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head*sampling*rate.
+func (o GetWorkersScriptsResultObservabilityAgentsOutput) HeadSamplingRate() pulumi.Float64Output {
+	return o.ApplyT(func(v GetWorkersScriptsResultObservabilityAgents) float64 { return v.HeadSamplingRate }).(pulumi.Float64Output)
+}
+
+// Whether Agents observability data is persisted for the Worker.
+func (o GetWorkersScriptsResultObservabilityAgentsOutput) Persist() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWorkersScriptsResultObservabilityAgents) bool { return v.Persist }).(pulumi.BoolOutput)
 }
 
 type GetWorkersScriptsResultObservabilityIssues struct {
@@ -51506,2912 +54401,34 @@ func (o GetWorkflowFilterPtrOutput) Search() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-type GetWorkflowSchedule struct {
-	Cron         string `pulumi:"cron"`
-	NextInstance string `pulumi:"nextInstance"`
-}
-
-// GetWorkflowScheduleInput is an input type that accepts GetWorkflowScheduleArgs and GetWorkflowScheduleOutput values.
-// You can construct a concrete instance of `GetWorkflowScheduleInput` via:
-//
-//	GetWorkflowScheduleArgs{...}
-type GetWorkflowScheduleInput interface {
-	pulumi.Input
-
-	ToGetWorkflowScheduleOutput() GetWorkflowScheduleOutput
-	ToGetWorkflowScheduleOutputWithContext(context.Context) GetWorkflowScheduleOutput
-}
-
-type GetWorkflowScheduleArgs struct {
-	Cron         pulumi.StringInput `pulumi:"cron"`
-	NextInstance pulumi.StringInput `pulumi:"nextInstance"`
-}
-
-func (GetWorkflowScheduleArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWorkflowSchedule)(nil)).Elem()
-}
-
-func (i GetWorkflowScheduleArgs) ToGetWorkflowScheduleOutput() GetWorkflowScheduleOutput {
-	return i.ToGetWorkflowScheduleOutputWithContext(context.Background())
-}
-
-func (i GetWorkflowScheduleArgs) ToGetWorkflowScheduleOutputWithContext(ctx context.Context) GetWorkflowScheduleOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWorkflowScheduleOutput)
-}
-
-// GetWorkflowScheduleArrayInput is an input type that accepts GetWorkflowScheduleArray and GetWorkflowScheduleArrayOutput values.
-// You can construct a concrete instance of `GetWorkflowScheduleArrayInput` via:
-//
-//	GetWorkflowScheduleArray{ GetWorkflowScheduleArgs{...} }
-type GetWorkflowScheduleArrayInput interface {
-	pulumi.Input
-
-	ToGetWorkflowScheduleArrayOutput() GetWorkflowScheduleArrayOutput
-	ToGetWorkflowScheduleArrayOutputWithContext(context.Context) GetWorkflowScheduleArrayOutput
-}
-
-type GetWorkflowScheduleArray []GetWorkflowScheduleInput
-
-func (GetWorkflowScheduleArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWorkflowSchedule)(nil)).Elem()
-}
-
-func (i GetWorkflowScheduleArray) ToGetWorkflowScheduleArrayOutput() GetWorkflowScheduleArrayOutput {
-	return i.ToGetWorkflowScheduleArrayOutputWithContext(context.Background())
-}
-
-func (i GetWorkflowScheduleArray) ToGetWorkflowScheduleArrayOutputWithContext(ctx context.Context) GetWorkflowScheduleArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWorkflowScheduleArrayOutput)
-}
-
-type GetWorkflowScheduleOutput struct{ *pulumi.OutputState }
-
-func (GetWorkflowScheduleOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWorkflowSchedule)(nil)).Elem()
-}
-
-func (o GetWorkflowScheduleOutput) ToGetWorkflowScheduleOutput() GetWorkflowScheduleOutput {
-	return o
-}
-
-func (o GetWorkflowScheduleOutput) ToGetWorkflowScheduleOutputWithContext(ctx context.Context) GetWorkflowScheduleOutput {
-	return o
-}
-
-func (o GetWorkflowScheduleOutput) Cron() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWorkflowSchedule) string { return v.Cron }).(pulumi.StringOutput)
-}
-
-func (o GetWorkflowScheduleOutput) NextInstance() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWorkflowSchedule) string { return v.NextInstance }).(pulumi.StringOutput)
-}
-
-type GetWorkflowScheduleArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWorkflowScheduleArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWorkflowSchedule)(nil)).Elem()
-}
-
-func (o GetWorkflowScheduleArrayOutput) ToGetWorkflowScheduleArrayOutput() GetWorkflowScheduleArrayOutput {
-	return o
-}
-
-func (o GetWorkflowScheduleArrayOutput) ToGetWorkflowScheduleArrayOutputWithContext(ctx context.Context) GetWorkflowScheduleArrayOutput {
-	return o
-}
-
-func (o GetWorkflowScheduleArrayOutput) Index(i pulumi.IntInput) GetWorkflowScheduleOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkflowSchedule {
-		return vs[0].([]GetWorkflowSchedule)[vs[1].(int)]
-	}).(GetWorkflowScheduleOutput)
-}
-
-type GetWorkflowsResult struct {
-	ClassName string             `pulumi:"className"`
-	CreatedOn string             `pulumi:"createdOn"`
-	Id        string             `pulumi:"id"`
-	Instances map[string]float64 `pulumi:"instances"`
-	// Jurisdiction where instances of this workflow run and store data. Set when the workflow is created and cannot be changed.
-	// Available values: "eu", "fedramp", "us".
-	Jurisdiction string                       `pulumi:"jurisdiction"`
-	ModifiedOn   string                       `pulumi:"modifiedOn"`
-	Name         string                       `pulumi:"name"`
-	Schedules    []GetWorkflowsResultSchedule `pulumi:"schedules"`
-	// Whether the bound Worker was deleted, leaving this Workflow inactive.
-	ScriptDeleted bool   `pulumi:"scriptDeleted"`
-	ScriptName    string `pulumi:"scriptName"`
-	TriggeredOn   string `pulumi:"triggeredOn"`
-}
-
-// GetWorkflowsResultInput is an input type that accepts GetWorkflowsResultArgs and GetWorkflowsResultOutput values.
-// You can construct a concrete instance of `GetWorkflowsResultInput` via:
-//
-//	GetWorkflowsResultArgs{...}
-type GetWorkflowsResultInput interface {
-	pulumi.Input
-
-	ToGetWorkflowsResultOutput() GetWorkflowsResultOutput
-	ToGetWorkflowsResultOutputWithContext(context.Context) GetWorkflowsResultOutput
-}
-
-type GetWorkflowsResultArgs struct {
-	ClassName pulumi.StringInput     `pulumi:"className"`
-	CreatedOn pulumi.StringInput     `pulumi:"createdOn"`
-	Id        pulumi.StringInput     `pulumi:"id"`
-	Instances pulumi.Float64MapInput `pulumi:"instances"`
-	// Jurisdiction where instances of this workflow run and store data. Set when the workflow is created and cannot be changed.
-	// Available values: "eu", "fedramp", "us".
-	Jurisdiction pulumi.StringInput                   `pulumi:"jurisdiction"`
-	ModifiedOn   pulumi.StringInput                   `pulumi:"modifiedOn"`
-	Name         pulumi.StringInput                   `pulumi:"name"`
-	Schedules    GetWorkflowsResultScheduleArrayInput `pulumi:"schedules"`
-	// Whether the bound Worker was deleted, leaving this Workflow inactive.
-	ScriptDeleted pulumi.BoolInput   `pulumi:"scriptDeleted"`
-	ScriptName    pulumi.StringInput `pulumi:"scriptName"`
-	TriggeredOn   pulumi.StringInput `pulumi:"triggeredOn"`
-}
-
-func (GetWorkflowsResultArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWorkflowsResult)(nil)).Elem()
-}
-
-func (i GetWorkflowsResultArgs) ToGetWorkflowsResultOutput() GetWorkflowsResultOutput {
-	return i.ToGetWorkflowsResultOutputWithContext(context.Background())
-}
-
-func (i GetWorkflowsResultArgs) ToGetWorkflowsResultOutputWithContext(ctx context.Context) GetWorkflowsResultOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWorkflowsResultOutput)
-}
-
-// GetWorkflowsResultArrayInput is an input type that accepts GetWorkflowsResultArray and GetWorkflowsResultArrayOutput values.
-// You can construct a concrete instance of `GetWorkflowsResultArrayInput` via:
-//
-//	GetWorkflowsResultArray{ GetWorkflowsResultArgs{...} }
-type GetWorkflowsResultArrayInput interface {
-	pulumi.Input
-
-	ToGetWorkflowsResultArrayOutput() GetWorkflowsResultArrayOutput
-	ToGetWorkflowsResultArrayOutputWithContext(context.Context) GetWorkflowsResultArrayOutput
-}
-
-type GetWorkflowsResultArray []GetWorkflowsResultInput
-
-func (GetWorkflowsResultArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWorkflowsResult)(nil)).Elem()
-}
-
-func (i GetWorkflowsResultArray) ToGetWorkflowsResultArrayOutput() GetWorkflowsResultArrayOutput {
-	return i.ToGetWorkflowsResultArrayOutputWithContext(context.Background())
-}
-
-func (i GetWorkflowsResultArray) ToGetWorkflowsResultArrayOutputWithContext(ctx context.Context) GetWorkflowsResultArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWorkflowsResultArrayOutput)
-}
-
-type GetWorkflowsResultOutput struct{ *pulumi.OutputState }
-
-func (GetWorkflowsResultOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWorkflowsResult)(nil)).Elem()
-}
-
-func (o GetWorkflowsResultOutput) ToGetWorkflowsResultOutput() GetWorkflowsResultOutput {
-	return o
-}
-
-func (o GetWorkflowsResultOutput) ToGetWorkflowsResultOutputWithContext(ctx context.Context) GetWorkflowsResultOutput {
-	return o
-}
-
-func (o GetWorkflowsResultOutput) ClassName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWorkflowsResult) string { return v.ClassName }).(pulumi.StringOutput)
-}
-
-func (o GetWorkflowsResultOutput) CreatedOn() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWorkflowsResult) string { return v.CreatedOn }).(pulumi.StringOutput)
-}
-
-func (o GetWorkflowsResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWorkflowsResult) string { return v.Id }).(pulumi.StringOutput)
-}
-
-func (o GetWorkflowsResultOutput) Instances() pulumi.Float64MapOutput {
-	return o.ApplyT(func(v GetWorkflowsResult) map[string]float64 { return v.Instances }).(pulumi.Float64MapOutput)
-}
-
-// Jurisdiction where instances of this workflow run and store data. Set when the workflow is created and cannot be changed.
-// Available values: "eu", "fedramp", "us".
-func (o GetWorkflowsResultOutput) Jurisdiction() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWorkflowsResult) string { return v.Jurisdiction }).(pulumi.StringOutput)
-}
-
-func (o GetWorkflowsResultOutput) ModifiedOn() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWorkflowsResult) string { return v.ModifiedOn }).(pulumi.StringOutput)
-}
-
-func (o GetWorkflowsResultOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWorkflowsResult) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetWorkflowsResultOutput) Schedules() GetWorkflowsResultScheduleArrayOutput {
-	return o.ApplyT(func(v GetWorkflowsResult) []GetWorkflowsResultSchedule { return v.Schedules }).(GetWorkflowsResultScheduleArrayOutput)
-}
-
-// Whether the bound Worker was deleted, leaving this Workflow inactive.
-func (o GetWorkflowsResultOutput) ScriptDeleted() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetWorkflowsResult) bool { return v.ScriptDeleted }).(pulumi.BoolOutput)
-}
-
-func (o GetWorkflowsResultOutput) ScriptName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWorkflowsResult) string { return v.ScriptName }).(pulumi.StringOutput)
-}
-
-func (o GetWorkflowsResultOutput) TriggeredOn() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWorkflowsResult) string { return v.TriggeredOn }).(pulumi.StringOutput)
-}
-
-type GetWorkflowsResultArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWorkflowsResultArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWorkflowsResult)(nil)).Elem()
-}
-
-func (o GetWorkflowsResultArrayOutput) ToGetWorkflowsResultArrayOutput() GetWorkflowsResultArrayOutput {
-	return o
-}
-
-func (o GetWorkflowsResultArrayOutput) ToGetWorkflowsResultArrayOutputWithContext(ctx context.Context) GetWorkflowsResultArrayOutput {
-	return o
-}
-
-func (o GetWorkflowsResultArrayOutput) Index(i pulumi.IntInput) GetWorkflowsResultOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkflowsResult {
-		return vs[0].([]GetWorkflowsResult)[vs[1].(int)]
-	}).(GetWorkflowsResultOutput)
-}
-
-type GetWorkflowsResultSchedule struct {
-	Cron         string `pulumi:"cron"`
-	NextInstance string `pulumi:"nextInstance"`
-}
-
-// GetWorkflowsResultScheduleInput is an input type that accepts GetWorkflowsResultScheduleArgs and GetWorkflowsResultScheduleOutput values.
-// You can construct a concrete instance of `GetWorkflowsResultScheduleInput` via:
-//
-//	GetWorkflowsResultScheduleArgs{...}
-type GetWorkflowsResultScheduleInput interface {
-	pulumi.Input
-
-	ToGetWorkflowsResultScheduleOutput() GetWorkflowsResultScheduleOutput
-	ToGetWorkflowsResultScheduleOutputWithContext(context.Context) GetWorkflowsResultScheduleOutput
-}
-
-type GetWorkflowsResultScheduleArgs struct {
-	Cron         pulumi.StringInput `pulumi:"cron"`
-	NextInstance pulumi.StringInput `pulumi:"nextInstance"`
-}
-
-func (GetWorkflowsResultScheduleArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWorkflowsResultSchedule)(nil)).Elem()
-}
-
-func (i GetWorkflowsResultScheduleArgs) ToGetWorkflowsResultScheduleOutput() GetWorkflowsResultScheduleOutput {
-	return i.ToGetWorkflowsResultScheduleOutputWithContext(context.Background())
-}
-
-func (i GetWorkflowsResultScheduleArgs) ToGetWorkflowsResultScheduleOutputWithContext(ctx context.Context) GetWorkflowsResultScheduleOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWorkflowsResultScheduleOutput)
-}
-
-// GetWorkflowsResultScheduleArrayInput is an input type that accepts GetWorkflowsResultScheduleArray and GetWorkflowsResultScheduleArrayOutput values.
-// You can construct a concrete instance of `GetWorkflowsResultScheduleArrayInput` via:
-//
-//	GetWorkflowsResultScheduleArray{ GetWorkflowsResultScheduleArgs{...} }
-type GetWorkflowsResultScheduleArrayInput interface {
-	pulumi.Input
-
-	ToGetWorkflowsResultScheduleArrayOutput() GetWorkflowsResultScheduleArrayOutput
-	ToGetWorkflowsResultScheduleArrayOutputWithContext(context.Context) GetWorkflowsResultScheduleArrayOutput
-}
-
-type GetWorkflowsResultScheduleArray []GetWorkflowsResultScheduleInput
-
-func (GetWorkflowsResultScheduleArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWorkflowsResultSchedule)(nil)).Elem()
-}
-
-func (i GetWorkflowsResultScheduleArray) ToGetWorkflowsResultScheduleArrayOutput() GetWorkflowsResultScheduleArrayOutput {
-	return i.ToGetWorkflowsResultScheduleArrayOutputWithContext(context.Background())
-}
-
-func (i GetWorkflowsResultScheduleArray) ToGetWorkflowsResultScheduleArrayOutputWithContext(ctx context.Context) GetWorkflowsResultScheduleArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetWorkflowsResultScheduleArrayOutput)
-}
-
-type GetWorkflowsResultScheduleOutput struct{ *pulumi.OutputState }
-
-func (GetWorkflowsResultScheduleOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetWorkflowsResultSchedule)(nil)).Elem()
-}
-
-func (o GetWorkflowsResultScheduleOutput) ToGetWorkflowsResultScheduleOutput() GetWorkflowsResultScheduleOutput {
-	return o
-}
-
-func (o GetWorkflowsResultScheduleOutput) ToGetWorkflowsResultScheduleOutputWithContext(ctx context.Context) GetWorkflowsResultScheduleOutput {
-	return o
-}
-
-func (o GetWorkflowsResultScheduleOutput) Cron() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWorkflowsResultSchedule) string { return v.Cron }).(pulumi.StringOutput)
-}
-
-func (o GetWorkflowsResultScheduleOutput) NextInstance() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWorkflowsResultSchedule) string { return v.NextInstance }).(pulumi.StringOutput)
-}
-
-type GetWorkflowsResultScheduleArrayOutput struct{ *pulumi.OutputState }
-
-func (GetWorkflowsResultScheduleArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetWorkflowsResultSchedule)(nil)).Elem()
-}
-
-func (o GetWorkflowsResultScheduleArrayOutput) ToGetWorkflowsResultScheduleArrayOutput() GetWorkflowsResultScheduleArrayOutput {
-	return o
-}
-
-func (o GetWorkflowsResultScheduleArrayOutput) ToGetWorkflowsResultScheduleArrayOutputWithContext(ctx context.Context) GetWorkflowsResultScheduleArrayOutput {
-	return o
-}
-
-func (o GetWorkflowsResultScheduleArrayOutput) Index(i pulumi.IntInput) GetWorkflowsResultScheduleOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkflowsResultSchedule {
-		return vs[0].([]GetWorkflowsResultSchedule)[vs[1].(int)]
-	}).(GetWorkflowsResultScheduleOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalFilter struct {
-	// Search by id, name, hostname
-	Search *string `pulumi:"search"`
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalFilterInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalFilterArgs and GetZeroTrustAccessAiControlsMcpPortalFilterOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalFilterInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalFilterArgs{...}
-type GetZeroTrustAccessAiControlsMcpPortalFilterInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalFilterOutput() GetZeroTrustAccessAiControlsMcpPortalFilterOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalFilterOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalFilterOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalFilterArgs struct {
-	// Search by id, name, hostname
-	Search pulumi.StringPtrInput `pulumi:"search"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpPortalFilterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalFilter)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalFilterArgs) ToGetZeroTrustAccessAiControlsMcpPortalFilterOutput() GetZeroTrustAccessAiControlsMcpPortalFilterOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalFilterOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalFilterArgs) ToGetZeroTrustAccessAiControlsMcpPortalFilterOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalFilterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalFilterOutput)
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalFilterArgs) ToGetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput() GetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalFilterPtrOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalFilterArgs) ToGetZeroTrustAccessAiControlsMcpPortalFilterPtrOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalFilterOutput).ToGetZeroTrustAccessAiControlsMcpPortalFilterPtrOutputWithContext(ctx)
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalFilterPtrInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalFilterArgs, GetZeroTrustAccessAiControlsMcpPortalFilterPtr and GetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalFilterPtrInput` via:
-//
-//	        GetZeroTrustAccessAiControlsMcpPortalFilterArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetZeroTrustAccessAiControlsMcpPortalFilterPtrInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput() GetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalFilterPtrOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput
-}
-
-type getZeroTrustAccessAiControlsMcpPortalFilterPtrType GetZeroTrustAccessAiControlsMcpPortalFilterArgs
-
-func GetZeroTrustAccessAiControlsMcpPortalFilterPtr(v *GetZeroTrustAccessAiControlsMcpPortalFilterArgs) GetZeroTrustAccessAiControlsMcpPortalFilterPtrInput {
-	return (*getZeroTrustAccessAiControlsMcpPortalFilterPtrType)(v)
-}
-
-func (*getZeroTrustAccessAiControlsMcpPortalFilterPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetZeroTrustAccessAiControlsMcpPortalFilter)(nil)).Elem()
-}
-
-func (i *getZeroTrustAccessAiControlsMcpPortalFilterPtrType) ToGetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput() GetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalFilterPtrOutputWithContext(context.Background())
-}
-
-func (i *getZeroTrustAccessAiControlsMcpPortalFilterPtrType) ToGetZeroTrustAccessAiControlsMcpPortalFilterPtrOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalFilterOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalFilterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalFilter)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalFilterOutput) ToGetZeroTrustAccessAiControlsMcpPortalFilterOutput() GetZeroTrustAccessAiControlsMcpPortalFilterOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalFilterOutput) ToGetZeroTrustAccessAiControlsMcpPortalFilterOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalFilterOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalFilterOutput) ToGetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput() GetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput {
-	return o.ToGetZeroTrustAccessAiControlsMcpPortalFilterPtrOutputWithContext(context.Background())
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalFilterOutput) ToGetZeroTrustAccessAiControlsMcpPortalFilterPtrOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetZeroTrustAccessAiControlsMcpPortalFilter) *GetZeroTrustAccessAiControlsMcpPortalFilter {
-		return &v
-	}).(GetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput)
-}
-
-// Search by id, name, hostname
-func (o GetZeroTrustAccessAiControlsMcpPortalFilterOutput) Search() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalFilter) *string { return v.Search }).(pulumi.StringPtrOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetZeroTrustAccessAiControlsMcpPortalFilter)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput) ToGetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput() GetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput) ToGetZeroTrustAccessAiControlsMcpPortalFilterPtrOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput) Elem() GetZeroTrustAccessAiControlsMcpPortalFilterOutput {
-	return o.ApplyT(func(v *GetZeroTrustAccessAiControlsMcpPortalFilter) GetZeroTrustAccessAiControlsMcpPortalFilter {
-		if v != nil {
-			return *v
-		}
-		var ret GetZeroTrustAccessAiControlsMcpPortalFilter
-		return ret
-	}).(GetZeroTrustAccessAiControlsMcpPortalFilterOutput)
-}
-
-// Search by id, name, hostname
-func (o GetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput) Search() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetZeroTrustAccessAiControlsMcpPortalFilter) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Search
-	}).(pulumi.StringPtrOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServer struct {
-	// Safe subset of auth*credentials surfaced to the dashboard. Includes auth*mode (dcr|manual), has*client*secret, client*secret*version, and the OAuth endpoints + client*id for manual servers. Never includes the secret value.
-	AuthConfigSummary GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummary `pulumi:"authConfigSummary"`
-	// Authentication method used to connect to the upstream MCP server.
-	// Available values: "oauth", "bearer", "unauthenticated".
-	AuthType string `pulumi:"authType"`
-	// Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
-	// Available values: "notRequired", "required", "connected", "stale", "manual".
-	AuthenticationStatus string `pulumi:"authenticationStatus"`
-	CreatedAt            string `pulumi:"createdAt"`
-	CreatedBy            string `pulumi:"createdBy"`
-	// Hide this server's tools and prompts by default. To expose specific capabilities, set enabled: true for them in updated*tools or updated*prompts.
-	DefaultDisabled bool `pulumi:"defaultDisabled"`
-	// Optional description of the MCP server.
-	Description  string                                                  `pulumi:"description"`
-	Error        string                                                  `pulumi:"error"`
-	ErrorDetails GetZeroTrustAccessAiControlsMcpPortalServerErrorDetails `pulumi:"errorDetails"`
-	// URL of the upstream MCP endpoint.
-	Hostname string `pulumi:"hostname"`
-	// Unique identifier for the MCP server.
-	Id string `pulumi:"id"`
-	// When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect*uri' instead of the portal callback URL. The default is false. Set 'is*shared*oauth*callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server.
-	IsSharedOauthCallbackEnabled bool   `pulumi:"isSharedOauthCallbackEnabled"`
-	LastSuccessfulSync           string `pulumi:"lastSuccessfulSync"`
-	LastSynced                   string `pulumi:"lastSynced"`
-	ModifiedAt                   string `pulumi:"modifiedAt"`
-	ModifiedBy                   string `pulumi:"modifiedBy"`
-	// Display name for the MCP server.
-	Name     string              `pulumi:"name"`
-	OnBehalf bool                `pulumi:"onBehalf"`
-	Prompts  []map[string]string `pulumi:"prompts"`
-	// Timestamp of the most recent successful admin OAuth registration.
-	RegisteredAt string `pulumi:"registeredAt"`
-	// Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
-	SecureWebGateway bool `pulumi:"secureWebGateway"`
-	// Unique identifier for the MCP server.
-	ServerId string `pulumi:"serverId"`
-	// Current sync state of the server
-	// Available values: "waiting", "ready", "stale", "error".
-	Status         string                                                     `pulumi:"status"`
-	Tools          []map[string]string                                        `pulumi:"tools"`
-	UpdatedPrompts []GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt `pulumi:"updatedPrompts"`
-	UpdatedTools   []GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool   `pulumi:"updatedTools"`
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalServerInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalServerArgs and GetZeroTrustAccessAiControlsMcpPortalServerOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalServerInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalServerArgs{...}
-type GetZeroTrustAccessAiControlsMcpPortalServerInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalServerOutput() GetZeroTrustAccessAiControlsMcpPortalServerOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalServerOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalServerOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerArgs struct {
-	// Safe subset of auth*credentials surfaced to the dashboard. Includes auth*mode (dcr|manual), has*client*secret, client*secret*version, and the OAuth endpoints + client*id for manual servers. Never includes the secret value.
-	AuthConfigSummary GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryInput `pulumi:"authConfigSummary"`
-	// Authentication method used to connect to the upstream MCP server.
-	// Available values: "oauth", "bearer", "unauthenticated".
-	AuthType pulumi.StringInput `pulumi:"authType"`
-	// Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
-	// Available values: "notRequired", "required", "connected", "stale", "manual".
-	AuthenticationStatus pulumi.StringInput `pulumi:"authenticationStatus"`
-	CreatedAt            pulumi.StringInput `pulumi:"createdAt"`
-	CreatedBy            pulumi.StringInput `pulumi:"createdBy"`
-	// Hide this server's tools and prompts by default. To expose specific capabilities, set enabled: true for them in updated*tools or updated*prompts.
-	DefaultDisabled pulumi.BoolInput `pulumi:"defaultDisabled"`
-	// Optional description of the MCP server.
-	Description  pulumi.StringInput                                           `pulumi:"description"`
-	Error        pulumi.StringInput                                           `pulumi:"error"`
-	ErrorDetails GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsInput `pulumi:"errorDetails"`
-	// URL of the upstream MCP endpoint.
-	Hostname pulumi.StringInput `pulumi:"hostname"`
-	// Unique identifier for the MCP server.
-	Id pulumi.StringInput `pulumi:"id"`
-	// When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect*uri' instead of the portal callback URL. The default is false. Set 'is*shared*oauth*callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server.
-	IsSharedOauthCallbackEnabled pulumi.BoolInput   `pulumi:"isSharedOauthCallbackEnabled"`
-	LastSuccessfulSync           pulumi.StringInput `pulumi:"lastSuccessfulSync"`
-	LastSynced                   pulumi.StringInput `pulumi:"lastSynced"`
-	ModifiedAt                   pulumi.StringInput `pulumi:"modifiedAt"`
-	ModifiedBy                   pulumi.StringInput `pulumi:"modifiedBy"`
-	// Display name for the MCP server.
-	Name     pulumi.StringInput         `pulumi:"name"`
-	OnBehalf pulumi.BoolInput           `pulumi:"onBehalf"`
-	Prompts  pulumi.StringMapArrayInput `pulumi:"prompts"`
-	// Timestamp of the most recent successful admin OAuth registration.
-	RegisteredAt pulumi.StringInput `pulumi:"registeredAt"`
-	// Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
-	SecureWebGateway pulumi.BoolInput `pulumi:"secureWebGateway"`
-	// Unique identifier for the MCP server.
-	ServerId pulumi.StringInput `pulumi:"serverId"`
-	// Current sync state of the server
-	// Available values: "waiting", "ready", "stale", "error".
-	Status         pulumi.StringInput                                                 `pulumi:"status"`
-	Tools          pulumi.StringMapArrayInput                                         `pulumi:"tools"`
-	UpdatedPrompts GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayInput `pulumi:"updatedPrompts"`
-	UpdatedTools   GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayInput   `pulumi:"updatedTools"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpPortalServerArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServer)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalServerArgs) ToGetZeroTrustAccessAiControlsMcpPortalServerOutput() GetZeroTrustAccessAiControlsMcpPortalServerOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalServerOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalServerArgs) ToGetZeroTrustAccessAiControlsMcpPortalServerOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalServerOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalServerOutput)
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalServerArrayInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalServerArray and GetZeroTrustAccessAiControlsMcpPortalServerArrayOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalServerArrayInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalServerArray{ GetZeroTrustAccessAiControlsMcpPortalServerArgs{...} }
-type GetZeroTrustAccessAiControlsMcpPortalServerArrayInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalServerArrayOutput() GetZeroTrustAccessAiControlsMcpPortalServerArrayOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalServerArrayOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalServerArrayOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerArray []GetZeroTrustAccessAiControlsMcpPortalServerInput
-
-func (GetZeroTrustAccessAiControlsMcpPortalServerArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetZeroTrustAccessAiControlsMcpPortalServer)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalServerArray) ToGetZeroTrustAccessAiControlsMcpPortalServerArrayOutput() GetZeroTrustAccessAiControlsMcpPortalServerArrayOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalServerArrayOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalServerArray) ToGetZeroTrustAccessAiControlsMcpPortalServerArrayOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalServerArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalServerArrayOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalServerOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServer)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) ToGetZeroTrustAccessAiControlsMcpPortalServerOutput() GetZeroTrustAccessAiControlsMcpPortalServerOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) ToGetZeroTrustAccessAiControlsMcpPortalServerOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalServerOutput {
-	return o
-}
-
-// Safe subset of auth*credentials surfaced to the dashboard. Includes auth*mode (dcr|manual), has*client*secret, client*secret*version, and the OAuth endpoints + client*id for manual servers. Never includes the secret value.
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) AuthConfigSummary() GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummary {
-		return v.AuthConfigSummary
-	}).(GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput)
-}
-
-// Authentication method used to connect to the upstream MCP server.
-// Available values: "oauth", "bearer", "unauthenticated".
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) AuthType() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) string { return v.AuthType }).(pulumi.StringOutput)
-}
-
-// Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
-// Available values: "notRequired", "required", "connected", "stale", "manual".
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) AuthenticationStatus() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) string { return v.AuthenticationStatus }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) CreatedAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) string { return v.CreatedAt }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) CreatedBy() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) string { return v.CreatedBy }).(pulumi.StringOutput)
-}
-
-// Hide this server's tools and prompts by default. To expose specific capabilities, set enabled: true for them in updated*tools or updated*prompts.
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) DefaultDisabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) bool { return v.DefaultDisabled }).(pulumi.BoolOutput)
-}
-
-// Optional description of the MCP server.
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) Description() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) string { return v.Description }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) Error() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) string { return v.Error }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) ErrorDetails() GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) GetZeroTrustAccessAiControlsMcpPortalServerErrorDetails {
-		return v.ErrorDetails
-	}).(GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput)
-}
-
-// URL of the upstream MCP endpoint.
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) Hostname() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) string { return v.Hostname }).(pulumi.StringOutput)
-}
-
-// Unique identifier for the MCP server.
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect*uri' instead of the portal callback URL. The default is false. Set 'is*shared*oauth*callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server.
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) IsSharedOauthCallbackEnabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) bool { return v.IsSharedOauthCallbackEnabled }).(pulumi.BoolOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) LastSuccessfulSync() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) string { return v.LastSuccessfulSync }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) LastSynced() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) string { return v.LastSynced }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) ModifiedAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) string { return v.ModifiedAt }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) ModifiedBy() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) string { return v.ModifiedBy }).(pulumi.StringOutput)
-}
-
-// Display name for the MCP server.
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) OnBehalf() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) bool { return v.OnBehalf }).(pulumi.BoolOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) Prompts() pulumi.StringMapArrayOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) []map[string]string { return v.Prompts }).(pulumi.StringMapArrayOutput)
-}
-
-// Timestamp of the most recent successful admin OAuth registration.
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) RegisteredAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) string { return v.RegisteredAt }).(pulumi.StringOutput)
-}
-
-// Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) SecureWebGateway() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) bool { return v.SecureWebGateway }).(pulumi.BoolOutput)
-}
-
-// Unique identifier for the MCP server.
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) ServerId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) string { return v.ServerId }).(pulumi.StringOutput)
-}
-
-// Current sync state of the server
-// Available values: "waiting", "ready", "stale", "error".
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) Status() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) string { return v.Status }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) Tools() pulumi.StringMapArrayOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) []map[string]string { return v.Tools }).(pulumi.StringMapArrayOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) UpdatedPrompts() GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) []GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt {
-		return v.UpdatedPrompts
-	}).(GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerOutput) UpdatedTools() GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServer) []GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool {
-		return v.UpdatedTools
-	}).(GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerArrayOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalServerArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetZeroTrustAccessAiControlsMcpPortalServer)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerArrayOutput) ToGetZeroTrustAccessAiControlsMcpPortalServerArrayOutput() GetZeroTrustAccessAiControlsMcpPortalServerArrayOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerArrayOutput) ToGetZeroTrustAccessAiControlsMcpPortalServerArrayOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalServerArrayOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerArrayOutput) Index(i pulumi.IntInput) GetZeroTrustAccessAiControlsMcpPortalServerOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetZeroTrustAccessAiControlsMcpPortalServer {
-		return vs[0].([]GetZeroTrustAccessAiControlsMcpPortalServer)[vs[1].(int)]
-	}).(GetZeroTrustAccessAiControlsMcpPortalServerOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummary struct {
-	// Available values: "dcr", "manual".
-	AuthMode            string                                                                       `pulumi:"authMode"`
-	ClientSecretVersion float64                                                                      `pulumi:"clientSecretVersion"`
-	Config              GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfig           `pulumi:"config"`
-	HasClientSecret     bool                                                                         `pulumi:"hasClientSecret"`
-	RegistrationInfo    GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfo `pulumi:"registrationInfo"`
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryArgs and GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryArgs{...}
-type GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput() GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryArgs struct {
-	// Available values: "dcr", "manual".
-	AuthMode            pulumi.StringInput                                                                `pulumi:"authMode"`
-	ClientSecretVersion pulumi.Float64Input                                                               `pulumi:"clientSecretVersion"`
-	Config              GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigInput           `pulumi:"config"`
-	HasClientSecret     pulumi.BoolInput                                                                  `pulumi:"hasClientSecret"`
-	RegistrationInfo    GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoInput `pulumi:"registrationInfo"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummary)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryArgs) ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput() GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryArgs) ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummary)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput) ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput() GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput) ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput {
-	return o
-}
-
-// Available values: "dcr", "manual".
-func (o GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput) AuthMode() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummary) string { return v.AuthMode }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput) ClientSecretVersion() pulumi.Float64Output {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummary) float64 {
-		return v.ClientSecretVersion
-	}).(pulumi.Float64Output)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput) Config() GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummary) GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfig {
-		return v.Config
-	}).(GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput) HasClientSecret() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummary) bool { return v.HasClientSecret }).(pulumi.BoolOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput) RegistrationInfo() GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummary) GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfo {
-		return v.RegistrationInfo
-	}).(GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfig struct {
-	AuthorizationEndpoint string `pulumi:"authorizationEndpoint"`
-	Issuer                string `pulumi:"issuer"`
-	Resource              string `pulumi:"resource"`
-	RevocationEndpoint    string `pulumi:"revocationEndpoint"`
-	TokenEndpoint         string `pulumi:"tokenEndpoint"`
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigArgs and GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigArgs{...}
-type GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput() GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigArgs struct {
-	AuthorizationEndpoint pulumi.StringInput `pulumi:"authorizationEndpoint"`
-	Issuer                pulumi.StringInput `pulumi:"issuer"`
-	Resource              pulumi.StringInput `pulumi:"resource"`
-	RevocationEndpoint    pulumi.StringInput `pulumi:"revocationEndpoint"`
-	TokenEndpoint         pulumi.StringInput `pulumi:"tokenEndpoint"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfig)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigArgs) ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput() GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigArgs) ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfig)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput) ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput() GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput) ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput) AuthorizationEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfig) string {
-		return v.AuthorizationEndpoint
-	}).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput) Issuer() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfig) string { return v.Issuer }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput) Resource() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfig) string { return v.Resource }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput) RevocationEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfig) string {
-		return v.RevocationEndpoint
-	}).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput) TokenEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfig) string {
-		return v.TokenEndpoint
-	}).(pulumi.StringOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfo struct {
-	ClientId                string   `pulumi:"clientId"`
-	RedirectUris            []string `pulumi:"redirectUris"`
-	Scope                   string   `pulumi:"scope"`
-	TokenEndpointAuthMethod string   `pulumi:"tokenEndpointAuthMethod"`
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoArgs and GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoArgs{...}
-type GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput() GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoArgs struct {
-	ClientId                pulumi.StringInput      `pulumi:"clientId"`
-	RedirectUris            pulumi.StringArrayInput `pulumi:"redirectUris"`
-	Scope                   pulumi.StringInput      `pulumi:"scope"`
-	TokenEndpointAuthMethod pulumi.StringInput      `pulumi:"tokenEndpointAuthMethod"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfo)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoArgs) ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput() GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoArgs) ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfo)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput) ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput() GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput) ToGetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput) ClientId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfo) string {
-		return v.ClientId
-	}).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput) RedirectUris() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfo) []string {
-		return v.RedirectUris
-	}).(pulumi.StringArrayOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput) Scope() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfo) string {
-		return v.Scope
-	}).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput) TokenEndpointAuthMethod() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfo) string {
-		return v.TokenEndpointAuthMethod
-	}).(pulumi.StringOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerErrorDetails struct {
-	// Underlying error message
-	Cause string `pulumi:"cause"`
-	// True = MCP server returned an error. False = couldn't reach the server
-	IsUpstream bool `pulumi:"isUpstream"`
-	// MCP protocol error code
-	McpCode float64 `pulumi:"mcpCode"`
-	// Whether the error is transient and worth retrying
-	Retryable bool `pulumi:"retryable"`
-	// HTTP status code from the server
-	StatusCode float64 `pulumi:"statusCode"`
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsArgs and GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsArgs{...}
-type GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput() GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsArgs struct {
-	// Underlying error message
-	Cause pulumi.StringInput `pulumi:"cause"`
-	// True = MCP server returned an error. False = couldn't reach the server
-	IsUpstream pulumi.BoolInput `pulumi:"isUpstream"`
-	// MCP protocol error code
-	McpCode pulumi.Float64Input `pulumi:"mcpCode"`
-	// Whether the error is transient and worth retrying
-	Retryable pulumi.BoolInput `pulumi:"retryable"`
-	// HTTP status code from the server
-	StatusCode pulumi.Float64Input `pulumi:"statusCode"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerErrorDetails)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsArgs) ToGetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput() GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsArgs) ToGetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerErrorDetails)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput) ToGetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput() GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput) ToGetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput {
-	return o
-}
-
-// Underlying error message
-func (o GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput) Cause() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerErrorDetails) string { return v.Cause }).(pulumi.StringOutput)
-}
-
-// True = MCP server returned an error. False = couldn't reach the server
-func (o GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput) IsUpstream() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerErrorDetails) bool { return v.IsUpstream }).(pulumi.BoolOutput)
-}
-
-// MCP protocol error code
-func (o GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput) McpCode() pulumi.Float64Output {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerErrorDetails) float64 { return v.McpCode }).(pulumi.Float64Output)
-}
-
-// Whether the error is transient and worth retrying
-func (o GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput) Retryable() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerErrorDetails) bool { return v.Retryable }).(pulumi.BoolOutput)
-}
-
-// HTTP status code from the server
-func (o GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput) StatusCode() pulumi.Float64Output {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerErrorDetails) float64 { return v.StatusCode }).(pulumi.Float64Output)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt struct {
-	Enabled           bool   `pulumi:"enabled"`
-	Name              string `pulumi:"name"`
-	PortalAlias       string `pulumi:"portalAlias"`
-	PortalDescription string `pulumi:"portalDescription"`
-	ServerAlias       string `pulumi:"serverAlias"`
-	ServerDescription string `pulumi:"serverDescription"`
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArgs and GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArgs{...}
-type GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput() GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArgs struct {
-	Enabled           pulumi.BoolInput   `pulumi:"enabled"`
-	Name              pulumi.StringInput `pulumi:"name"`
-	PortalAlias       pulumi.StringInput `pulumi:"portalAlias"`
-	PortalDescription pulumi.StringInput `pulumi:"portalDescription"`
-	ServerAlias       pulumi.StringInput `pulumi:"serverAlias"`
-	ServerDescription pulumi.StringInput `pulumi:"serverDescription"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArgs) ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput() GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArgs) ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput)
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArray and GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArray{ GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArgs{...} }
-type GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutput() GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArray []GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptInput
-
-func (GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArray) ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutput() GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArray) ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput) ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput() GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput) ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput) Enabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt) bool { return v.Enabled }).(pulumi.BoolOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput) PortalAlias() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt) string { return v.PortalAlias }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput) PortalDescription() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt) string { return v.PortalDescription }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput) ServerAlias() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt) string { return v.ServerAlias }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput) ServerDescription() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt) string { return v.ServerDescription }).(pulumi.StringOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutput) ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutput() GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutput) ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutput) Index(i pulumi.IntInput) GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt {
-		return vs[0].([]GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt)[vs[1].(int)]
-	}).(GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool struct {
-	Enabled           bool   `pulumi:"enabled"`
-	Name              string `pulumi:"name"`
-	PortalAlias       string `pulumi:"portalAlias"`
-	PortalDescription string `pulumi:"portalDescription"`
-	ServerAlias       string `pulumi:"serverAlias"`
-	ServerDescription string `pulumi:"serverDescription"`
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArgs and GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArgs{...}
-type GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput() GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArgs struct {
-	Enabled           pulumi.BoolInput   `pulumi:"enabled"`
-	Name              pulumi.StringInput `pulumi:"name"`
-	PortalAlias       pulumi.StringInput `pulumi:"portalAlias"`
-	PortalDescription pulumi.StringInput `pulumi:"portalDescription"`
-	ServerAlias       pulumi.StringInput `pulumi:"serverAlias"`
-	ServerDescription pulumi.StringInput `pulumi:"serverDescription"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArgs) ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput() GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArgs) ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput)
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArray and GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArray{ GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArgs{...} }
-type GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutput() GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArray []GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolInput
-
-func (GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArray) ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutput() GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArray) ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput) ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput() GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput) ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput) Enabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool) bool { return v.Enabled }).(pulumi.BoolOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput) PortalAlias() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool) string { return v.PortalAlias }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput) PortalDescription() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool) string { return v.PortalDescription }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput) ServerAlias() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool) string { return v.ServerAlias }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput) ServerDescription() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool) string { return v.ServerDescription }).(pulumi.StringOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutput) ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutput() GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutput) ToGetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutput) Index(i pulumi.IntInput) GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool {
-		return vs[0].([]GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool)[vs[1].(int)]
-	}).(GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResult struct {
-	// Deprecated: use `codeMode` for new integrations. `true` maps to any non-off Code Mode policy; `false` maps to `code_mode: off`. If both fields are sent, they must be consistent or the request returns a 400.
-	//
-	// Deprecated: This attribute is deprecated.
-	AllowCodeMode bool `pulumi:"allowCodeMode"`
-	// Code Mode policy for this portal. `off`: Code Mode is unavailable; query parameters are ignored. `optIn`: Code Mode is off by default; clients turn it on with `?codemode=search_and_execute`. `defaultOn`: Code Mode is on by default; clients can opt out with `?codemode=off`. `enforced`: Code Mode is always on; query parameters are ignored. Defaults to `optIn` when omitted on create. If both `codeMode` and `allowCodeMode` are sent, they must be consistent or the request returns a 400.
-	// Available values: "off", "opt*in", "default*on", "enforced".
-	CodeMode  string `pulumi:"codeMode"`
-	CreatedAt string `pulumi:"createdAt"`
-	CreatedBy string `pulumi:"createdBy"`
-	// Optional description of the MCP portal.
-	Description string `pulumi:"description"`
-	// Hostname where the MCP portal is available.
-	Hostname string `pulumi:"hostname"`
-	// Unique identifier for the MCP portal.
-	Id         string `pulumi:"id"`
-	ModifiedAt string `pulumi:"modifiedAt"`
-	ModifiedBy string `pulumi:"modifiedBy"`
-	// Display name for the MCP portal.
-	Name string `pulumi:"name"`
-	// Route outbound MCP traffic through Zero Trust Secure Web Gateway.
-	SecureWebGateway bool                                                 `pulumi:"secureWebGateway"`
-	Servers          []GetZeroTrustAccessAiControlsMcpPortalsResultServer `pulumi:"servers"`
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalsResultInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalsResultArgs and GetZeroTrustAccessAiControlsMcpPortalsResultOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalsResultInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalsResultArgs{...}
-type GetZeroTrustAccessAiControlsMcpPortalsResultInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultOutput() GetZeroTrustAccessAiControlsMcpPortalsResultOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultArgs struct {
-	// Deprecated: use `codeMode` for new integrations. `true` maps to any non-off Code Mode policy; `false` maps to `code_mode: off`. If both fields are sent, they must be consistent or the request returns a 400.
-	//
-	// Deprecated: This attribute is deprecated.
-	AllowCodeMode pulumi.BoolInput `pulumi:"allowCodeMode"`
-	// Code Mode policy for this portal. `off`: Code Mode is unavailable; query parameters are ignored. `optIn`: Code Mode is off by default; clients turn it on with `?codemode=search_and_execute`. `defaultOn`: Code Mode is on by default; clients can opt out with `?codemode=off`. `enforced`: Code Mode is always on; query parameters are ignored. Defaults to `optIn` when omitted on create. If both `codeMode` and `allowCodeMode` are sent, they must be consistent or the request returns a 400.
-	// Available values: "off", "opt*in", "default*on", "enforced".
-	CodeMode  pulumi.StringInput `pulumi:"codeMode"`
-	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
-	CreatedBy pulumi.StringInput `pulumi:"createdBy"`
-	// Optional description of the MCP portal.
-	Description pulumi.StringInput `pulumi:"description"`
-	// Hostname where the MCP portal is available.
-	Hostname pulumi.StringInput `pulumi:"hostname"`
-	// Unique identifier for the MCP portal.
-	Id         pulumi.StringInput `pulumi:"id"`
-	ModifiedAt pulumi.StringInput `pulumi:"modifiedAt"`
-	ModifiedBy pulumi.StringInput `pulumi:"modifiedBy"`
-	// Display name for the MCP portal.
-	Name pulumi.StringInput `pulumi:"name"`
-	// Route outbound MCP traffic through Zero Trust Secure Web Gateway.
-	SecureWebGateway pulumi.BoolInput                                             `pulumi:"secureWebGateway"`
-	Servers          GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayInput `pulumi:"servers"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResult)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultArgs) ToGetZeroTrustAccessAiControlsMcpPortalsResultOutput() GetZeroTrustAccessAiControlsMcpPortalsResultOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalsResultOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultArgs) ToGetZeroTrustAccessAiControlsMcpPortalsResultOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalsResultOutput)
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalsResultArrayInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalsResultArray and GetZeroTrustAccessAiControlsMcpPortalsResultArrayOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalsResultArrayInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalsResultArray{ GetZeroTrustAccessAiControlsMcpPortalsResultArgs{...} }
-type GetZeroTrustAccessAiControlsMcpPortalsResultArrayInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultArrayOutput() GetZeroTrustAccessAiControlsMcpPortalsResultArrayOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultArrayOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultArrayOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultArray []GetZeroTrustAccessAiControlsMcpPortalsResultInput
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetZeroTrustAccessAiControlsMcpPortalsResult)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultArray) ToGetZeroTrustAccessAiControlsMcpPortalsResultArrayOutput() GetZeroTrustAccessAiControlsMcpPortalsResultArrayOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalsResultArrayOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultArray) ToGetZeroTrustAccessAiControlsMcpPortalsResultArrayOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalsResultArrayOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResult)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultOutput() GetZeroTrustAccessAiControlsMcpPortalsResultOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultOutput {
-	return o
-}
-
-// Deprecated: use `codeMode` for new integrations. `true` maps to any non-off Code Mode policy; `false` maps to `code_mode: off`. If both fields are sent, they must be consistent or the request returns a 400.
-//
-// Deprecated: This attribute is deprecated.
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultOutput) AllowCodeMode() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResult) bool { return v.AllowCodeMode }).(pulumi.BoolOutput)
-}
-
-// Code Mode policy for this portal. `off`: Code Mode is unavailable; query parameters are ignored. `optIn`: Code Mode is off by default; clients turn it on with `?codemode=search_and_execute`. `defaultOn`: Code Mode is on by default; clients can opt out with `?codemode=off`. `enforced`: Code Mode is always on; query parameters are ignored. Defaults to `optIn` when omitted on create. If both `codeMode` and `allowCodeMode` are sent, they must be consistent or the request returns a 400.
-// Available values: "off", "opt*in", "default*on", "enforced".
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultOutput) CodeMode() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResult) string { return v.CodeMode }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultOutput) CreatedAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResult) string { return v.CreatedAt }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultOutput) CreatedBy() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResult) string { return v.CreatedBy }).(pulumi.StringOutput)
-}
-
-// Optional description of the MCP portal.
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultOutput) Description() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResult) string { return v.Description }).(pulumi.StringOutput)
-}
-
-// Hostname where the MCP portal is available.
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultOutput) Hostname() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResult) string { return v.Hostname }).(pulumi.StringOutput)
-}
-
-// Unique identifier for the MCP portal.
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResult) string { return v.Id }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultOutput) ModifiedAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResult) string { return v.ModifiedAt }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultOutput) ModifiedBy() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResult) string { return v.ModifiedBy }).(pulumi.StringOutput)
-}
-
-// Display name for the MCP portal.
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResult) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// Route outbound MCP traffic through Zero Trust Secure Web Gateway.
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultOutput) SecureWebGateway() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResult) bool { return v.SecureWebGateway }).(pulumi.BoolOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultOutput) Servers() GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResult) []GetZeroTrustAccessAiControlsMcpPortalsResultServer {
-		return v.Servers
-	}).(GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultArrayOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetZeroTrustAccessAiControlsMcpPortalsResult)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultArrayOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultArrayOutput() GetZeroTrustAccessAiControlsMcpPortalsResultArrayOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultArrayOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultArrayOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultArrayOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultArrayOutput) Index(i pulumi.IntInput) GetZeroTrustAccessAiControlsMcpPortalsResultOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetZeroTrustAccessAiControlsMcpPortalsResult {
-		return vs[0].([]GetZeroTrustAccessAiControlsMcpPortalsResult)[vs[1].(int)]
-	}).(GetZeroTrustAccessAiControlsMcpPortalsResultOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServer struct {
-	// Safe subset of auth*credentials surfaced to the dashboard. Includes auth*mode (dcr|manual), has*client*secret, client*secret*version, and the OAuth endpoints + client*id for manual servers. Never includes the secret value.
-	AuthConfigSummary GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummary `pulumi:"authConfigSummary"`
-	// Authentication method used to connect to the upstream MCP server.
-	// Available values: "oauth", "bearer", "unauthenticated".
-	AuthType string `pulumi:"authType"`
-	// Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
-	// Available values: "notRequired", "required", "connected", "stale", "manual".
-	AuthenticationStatus string `pulumi:"authenticationStatus"`
-	CreatedAt            string `pulumi:"createdAt"`
-	CreatedBy            string `pulumi:"createdBy"`
-	// Hide this server's tools and prompts by default. To expose specific capabilities, set enabled: true for them in updated*tools or updated*prompts.
-	DefaultDisabled bool `pulumi:"defaultDisabled"`
-	// Optional description of the MCP server.
-	Description  string                                                         `pulumi:"description"`
-	Error        string                                                         `pulumi:"error"`
-	ErrorDetails GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetails `pulumi:"errorDetails"`
-	// URL of the upstream MCP endpoint.
-	Hostname string `pulumi:"hostname"`
-	// Unique identifier for the MCP server.
-	Id string `pulumi:"id"`
-	// When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect*uri' instead of the portal callback URL. The default is false. Set 'is*shared*oauth*callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server.
-	IsSharedOauthCallbackEnabled bool   `pulumi:"isSharedOauthCallbackEnabled"`
-	LastSuccessfulSync           string `pulumi:"lastSuccessfulSync"`
-	LastSynced                   string `pulumi:"lastSynced"`
-	ModifiedAt                   string `pulumi:"modifiedAt"`
-	ModifiedBy                   string `pulumi:"modifiedBy"`
-	// Display name for the MCP server.
-	Name     string              `pulumi:"name"`
-	OnBehalf bool                `pulumi:"onBehalf"`
-	Prompts  []map[string]string `pulumi:"prompts"`
-	// Timestamp of the most recent successful admin OAuth registration.
-	RegisteredAt string `pulumi:"registeredAt"`
-	// Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
-	SecureWebGateway bool `pulumi:"secureWebGateway"`
-	// Unique identifier for the MCP server.
-	ServerId string `pulumi:"serverId"`
-	// Current sync state of the server
-	// Available values: "waiting", "ready", "stale", "error".
-	Status         string                                                            `pulumi:"status"`
-	Tools          []map[string]string                                               `pulumi:"tools"`
-	UpdatedPrompts []GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPrompt `pulumi:"updatedPrompts"`
-	UpdatedTools   []GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool   `pulumi:"updatedTools"`
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalsResultServerInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalsResultServerArgs and GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalsResultServerInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalsResultServerArgs{...}
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultServerOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultServerOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerArgs struct {
-	// Safe subset of auth*credentials surfaced to the dashboard. Includes auth*mode (dcr|manual), has*client*secret, client*secret*version, and the OAuth endpoints + client*id for manual servers. Never includes the secret value.
-	AuthConfigSummary GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryInput `pulumi:"authConfigSummary"`
-	// Authentication method used to connect to the upstream MCP server.
-	// Available values: "oauth", "bearer", "unauthenticated".
-	AuthType pulumi.StringInput `pulumi:"authType"`
-	// Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
-	// Available values: "notRequired", "required", "connected", "stale", "manual".
-	AuthenticationStatus pulumi.StringInput `pulumi:"authenticationStatus"`
-	CreatedAt            pulumi.StringInput `pulumi:"createdAt"`
-	CreatedBy            pulumi.StringInput `pulumi:"createdBy"`
-	// Hide this server's tools and prompts by default. To expose specific capabilities, set enabled: true for them in updated*tools or updated*prompts.
-	DefaultDisabled pulumi.BoolInput `pulumi:"defaultDisabled"`
-	// Optional description of the MCP server.
-	Description  pulumi.StringInput                                                  `pulumi:"description"`
-	Error        pulumi.StringInput                                                  `pulumi:"error"`
-	ErrorDetails GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsInput `pulumi:"errorDetails"`
-	// URL of the upstream MCP endpoint.
-	Hostname pulumi.StringInput `pulumi:"hostname"`
-	// Unique identifier for the MCP server.
-	Id pulumi.StringInput `pulumi:"id"`
-	// When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect*uri' instead of the portal callback URL. The default is false. Set 'is*shared*oauth*callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server.
-	IsSharedOauthCallbackEnabled pulumi.BoolInput   `pulumi:"isSharedOauthCallbackEnabled"`
-	LastSuccessfulSync           pulumi.StringInput `pulumi:"lastSuccessfulSync"`
-	LastSynced                   pulumi.StringInput `pulumi:"lastSynced"`
-	ModifiedAt                   pulumi.StringInput `pulumi:"modifiedAt"`
-	ModifiedBy                   pulumi.StringInput `pulumi:"modifiedBy"`
-	// Display name for the MCP server.
-	Name     pulumi.StringInput         `pulumi:"name"`
-	OnBehalf pulumi.BoolInput           `pulumi:"onBehalf"`
-	Prompts  pulumi.StringMapArrayInput `pulumi:"prompts"`
-	// Timestamp of the most recent successful admin OAuth registration.
-	RegisteredAt pulumi.StringInput `pulumi:"registeredAt"`
-	// Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
-	SecureWebGateway pulumi.BoolInput `pulumi:"secureWebGateway"`
-	// Unique identifier for the MCP server.
-	ServerId pulumi.StringInput `pulumi:"serverId"`
-	// Current sync state of the server
-	// Available values: "waiting", "ready", "stale", "error".
-	Status         pulumi.StringInput                                                        `pulumi:"status"`
-	Tools          pulumi.StringMapArrayInput                                                `pulumi:"tools"`
-	UpdatedPrompts GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayInput `pulumi:"updatedPrompts"`
-	UpdatedTools   GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayInput   `pulumi:"updatedTools"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultServerArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServer)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultServerArgs) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalsResultServerOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultServerArgs) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput)
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalsResultServerArray and GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalsResultServerArray{ GetZeroTrustAccessAiControlsMcpPortalsResultServerArgs{...} }
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerArray []GetZeroTrustAccessAiControlsMcpPortalsResultServerInput
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultServerArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetZeroTrustAccessAiControlsMcpPortalsResultServer)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultServerArray) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultServerArray) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServer)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput {
-	return o
-}
-
-// Safe subset of auth*credentials surfaced to the dashboard. Includes auth*mode (dcr|manual), has*client*secret, client*secret*version, and the OAuth endpoints + client*id for manual servers. Never includes the secret value.
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) AuthConfigSummary() GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummary {
-		return v.AuthConfigSummary
-	}).(GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput)
-}
-
-// Authentication method used to connect to the upstream MCP server.
-// Available values: "oauth", "bearer", "unauthenticated".
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) AuthType() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) string { return v.AuthType }).(pulumi.StringOutput)
-}
-
-// Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
-// Available values: "notRequired", "required", "connected", "stale", "manual".
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) AuthenticationStatus() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) string { return v.AuthenticationStatus }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) CreatedAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) string { return v.CreatedAt }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) CreatedBy() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) string { return v.CreatedBy }).(pulumi.StringOutput)
-}
-
-// Hide this server's tools and prompts by default. To expose specific capabilities, set enabled: true for them in updated*tools or updated*prompts.
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) DefaultDisabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) bool { return v.DefaultDisabled }).(pulumi.BoolOutput)
-}
-
-// Optional description of the MCP server.
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) Description() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) string { return v.Description }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) Error() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) string { return v.Error }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) ErrorDetails() GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetails {
-		return v.ErrorDetails
-	}).(GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput)
-}
-
-// URL of the upstream MCP endpoint.
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) Hostname() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) string { return v.Hostname }).(pulumi.StringOutput)
-}
-
-// Unique identifier for the MCP server.
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect*uri' instead of the portal callback URL. The default is false. Set 'is*shared*oauth*callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server.
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) IsSharedOauthCallbackEnabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) bool { return v.IsSharedOauthCallbackEnabled }).(pulumi.BoolOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) LastSuccessfulSync() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) string { return v.LastSuccessfulSync }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) LastSynced() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) string { return v.LastSynced }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) ModifiedAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) string { return v.ModifiedAt }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) ModifiedBy() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) string { return v.ModifiedBy }).(pulumi.StringOutput)
-}
-
-// Display name for the MCP server.
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) OnBehalf() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) bool { return v.OnBehalf }).(pulumi.BoolOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) Prompts() pulumi.StringMapArrayOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) []map[string]string { return v.Prompts }).(pulumi.StringMapArrayOutput)
-}
-
-// Timestamp of the most recent successful admin OAuth registration.
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) RegisteredAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) string { return v.RegisteredAt }).(pulumi.StringOutput)
-}
-
-// Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) SecureWebGateway() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) bool { return v.SecureWebGateway }).(pulumi.BoolOutput)
-}
-
-// Unique identifier for the MCP server.
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) ServerId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) string { return v.ServerId }).(pulumi.StringOutput)
-}
-
-// Current sync state of the server
-// Available values: "waiting", "ready", "stale", "error".
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) Status() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) string { return v.Status }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) Tools() pulumi.StringMapArrayOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) []map[string]string { return v.Tools }).(pulumi.StringMapArrayOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) UpdatedPrompts() GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) []GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPrompt {
-		return v.UpdatedPrompts
-	}).(GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput) UpdatedTools() GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServer) []GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool {
-		return v.UpdatedTools
-	}).(GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetZeroTrustAccessAiControlsMcpPortalsResultServer)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutput) Index(i pulumi.IntInput) GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetZeroTrustAccessAiControlsMcpPortalsResultServer {
-		return vs[0].([]GetZeroTrustAccessAiControlsMcpPortalsResultServer)[vs[1].(int)]
-	}).(GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummary struct {
-	// Available values: "dcr", "manual".
-	AuthMode            string                                                                              `pulumi:"authMode"`
-	ClientSecretVersion float64                                                                             `pulumi:"clientSecretVersion"`
-	Config              GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfig           `pulumi:"config"`
-	HasClientSecret     bool                                                                                `pulumi:"hasClientSecret"`
-	RegistrationInfo    GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfo `pulumi:"registrationInfo"`
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryArgs and GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryArgs{...}
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryArgs struct {
-	// Available values: "dcr", "manual".
-	AuthMode            pulumi.StringInput                                                                       `pulumi:"authMode"`
-	ClientSecretVersion pulumi.Float64Input                                                                      `pulumi:"clientSecretVersion"`
-	Config              GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigInput           `pulumi:"config"`
-	HasClientSecret     pulumi.BoolInput                                                                         `pulumi:"hasClientSecret"`
-	RegistrationInfo    GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoInput `pulumi:"registrationInfo"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummary)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryArgs) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryArgs) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummary)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput {
-	return o
-}
-
-// Available values: "dcr", "manual".
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput) AuthMode() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummary) string { return v.AuthMode }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput) ClientSecretVersion() pulumi.Float64Output {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummary) float64 {
-		return v.ClientSecretVersion
-	}).(pulumi.Float64Output)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput) Config() GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummary) GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfig {
-		return v.Config
-	}).(GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput) HasClientSecret() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummary) bool {
-		return v.HasClientSecret
-	}).(pulumi.BoolOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput) RegistrationInfo() GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummary) GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfo {
-		return v.RegistrationInfo
-	}).(GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfig struct {
-	AuthorizationEndpoint string `pulumi:"authorizationEndpoint"`
-	Issuer                string `pulumi:"issuer"`
-	Resource              string `pulumi:"resource"`
-	RevocationEndpoint    string `pulumi:"revocationEndpoint"`
-	TokenEndpoint         string `pulumi:"tokenEndpoint"`
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigArgs and GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigArgs{...}
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigArgs struct {
-	AuthorizationEndpoint pulumi.StringInput `pulumi:"authorizationEndpoint"`
-	Issuer                pulumi.StringInput `pulumi:"issuer"`
-	Resource              pulumi.StringInput `pulumi:"resource"`
-	RevocationEndpoint    pulumi.StringInput `pulumi:"revocationEndpoint"`
-	TokenEndpoint         pulumi.StringInput `pulumi:"tokenEndpoint"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfig)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigArgs) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigArgs) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfig)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput) AuthorizationEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfig) string {
-		return v.AuthorizationEndpoint
-	}).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput) Issuer() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfig) string {
-		return v.Issuer
-	}).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput) Resource() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfig) string {
-		return v.Resource
-	}).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput) RevocationEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfig) string {
-		return v.RevocationEndpoint
-	}).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput) TokenEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfig) string {
-		return v.TokenEndpoint
-	}).(pulumi.StringOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfo struct {
-	ClientId                string   `pulumi:"clientId"`
-	RedirectUris            []string `pulumi:"redirectUris"`
-	Scope                   string   `pulumi:"scope"`
-	TokenEndpointAuthMethod string   `pulumi:"tokenEndpointAuthMethod"`
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoArgs and GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoArgs{...}
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoArgs struct {
-	ClientId                pulumi.StringInput      `pulumi:"clientId"`
-	RedirectUris            pulumi.StringArrayInput `pulumi:"redirectUris"`
-	Scope                   pulumi.StringInput      `pulumi:"scope"`
-	TokenEndpointAuthMethod pulumi.StringInput      `pulumi:"tokenEndpointAuthMethod"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfo)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoArgs) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoArgs) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfo)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput) ClientId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfo) string {
-		return v.ClientId
-	}).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput) RedirectUris() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfo) []string {
-		return v.RedirectUris
-	}).(pulumi.StringArrayOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput) Scope() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfo) string {
-		return v.Scope
-	}).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput) TokenEndpointAuthMethod() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfo) string {
-		return v.TokenEndpointAuthMethod
-	}).(pulumi.StringOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetails struct {
-	// Underlying error message
-	Cause string `pulumi:"cause"`
-	// True = MCP server returned an error. False = couldn't reach the server
-	IsUpstream bool `pulumi:"isUpstream"`
-	// MCP protocol error code
-	McpCode float64 `pulumi:"mcpCode"`
-	// Whether the error is transient and worth retrying
-	Retryable bool `pulumi:"retryable"`
-	// HTTP status code from the server
-	StatusCode float64 `pulumi:"statusCode"`
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsArgs and GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsArgs{...}
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsArgs struct {
-	// Underlying error message
-	Cause pulumi.StringInput `pulumi:"cause"`
-	// True = MCP server returned an error. False = couldn't reach the server
-	IsUpstream pulumi.BoolInput `pulumi:"isUpstream"`
-	// MCP protocol error code
-	McpCode pulumi.Float64Input `pulumi:"mcpCode"`
-	// Whether the error is transient and worth retrying
-	Retryable pulumi.BoolInput `pulumi:"retryable"`
-	// HTTP status code from the server
-	StatusCode pulumi.Float64Input `pulumi:"statusCode"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetails)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsArgs) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsArgs) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetails)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput {
-	return o
-}
-
-// Underlying error message
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput) Cause() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetails) string { return v.Cause }).(pulumi.StringOutput)
-}
-
-// True = MCP server returned an error. False = couldn't reach the server
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput) IsUpstream() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetails) bool { return v.IsUpstream }).(pulumi.BoolOutput)
-}
-
-// MCP protocol error code
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput) McpCode() pulumi.Float64Output {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetails) float64 { return v.McpCode }).(pulumi.Float64Output)
-}
-
-// Whether the error is transient and worth retrying
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput) Retryable() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetails) bool { return v.Retryable }).(pulumi.BoolOutput)
-}
-
-// HTTP status code from the server
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput) StatusCode() pulumi.Float64Output {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetails) float64 { return v.StatusCode }).(pulumi.Float64Output)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPrompt struct {
-	Enabled           bool   `pulumi:"enabled"`
-	Name              string `pulumi:"name"`
-	PortalAlias       string `pulumi:"portalAlias"`
-	PortalDescription string `pulumi:"portalDescription"`
-	ServerAlias       string `pulumi:"serverAlias"`
-	ServerDescription string `pulumi:"serverDescription"`
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArgs and GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArgs{...}
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArgs struct {
-	Enabled           pulumi.BoolInput   `pulumi:"enabled"`
-	Name              pulumi.StringInput `pulumi:"name"`
-	PortalAlias       pulumi.StringInput `pulumi:"portalAlias"`
-	PortalDescription pulumi.StringInput `pulumi:"portalDescription"`
-	ServerAlias       pulumi.StringInput `pulumi:"serverAlias"`
-	ServerDescription pulumi.StringInput `pulumi:"serverDescription"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPrompt)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArgs) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArgs) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput)
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArray and GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArray{ GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArgs{...} }
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArray []GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptInput
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPrompt)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArray) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArray) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPrompt)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput) Enabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPrompt) bool { return v.Enabled }).(pulumi.BoolOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPrompt) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput) PortalAlias() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPrompt) string { return v.PortalAlias }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput) PortalDescription() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPrompt) string {
-		return v.PortalDescription
-	}).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput) ServerAlias() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPrompt) string { return v.ServerAlias }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput) ServerDescription() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPrompt) string {
-		return v.ServerDescription
-	}).(pulumi.StringOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPrompt)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutput) Index(i pulumi.IntInput) GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPrompt {
-		return vs[0].([]GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPrompt)[vs[1].(int)]
-	}).(GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool struct {
-	Enabled           bool   `pulumi:"enabled"`
-	Name              string `pulumi:"name"`
-	PortalAlias       string `pulumi:"portalAlias"`
-	PortalDescription string `pulumi:"portalDescription"`
-	ServerAlias       string `pulumi:"serverAlias"`
-	ServerDescription string `pulumi:"serverDescription"`
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArgs and GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArgs{...}
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArgs struct {
-	Enabled           pulumi.BoolInput   `pulumi:"enabled"`
-	Name              pulumi.StringInput `pulumi:"name"`
-	PortalAlias       pulumi.StringInput `pulumi:"portalAlias"`
-	PortalDescription pulumi.StringInput `pulumi:"portalDescription"`
-	ServerAlias       pulumi.StringInput `pulumi:"serverAlias"`
-	ServerDescription pulumi.StringInput `pulumi:"serverDescription"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArgs) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArgs) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput)
-}
-
-// GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayInput is an input type that accepts GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArray and GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArray{ GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArgs{...} }
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutput
-	ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArray []GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolInput
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArray) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArray) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput) Enabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool) bool { return v.Enabled }).(pulumi.BoolOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput) PortalAlias() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool) string { return v.PortalAlias }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput) PortalDescription() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool) string {
-		return v.PortalDescription
-	}).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput) ServerAlias() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool) string { return v.ServerAlias }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput) ServerDescription() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool) string {
-		return v.ServerDescription
-	}).(pulumi.StringOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutput() GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutput) ToGetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutput) Index(i pulumi.IntInput) GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool {
-		return vs[0].([]GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool)[vs[1].(int)]
-	}).(GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpServerAuthConfigSummary struct {
-	// Available values: "dcr", "manual".
-	AuthMode            string                                                                 `pulumi:"authMode"`
-	ClientSecretVersion float64                                                                `pulumi:"clientSecretVersion"`
-	Config              GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfig           `pulumi:"config"`
-	HasClientSecret     bool                                                                   `pulumi:"hasClientSecret"`
-	RegistrationInfo    GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfo `pulumi:"registrationInfo"`
-}
-
-// GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryInput is an input type that accepts GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryArgs and GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryArgs{...}
-type GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput() GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput
-	ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryArgs struct {
-	// Available values: "dcr", "manual".
-	AuthMode            pulumi.StringInput                                                          `pulumi:"authMode"`
-	ClientSecretVersion pulumi.Float64Input                                                         `pulumi:"clientSecretVersion"`
-	Config              GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigInput           `pulumi:"config"`
-	HasClientSecret     pulumi.BoolInput                                                            `pulumi:"hasClientSecret"`
-	RegistrationInfo    GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoInput `pulumi:"registrationInfo"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpServerAuthConfigSummary)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryArgs) ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput() GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryArgs) ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpServerAuthConfigSummary)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput) ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput() GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput) ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput {
-	return o
-}
-
-// Available values: "dcr", "manual".
-func (o GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput) AuthMode() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpServerAuthConfigSummary) string { return v.AuthMode }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput) ClientSecretVersion() pulumi.Float64Output {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpServerAuthConfigSummary) float64 { return v.ClientSecretVersion }).(pulumi.Float64Output)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput) Config() GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpServerAuthConfigSummary) GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfig {
-		return v.Config
-	}).(GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput) HasClientSecret() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpServerAuthConfigSummary) bool { return v.HasClientSecret }).(pulumi.BoolOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput) RegistrationInfo() GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpServerAuthConfigSummary) GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfo {
-		return v.RegistrationInfo
-	}).(GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfig struct {
-	AuthorizationEndpoint string `pulumi:"authorizationEndpoint"`
-	Issuer                string `pulumi:"issuer"`
-	Resource              string `pulumi:"resource"`
-	RevocationEndpoint    string `pulumi:"revocationEndpoint"`
-	TokenEndpoint         string `pulumi:"tokenEndpoint"`
-}
-
-// GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigInput is an input type that accepts GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigArgs and GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigArgs{...}
-type GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput() GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput
-	ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigArgs struct {
-	AuthorizationEndpoint pulumi.StringInput `pulumi:"authorizationEndpoint"`
-	Issuer                pulumi.StringInput `pulumi:"issuer"`
-	Resource              pulumi.StringInput `pulumi:"resource"`
-	RevocationEndpoint    pulumi.StringInput `pulumi:"revocationEndpoint"`
-	TokenEndpoint         pulumi.StringInput `pulumi:"tokenEndpoint"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfig)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigArgs) ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput() GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigArgs) ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfig)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput) ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput() GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput) ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput) AuthorizationEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfig) string {
-		return v.AuthorizationEndpoint
-	}).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput) Issuer() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfig) string { return v.Issuer }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput) Resource() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfig) string { return v.Resource }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput) RevocationEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfig) string {
-		return v.RevocationEndpoint
-	}).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput) TokenEndpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfig) string { return v.TokenEndpoint }).(pulumi.StringOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfo struct {
-	ClientId                string   `pulumi:"clientId"`
-	RedirectUris            []string `pulumi:"redirectUris"`
-	Scope                   string   `pulumi:"scope"`
-	TokenEndpointAuthMethod string   `pulumi:"tokenEndpointAuthMethod"`
-}
-
-// GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoInput is an input type that accepts GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoArgs and GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoArgs{...}
-type GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput() GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput
-	ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoArgs struct {
-	ClientId                pulumi.StringInput      `pulumi:"clientId"`
-	RedirectUris            pulumi.StringArrayInput `pulumi:"redirectUris"`
-	Scope                   pulumi.StringInput      `pulumi:"scope"`
-	TokenEndpointAuthMethod pulumi.StringInput      `pulumi:"tokenEndpointAuthMethod"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfo)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoArgs) ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput() GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoArgs) ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfo)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput) ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput() GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput) ToGetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput) ClientId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfo) string {
-		return v.ClientId
-	}).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput) RedirectUris() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfo) []string {
-		return v.RedirectUris
-	}).(pulumi.StringArrayOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput) Scope() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfo) string { return v.Scope }).(pulumi.StringOutput)
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput) TokenEndpointAuthMethod() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfo) string {
-		return v.TokenEndpointAuthMethod
-	}).(pulumi.StringOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpServerErrorDetails struct {
-	// Underlying error message
-	Cause string `pulumi:"cause"`
-	// True = MCP server returned an error. False = couldn't reach the server
-	IsUpstream bool `pulumi:"isUpstream"`
-	// MCP protocol error code
-	McpCode float64 `pulumi:"mcpCode"`
-	// Whether the error is transient and worth retrying
-	Retryable bool `pulumi:"retryable"`
-	// HTTP status code from the server
-	StatusCode float64 `pulumi:"statusCode"`
-}
-
-// GetZeroTrustAccessAiControlsMcpServerErrorDetailsInput is an input type that accepts GetZeroTrustAccessAiControlsMcpServerErrorDetailsArgs and GetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpServerErrorDetailsInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpServerErrorDetailsArgs{...}
-type GetZeroTrustAccessAiControlsMcpServerErrorDetailsInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput() GetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput
-	ToGetZeroTrustAccessAiControlsMcpServerErrorDetailsOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpServerErrorDetailsArgs struct {
-	// Underlying error message
-	Cause pulumi.StringInput `pulumi:"cause"`
-	// True = MCP server returned an error. False = couldn't reach the server
-	IsUpstream pulumi.BoolInput `pulumi:"isUpstream"`
-	// MCP protocol error code
-	McpCode pulumi.Float64Input `pulumi:"mcpCode"`
-	// Whether the error is transient and worth retrying
-	Retryable pulumi.BoolInput `pulumi:"retryable"`
-	// HTTP status code from the server
-	StatusCode pulumi.Float64Input `pulumi:"statusCode"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpServerErrorDetailsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpServerErrorDetails)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpServerErrorDetailsArgs) ToGetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput() GetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpServerErrorDetailsOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpServerErrorDetailsArgs) ToGetZeroTrustAccessAiControlsMcpServerErrorDetailsOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpServerErrorDetails)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput) ToGetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput() GetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput) ToGetZeroTrustAccessAiControlsMcpServerErrorDetailsOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput {
-	return o
-}
-
-// Underlying error message
-func (o GetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput) Cause() pulumi.StringOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpServerErrorDetails) string { return v.Cause }).(pulumi.StringOutput)
-}
-
-// True = MCP server returned an error. False = couldn't reach the server
-func (o GetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput) IsUpstream() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpServerErrorDetails) bool { return v.IsUpstream }).(pulumi.BoolOutput)
-}
-
-// MCP protocol error code
-func (o GetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput) McpCode() pulumi.Float64Output {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpServerErrorDetails) float64 { return v.McpCode }).(pulumi.Float64Output)
-}
-
-// Whether the error is transient and worth retrying
-func (o GetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput) Retryable() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpServerErrorDetails) bool { return v.Retryable }).(pulumi.BoolOutput)
-}
-
-// HTTP status code from the server
-func (o GetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput) StatusCode() pulumi.Float64Output {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpServerErrorDetails) float64 { return v.StatusCode }).(pulumi.Float64Output)
-}
-
-type GetZeroTrustAccessAiControlsMcpServerFilter struct {
-	// Search by id, name
-	Search *string `pulumi:"search"`
-}
-
-// GetZeroTrustAccessAiControlsMcpServerFilterInput is an input type that accepts GetZeroTrustAccessAiControlsMcpServerFilterArgs and GetZeroTrustAccessAiControlsMcpServerFilterOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpServerFilterInput` via:
-//
-//	GetZeroTrustAccessAiControlsMcpServerFilterArgs{...}
-type GetZeroTrustAccessAiControlsMcpServerFilterInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpServerFilterOutput() GetZeroTrustAccessAiControlsMcpServerFilterOutput
-	ToGetZeroTrustAccessAiControlsMcpServerFilterOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpServerFilterOutput
-}
-
-type GetZeroTrustAccessAiControlsMcpServerFilterArgs struct {
-	// Search by id, name
-	Search pulumi.StringPtrInput `pulumi:"search"`
-}
-
-func (GetZeroTrustAccessAiControlsMcpServerFilterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpServerFilter)(nil)).Elem()
-}
-
-func (i GetZeroTrustAccessAiControlsMcpServerFilterArgs) ToGetZeroTrustAccessAiControlsMcpServerFilterOutput() GetZeroTrustAccessAiControlsMcpServerFilterOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpServerFilterOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpServerFilterArgs) ToGetZeroTrustAccessAiControlsMcpServerFilterOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpServerFilterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpServerFilterOutput)
-}
-
-func (i GetZeroTrustAccessAiControlsMcpServerFilterArgs) ToGetZeroTrustAccessAiControlsMcpServerFilterPtrOutput() GetZeroTrustAccessAiControlsMcpServerFilterPtrOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpServerFilterPtrOutputWithContext(context.Background())
-}
-
-func (i GetZeroTrustAccessAiControlsMcpServerFilterArgs) ToGetZeroTrustAccessAiControlsMcpServerFilterPtrOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpServerFilterPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpServerFilterOutput).ToGetZeroTrustAccessAiControlsMcpServerFilterPtrOutputWithContext(ctx)
-}
-
-// GetZeroTrustAccessAiControlsMcpServerFilterPtrInput is an input type that accepts GetZeroTrustAccessAiControlsMcpServerFilterArgs, GetZeroTrustAccessAiControlsMcpServerFilterPtr and GetZeroTrustAccessAiControlsMcpServerFilterPtrOutput values.
-// You can construct a concrete instance of `GetZeroTrustAccessAiControlsMcpServerFilterPtrInput` via:
-//
-//	        GetZeroTrustAccessAiControlsMcpServerFilterArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetZeroTrustAccessAiControlsMcpServerFilterPtrInput interface {
-	pulumi.Input
-
-	ToGetZeroTrustAccessAiControlsMcpServerFilterPtrOutput() GetZeroTrustAccessAiControlsMcpServerFilterPtrOutput
-	ToGetZeroTrustAccessAiControlsMcpServerFilterPtrOutputWithContext(context.Context) GetZeroTrustAccessAiControlsMcpServerFilterPtrOutput
-}
-
-type getZeroTrustAccessAiControlsMcpServerFilterPtrType GetZeroTrustAccessAiControlsMcpServerFilterArgs
-
-func GetZeroTrustAccessAiControlsMcpServerFilterPtr(v *GetZeroTrustAccessAiControlsMcpServerFilterArgs) GetZeroTrustAccessAiControlsMcpServerFilterPtrInput {
-	return (*getZeroTrustAccessAiControlsMcpServerFilterPtrType)(v)
-}
-
-func (*getZeroTrustAccessAiControlsMcpServerFilterPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetZeroTrustAccessAiControlsMcpServerFilter)(nil)).Elem()
-}
-
-func (i *getZeroTrustAccessAiControlsMcpServerFilterPtrType) ToGetZeroTrustAccessAiControlsMcpServerFilterPtrOutput() GetZeroTrustAccessAiControlsMcpServerFilterPtrOutput {
-	return i.ToGetZeroTrustAccessAiControlsMcpServerFilterPtrOutputWithContext(context.Background())
-}
-
-func (i *getZeroTrustAccessAiControlsMcpServerFilterPtrType) ToGetZeroTrustAccessAiControlsMcpServerFilterPtrOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpServerFilterPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetZeroTrustAccessAiControlsMcpServerFilterPtrOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpServerFilterOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpServerFilterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpServerFilter)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerFilterOutput) ToGetZeroTrustAccessAiControlsMcpServerFilterOutput() GetZeroTrustAccessAiControlsMcpServerFilterOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerFilterOutput) ToGetZeroTrustAccessAiControlsMcpServerFilterOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpServerFilterOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerFilterOutput) ToGetZeroTrustAccessAiControlsMcpServerFilterPtrOutput() GetZeroTrustAccessAiControlsMcpServerFilterPtrOutput {
-	return o.ToGetZeroTrustAccessAiControlsMcpServerFilterPtrOutputWithContext(context.Background())
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerFilterOutput) ToGetZeroTrustAccessAiControlsMcpServerFilterPtrOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpServerFilterPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetZeroTrustAccessAiControlsMcpServerFilter) *GetZeroTrustAccessAiControlsMcpServerFilter {
-		return &v
-	}).(GetZeroTrustAccessAiControlsMcpServerFilterPtrOutput)
-}
-
-// Search by id, name
-func (o GetZeroTrustAccessAiControlsMcpServerFilterOutput) Search() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetZeroTrustAccessAiControlsMcpServerFilter) *string { return v.Search }).(pulumi.StringPtrOutput)
-}
-
-type GetZeroTrustAccessAiControlsMcpServerFilterPtrOutput struct{ *pulumi.OutputState }
-
-func (GetZeroTrustAccessAiControlsMcpServerFilterPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetZeroTrustAccessAiControlsMcpServerFilter)(nil)).Elem()
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerFilterPtrOutput) ToGetZeroTrustAccessAiControlsMcpServerFilterPtrOutput() GetZeroTrustAccessAiControlsMcpServerFilterPtrOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerFilterPtrOutput) ToGetZeroTrustAccessAiControlsMcpServerFilterPtrOutputWithContext(ctx context.Context) GetZeroTrustAccessAiControlsMcpServerFilterPtrOutput {
-	return o
-}
-
-func (o GetZeroTrustAccessAiControlsMcpServerFilterPtrOutput) Elem() GetZeroTrustAccessAiControlsMcpServerFilterOutput {
-	return o.ApplyT(func(v *GetZeroTrustAccessAiControlsMcpServerFilter) GetZeroTrustAccessAiControlsMcpServerFilter {
-		if v != nil {
-			return *v
-		}
-		var ret GetZeroTrustAccessAiControlsMcpServerFilter
-		return ret
-	}).(GetZeroTrustAccessAiControlsMcpServerFilterOutput)
-}
-
-// Search by id, name
-func (o GetZeroTrustAccessAiControlsMcpServerFilterPtrOutput) Search() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetZeroTrustAccessAiControlsMcpServerFilter) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Search
-	}).(pulumi.StringPtrOutput)
-}
-
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationsResultProfileInput)(nil)).Elem(), GetOrganizationsResultProfileArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOriginCaCertificateFilterInput)(nil)).Elem(), GetOriginCaCertificateFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOriginCaCertificateFilterPtrInput)(nil)).Elem(), GetOriginCaCertificateFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOriginCaCertificatesResultInput)(nil)).Elem(), GetOriginCaCertificatesResultArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOriginCaCertificatesResultArrayInput)(nil)).Elem(), GetOriginCaCertificatesResultArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOriginCloudRegionsResultInput)(nil)).Elem(), GetOriginCloudRegionsResultArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOriginCloudRegionsResultArrayInput)(nil)).Elem(), GetOriginCloudRegionsResultArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPageShieldConnectionsListResultInput)(nil)).Elem(), GetPageShieldConnectionsListResultArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPageShieldConnectionsListResultArrayInput)(nil)).Elem(), GetPageShieldConnectionsListResultArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPageShieldCookiesListResultInput)(nil)).Elem(), GetPageShieldCookiesListResultArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPageShieldCookiesListResultArrayInput)(nil)).Elem(), GetPageShieldCookiesListResultArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPageShieldPoliciesResultInput)(nil)).Elem(), GetPageShieldPoliciesResultArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPageShieldPoliciesResultArrayInput)(nil)).Elem(), GetPageShieldPoliciesResultArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPageShieldScriptsListResultInput)(nil)).Elem(), GetPageShieldScriptsListResultArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPageShieldScriptsListResultArrayInput)(nil)).Elem(), GetPageShieldScriptsListResultArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPageShieldScriptsVersionInput)(nil)).Elem(), GetPageShieldScriptsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPageShieldScriptsVersionArrayInput)(nil)).Elem(), GetPageShieldScriptsVersionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesDomainValidationDataInput)(nil)).Elem(), GetPagesDomainValidationDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesDomainVerificationDataInput)(nil)).Elem(), GetPagesDomainVerificationDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesDomainsResultInput)(nil)).Elem(), GetPagesDomainsResultArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesDomainsResultArrayInput)(nil)).Elem(), GetPagesDomainsResultArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesDomainsResultValidationDataInput)(nil)).Elem(), GetPagesDomainsResultValidationDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesDomainsResultVerificationDataInput)(nil)).Elem(), GetPagesDomainsResultVerificationDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesProjectBuildConfigInput)(nil)).Elem(), GetPagesProjectBuildConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesProjectBuildImageAutoUpgradeInput)(nil)).Elem(), GetPagesProjectBuildImageAutoUpgradeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesProjectCanonicalDeploymentInput)(nil)).Elem(), GetPagesProjectCanonicalDeploymentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesProjectCanonicalDeploymentBuildConfigInput)(nil)).Elem(), GetPagesProjectCanonicalDeploymentBuildConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesProjectCanonicalDeploymentDeploymentTriggerInput)(nil)).Elem(), GetPagesProjectCanonicalDeploymentDeploymentTriggerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesProjectCanonicalDeploymentDeploymentTriggerMetadataInput)(nil)).Elem(), GetPagesProjectCanonicalDeploymentDeploymentTriggerMetadataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesProjectCanonicalDeploymentEnvVarsInput)(nil)).Elem(), GetPagesProjectCanonicalDeploymentEnvVarsArgs{})
@@ -54590,6 +54607,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPipelineSinkSchemaInput)(nil)).Elem(), GetPipelineSinkSchemaArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPipelineSinkSchemaFieldInput)(nil)).Elem(), GetPipelineSinkSchemaFieldArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPipelineSinkSchemaFieldArrayInput)(nil)).Elem(), GetPipelineSinkSchemaFieldArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPipelineSinkUsedByInput)(nil)).Elem(), GetPipelineSinkUsedByArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPipelineSinkUsedByArrayInput)(nil)).Elem(), GetPipelineSinkUsedByArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPipelineSinksResultInput)(nil)).Elem(), GetPipelineSinksResultArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPipelineSinksResultArrayInput)(nil)).Elem(), GetPipelineSinksResultArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPipelineSinksResultConfigInput)(nil)).Elem(), GetPipelineSinksResultConfigArgs{})
@@ -54935,6 +54954,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkerFilterInput)(nil)).Elem(), GetWorkerFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkerFilterPtrInput)(nil)).Elem(), GetWorkerFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkerObservabilityInput)(nil)).Elem(), GetWorkerObservabilityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkerObservabilityAgentsInput)(nil)).Elem(), GetWorkerObservabilityAgentsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkerObservabilityIssuesInput)(nil)).Elem(), GetWorkerObservabilityIssuesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkerObservabilityLogsInput)(nil)).Elem(), GetWorkerObservabilityLogsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkerObservabilityTracesInput)(nil)).Elem(), GetWorkerObservabilityTracesArgs{})
@@ -54944,6 +54964,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkerPreviewsBaseConfigEnvMapInput)(nil)).Elem(), GetWorkerPreviewsBaseConfigEnvMap{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkerPreviewsBaseConfigLimitsInput)(nil)).Elem(), GetWorkerPreviewsBaseConfigLimitsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkerPreviewsBaseConfigObservabilityInput)(nil)).Elem(), GetWorkerPreviewsBaseConfigObservabilityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkerPreviewsBaseConfigObservabilityAgentsInput)(nil)).Elem(), GetWorkerPreviewsBaseConfigObservabilityAgentsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkerPreviewsBaseConfigObservabilityIssuesInput)(nil)).Elem(), GetWorkerPreviewsBaseConfigObservabilityIssuesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkerPreviewsBaseConfigObservabilityLogsInput)(nil)).Elem(), GetWorkerPreviewsBaseConfigObservabilityLogsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkerPreviewsBaseConfigObservabilityTracesInput)(nil)).Elem(), GetWorkerPreviewsBaseConfigObservabilityTracesArgs{})
@@ -55065,6 +55086,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersResultInput)(nil)).Elem(), GetWorkersResultArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersResultArrayInput)(nil)).Elem(), GetWorkersResultArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersResultObservabilityInput)(nil)).Elem(), GetWorkersResultObservabilityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersResultObservabilityAgentsInput)(nil)).Elem(), GetWorkersResultObservabilityAgentsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersResultObservabilityIssuesInput)(nil)).Elem(), GetWorkersResultObservabilityIssuesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersResultObservabilityLogsInput)(nil)).Elem(), GetWorkersResultObservabilityLogsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersResultObservabilityTracesInput)(nil)).Elem(), GetWorkersResultObservabilityTracesArgs{})
@@ -55074,6 +55096,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersResultPreviewsBaseConfigEnvMapInput)(nil)).Elem(), GetWorkersResultPreviewsBaseConfigEnvMap{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersResultPreviewsBaseConfigLimitsInput)(nil)).Elem(), GetWorkersResultPreviewsBaseConfigLimitsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersResultPreviewsBaseConfigObservabilityInput)(nil)).Elem(), GetWorkersResultPreviewsBaseConfigObservabilityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersResultPreviewsBaseConfigObservabilityAgentsInput)(nil)).Elem(), GetWorkersResultPreviewsBaseConfigObservabilityAgentsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersResultPreviewsBaseConfigObservabilityIssuesInput)(nil)).Elem(), GetWorkersResultPreviewsBaseConfigObservabilityIssuesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersResultPreviewsBaseConfigObservabilityLogsInput)(nil)).Elem(), GetWorkersResultPreviewsBaseConfigObservabilityLogsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersResultPreviewsBaseConfigObservabilityTracesInput)(nil)).Elem(), GetWorkersResultPreviewsBaseConfigObservabilityTracesArgs{})
@@ -55109,6 +55132,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersScriptsResultNamedHandlerInput)(nil)).Elem(), GetWorkersScriptsResultNamedHandlerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersScriptsResultNamedHandlerArrayInput)(nil)).Elem(), GetWorkersScriptsResultNamedHandlerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersScriptsResultObservabilityInput)(nil)).Elem(), GetWorkersScriptsResultObservabilityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersScriptsResultObservabilityAgentsInput)(nil)).Elem(), GetWorkersScriptsResultObservabilityAgentsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersScriptsResultObservabilityIssuesInput)(nil)).Elem(), GetWorkersScriptsResultObservabilityIssuesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersScriptsResultObservabilityLogsInput)(nil)).Elem(), GetWorkersScriptsResultObservabilityLogsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersScriptsResultObservabilityTracesInput)(nil)).Elem(), GetWorkersScriptsResultObservabilityTracesArgs{})
@@ -55121,42 +55145,33 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkersScriptsResultTailConsumerArrayInput)(nil)).Elem(), GetWorkersScriptsResultTailConsumerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkflowFilterInput)(nil)).Elem(), GetWorkflowFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkflowFilterPtrInput)(nil)).Elem(), GetWorkflowFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkflowScheduleInput)(nil)).Elem(), GetWorkflowScheduleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkflowScheduleArrayInput)(nil)).Elem(), GetWorkflowScheduleArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkflowsResultInput)(nil)).Elem(), GetWorkflowsResultArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkflowsResultArrayInput)(nil)).Elem(), GetWorkflowsResultArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkflowsResultScheduleInput)(nil)).Elem(), GetWorkflowsResultScheduleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkflowsResultScheduleArrayInput)(nil)).Elem(), GetWorkflowsResultScheduleArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalFilterInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalFilterPtrInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalServerArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerArrayInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalServerArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalsResultArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultArrayInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalsResultArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalsResultServerArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalsResultServerArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpServerErrorDetailsInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpServerErrorDetailsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpServerFilterInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpServerFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetZeroTrustAccessAiControlsMcpServerFilterPtrInput)(nil)).Elem(), GetZeroTrustAccessAiControlsMcpServerFilterArgs{})
+	pulumi.RegisterOutputType(GetOrganizationsResultProfileOutput{})
+	pulumi.RegisterOutputType(GetOriginCaCertificateFilterOutput{})
+	pulumi.RegisterOutputType(GetOriginCaCertificateFilterPtrOutput{})
+	pulumi.RegisterOutputType(GetOriginCaCertificatesResultOutput{})
+	pulumi.RegisterOutputType(GetOriginCaCertificatesResultArrayOutput{})
+	pulumi.RegisterOutputType(GetOriginCloudRegionsResultOutput{})
+	pulumi.RegisterOutputType(GetOriginCloudRegionsResultArrayOutput{})
+	pulumi.RegisterOutputType(GetPageShieldConnectionsListResultOutput{})
+	pulumi.RegisterOutputType(GetPageShieldConnectionsListResultArrayOutput{})
+	pulumi.RegisterOutputType(GetPageShieldCookiesListResultOutput{})
+	pulumi.RegisterOutputType(GetPageShieldCookiesListResultArrayOutput{})
+	pulumi.RegisterOutputType(GetPageShieldPoliciesResultOutput{})
+	pulumi.RegisterOutputType(GetPageShieldPoliciesResultArrayOutput{})
+	pulumi.RegisterOutputType(GetPageShieldScriptsListResultOutput{})
+	pulumi.RegisterOutputType(GetPageShieldScriptsListResultArrayOutput{})
+	pulumi.RegisterOutputType(GetPageShieldScriptsVersionOutput{})
+	pulumi.RegisterOutputType(GetPageShieldScriptsVersionArrayOutput{})
+	pulumi.RegisterOutputType(GetPagesDomainValidationDataOutput{})
+	pulumi.RegisterOutputType(GetPagesDomainVerificationDataOutput{})
+	pulumi.RegisterOutputType(GetPagesDomainsResultOutput{})
+	pulumi.RegisterOutputType(GetPagesDomainsResultArrayOutput{})
+	pulumi.RegisterOutputType(GetPagesDomainsResultValidationDataOutput{})
+	pulumi.RegisterOutputType(GetPagesDomainsResultVerificationDataOutput{})
+	pulumi.RegisterOutputType(GetPagesProjectBuildConfigOutput{})
+	pulumi.RegisterOutputType(GetPagesProjectBuildImageAutoUpgradeOutput{})
+	pulumi.RegisterOutputType(GetPagesProjectCanonicalDeploymentOutput{})
+	pulumi.RegisterOutputType(GetPagesProjectCanonicalDeploymentBuildConfigOutput{})
 	pulumi.RegisterOutputType(GetPagesProjectCanonicalDeploymentDeploymentTriggerOutput{})
 	pulumi.RegisterOutputType(GetPagesProjectCanonicalDeploymentDeploymentTriggerMetadataOutput{})
 	pulumi.RegisterOutputType(GetPagesProjectCanonicalDeploymentEnvVarsOutput{})
@@ -55335,6 +55350,8 @@ func init() {
 	pulumi.RegisterOutputType(GetPipelineSinkSchemaOutput{})
 	pulumi.RegisterOutputType(GetPipelineSinkSchemaFieldOutput{})
 	pulumi.RegisterOutputType(GetPipelineSinkSchemaFieldArrayOutput{})
+	pulumi.RegisterOutputType(GetPipelineSinkUsedByOutput{})
+	pulumi.RegisterOutputType(GetPipelineSinkUsedByArrayOutput{})
 	pulumi.RegisterOutputType(GetPipelineSinksResultOutput{})
 	pulumi.RegisterOutputType(GetPipelineSinksResultArrayOutput{})
 	pulumi.RegisterOutputType(GetPipelineSinksResultConfigOutput{})
@@ -55680,6 +55697,7 @@ func init() {
 	pulumi.RegisterOutputType(GetWorkerFilterOutput{})
 	pulumi.RegisterOutputType(GetWorkerFilterPtrOutput{})
 	pulumi.RegisterOutputType(GetWorkerObservabilityOutput{})
+	pulumi.RegisterOutputType(GetWorkerObservabilityAgentsOutput{})
 	pulumi.RegisterOutputType(GetWorkerObservabilityIssuesOutput{})
 	pulumi.RegisterOutputType(GetWorkerObservabilityLogsOutput{})
 	pulumi.RegisterOutputType(GetWorkerObservabilityTracesOutput{})
@@ -55689,6 +55707,7 @@ func init() {
 	pulumi.RegisterOutputType(GetWorkerPreviewsBaseConfigEnvMapOutput{})
 	pulumi.RegisterOutputType(GetWorkerPreviewsBaseConfigLimitsOutput{})
 	pulumi.RegisterOutputType(GetWorkerPreviewsBaseConfigObservabilityOutput{})
+	pulumi.RegisterOutputType(GetWorkerPreviewsBaseConfigObservabilityAgentsOutput{})
 	pulumi.RegisterOutputType(GetWorkerPreviewsBaseConfigObservabilityIssuesOutput{})
 	pulumi.RegisterOutputType(GetWorkerPreviewsBaseConfigObservabilityLogsOutput{})
 	pulumi.RegisterOutputType(GetWorkerPreviewsBaseConfigObservabilityTracesOutput{})
@@ -55810,6 +55829,7 @@ func init() {
 	pulumi.RegisterOutputType(GetWorkersResultOutput{})
 	pulumi.RegisterOutputType(GetWorkersResultArrayOutput{})
 	pulumi.RegisterOutputType(GetWorkersResultObservabilityOutput{})
+	pulumi.RegisterOutputType(GetWorkersResultObservabilityAgentsOutput{})
 	pulumi.RegisterOutputType(GetWorkersResultObservabilityIssuesOutput{})
 	pulumi.RegisterOutputType(GetWorkersResultObservabilityLogsOutput{})
 	pulumi.RegisterOutputType(GetWorkersResultObservabilityTracesOutput{})
@@ -55819,6 +55839,7 @@ func init() {
 	pulumi.RegisterOutputType(GetWorkersResultPreviewsBaseConfigEnvMapOutput{})
 	pulumi.RegisterOutputType(GetWorkersResultPreviewsBaseConfigLimitsOutput{})
 	pulumi.RegisterOutputType(GetWorkersResultPreviewsBaseConfigObservabilityOutput{})
+	pulumi.RegisterOutputType(GetWorkersResultPreviewsBaseConfigObservabilityAgentsOutput{})
 	pulumi.RegisterOutputType(GetWorkersResultPreviewsBaseConfigObservabilityIssuesOutput{})
 	pulumi.RegisterOutputType(GetWorkersResultPreviewsBaseConfigObservabilityLogsOutput{})
 	pulumi.RegisterOutputType(GetWorkersResultPreviewsBaseConfigObservabilityTracesOutput{})
@@ -55854,6 +55875,7 @@ func init() {
 	pulumi.RegisterOutputType(GetWorkersScriptsResultNamedHandlerOutput{})
 	pulumi.RegisterOutputType(GetWorkersScriptsResultNamedHandlerArrayOutput{})
 	pulumi.RegisterOutputType(GetWorkersScriptsResultObservabilityOutput{})
+	pulumi.RegisterOutputType(GetWorkersScriptsResultObservabilityAgentsOutput{})
 	pulumi.RegisterOutputType(GetWorkersScriptsResultObservabilityIssuesOutput{})
 	pulumi.RegisterOutputType(GetWorkersScriptsResultObservabilityLogsOutput{})
 	pulumi.RegisterOutputType(GetWorkersScriptsResultObservabilityTracesOutput{})
@@ -55866,40 +55888,4 @@ func init() {
 	pulumi.RegisterOutputType(GetWorkersScriptsResultTailConsumerArrayOutput{})
 	pulumi.RegisterOutputType(GetWorkflowFilterOutput{})
 	pulumi.RegisterOutputType(GetWorkflowFilterPtrOutput{})
-	pulumi.RegisterOutputType(GetWorkflowScheduleOutput{})
-	pulumi.RegisterOutputType(GetWorkflowScheduleArrayOutput{})
-	pulumi.RegisterOutputType(GetWorkflowsResultOutput{})
-	pulumi.RegisterOutputType(GetWorkflowsResultArrayOutput{})
-	pulumi.RegisterOutputType(GetWorkflowsResultScheduleOutput{})
-	pulumi.RegisterOutputType(GetWorkflowsResultScheduleArrayOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalFilterOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalFilterPtrOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalServerOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalServerArrayOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryConfigOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummaryRegistrationInfoOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalServerErrorDetailsOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptArrayOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolArrayOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalsResultOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalsResultArrayOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalsResultServerOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalsResultServerArrayOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryConfigOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalsResultServerAuthConfigSummaryRegistrationInfoOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetailsOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptArrayOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolArrayOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryConfigOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpServerAuthConfigSummaryRegistrationInfoOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpServerErrorDetailsOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpServerFilterOutput{})
-	pulumi.RegisterOutputType(GetZeroTrustAccessAiControlsMcpServerFilterPtrOutput{})
 }

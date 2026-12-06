@@ -14,6 +14,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `Stream Metadata Read`
         /// - `Stream Read`
         /// - `Stream Write`
         /// 
@@ -42,6 +43,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `Stream Metadata Read`
         /// - `Stream Read`
         /// - `Stream Write`
         /// 
@@ -70,6 +72,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `Stream Metadata Read`
         /// - `Stream Read`
         /// - `Stream Write`
         /// 

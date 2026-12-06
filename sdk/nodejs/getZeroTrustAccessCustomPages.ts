@@ -11,6 +11,8 @@ import * as utilities from "./utilities";
  *
  * - `Access: Custom Pages Read`
  * - `Access: Custom Pages Write`
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
  *
  * ## Example Usage
  *
@@ -68,6 +70,8 @@ export interface GetZeroTrustAccessCustomPagesResult {
  *
  * - `Access: Custom Pages Read`
  * - `Access: Custom Pages Write`
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
  *
  * ## Example Usage
  *

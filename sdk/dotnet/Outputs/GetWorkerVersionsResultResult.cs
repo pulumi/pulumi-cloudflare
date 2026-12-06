@@ -30,7 +30,10 @@ namespace Pulumi.Cloudflare.Outputs
         /// </summary>
         public readonly string AuthorId;
         /// <summary>
-        /// List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+        /// Bindings attached to the version, as an array of objects that
+        /// each name themselves. A create or patch request can send
+        /// `Bindings` or `Env`, and a read returns both. A request that
+        /// sends both fails with error 10021.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetWorkerVersionsResultBindingResult> Bindings;
         /// <summary>

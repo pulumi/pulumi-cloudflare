@@ -772,7 +772,7 @@ class TeamsLocation(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="dns64Enabled")
-    def dns64_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
+    def dns64_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
         Enable DNS64 synthesis for DNS queries matched to this location. When updating a location, omitting this field resets it to false.
         """

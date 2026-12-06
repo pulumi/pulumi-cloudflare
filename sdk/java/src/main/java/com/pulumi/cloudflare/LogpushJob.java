@@ -142,6 +142,20 @@ public class LogpushJob extends com.pulumi.resources.CustomResource {
         return this.destinationConf;
     }
     /**
+     * Sanitized destination descriptor with credentials removed.
+     * 
+     */
+    @Export(name="destinationName", refs={String.class}, tree="[0]")
+    private Output<String> destinationName;
+
+    /**
+     * @return Sanitized destination descriptor with credentials removed.
+     * 
+     */
+    public Output<String> destinationName() {
+        return this.destinationName;
+    }
+    /**
      * Flag that indicates if the job is enabled.
      * 
      */

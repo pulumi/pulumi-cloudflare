@@ -12,6 +12,12 @@ namespace Pulumi.Cloudflare.Inputs
 
     public sealed class AiSearchInstanceSourceParamsArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row's item key, `&lt;id&gt;.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+        /// </summary>
+        [Input("d1")]
+        public Input<Inputs.AiSearchInstanceSourceParamsD1Args>? D1 { get; set; }
+
         [Input("excludeItems")]
         private InputList<string>? _excludeItems;
 

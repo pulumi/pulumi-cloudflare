@@ -9,18 +9,24 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetZeroTrustRiskBehaviorResult {
-    private @Nullable String accountId;
+    private String accountId;
+    /**
+     * @return Risk behaviors, keyed by behavior ID.
+     * 
+     */
     private Map<String,GetZeroTrustRiskBehaviorBehaviors> behaviors;
 
     private GetZeroTrustRiskBehaviorResult() {}
-    public Optional<String> accountId() {
-        return Optional.ofNullable(this.accountId);
+    public String accountId() {
+        return this.accountId;
     }
+    /**
+     * @return Risk behaviors, keyed by behavior ID.
+     * 
+     */
     public Map<String,GetZeroTrustRiskBehaviorBehaviors> behaviors() {
         return this.behaviors;
     }
@@ -34,7 +40,7 @@ public final class GetZeroTrustRiskBehaviorResult {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String accountId;
+        private String accountId;
         private Map<String,GetZeroTrustRiskBehaviorBehaviors> behaviors;
         public Builder() {}
         public Builder(GetZeroTrustRiskBehaviorResult defaults) {
@@ -44,8 +50,10 @@ public final class GetZeroTrustRiskBehaviorResult {
         }
 
         @CustomType.Setter
-        public Builder accountId(@Nullable String accountId) {
-
+        public Builder accountId(String accountId) {
+            if (accountId == null) {
+              throw new MissingRequiredPropertyException("GetZeroTrustRiskBehaviorResult", "accountId");
+            }
             this.accountId = accountId;
             return this;
         }

@@ -18,6 +18,12 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
+ * Accepted Permissions
+ * 
+ * - `Connectivity Directory Admin`
+ * - `Connectivity Directory Bind`
+ * - `Connectivity Directory Read`
+ * 
  * ## Example Usage
  * 
  * <pre>

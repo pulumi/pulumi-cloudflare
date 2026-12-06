@@ -208,6 +208,9 @@ class CallsSfuApp(pulumi.CustomResource):
 
         - `Calls Read`
         - `Calls Write`
+        - `Realtime`
+        - `Realtime Admin`
+        - `Realtime Read`
 
         ## Example Usage
 
@@ -242,6 +245,9 @@ class CallsSfuApp(pulumi.CustomResource):
 
         - `Calls Read`
         - `Calls Write`
+        - `Realtime`
+        - `Realtime Admin`
+        - `Realtime Read`
 
         ## Example Usage
 

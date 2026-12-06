@@ -9,6 +9,8 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `DLS: Read`
+ * - `DLS: Write`
  * - `DNS Read`
  * - `DNS Write`
  *
@@ -66,6 +68,8 @@ export interface GetRegionalHostnamesResult {
 /**
  * Accepted Permissions
  *
+ * - `DLS: Read`
+ * - `DLS: Write`
  * - `DNS Read`
  * - `DNS Write`
  *

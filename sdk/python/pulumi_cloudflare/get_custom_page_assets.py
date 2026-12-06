@@ -91,6 +91,15 @@ def get_custom_page_assets(account_id: Optional[_builtins.str] = None,
                            zone_id: Optional[_builtins.str] = None,
                            opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetCustomPageAssetsResult:
     """
+    Accepted Permissions
+
+    - `Account Custom Asset Read`
+    - `Account Custom Asset Write`
+    - `Account Custom Error Rules Read`
+    - `Account Custom Error Rules Write`
+    - `Account Custom Pages Read`
+    - `Account Custom Pages Write`
+
     ## Example Usage
 
     ```python
@@ -123,6 +132,15 @@ def get_custom_page_assets_output(account_id: pulumi.Input[Optional[Optional[_bu
                                   zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCustomPageAssetsResult]:
     """
+    Accepted Permissions
+
+    - `Account Custom Asset Read`
+    - `Account Custom Asset Write`
+    - `Account Custom Error Rules Read`
+    - `Account Custom Error Rules Write`
+    - `Account Custom Pages Read`
+    - `Account Custom Pages Write`
+
     ## Example Usage
 
     ```python

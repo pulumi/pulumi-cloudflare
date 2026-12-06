@@ -92,7 +92,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetZeroTrustAccessIdentityProvidersResultConfigHeaderAttributeResult> HeaderAttributes;
         /// <summary>
-        /// X509 certificate to verify the signature in the SAML authentication response
+        /// X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `MetadataUrl`.
         /// </summary>
         public readonly ImmutableArray<string> IdpPublicCerts;
         /// <summary>
@@ -112,6 +112,10 @@ namespace Pulumi.Cloudflare.Outputs
         /// Set this if your IdP enforces a URL length limit.
         /// </summary>
         public readonly int MaxSsoUrlLength;
+        /// <summary>
+        /// HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `IdpPublicCerts`.
+        /// </summary>
+        public readonly string MetadataUrl;
         /// <summary>
         /// Your okta account url
         /// </summary>
@@ -209,6 +213,8 @@ namespace Pulumi.Cloudflare.Outputs
 
             int maxSsoUrlLength,
 
+            string metadataUrl,
+
             string oktaAccount,
 
             string oneloginAccount,
@@ -256,6 +262,7 @@ namespace Pulumi.Cloudflare.Outputs
             IssuerUrl = issuerUrl;
             LoginPageAutoPrompt = loginPageAutoPrompt;
             MaxSsoUrlLength = maxSsoUrlLength;
+            MetadataUrl = metadataUrl;
             OktaAccount = oktaAccount;
             OneloginAccount = oneloginAccount;
             PingEnvId = pingEnvId;

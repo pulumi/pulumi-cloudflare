@@ -135,9 +135,9 @@ export class FlagshipFlag extends pulumi.CustomResource {
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
     declare public /*out*/ readonly updatedBy: pulumi.Output<string>;
     /**
-     * Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
+     * Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
      */
-    declare public readonly variations: pulumi.Output<{[key: string]: string}>;
+    declare public readonly variations: pulumi.Output<any>;
 
     /**
      * Create a FlagshipFlag resource with the given unique name, arguments, and options.
@@ -251,9 +251,9 @@ export interface FlagshipFlagState {
     updatedAt?: pulumi.Input<string | undefined>;
     updatedBy?: pulumi.Input<string | undefined>;
     /**
-     * Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
+     * Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
      */
-    variations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    variations?: any | undefined;
 }
 
 /**
@@ -300,7 +300,7 @@ export interface FlagshipFlagArgs {
      */
     type?: pulumi.Input<string | undefined>;
     /**
-     * Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
+     * Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
      */
-    variations: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    variations: any;
 }

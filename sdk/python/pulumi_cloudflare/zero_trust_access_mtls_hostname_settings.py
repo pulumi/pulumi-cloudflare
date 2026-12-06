@@ -186,6 +186,8 @@ class ZeroTrustAccessMtlsHostnameSettings(pulumi.CustomResource):
 
         - `Access: Mutual TLS Certificates Read`
         - `Access: Mutual TLS Certificates Write`
+        - `Zero Trust Read`
+        - `Zero Trust Write`
 
         ## Example Usage
 
@@ -225,6 +227,8 @@ class ZeroTrustAccessMtlsHostnameSettings(pulumi.CustomResource):
 
         - `Access: Mutual TLS Certificates Read`
         - `Access: Mutual TLS Certificates Write`
+        - `Zero Trust Read`
+        - `Zero Trust Write`
 
         ## Example Usage
 

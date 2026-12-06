@@ -119,7 +119,7 @@ namespace Pulumi.Cloudflare
         /// Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences.
         /// </summary>
         [Output("botPreferenceSyncEnabled")]
-        public Output<bool?> BotPreferenceSyncEnabled { get; private set; } = null!;
+        public Output<bool> BotPreferenceSyncEnabled { get; private set; } = null!;
 
         /// <summary>
         /// Specifies the Robots Access Control License variant to use.

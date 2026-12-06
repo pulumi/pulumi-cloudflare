@@ -9,6 +9,9 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `AI Search Index Engine`
+ * - `Auto Rag Write Run Engine`
+ * - `Workers R2 Storage Metadata Read`
  * - `Workers R2 Storage Read`
  * - `Workers R2 Storage Write`
  *
@@ -77,6 +80,9 @@ export interface GetR2BucketEventNotificationResult {
 /**
  * Accepted Permissions
  *
+ * - `AI Search Index Engine`
+ * - `Auto Rag Write Run Engine`
+ * - `Workers R2 Storage Metadata Read`
  * - `Workers R2 Storage Read`
  * - `Workers R2 Storage Write`
  *

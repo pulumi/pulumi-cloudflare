@@ -50,6 +50,10 @@ namespace Pulumi.Cloudflare.Outputs
         /// Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules.
         /// </summary>
         public readonly ImmutableArray<Outputs.AccessApplicationPolicyRequire> Requires;
+        /// <summary>
+        /// The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application's `SessionDuration`. Only for policies created in the application (with `Include`), and not supported by infrastructure applications.
+        /// </summary>
+        public readonly string? SessionDuration;
 
         [OutputConstructor]
         private AccessApplicationPolicy(
@@ -69,7 +73,9 @@ namespace Pulumi.Cloudflare.Outputs
 
             int? precedence,
 
-            ImmutableArray<Outputs.AccessApplicationPolicyRequire> requires)
+            ImmutableArray<Outputs.AccessApplicationPolicyRequire> requires,
+
+            string? sessionDuration)
         {
             ConnectionRules = connectionRules;
             Decision = decision;
@@ -80,6 +86,7 @@ namespace Pulumi.Cloudflare.Outputs
             Name = name;
             Precedence = precedence;
             Requires = requires;
+            SessionDuration = sessionDuration;
         }
     }
 }

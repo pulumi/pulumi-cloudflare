@@ -10,6 +10,14 @@ using Pulumi.Serialization;
 namespace Pulumi.Cloudflare
 {
     /// <summary>
+    /// Accepted Permissions
+    /// 
+    /// - `AI Search Metadata Read`
+    /// - `AI Search Read`
+    /// - `AI Search Write`
+    /// - `Auto Rag Read`
+    /// - `Auto Rag Write`
+    /// 
     /// ## Import
     /// 
     /// ```sh
@@ -153,6 +161,9 @@ namespace Pulumi.Cloudflare
         [Output("scoreThreshold")]
         public Output<double> ScoreThreshold { get; private set; } = null!;
 
+        /// <summary>
+        /// The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+        /// </summary>
         [Output("source")]
         public Output<string?> Source { get; private set; } = null!;
 
@@ -162,10 +173,18 @@ namespace Pulumi.Cloudflare
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
+        /// <summary>
+        /// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        /// </summary>
         [Output("summarization")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Output<bool> Summarization { get; private set; } = null!;
 
+        /// <summary>
+        /// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        /// </summary>
         [Output("summarizationModel")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Output<string?> SummarizationModel { get; private set; } = null!;
 
         /// <summary>
@@ -178,7 +197,11 @@ namespace Pulumi.Cloudflare
         [Output("systemPromptAisearch")]
         public Output<string?> SystemPromptAisearch { get; private set; } = null!;
 
+        /// <summary>
+        /// Deprecated and has no effect. Use indexing*options.file*summary instead.
+        /// </summary>
         [Output("systemPromptIndexSummarization")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Output<string?> SystemPromptIndexSummarization { get; private set; } = null!;
 
         [Output("systemPromptRewriteQuery")]
@@ -188,8 +211,8 @@ namespace Pulumi.Cloudflare
         public Output<string> TokenId { get; private set; } = null!;
 
         /// <summary>
-        /// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-        /// Available values: "r2", "web-crawler".
+        /// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+        /// Available values: "r2", "web-crawler", "d1".
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -355,16 +378,27 @@ namespace Pulumi.Cloudflare
         [Input("scoreThreshold")]
         public Input<double>? ScoreThreshold { get; set; }
 
+        /// <summary>
+        /// The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+        /// </summary>
         [Input("source")]
         public Input<string>? Source { get; set; }
 
         [Input("sourceParams")]
         public Input<Inputs.AiSearchInstanceSourceParamsArgs>? SourceParams { get; set; }
 
+        /// <summary>
+        /// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        /// </summary>
         [Input("summarization")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<bool>? Summarization { get; set; }
 
+        /// <summary>
+        /// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        /// </summary>
         [Input("summarizationModel")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? SummarizationModel { get; set; }
 
         /// <summary>
@@ -377,7 +411,11 @@ namespace Pulumi.Cloudflare
         [Input("systemPromptAisearch")]
         public Input<string>? SystemPromptAisearch { get; set; }
 
+        /// <summary>
+        /// Deprecated and has no effect. Use indexing*options.file*summary instead.
+        /// </summary>
         [Input("systemPromptIndexSummarization")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? SystemPromptIndexSummarization { get; set; }
 
         [Input("systemPromptRewriteQuery")]
@@ -387,8 +425,8 @@ namespace Pulumi.Cloudflare
         public Input<string>? TokenId { get; set; }
 
         /// <summary>
-        /// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-        /// Available values: "r2", "web-crawler".
+        /// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+        /// Available values: "r2", "web-crawler", "d1".
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
@@ -540,6 +578,9 @@ namespace Pulumi.Cloudflare
         [Input("scoreThreshold")]
         public Input<double>? ScoreThreshold { get; set; }
 
+        /// <summary>
+        /// The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+        /// </summary>
         [Input("source")]
         public Input<string>? Source { get; set; }
 
@@ -549,10 +590,18 @@ namespace Pulumi.Cloudflare
         [Input("status")]
         public Input<string>? Status { get; set; }
 
+        /// <summary>
+        /// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        /// </summary>
         [Input("summarization")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<bool>? Summarization { get; set; }
 
+        /// <summary>
+        /// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        /// </summary>
         [Input("summarizationModel")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? SummarizationModel { get; set; }
 
         /// <summary>
@@ -565,7 +614,11 @@ namespace Pulumi.Cloudflare
         [Input("systemPromptAisearch")]
         public Input<string>? SystemPromptAisearch { get; set; }
 
+        /// <summary>
+        /// Deprecated and has no effect. Use indexing*options.file*summary instead.
+        /// </summary>
         [Input("systemPromptIndexSummarization")]
+        [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? SystemPromptIndexSummarization { get; set; }
 
         [Input("systemPromptRewriteQuery")]
@@ -575,8 +628,8 @@ namespace Pulumi.Cloudflare
         public Input<string>? TokenId { get; set; }
 
         /// <summary>
-        /// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-        /// Available values: "r2", "web-crawler".
+        /// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+        /// Available values: "r2", "web-crawler", "d1".
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

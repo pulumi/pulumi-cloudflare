@@ -57,6 +57,14 @@ import (
 //
 // ```
 //
+// ## Deleting Records and Their Zone
+//
+// Set `zoneId` from the zone resource, such as `zoneId = cloudflare_zone.example.id`, so Terraform deletes the records before the zone. With a literal zone ID, Terraform doesn't know about the dependency and can delete the zone at the same time as its records.
+//
+// If the zone is deleted before its records, by Terraform with a literal zone ID or in the dashboard, the API no longer answers for those records. The provider then looks up the zone. When the API reports that the zone no longer exists, the provider removes the records from state with a warning. If it can't confirm that, for example because the API token can't read the zone, it keeps the original error, and `terraform state rm` removes the records from state. If the zone is added back to the same account within about 7 days, Cloudflare restores it with its old records. Import those records instead of creating them again.
+//
+// Records that Email Routing manages can't be deleted directly: the API returns error 1046. To remove them, destroy the `EmailRoutingDns` or `EmailRoutingSettings` resource first. That disables Email Routing and removes the records it manages.
+//
 // ## Import
 //
 // ```sh

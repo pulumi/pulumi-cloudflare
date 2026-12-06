@@ -7,6 +7,11 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
+ * Accepted Permissions
+ *
+ * - `Email Sending Read`
+ * - `Email Sending Write`
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -58,6 +63,11 @@ export interface GetEmailSendingSubdomainsResult {
     readonly zoneId: string;
 }
 /**
+ * Accepted Permissions
+ *
+ * - `Email Sending Read`
+ * - `Email Sending Write`
+ *
  * ## Example Usage
  *
  * ```typescript

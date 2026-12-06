@@ -111,7 +111,7 @@ public final class AccessIdentityProviderConfig {
      */
     private @Nullable List<AccessIdentityProviderConfigHeaderAttribute> headerAttributes;
     /**
-     * @return X509 certificate to verify the signature in the SAML authentication response
+     * @return X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
      * 
      */
     private @Nullable List<String> idpPublicCerts;
@@ -135,6 +135,11 @@ public final class AccessIdentityProviderConfig {
      * 
      */
     private @Nullable Integer maxSsoUrlLength;
+    /**
+     * @return HTTPS URL of the IdP&#39;s SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+     * 
+     */
+    private @Nullable String metadataUrl;
     /**
      * @return Your okta account url
      * 
@@ -331,7 +336,7 @@ public final class AccessIdentityProviderConfig {
         return this.headerAttributes == null ? List.of() : this.headerAttributes;
     }
     /**
-     * @return X509 certificate to verify the signature in the SAML authentication response
+     * @return X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
      * 
      */
     public List<String> idpPublicCerts() {
@@ -362,6 +367,13 @@ public final class AccessIdentityProviderConfig {
      */
     public Optional<Integer> maxSsoUrlLength() {
         return Optional.ofNullable(this.maxSsoUrlLength);
+    }
+    /**
+     * @return HTTPS URL of the IdP&#39;s SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+     * 
+     */
+    public Optional<String> metadataUrl() {
+        return Optional.ofNullable(this.metadataUrl);
     }
     /**
      * @return Your okta account url
@@ -484,6 +496,7 @@ public final class AccessIdentityProviderConfig {
         private @Nullable String issuerUrl;
         private @Nullable Boolean loginPageAutoPrompt;
         private @Nullable Integer maxSsoUrlLength;
+        private @Nullable String metadataUrl;
         private @Nullable String oktaAccount;
         private @Nullable String oneloginAccount;
         private @Nullable String pingEnvId;
@@ -521,6 +534,7 @@ public final class AccessIdentityProviderConfig {
     	      this.issuerUrl = defaults.issuerUrl;
     	      this.loginPageAutoPrompt = defaults.loginPageAutoPrompt;
     	      this.maxSsoUrlLength = defaults.maxSsoUrlLength;
+    	      this.metadataUrl = defaults.metadataUrl;
     	      this.oktaAccount = defaults.oktaAccount;
     	      this.oneloginAccount = defaults.oneloginAccount;
     	      this.pingEnvId = defaults.pingEnvId;
@@ -675,6 +689,12 @@ public final class AccessIdentityProviderConfig {
             return this;
         }
         @CustomType.Setter
+        public Builder metadataUrl(@Nullable String metadataUrl) {
+
+            this.metadataUrl = metadataUrl;
+            return this;
+        }
+        @CustomType.Setter
         public Builder oktaAccount(@Nullable String oktaAccount) {
 
             this.oktaAccount = oktaAccount;
@@ -778,6 +798,7 @@ public final class AccessIdentityProviderConfig {
             _resultValue.issuerUrl = issuerUrl;
             _resultValue.loginPageAutoPrompt = loginPageAutoPrompt;
             _resultValue.maxSsoUrlLength = maxSsoUrlLength;
+            _resultValue.metadataUrl = metadataUrl;
             _resultValue.oktaAccount = oktaAccount;
             _resultValue.oneloginAccount = oneloginAccount;
             _resultValue.pingEnvId = pingEnvId;

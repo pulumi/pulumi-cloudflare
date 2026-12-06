@@ -12,10 +12,17 @@ namespace Pulumi.Cloudflare
     /// <summary>
     /// Accepted Permissions
     /// 
+    /// - `AI Search Index Engine`
+    /// - `Account Abuse Protection PII Read`
     /// - `Account Firewall Access Rules Read`
     /// - `Account Firewall Access Rules Write`
+    /// - `Account Security Center Insights Read`
+    /// - `Account Security Center Insights Write`
+    /// - `Account Security Insights Partner Integrations Read`
+    /// - `Account Security Insights Partner Integrations Write`
     /// - `Account Settings Read`
     /// - `Account Settings Write`
+    /// - `Auto Rag Write Run Engine`
     /// - `Billing Read`
     /// - `Billing Write`
     /// - `DDoS Botnet Feed Read`
@@ -30,11 +37,18 @@ namespace Pulumi.Cloudflare
     /// - `Load Balancers Account Write`
     /// - `Load Balancing: Monitors and Pools Read`
     /// - `Load Balancing: Monitors and Pools Write`
+    /// - `Observability Read`
+    /// - `Observability Write`
     /// - `SCIM Provisioning`
     /// - `Trust and Safety Read`
     /// - `Trust and Safety Write`
+    /// - `Workers Admin`
+    /// - `Workers Content Read-Only`
+    /// - `Workers Editor`
     /// - `Workers KV Storage Read`
     /// - `Workers KV Storage Write`
+    /// - `Workers Metadata Read-Only`
+    /// - `Workers R2 Storage Metadata Read`
     /// - `Workers R2 Storage Read`
     /// - `Workers R2 Storage Write`
     /// - `Workers Scripts Read`

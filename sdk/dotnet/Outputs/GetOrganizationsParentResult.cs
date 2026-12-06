@@ -17,10 +17,10 @@ namespace Pulumi.Cloudflare.Outputs
         /// Filter the list of organizations to the ones that are a sub-organization
         /// of the specified organization.
         /// </summary>
-        public readonly string Id;
+        public readonly string? Id;
 
         [OutputConstructor]
-        private GetOrganizationsParentResult(string id)
+        private GetOrganizationsParentResult(string? id)
         {
             Id = id;
         }

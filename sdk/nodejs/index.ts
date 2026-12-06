@@ -1760,6 +1760,16 @@ export const getSecretsStores: typeof import("./getSecretsStores").getSecretsSto
 export const getSecretsStoresOutput: typeof import("./getSecretsStores").getSecretsStoresOutput = null as any;
 utilities.lazyLoad(exports, ["getSecretsStores","getSecretsStoresOutput"], () => require("./getSecretsStores"));
 
+export { GetSecurityInsightsConfigurationArgs, GetSecurityInsightsConfigurationResult, GetSecurityInsightsConfigurationOutputArgs } from "./getSecurityInsightsConfiguration";
+export const getSecurityInsightsConfiguration: typeof import("./getSecurityInsightsConfiguration").getSecurityInsightsConfiguration = null as any;
+export const getSecurityInsightsConfigurationOutput: typeof import("./getSecurityInsightsConfiguration").getSecurityInsightsConfigurationOutput = null as any;
+utilities.lazyLoad(exports, ["getSecurityInsightsConfiguration","getSecurityInsightsConfigurationOutput"], () => require("./getSecurityInsightsConfiguration"));
+
+export { GetSecurityTxtArgs, GetSecurityTxtResult, GetSecurityTxtOutputArgs } from "./getSecurityTxt";
+export const getSecurityTxt: typeof import("./getSecurityTxt").getSecurityTxt = null as any;
+export const getSecurityTxtOutput: typeof import("./getSecurityTxt").getSecurityTxtOutput = null as any;
+utilities.lazyLoad(exports, ["getSecurityTxt","getSecurityTxtOutput"], () => require("./getSecurityTxt"));
+
 export { GetShareArgs, GetShareResult, GetShareOutputArgs } from "./getShare";
 export const getShare: typeof import("./getShare").getShare = null as any;
 export const getShareOutput: typeof import("./getShare").getShareOutput = null as any;
@@ -2004,6 +2014,11 @@ export { GetVulnerabilityScannerTargetEnvironmentsArgs, GetVulnerabilityScannerT
 export const getVulnerabilityScannerTargetEnvironments: typeof import("./getVulnerabilityScannerTargetEnvironments").getVulnerabilityScannerTargetEnvironments = null as any;
 export const getVulnerabilityScannerTargetEnvironmentsOutput: typeof import("./getVulnerabilityScannerTargetEnvironments").getVulnerabilityScannerTargetEnvironmentsOutput = null as any;
 utilities.lazyLoad(exports, ["getVulnerabilityScannerTargetEnvironments","getVulnerabilityScannerTargetEnvironmentsOutput"], () => require("./getVulnerabilityScannerTargetEnvironments"));
+
+export { GetWafPayloadLoggingKeyArgs, GetWafPayloadLoggingKeyResult, GetWafPayloadLoggingKeyOutputArgs } from "./getWafPayloadLoggingKey";
+export const getWafPayloadLoggingKey: typeof import("./getWafPayloadLoggingKey").getWafPayloadLoggingKey = null as any;
+export const getWafPayloadLoggingKeyOutput: typeof import("./getWafPayloadLoggingKey").getWafPayloadLoggingKeyOutput = null as any;
+utilities.lazyLoad(exports, ["getWafPayloadLoggingKey","getWafPayloadLoggingKeyOutput"], () => require("./getWafPayloadLoggingKey"));
 
 export { GetWaitingRoomArgs, GetWaitingRoomResult, GetWaitingRoomOutputArgs } from "./getWaitingRoom";
 export const getWaitingRoom: typeof import("./getWaitingRoom").getWaitingRoom = null as any;
@@ -3348,6 +3363,16 @@ export type SecretsStoreSecret = import("./secretsStoreSecret").SecretsStoreSecr
 export const SecretsStoreSecret: typeof import("./secretsStoreSecret").SecretsStoreSecret = null as any;
 utilities.lazyLoad(exports, ["SecretsStoreSecret"], () => require("./secretsStoreSecret"));
 
+export { SecurityInsightsConfigurationArgs, SecurityInsightsConfigurationState } from "./securityInsightsConfiguration";
+export type SecurityInsightsConfiguration = import("./securityInsightsConfiguration").SecurityInsightsConfiguration;
+export const SecurityInsightsConfiguration: typeof import("./securityInsightsConfiguration").SecurityInsightsConfiguration = null as any;
+utilities.lazyLoad(exports, ["SecurityInsightsConfiguration"], () => require("./securityInsightsConfiguration"));
+
+export { SecurityTxtArgs, SecurityTxtState } from "./securityTxt";
+export type SecurityTxt = import("./securityTxt").SecurityTxt;
+export const SecurityTxt: typeof import("./securityTxt").SecurityTxt = null as any;
+utilities.lazyLoad(exports, ["SecurityTxt"], () => require("./securityTxt"));
+
 export { ShareArgs, ShareState } from "./share";
 export type Share = import("./share").Share;
 export const Share: typeof import("./share").Share = null as any;
@@ -3547,6 +3572,11 @@ export { VulnerabilityScannerTargetEnvironmentArgs, VulnerabilityScannerTargetEn
 export type VulnerabilityScannerTargetEnvironment = import("./vulnerabilityScannerTargetEnvironment").VulnerabilityScannerTargetEnvironment;
 export const VulnerabilityScannerTargetEnvironment: typeof import("./vulnerabilityScannerTargetEnvironment").VulnerabilityScannerTargetEnvironment = null as any;
 utilities.lazyLoad(exports, ["VulnerabilityScannerTargetEnvironment"], () => require("./vulnerabilityScannerTargetEnvironment"));
+
+export { WafPayloadLoggingKeyArgs, WafPayloadLoggingKeyState } from "./wafPayloadLoggingKey";
+export type WafPayloadLoggingKey = import("./wafPayloadLoggingKey").WafPayloadLoggingKey;
+export const WafPayloadLoggingKey: typeof import("./wafPayloadLoggingKey").WafPayloadLoggingKey = null as any;
+utilities.lazyLoad(exports, ["WafPayloadLoggingKey"], () => require("./wafPayloadLoggingKey"));
 
 export { WaitingRoomArgs, WaitingRoomState } from "./waitingRoom";
 export type WaitingRoom = import("./waitingRoom").WaitingRoom;
@@ -4475,6 +4505,10 @@ const _module = {
                 return new SecretsStore(name, <any>undefined, { urn })
             case "cloudflare:index/secretsStoreSecret:SecretsStoreSecret":
                 return new SecretsStoreSecret(name, <any>undefined, { urn })
+            case "cloudflare:index/securityInsightsConfiguration:SecurityInsightsConfiguration":
+                return new SecurityInsightsConfiguration(name, <any>undefined, { urn })
+            case "cloudflare:index/securityTxt:SecurityTxt":
+                return new SecurityTxt(name, <any>undefined, { urn })
             case "cloudflare:index/share:Share":
                 return new Share(name, <any>undefined, { urn })
             case "cloudflare:index/shareRecipient:ShareRecipient":
@@ -4555,6 +4589,8 @@ const _module = {
                 return new VulnerabilityScannerCredentialSet(name, <any>undefined, { urn })
             case "cloudflare:index/vulnerabilityScannerTargetEnvironment:VulnerabilityScannerTargetEnvironment":
                 return new VulnerabilityScannerTargetEnvironment(name, <any>undefined, { urn })
+            case "cloudflare:index/wafPayloadLoggingKey:WafPayloadLoggingKey":
+                return new WafPayloadLoggingKey(name, <any>undefined, { urn })
             case "cloudflare:index/waitingRoom:WaitingRoom":
                 return new WaitingRoom(name, <any>undefined, { urn })
             case "cloudflare:index/waitingRoomEvent:WaitingRoomEvent":
@@ -4959,6 +4995,8 @@ pulumi.runtime.registerResourceModule("cloudflare", "index/schemaValidationSchem
 pulumi.runtime.registerResourceModule("cloudflare", "index/schemaValidationSettings", _module)
 pulumi.runtime.registerResourceModule("cloudflare", "index/secretsStore", _module)
 pulumi.runtime.registerResourceModule("cloudflare", "index/secretsStoreSecret", _module)
+pulumi.runtime.registerResourceModule("cloudflare", "index/securityInsightsConfiguration", _module)
+pulumi.runtime.registerResourceModule("cloudflare", "index/securityTxt", _module)
 pulumi.runtime.registerResourceModule("cloudflare", "index/share", _module)
 pulumi.runtime.registerResourceModule("cloudflare", "index/shareRecipient", _module)
 pulumi.runtime.registerResourceModule("cloudflare", "index/shareResource", _module)
@@ -4999,6 +5037,7 @@ pulumi.runtime.registerResourceModule("cloudflare", "index/userGroupMembers", _m
 pulumi.runtime.registerResourceModule("cloudflare", "index/vulnerabilityScannerCredential", _module)
 pulumi.runtime.registerResourceModule("cloudflare", "index/vulnerabilityScannerCredentialSet", _module)
 pulumi.runtime.registerResourceModule("cloudflare", "index/vulnerabilityScannerTargetEnvironment", _module)
+pulumi.runtime.registerResourceModule("cloudflare", "index/wafPayloadLoggingKey", _module)
 pulumi.runtime.registerResourceModule("cloudflare", "index/waitingRoom", _module)
 pulumi.runtime.registerResourceModule("cloudflare", "index/waitingRoomEvent", _module)
 pulumi.runtime.registerResourceModule("cloudflare", "index/waitingRoomRules", _module)

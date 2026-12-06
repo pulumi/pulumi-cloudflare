@@ -10,6 +10,11 @@ using Pulumi.Serialization;
 namespace Pulumi.Cloudflare
 {
     /// <summary>
+    /// Accepted Permissions
+    /// 
+    /// - `Precursor Read`
+    /// - `Precursor Write`
+    /// 
     /// ## Example Usage
     /// 
     /// ```csharp

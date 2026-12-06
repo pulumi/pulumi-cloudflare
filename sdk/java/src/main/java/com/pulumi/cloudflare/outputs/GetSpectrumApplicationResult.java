@@ -41,6 +41,12 @@ public final class GetSpectrumApplicationResult {
      */
     private GetSpectrumApplicationDns dns;
     /**
+     * @return ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `[&#34;h2&#34;]` for gRPC or `[&#34;postgresql&#34;]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+     * Notes: Requires tls &#34;flexible&#34;, &#34;full&#34; or &#34;strict&#34;, and is not available with trafficType &#34;ftp&#34;. IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
+     * 
+     */
+    private List<String> edgeAlpnProtocols;
+    /**
      * @return The anycast edge IP configuration for the hostname of this application.
      * 
      */
@@ -79,7 +85,7 @@ public final class GetSpectrumApplicationResult {
      */
     private Object originPort;
     /**
-     * @return Optional Worker script tag (worker ID) to use as the application&#39;s origin. Only supported for TCP applications with traffic*type &#34;worker&#34;; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. tls may only be &#34;off&#34; or &#34;flexible&#34;.
+     * @return Optional Worker script tag (worker ID) to use as the application&#39;s origin. Requires traffic*type &#34;worker&#34;; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. For TCP applications, tls may be &#34;off&#34; or &#34;flexible&#34;; UDP applications require tls &#34;off&#34;.
      * 
      */
     private String originWorkerId;
@@ -113,14 +119,9 @@ public final class GetSpectrumApplicationResult {
     private String tls;
     /**
      * @return Determines how data travels from the edge to your origin. When set to &#34;direct&#34;, Spectrum will send traffic directly to your origin, and the application&#39;s type is derived from the `protocol`. When set to &#34;http&#34; or &#34;https&#34;, Spectrum will apply Cloudflare&#39;s HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to &#34;worker&#34;, traffic is sent to the Worker specified by `originWorkerId`.
-     * Available values: &#34;direct&#34;, &#34;http&#34;, &#34;https&#34;, &#34;worker&#34;.
      * 
      */
     private String trafficType;
-    /**
-     * @return Optional UUID of a virtual network for routing origin traffic through tunnel virtual networks.
-     * 
-     */
     private String virtualNetworkId;
     /**
      * @return Zone identifier.
@@ -157,6 +158,14 @@ public final class GetSpectrumApplicationResult {
      */
     public GetSpectrumApplicationDns dns() {
         return this.dns;
+    }
+    /**
+     * @return ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `[&#34;h2&#34;]` for gRPC or `[&#34;postgresql&#34;]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+     * Notes: Requires tls &#34;flexible&#34;, &#34;full&#34; or &#34;strict&#34;, and is not available with trafficType &#34;ftp&#34;. IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
+     * 
+     */
+    public List<String> edgeAlpnProtocols() {
+        return this.edgeAlpnProtocols;
     }
     /**
      * @return The anycast edge IP configuration for the hostname of this application.
@@ -213,7 +222,7 @@ public final class GetSpectrumApplicationResult {
         return this.originPort;
     }
     /**
-     * @return Optional Worker script tag (worker ID) to use as the application&#39;s origin. Only supported for TCP applications with traffic*type &#34;worker&#34;; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. tls may only be &#34;off&#34; or &#34;flexible&#34;.
+     * @return Optional Worker script tag (worker ID) to use as the application&#39;s origin. Requires traffic*type &#34;worker&#34;; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. For TCP applications, tls may be &#34;off&#34; or &#34;flexible&#34;; UDP applications require tls &#34;off&#34;.
      * 
      */
     public String originWorkerId() {
@@ -259,16 +268,11 @@ public final class GetSpectrumApplicationResult {
     }
     /**
      * @return Determines how data travels from the edge to your origin. When set to &#34;direct&#34;, Spectrum will send traffic directly to your origin, and the application&#39;s type is derived from the `protocol`. When set to &#34;http&#34; or &#34;https&#34;, Spectrum will apply Cloudflare&#39;s HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to &#34;worker&#34;, traffic is sent to the Worker specified by `originWorkerId`.
-     * Available values: &#34;direct&#34;, &#34;http&#34;, &#34;https&#34;, &#34;worker&#34;.
      * 
      */
     public String trafficType() {
         return this.trafficType;
     }
-    /**
-     * @return Optional UUID of a virtual network for routing origin traffic through tunnel virtual networks.
-     * 
-     */
     public String virtualNetworkId() {
         return this.virtualNetworkId;
     }
@@ -293,6 +297,7 @@ public final class GetSpectrumApplicationResult {
         private Boolean argoSmartRouting;
         private String createdOn;
         private GetSpectrumApplicationDns dns;
+        private List<String> edgeAlpnProtocols;
         private GetSpectrumApplicationEdgeIps edgeIps;
         private @Nullable GetSpectrumApplicationFilter filter;
         private String id;
@@ -317,6 +322,7 @@ public final class GetSpectrumApplicationResult {
     	      this.argoSmartRouting = defaults.argoSmartRouting;
     	      this.createdOn = defaults.createdOn;
     	      this.dns = defaults.dns;
+    	      this.edgeAlpnProtocols = defaults.edgeAlpnProtocols;
     	      this.edgeIps = defaults.edgeIps;
     	      this.filter = defaults.filter;
     	      this.id = defaults.id;
@@ -365,6 +371,17 @@ public final class GetSpectrumApplicationResult {
             }
             this.dns = dns;
             return this;
+        }
+        @CustomType.Setter
+        public Builder edgeAlpnProtocols(List<String> edgeAlpnProtocols) {
+            if (edgeAlpnProtocols == null) {
+              throw new MissingRequiredPropertyException("GetSpectrumApplicationResult", "edgeAlpnProtocols");
+            }
+            this.edgeAlpnProtocols = edgeAlpnProtocols;
+            return this;
+        }
+        public Builder edgeAlpnProtocols(String... edgeAlpnProtocols) {
+            return edgeAlpnProtocols(List.of(edgeAlpnProtocols));
         }
         @CustomType.Setter
         public Builder edgeIps(GetSpectrumApplicationEdgeIps edgeIps) {
@@ -507,6 +524,7 @@ public final class GetSpectrumApplicationResult {
             _resultValue.argoSmartRouting = argoSmartRouting;
             _resultValue.createdOn = createdOn;
             _resultValue.dns = dns;
+            _resultValue.edgeAlpnProtocols = edgeAlpnProtocols;
             _resultValue.edgeIps = edgeIps;
             _resultValue.filter = filter;
             _resultValue.id = id;

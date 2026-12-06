@@ -151,6 +151,21 @@ public final class AiGatewayState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.guardrails);
     }
 
+    /**
+     * Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+     * 
+     */
+    @Import(name="internalId")
+    private @Nullable Output<String> internalId;
+
+    /**
+     * @return Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+     * 
+     */
+    public Optional<Output<String>> internalId() {
+        return Optional.ofNullable(this.internalId);
+    }
+
     @Import(name="isDefault")
     private @Nullable Output<Boolean> isDefault;
 
@@ -206,6 +221,21 @@ public final class AiGatewayState extends com.pulumi.resources.ResourceArgs {
 
     public Optional<Output<String>> modifiedAt() {
         return Optional.ofNullable(this.modifiedAt);
+    }
+
+    /**
+     * Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+     * 
+     */
+    @Import(name="multiproviderEnabled")
+    private @Nullable Output<Boolean> multiproviderEnabled;
+
+    /**
+     * @return Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+     * 
+     */
+    public Optional<Output<Boolean>> multiproviderEnabled() {
+        return Optional.ofNullable(this.multiproviderEnabled);
     }
 
     @Import(name="otels")
@@ -359,6 +389,7 @@ public final class AiGatewayState extends com.pulumi.resources.ResourceArgs {
         this.fedrampLevel = $.fedrampLevel;
         this.fedrampMode = $.fedrampMode;
         this.guardrails = $.guardrails;
+        this.internalId = $.internalId;
         this.isDefault = $.isDefault;
         this.logClassification = $.logClassification;
         this.logManagement = $.logManagement;
@@ -366,6 +397,7 @@ public final class AiGatewayState extends com.pulumi.resources.ResourceArgs {
         this.logpush = $.logpush;
         this.logpushPublicKey = $.logpushPublicKey;
         this.modifiedAt = $.modifiedAt;
+        this.multiproviderEnabled = $.multiproviderEnabled;
         this.otels = $.otels;
         this.rateLimitingInterval = $.rateLimitingInterval;
         this.rateLimitingLimit = $.rateLimitingLimit;
@@ -570,6 +602,27 @@ public final class AiGatewayState extends com.pulumi.resources.ResourceArgs {
             return guardrails(Output.of(guardrails));
         }
 
+        /**
+         * @param internalId Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder internalId(@Nullable Output<String> internalId) {
+            $.internalId = internalId;
+            return this;
+        }
+
+        /**
+         * @param internalId Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder internalId(String internalId) {
+            return internalId(Output.of(internalId));
+        }
+
         public Builder isDefault(@Nullable Output<Boolean> isDefault) {
             $.isDefault = isDefault;
             return this;
@@ -643,6 +696,27 @@ public final class AiGatewayState extends com.pulumi.resources.ResourceArgs {
 
         public Builder modifiedAt(String modifiedAt) {
             return modifiedAt(Output.of(modifiedAt));
+        }
+
+        /**
+         * @param multiproviderEnabled Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder multiproviderEnabled(@Nullable Output<Boolean> multiproviderEnabled) {
+            $.multiproviderEnabled = multiproviderEnabled;
+            return this;
+        }
+
+        /**
+         * @param multiproviderEnabled Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder multiproviderEnabled(Boolean multiproviderEnabled) {
+            return multiproviderEnabled(Output.of(multiproviderEnabled));
         }
 
         public Builder otels(@Nullable Output<List<AiGatewayOtelArgs>> otels) {

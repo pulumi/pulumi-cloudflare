@@ -4,6 +4,7 @@
 package com.pulumi.cloudflare.inputs;
 
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -42,6 +43,21 @@ public final class GetRulesetPlainArgs extends com.pulumi.resources.InvokeArgs {
      */
     public Optional<String> id() {
         return Optional.ofNullable(this.id);
+    }
+
+    /**
+     * Whether to store the ruleset&#39;s rules in `rules`. Defaults to `true`. Set to `false` when you only need the ruleset&#39;s other attributes, such as its ID. A managed ruleset can have thousands of rules, which makes the state large and plans slow.
+     * 
+     */
+    @Import(name="includeRules")
+    private @Nullable Boolean includeRules;
+
+    /**
+     * @return Whether to store the ruleset&#39;s rules in `rules`. Defaults to `true`. Set to `false` when you only need the ruleset&#39;s other attributes, such as its ID. A managed ruleset can have thousands of rules, which makes the state large and plans slow.
+     * 
+     */
+    public Optional<Boolean> includeRules() {
+        return Optional.ofNullable(this.includeRules);
     }
 
     /**
@@ -85,6 +101,7 @@ public final class GetRulesetPlainArgs extends com.pulumi.resources.InvokeArgs {
     private GetRulesetPlainArgs(GetRulesetPlainArgs $) {
         this.accountId = $.accountId;
         this.id = $.id;
+        this.includeRules = $.includeRules;
         this.rulesetId = $.rulesetId;
         this.zoneId = $.zoneId;
     }
@@ -126,6 +143,17 @@ public final class GetRulesetPlainArgs extends com.pulumi.resources.InvokeArgs {
          */
         public Builder id(@Nullable String id) {
             $.id = id;
+            return this;
+        }
+
+        /**
+         * @param includeRules Whether to store the ruleset&#39;s rules in `rules`. Defaults to `true`. Set to `false` when you only need the ruleset&#39;s other attributes, such as its ID. A managed ruleset can have thousands of rules, which makes the state large and plans slow.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder includeRules(@Nullable Boolean includeRules) {
+            $.includeRules = includeRules;
             return this;
         }
 

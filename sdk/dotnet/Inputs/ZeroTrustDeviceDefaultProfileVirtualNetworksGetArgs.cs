@@ -12,7 +12,7 @@ namespace Pulumi.Cloudflare.Inputs
 
     public sealed class ZeroTrustDeviceDefaultProfileVirtualNetworksGetArgs : global::Pulumi.ResourceArgs
     {
-        [Input("alloweds", required: true)]
+        [Input("alloweds")]
         private InputList<string>? _alloweds;
 
         /// <summary>
@@ -27,8 +27,8 @@ namespace Pulumi.Cloudflare.Inputs
         /// <summary>
         /// The default virtual network ID. Must be included in the `Allowed` list.
         /// </summary>
-        [Input("default", required: true)]
-        public Input<string> Default { get; set; } = null!;
+        [Input("default")]
+        public Input<string>? Default { get; set; }
 
         public ZeroTrustDeviceDefaultProfileVirtualNetworksGetArgs()
         {

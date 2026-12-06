@@ -3,9 +3,11 @@
 
 package com.pulumi.cloudflare.outputs;
 
+import com.pulumi.cloudflare.outputs.GetZeroTrustAccessApplicationsResultDestinationOverride;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -33,6 +35,11 @@ public final class GetZeroTrustAccessApplicationsResultDestination {
      * 
      */
     private @Nullable String mcpServerId;
+    /**
+     * @return Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+     * 
+     */
+    private List<GetZeroTrustAccessApplicationsResultDestinationOverride> overrides;
     /**
      * @return The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
      * 
@@ -90,6 +97,13 @@ public final class GetZeroTrustAccessApplicationsResultDestination {
         return Optional.ofNullable(this.mcpServerId);
     }
     /**
+     * @return Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+     * 
+     */
+    public List<GetZeroTrustAccessApplicationsResultDestinationOverride> overrides() {
+        return this.overrides;
+    }
+    /**
      * @return The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
      * 
      */
@@ -138,6 +152,7 @@ public final class GetZeroTrustAccessApplicationsResultDestination {
         private String hostname;
         private String l4Protocol;
         private @Nullable String mcpServerId;
+        private List<GetZeroTrustAccessApplicationsResultDestinationOverride> overrides;
         private String portRange;
         private String type;
         private String uri;
@@ -150,6 +165,7 @@ public final class GetZeroTrustAccessApplicationsResultDestination {
     	      this.hostname = defaults.hostname;
     	      this.l4Protocol = defaults.l4Protocol;
     	      this.mcpServerId = defaults.mcpServerId;
+    	      this.overrides = defaults.overrides;
     	      this.portRange = defaults.portRange;
     	      this.type = defaults.type;
     	      this.uri = defaults.uri;
@@ -186,6 +202,17 @@ public final class GetZeroTrustAccessApplicationsResultDestination {
 
             this.mcpServerId = mcpServerId;
             return this;
+        }
+        @CustomType.Setter
+        public Builder overrides(List<GetZeroTrustAccessApplicationsResultDestinationOverride> overrides) {
+            if (overrides == null) {
+              throw new MissingRequiredPropertyException("GetZeroTrustAccessApplicationsResultDestination", "overrides");
+            }
+            this.overrides = overrides;
+            return this;
+        }
+        public Builder overrides(GetZeroTrustAccessApplicationsResultDestinationOverride... overrides) {
+            return overrides(List.of(overrides));
         }
         @CustomType.Setter
         public Builder portRange(String portRange) {
@@ -233,6 +260,7 @@ public final class GetZeroTrustAccessApplicationsResultDestination {
             _resultValue.hostname = hostname;
             _resultValue.l4Protocol = l4Protocol;
             _resultValue.mcpServerId = mcpServerId;
+            _resultValue.overrides = overrides;
             _resultValue.portRange = portRange;
             _resultValue.type = type;
             _resultValue.uri = uri;

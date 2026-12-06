@@ -15,11 +15,14 @@ import com.pulumi.cloudflare.outputs.GetZeroTrustGatewaySettingsSettingsFips;
 import com.pulumi.cloudflare.outputs.GetZeroTrustGatewaySettingsSettingsHostSelector;
 import com.pulumi.cloudflare.outputs.GetZeroTrustGatewaySettingsSettingsInspection;
 import com.pulumi.cloudflare.outputs.GetZeroTrustGatewaySettingsSettingsProtocolDetection;
+import com.pulumi.cloudflare.outputs.GetZeroTrustGatewaySettingsSettingsRegions;
 import com.pulumi.cloudflare.outputs.GetZeroTrustGatewaySettingsSettingsSandbox;
 import com.pulumi.cloudflare.outputs.GetZeroTrustGatewaySettingsSettingsTlsDecrypt;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
+import java.lang.String;
+import java.util.Map;
 import java.util.Objects;
 
 @CustomType
@@ -92,6 +95,11 @@ public final class GetZeroTrustGatewaySettingsSettings {
      * 
      */
     private GetZeroTrustGatewaySettingsSettingsProtocolDetection protocolDetection;
+    /**
+     * @return Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+     * 
+     */
+    private Map<String,GetZeroTrustGatewaySettingsSettingsRegions> regions;
     /**
      * @return Specify whether to enable the sandbox.
      * 
@@ -199,6 +207,13 @@ public final class GetZeroTrustGatewaySettingsSettings {
         return this.protocolDetection;
     }
     /**
+     * @return Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+     * 
+     */
+    public Map<String,GetZeroTrustGatewaySettingsSettingsRegions> regions() {
+        return this.regions;
+    }
+    /**
      * @return Specify whether to enable the sandbox.
      * 
      */
@@ -235,6 +250,7 @@ public final class GetZeroTrustGatewaySettingsSettings {
         private GetZeroTrustGatewaySettingsSettingsInspection inspection;
         private Integer maxTtlSecs;
         private GetZeroTrustGatewaySettingsSettingsProtocolDetection protocolDetection;
+        private Map<String,GetZeroTrustGatewaySettingsSettingsRegions> regions;
         private GetZeroTrustGatewaySettingsSettingsSandbox sandbox;
         private GetZeroTrustGatewaySettingsSettingsTlsDecrypt tlsDecrypt;
         public Builder() {}
@@ -253,6 +269,7 @@ public final class GetZeroTrustGatewaySettingsSettings {
     	      this.inspection = defaults.inspection;
     	      this.maxTtlSecs = defaults.maxTtlSecs;
     	      this.protocolDetection = defaults.protocolDetection;
+    	      this.regions = defaults.regions;
     	      this.sandbox = defaults.sandbox;
     	      this.tlsDecrypt = defaults.tlsDecrypt;
         }
@@ -362,6 +379,14 @@ public final class GetZeroTrustGatewaySettingsSettings {
             return this;
         }
         @CustomType.Setter
+        public Builder regions(Map<String,GetZeroTrustGatewaySettingsSettingsRegions> regions) {
+            if (regions == null) {
+              throw new MissingRequiredPropertyException("GetZeroTrustGatewaySettingsSettings", "regions");
+            }
+            this.regions = regions;
+            return this;
+        }
+        @CustomType.Setter
         public Builder sandbox(GetZeroTrustGatewaySettingsSettingsSandbox sandbox) {
             if (sandbox == null) {
               throw new MissingRequiredPropertyException("GetZeroTrustGatewaySettingsSettings", "sandbox");
@@ -392,6 +417,7 @@ public final class GetZeroTrustGatewaySettingsSettings {
             _resultValue.inspection = inspection;
             _resultValue.maxTtlSecs = maxTtlSecs;
             _resultValue.protocolDetection = protocolDetection;
+            _resultValue.regions = regions;
             _resultValue.sandbox = sandbox;
             _resultValue.tlsDecrypt = tlsDecrypt;
             return _resultValue;

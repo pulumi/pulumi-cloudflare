@@ -22,6 +22,8 @@ import javax.annotation.Nullable;
  * 
  * - `Access: Custom Pages Read`
  * - `Access: Custom Pages Write`
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
  * 
  * ## Example Usage
  * 

@@ -62,7 +62,7 @@ namespace Pulumi.Cloudflare.Inputs
 
         /// <summary>
         /// Compliance Status.
-        /// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+        /// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
         /// </summary>
         [Input("complianceStatus")]
         public Input<string>? ComplianceStatus { get; set; }

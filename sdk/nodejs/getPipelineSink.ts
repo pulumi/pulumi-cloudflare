@@ -71,6 +71,10 @@ export interface GetPipelineSinkResult {
      * Specifies the publid ID of the sink.
      */
     readonly id: string;
+    /**
+     * Indicates the latest version of this sink.
+     */
+    readonly latest: number;
     readonly modifiedAt: string;
     /**
      * Defines the name of the Sink.
@@ -89,6 +93,14 @@ export interface GetPipelineSinkResult {
      * Available values: "r2", "r2*data*catalog", "basinCatalog".
      */
     readonly type: string;
+    /**
+     * Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+     */
+    readonly usedBies: outputs.GetPipelineSinkUsedBy[];
+    /**
+     * Indicates the version of this sink.
+     */
+    readonly version: number;
 }
 /**
  * Accepted Permissions

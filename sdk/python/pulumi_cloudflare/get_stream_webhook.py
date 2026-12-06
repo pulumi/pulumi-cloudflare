@@ -90,6 +90,7 @@ def get_stream_webhook(account_id: Optional[_builtins.str] = None,
     """
     Accepted Permissions
 
+    - `Stream Metadata Read`
     - `Stream Read`
     - `Stream Write`
 
@@ -120,6 +121,7 @@ def get_stream_webhook_output(account_id: pulumi.Input[Optional[Optional[_builti
     """
     Accepted Permissions
 
+    - `Stream Metadata Read`
     - `Stream Read`
     - `Stream Write`
 

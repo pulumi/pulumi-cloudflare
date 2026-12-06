@@ -29,10 +29,26 @@ public final class GetStreamKeyPlainArgs extends com.pulumi.resources.InvokeArgs
         return Optional.ofNullable(this.accountId);
     }
 
+    /**
+     * The unique identifier for the signing key. Set it to select a key of the account. When it is not set, the account&#39;s only key is used. It is required when the account has several keys, since none is preferred.
+     * 
+     */
+    @Import(name="keyId")
+    private @Nullable String keyId;
+
+    /**
+     * @return The unique identifier for the signing key. Set it to select a key of the account. When it is not set, the account&#39;s only key is used. It is required when the account has several keys, since none is preferred.
+     * 
+     */
+    public Optional<String> keyId() {
+        return Optional.ofNullable(this.keyId);
+    }
+
     private GetStreamKeyPlainArgs() {}
 
     private GetStreamKeyPlainArgs(GetStreamKeyPlainArgs $) {
         this.accountId = $.accountId;
+        this.keyId = $.keyId;
     }
 
     public static Builder builder() {
@@ -61,6 +77,17 @@ public final class GetStreamKeyPlainArgs extends com.pulumi.resources.InvokeArgs
          */
         public Builder accountId(@Nullable String accountId) {
             $.accountId = accountId;
+            return this;
+        }
+
+        /**
+         * @param keyId The unique identifier for the signing key. Set it to select a key of the account. When it is not set, the account&#39;s only key is used. It is required when the account has several keys, since none is preferred.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder keyId(@Nullable String keyId) {
+            $.keyId = keyId;
             return this;
         }
 

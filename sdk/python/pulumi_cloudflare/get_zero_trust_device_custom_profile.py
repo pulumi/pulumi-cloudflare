@@ -28,7 +28,7 @@ class GetZeroTrustDeviceCustomProfileResult:
     """
     A collection of values returned by getZeroTrustDeviceCustomProfile.
     """
-    def __init__(__self__, account_id=None, allow_mode_switch=None, allow_updates=None, allowed_to_leave=None, auto_connect=None, browser_extension_config=None, captive_portal=None, default=None, description=None, disable_auto_fallback=None, dns_search_suffixes=None, enable_device_credential_authentication=None, enabled=None, exclude_office_ips=None, excludes=None, fallback_domains=None, filter=None, gateway_unique_id=None, id=None, includes=None, lan_allow_minutes=None, lan_allow_subnet_size=None, match=None, name=None, policy_id=None, precedence=None, profile_type=None, register_interface_ip_with_dns=None, sccm_vpn_boundary_support=None, service_mode_v2=None, support_url=None, switch_locked=None, target_tests=None, tunnel_protocol=None, uninstall_protection=None, virtual_networks=None):
+    def __init__(__self__, account_id=None, allow_mode_switch=None, allow_updates=None, allowed_to_leave=None, auto_connect=None, browser_extension_config=None, captive_portal=None, default=None, description=None, disable_auto_fallback=None, dns_search_suffixes=None, enable_device_credential_authentication=None, enable_netbt=None, enabled=None, exclude_office_ips=None, excludes=None, fallback_domains=None, filter=None, gateway_unique_id=None, id=None, includes=None, lan_allow_minutes=None, lan_allow_subnet_size=None, match=None, name=None, policy_id=None, precedence=None, profile_type=None, register_interface_ip_with_dns=None, sccm_vpn_boundary_support=None, service_mode_v2=None, support_url=None, switch_locked=None, target_tests=None, tunnel_protocol=None, uninstall_protection=None, virtual_networks=None):
         if account_id and not isinstance(account_id, str):
             raise TypeError("Expected argument 'account_id' to be a str")
         pulumi.set(__self__, "account_id", account_id)
@@ -65,6 +65,9 @@ class GetZeroTrustDeviceCustomProfileResult:
         if enable_device_credential_authentication and not isinstance(enable_device_credential_authentication, bool):
             raise TypeError("Expected argument 'enable_device_credential_authentication' to be a bool")
         pulumi.set(__self__, "enable_device_credential_authentication", enable_device_credential_authentication)
+        if enable_netbt and not isinstance(enable_netbt, bool):
+            raise TypeError("Expected argument 'enable_netbt' to be a bool")
+        pulumi.set(__self__, "enable_netbt", enable_netbt)
         if enabled and not isinstance(enabled, bool):
             raise TypeError("Expected argument 'enabled' to be a bool")
         pulumi.set(__self__, "enabled", enabled)
@@ -203,7 +206,7 @@ class GetZeroTrustDeviceCustomProfileResult:
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        A description of the policy.
+        A description of the profile.
         """
         return pulumi.get(self, "description")
 
@@ -230,6 +233,14 @@ class GetZeroTrustDeviceCustomProfileResult:
         Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
         """
         return pulumi.get(self, "enable_device_credential_authentication")
+
+    @_builtins.property
+    @pulumi.getter(name="enableNetbt")
+    def enable_netbt(self) -> _builtins.bool:
+        """
+        Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+        """
+        return pulumi.get(self, "enable_netbt")
 
     @_builtins.property
     @pulumi.getter
@@ -335,7 +346,7 @@ class GetZeroTrustDeviceCustomProfileResult:
     @pulumi.getter(name="profileType")
     def profile_type(self) -> _builtins.str:
         """
-        The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+        The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
         Available values: "warp", "browser_extension".
         """
         return pulumi.get(self, "profile_type")
@@ -426,6 +437,7 @@ class AwaitableGetZeroTrustDeviceCustomProfileResult(GetZeroTrustDeviceCustomPro
             disable_auto_fallback=self.disable_auto_fallback,
             dns_search_suffixes=self.dns_search_suffixes,
             enable_device_credential_authentication=self.enable_device_credential_authentication,
+            enable_netbt=self.enable_netbt,
             enabled=self.enabled,
             exclude_office_ips=self.exclude_office_ips,
             excludes=self.excludes,
@@ -457,6 +469,11 @@ def get_zero_trust_device_custom_profile(account_id: Optional[_builtins.str] = N
                                          policy_id: Optional[_builtins.str] = None,
                                          opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetZeroTrustDeviceCustomProfileResult:
     """
+    Accepted Permissions
+
+    - `Zero Trust Read`
+    - `Zero Trust Write`
+
     ## Example Usage
 
     ```python
@@ -487,6 +504,7 @@ def get_zero_trust_device_custom_profile(account_id: Optional[_builtins.str] = N
         disable_auto_fallback=pulumi.get(__ret__, 'disable_auto_fallback'),
         dns_search_suffixes=pulumi.get(__ret__, 'dns_search_suffixes'),
         enable_device_credential_authentication=pulumi.get(__ret__, 'enable_device_credential_authentication'),
+        enable_netbt=pulumi.get(__ret__, 'enable_netbt'),
         enabled=pulumi.get(__ret__, 'enabled'),
         exclude_office_ips=pulumi.get(__ret__, 'exclude_office_ips'),
         excludes=pulumi.get(__ret__, 'excludes'),
@@ -516,6 +534,11 @@ def get_zero_trust_device_custom_profile_output(account_id: pulumi.Input[Optiona
                                                 policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustDeviceCustomProfileResult]:
     """
+    Accepted Permissions
+
+    - `Zero Trust Read`
+    - `Zero Trust Write`
+
     ## Example Usage
 
     ```python
@@ -545,6 +568,7 @@ def get_zero_trust_device_custom_profile_output(account_id: pulumi.Input[Optiona
         disable_auto_fallback=pulumi.get(__response__, 'disable_auto_fallback'),
         dns_search_suffixes=pulumi.get(__response__, 'dns_search_suffixes'),
         enable_device_credential_authentication=pulumi.get(__response__, 'enable_device_credential_authentication'),
+        enable_netbt=pulumi.get(__response__, 'enable_netbt'),
         enabled=pulumi.get(__response__, 'enabled'),
         exclude_office_ips=pulumi.get(__response__, 'exclude_office_ips'),
         excludes=pulumi.get(__response__, 'excludes'),

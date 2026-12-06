@@ -64,6 +64,11 @@ public final class ZeroTrustAccessApplicationPolicy {
      * 
      */
     private @Nullable List<ZeroTrustAccessApplicationPolicyRequire> requires;
+    /**
+     * @return The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application&#39;s `sessionDuration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
+     * 
+     */
+    private @Nullable String sessionDuration;
 
     private ZeroTrustAccessApplicationPolicy() {}
     /**
@@ -130,6 +135,13 @@ public final class ZeroTrustAccessApplicationPolicy {
     public List<ZeroTrustAccessApplicationPolicyRequire> requires() {
         return this.requires == null ? List.of() : this.requires;
     }
+    /**
+     * @return The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application&#39;s `sessionDuration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
+     * 
+     */
+    public Optional<String> sessionDuration() {
+        return Optional.ofNullable(this.sessionDuration);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -149,6 +161,7 @@ public final class ZeroTrustAccessApplicationPolicy {
         private @Nullable String name;
         private @Nullable Integer precedence;
         private @Nullable List<ZeroTrustAccessApplicationPolicyRequire> requires;
+        private @Nullable String sessionDuration;
         public Builder() {}
         public Builder(ZeroTrustAccessApplicationPolicy defaults) {
     	      Objects.requireNonNull(defaults);
@@ -161,6 +174,7 @@ public final class ZeroTrustAccessApplicationPolicy {
     	      this.name = defaults.name;
     	      this.precedence = defaults.precedence;
     	      this.requires = defaults.requires;
+    	      this.sessionDuration = defaults.sessionDuration;
         }
 
         @CustomType.Setter
@@ -226,6 +240,12 @@ public final class ZeroTrustAccessApplicationPolicy {
         public Builder requires(ZeroTrustAccessApplicationPolicyRequire... requires) {
             return requires(List.of(requires));
         }
+        @CustomType.Setter
+        public Builder sessionDuration(@Nullable String sessionDuration) {
+
+            this.sessionDuration = sessionDuration;
+            return this;
+        }
         public ZeroTrustAccessApplicationPolicy build() {
             final var _resultValue = new ZeroTrustAccessApplicationPolicy();
             _resultValue.connectionRules = connectionRules;
@@ -237,6 +257,7 @@ public final class ZeroTrustAccessApplicationPolicy {
             _resultValue.name = name;
             _resultValue.precedence = precedence;
             _resultValue.requires = requires;
+            _resultValue.sessionDuration = sessionDuration;
             return _resultValue;
         }
     }

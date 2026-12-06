@@ -51,6 +51,11 @@ public final class GetAiGatewaysResult {
      * 
      */
     private String id;
+    /**
+     * @return Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+     * 
+     */
+    private String internalId;
     private Boolean isDefault;
     private Boolean logClassification;
     private Integer logManagement;
@@ -62,6 +67,11 @@ public final class GetAiGatewaysResult {
     private Boolean logpush;
     private String logpushPublicKey;
     private String modifiedAt;
+    /**
+     * @return Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+     * 
+     */
+    private Boolean multiproviderEnabled;
     private List<GetAiGatewaysResultOtel> otels;
     private Integer rateLimitingInterval;
     private Integer rateLimitingLimit;
@@ -157,6 +167,13 @@ public final class GetAiGatewaysResult {
     public String id() {
         return this.id;
     }
+    /**
+     * @return Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+     * 
+     */
+    public String internalId() {
+        return this.internalId;
+    }
     public Boolean isDefault() {
         return this.isDefault;
     }
@@ -181,6 +198,13 @@ public final class GetAiGatewaysResult {
     }
     public String modifiedAt() {
         return this.modifiedAt;
+    }
+    /**
+     * @return Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+     * 
+     */
+    public Boolean multiproviderEnabled() {
+        return this.multiproviderEnabled;
     }
     public List<GetAiGatewaysResultOtel> otels() {
         return this.otels;
@@ -265,6 +289,7 @@ public final class GetAiGatewaysResult {
         private String fedrampMode;
         private GetAiGatewaysResultGuardrails guardrails;
         private String id;
+        private String internalId;
         private Boolean isDefault;
         private Boolean logClassification;
         private Integer logManagement;
@@ -272,6 +297,7 @@ public final class GetAiGatewaysResult {
         private Boolean logpush;
         private String logpushPublicKey;
         private String modifiedAt;
+        private Boolean multiproviderEnabled;
         private List<GetAiGatewaysResultOtel> otels;
         private Integer rateLimitingInterval;
         private Integer rateLimitingLimit;
@@ -298,6 +324,7 @@ public final class GetAiGatewaysResult {
     	      this.fedrampMode = defaults.fedrampMode;
     	      this.guardrails = defaults.guardrails;
     	      this.id = defaults.id;
+    	      this.internalId = defaults.internalId;
     	      this.isDefault = defaults.isDefault;
     	      this.logClassification = defaults.logClassification;
     	      this.logManagement = defaults.logManagement;
@@ -305,6 +332,7 @@ public final class GetAiGatewaysResult {
     	      this.logpush = defaults.logpush;
     	      this.logpushPublicKey = defaults.logpushPublicKey;
     	      this.modifiedAt = defaults.modifiedAt;
+    	      this.multiproviderEnabled = defaults.multiproviderEnabled;
     	      this.otels = defaults.otels;
     	      this.rateLimitingInterval = defaults.rateLimitingInterval;
     	      this.rateLimitingLimit = defaults.rateLimitingLimit;
@@ -408,6 +436,14 @@ public final class GetAiGatewaysResult {
             return this;
         }
         @CustomType.Setter
+        public Builder internalId(String internalId) {
+            if (internalId == null) {
+              throw new MissingRequiredPropertyException("GetAiGatewaysResult", "internalId");
+            }
+            this.internalId = internalId;
+            return this;
+        }
+        @CustomType.Setter
         public Builder isDefault(Boolean isDefault) {
             if (isDefault == null) {
               throw new MissingRequiredPropertyException("GetAiGatewaysResult", "isDefault");
@@ -461,6 +497,14 @@ public final class GetAiGatewaysResult {
               throw new MissingRequiredPropertyException("GetAiGatewaysResult", "modifiedAt");
             }
             this.modifiedAt = modifiedAt;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder multiproviderEnabled(Boolean multiproviderEnabled) {
+            if (multiproviderEnabled == null) {
+              throw new MissingRequiredPropertyException("GetAiGatewaysResult", "multiproviderEnabled");
+            }
+            this.multiproviderEnabled = multiproviderEnabled;
             return this;
         }
         @CustomType.Setter
@@ -575,6 +619,7 @@ public final class GetAiGatewaysResult {
             _resultValue.fedrampMode = fedrampMode;
             _resultValue.guardrails = guardrails;
             _resultValue.id = id;
+            _resultValue.internalId = internalId;
             _resultValue.isDefault = isDefault;
             _resultValue.logClassification = logClassification;
             _resultValue.logManagement = logManagement;
@@ -582,6 +627,7 @@ public final class GetAiGatewaysResult {
             _resultValue.logpush = logpush;
             _resultValue.logpushPublicKey = logpushPublicKey;
             _resultValue.modifiedAt = modifiedAt;
+            _resultValue.multiproviderEnabled = multiproviderEnabled;
             _resultValue.otels = otels;
             _resultValue.rateLimitingInterval = rateLimitingInterval;
             _resultValue.rateLimitingLimit = rateLimitingLimit;

@@ -18,6 +18,10 @@ namespace Pulumi.Cloudflare.Outputs
         /// </summary>
         public readonly string CreatedAt;
         /// <summary>
+        /// The D1 database's size, in bytes.
+        /// </summary>
+        public readonly double FileSize;
+        /// <summary>
         /// D1 database identifier (UUID).
         /// </summary>
         public readonly string Id;
@@ -31,6 +35,16 @@ namespace Pulumi.Cloudflare.Outputs
         /// </summary>
         public readonly string Name;
         /// <summary>
+        /// The number of tables in the D1 database. This count is no longer accurate and should not be relied upon.
+        /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
+        public readonly double NumTables;
+        /// <summary>
+        /// Number of current index recommendations for the database. To list them, use
+        /// `GET /accounts/{account_id}/d1/insights/recommendations?database_id={database_id}`.
+        /// </summary>
+        public readonly int RecommendationCount;
+        /// <summary>
         /// D1 database identifier (UUID).
         /// </summary>
         public readonly string Uuid;
@@ -40,20 +54,31 @@ namespace Pulumi.Cloudflare.Outputs
         private GetD1DatabasesResultResult(
             string createdAt,
 
+            double fileSize,
+
             string id,
 
             string jurisdiction,
 
             string name,
 
+            double numTables,
+
+            int recommendationCount,
+
             string uuid,
 
             string version)
         {
             CreatedAt = createdAt;
+            FileSize = fileSize;
             Id = id;
             Jurisdiction = jurisdiction;
             Name = name;
+#pragma warning disable CS0618
+            NumTables = numTables;
+#pragma warning restore CS0618
+            RecommendationCount = recommendationCount;
             Uuid = uuid;
             Version = version;
         }

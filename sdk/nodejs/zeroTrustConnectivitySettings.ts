@@ -76,11 +76,11 @@ export class ZeroTrustConnectivitySettings extends pulumi.CustomResource {
     /**
      * A flag to enable the ICMP proxy for the account network.
      */
-    declare public readonly icmpProxyEnabled: pulumi.Output<boolean | undefined>;
+    declare public readonly icmpProxyEnabled: pulumi.Output<boolean>;
     /**
      * A flag to enable WARP to WARP traffic.
      */
-    declare public readonly offrampWarpEnabled: pulumi.Output<boolean | undefined>;
+    declare public readonly offrampWarpEnabled: pulumi.Output<boolean>;
 
     /**
      * Create a ZeroTrustConnectivitySettings resource with the given unique name, arguments, and options.

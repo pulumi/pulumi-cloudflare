@@ -12,14 +12,24 @@ namespace Pulumi.Cloudflare.Inputs
 
     public sealed class ZeroTrustRiskBehaviorBehaviorsArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Whether the behavior counts toward the risk score.
+        /// </summary>
         [Input("enabled", required: true)]
         public Input<bool> Enabled { get; set; } = null!;
 
         /// <summary>
+        /// Risk score points of the behavior. A null value is the same as an omitted value.
+        /// </summary>
+        [Input("points")]
+        public Input<int>? Points { get; set; }
+
+        /// <summary>
+        /// Risk level of a behavior or an event.
         /// Available values: "info", "low", "medium", "high".
         /// </summary>
-        [Input("riskLevel", required: true)]
-        public Input<string> RiskLevel { get; set; } = null!;
+        [Input("riskLevel")]
+        public Input<string>? RiskLevel { get; set; }
 
         public ZeroTrustRiskBehaviorBehaviorsArgs()
         {

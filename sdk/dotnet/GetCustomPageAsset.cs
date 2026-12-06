@@ -12,6 +12,15 @@ namespace Pulumi.Cloudflare
     public static class GetCustomPageAsset
     {
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Account Custom Asset Read`
+        /// - `Account Custom Asset Write`
+        /// - `Account Custom Error Rules Read`
+        /// - `Account Custom Error Rules Write`
+        /// - `Account Custom Pages Read`
+        /// - `Account Custom Pages Write`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -36,6 +45,15 @@ namespace Pulumi.Cloudflare
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetCustomPageAssetResult>("cloudflare:index/getCustomPageAsset:getCustomPageAsset", args ?? new GetCustomPageAssetArgs(), options.WithDefaults());
 
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Account Custom Asset Read`
+        /// - `Account Custom Asset Write`
+        /// - `Account Custom Error Rules Read`
+        /// - `Account Custom Error Rules Write`
+        /// - `Account Custom Pages Read`
+        /// - `Account Custom Pages Write`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -60,6 +78,15 @@ namespace Pulumi.Cloudflare
             => global::Pulumi.Deployment.Instance.Invoke<GetCustomPageAssetResult>("cloudflare:index/getCustomPageAsset:getCustomPageAsset", args ?? new GetCustomPageAssetInvokeArgs(), options.WithDefaults());
 
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Account Custom Asset Read`
+        /// - `Account Custom Asset Write`
+        /// - `Account Custom Error Rules Read`
+        /// - `Account Custom Error Rules Write`
+        /// - `Account Custom Pages Read`
+        /// - `Account Custom Pages Write`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp

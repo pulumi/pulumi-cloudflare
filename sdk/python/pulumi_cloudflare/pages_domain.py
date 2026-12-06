@@ -234,6 +234,7 @@ class PagesDomain(pulumi.CustomResource):
         """
         Accepted Permissions
 
+        - `Pages Metadata Read`
         - `Pages Read`
         - `Pages Write`
 
@@ -274,6 +275,7 @@ class PagesDomain(pulumi.CustomResource):
         """
         Accepted Permissions
 
+        - `Pages Metadata Read`
         - `Pages Read`
         - `Pages Write`
 

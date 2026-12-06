@@ -19,12 +19,11 @@ import * as utilities from "./utilities";
  * import * as cloudflare from "@pulumi/cloudflare";
  *
  * const exampleZeroTrustRiskBehavior = cloudflare.getZeroTrustRiskBehavior({
- *     accountId: "account_id",
+ *     accountId: "0ee7ea44703746e777422a5a11d797b9",
  * });
  * ```
  */
-export function getZeroTrustRiskBehavior(args?: GetZeroTrustRiskBehaviorArgs, opts?: pulumi.InvokeOptions): Promise<GetZeroTrustRiskBehaviorResult> {
-    args = args || {};
+export function getZeroTrustRiskBehavior(args: GetZeroTrustRiskBehaviorArgs, opts?: pulumi.InvokeOptions): Promise<GetZeroTrustRiskBehaviorResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("cloudflare:index/getZeroTrustRiskBehavior:getZeroTrustRiskBehavior", {
         "accountId": args.accountId,
@@ -35,14 +34,17 @@ export function getZeroTrustRiskBehavior(args?: GetZeroTrustRiskBehaviorArgs, op
  * A collection of arguments for invoking getZeroTrustRiskBehavior.
  */
 export interface GetZeroTrustRiskBehaviorArgs {
-    accountId?: string;
+    accountId: string;
 }
 
 /**
  * A collection of values returned by getZeroTrustRiskBehavior.
  */
 export interface GetZeroTrustRiskBehaviorResult {
-    readonly accountId?: string;
+    readonly accountId: string;
+    /**
+     * Risk behaviors, keyed by behavior ID.
+     */
     readonly behaviors: {[key: string]: outputs.GetZeroTrustRiskBehaviorBehaviors};
 }
 /**
@@ -58,12 +60,11 @@ export interface GetZeroTrustRiskBehaviorResult {
  * import * as cloudflare from "@pulumi/cloudflare";
  *
  * const exampleZeroTrustRiskBehavior = cloudflare.getZeroTrustRiskBehavior({
- *     accountId: "account_id",
+ *     accountId: "0ee7ea44703746e777422a5a11d797b9",
  * });
  * ```
  */
-export function getZeroTrustRiskBehaviorOutput(args?: GetZeroTrustRiskBehaviorOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetZeroTrustRiskBehaviorResult> {
-    args = args || {};
+export function getZeroTrustRiskBehaviorOutput(args: GetZeroTrustRiskBehaviorOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetZeroTrustRiskBehaviorResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("cloudflare:index/getZeroTrustRiskBehavior:getZeroTrustRiskBehavior", {
         "accountId": args.accountId,
@@ -74,5 +75,5 @@ export function getZeroTrustRiskBehaviorOutput(args?: GetZeroTrustRiskBehaviorOu
  * A collection of arguments for invoking getZeroTrustRiskBehavior.
  */
 export interface GetZeroTrustRiskBehaviorOutputArgs {
-    accountId?: pulumi.Input<string | undefined>;
+    accountId: pulumi.Input<string>;
 }

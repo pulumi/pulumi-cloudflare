@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class EmailRoutingRuleMatcher {
     /**
-     * @return Field for type matcher.
+     * @return Field for type matcher. Required for `literal` matchers, and must be `to`.
      * Available values: &#34;to&#34;.
      * 
      */
@@ -32,7 +32,7 @@ public final class EmailRoutingRuleMatcher {
 
     private EmailRoutingRuleMatcher() {}
     /**
-     * @return Field for type matcher.
+     * @return Field for type matcher. Required for `literal` matchers, and must be `to`.
      * Available values: &#34;to&#34;.
      * 
      */

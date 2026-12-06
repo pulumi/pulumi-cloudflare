@@ -465,6 +465,8 @@ class ZeroTrustCasbFindingType(pulumi.CustomResource):
         """
         Accepted Permissions
 
+        - `CASB Read`
+        - `CASB Write`
         - `Zero Trust Read`
         - `Zero Trust Write`
 
@@ -519,6 +521,8 @@ class ZeroTrustCasbFindingType(pulumi.CustomResource):
         """
         Accepted Permissions
 
+        - `CASB Read`
+        - `CASB Write`
         - `Zero Trust Read`
         - `Zero Trust Write`
 

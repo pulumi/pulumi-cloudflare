@@ -34,7 +34,7 @@ public final class GetAccountsResult {
      */
     private GetAccountsResultManagedBy managedBy;
     /**
-     * @return Account name
+     * @return Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes.
      * 
      */
     private String name;
@@ -79,7 +79,7 @@ public final class GetAccountsResult {
         return this.managedBy;
     }
     /**
-     * @return Account name
+     * @return Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes.
      * 
      */
     public String name() {

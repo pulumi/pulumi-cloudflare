@@ -69,6 +69,23 @@ public final class SpectrumApplicationState extends com.pulumi.resources.Resourc
     }
 
     /**
+     * ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `[&#34;h2&#34;]` for gRPC or `[&#34;postgresql&#34;]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+     * Notes: Requires tls &#34;flexible&#34;, &#34;full&#34; or &#34;strict&#34;, and is not available with trafficType &#34;ftp&#34;. IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
+     * 
+     */
+    @Import(name="edgeAlpnProtocols")
+    private @Nullable Output<List<String>> edgeAlpnProtocols;
+
+    /**
+     * @return ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `[&#34;h2&#34;]` for gRPC or `[&#34;postgresql&#34;]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+     * Notes: Requires tls &#34;flexible&#34;, &#34;full&#34; or &#34;strict&#34;, and is not available with trafficType &#34;ftp&#34;. IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
+     * 
+     */
+    public Optional<Output<List<String>>> edgeAlpnProtocols() {
+        return Optional.ofNullable(this.edgeAlpnProtocols);
+    }
+
+    /**
      * The anycast edge IP configuration for the hostname of this application.
      * 
      */
@@ -163,14 +180,14 @@ public final class SpectrumApplicationState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Optional Worker script tag (worker ID) to use as the application&#39;s origin. Only supported for TCP applications with traffic*type &#34;worker&#34;; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. tls may only be &#34;off&#34; or &#34;flexible&#34;.
+     * Optional Worker script tag (worker ID) to use as the application&#39;s origin. Requires traffic*type &#34;worker&#34;; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. For TCP applications, tls may be &#34;off&#34; or &#34;flexible&#34;; UDP applications require tls &#34;off&#34;.
      * 
      */
     @Import(name="originWorkerId")
     private @Nullable Output<String> originWorkerId;
 
     /**
-     * @return Optional Worker script tag (worker ID) to use as the application&#39;s origin. Only supported for TCP applications with traffic*type &#34;worker&#34;; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. tls may only be &#34;off&#34; or &#34;flexible&#34;.
+     * @return Optional Worker script tag (worker ID) to use as the application&#39;s origin. Requires traffic*type &#34;worker&#34;; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. For TCP applications, tls may be &#34;off&#34; or &#34;flexible&#34;; UDP applications require tls &#34;off&#34;.
      * 
      */
     public Optional<Output<String>> originWorkerId() {
@@ -260,7 +277,6 @@ public final class SpectrumApplicationState extends com.pulumi.resources.Resourc
 
     /**
      * Determines how data travels from the edge to your origin. When set to &#34;direct&#34;, Spectrum will send traffic directly to your origin, and the application&#39;s type is derived from the `protocol`. When set to &#34;http&#34; or &#34;https&#34;, Spectrum will apply Cloudflare&#39;s HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to &#34;worker&#34;, traffic is sent to the Worker specified by `originWorkerId`.
-     * Available values: &#34;direct&#34;, &#34;http&#34;, &#34;https&#34;, &#34;worker&#34;.
      * 
      */
     @Import(name="trafficType")
@@ -268,7 +284,6 @@ public final class SpectrumApplicationState extends com.pulumi.resources.Resourc
 
     /**
      * @return Determines how data travels from the edge to your origin. When set to &#34;direct&#34;, Spectrum will send traffic directly to your origin, and the application&#39;s type is derived from the `protocol`. When set to &#34;http&#34; or &#34;https&#34;, Spectrum will apply Cloudflare&#39;s HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to &#34;worker&#34;, traffic is sent to the Worker specified by `originWorkerId`.
-     * Available values: &#34;direct&#34;, &#34;http&#34;, &#34;https&#34;, &#34;worker&#34;.
      * 
      */
     public Optional<Output<String>> trafficType() {
@@ -311,6 +326,7 @@ public final class SpectrumApplicationState extends com.pulumi.resources.Resourc
         this.argoSmartRouting = $.argoSmartRouting;
         this.createdOn = $.createdOn;
         this.dns = $.dns;
+        this.edgeAlpnProtocols = $.edgeAlpnProtocols;
         this.edgeIps = $.edgeIps;
         this.ipFirewall = $.ipFirewall;
         this.modifiedOn = $.modifiedOn;
@@ -409,6 +425,40 @@ public final class SpectrumApplicationState extends com.pulumi.resources.Resourc
          */
         public Builder dns(SpectrumApplicationDnsArgs dns) {
             return dns(Output.of(dns));
+        }
+
+        /**
+         * @param edgeAlpnProtocols ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `[&#34;h2&#34;]` for gRPC or `[&#34;postgresql&#34;]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+         * Notes: Requires tls &#34;flexible&#34;, &#34;full&#34; or &#34;strict&#34;, and is not available with trafficType &#34;ftp&#34;. IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder edgeAlpnProtocols(@Nullable Output<List<String>> edgeAlpnProtocols) {
+            $.edgeAlpnProtocols = edgeAlpnProtocols;
+            return this;
+        }
+
+        /**
+         * @param edgeAlpnProtocols ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `[&#34;h2&#34;]` for gRPC or `[&#34;postgresql&#34;]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+         * Notes: Requires tls &#34;flexible&#34;, &#34;full&#34; or &#34;strict&#34;, and is not available with trafficType &#34;ftp&#34;. IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder edgeAlpnProtocols(List<String> edgeAlpnProtocols) {
+            return edgeAlpnProtocols(Output.of(edgeAlpnProtocols));
+        }
+
+        /**
+         * @param edgeAlpnProtocols ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `[&#34;h2&#34;]` for gRPC or `[&#34;postgresql&#34;]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+         * Notes: Requires tls &#34;flexible&#34;, &#34;full&#34; or &#34;strict&#34;, and is not available with trafficType &#34;ftp&#34;. IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder edgeAlpnProtocols(String... edgeAlpnProtocols) {
+            return edgeAlpnProtocols(List.of(edgeAlpnProtocols));
         }
 
         /**
@@ -552,7 +602,7 @@ public final class SpectrumApplicationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param originWorkerId Optional Worker script tag (worker ID) to use as the application&#39;s origin. Only supported for TCP applications with traffic*type &#34;worker&#34;; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. tls may only be &#34;off&#34; or &#34;flexible&#34;.
+         * @param originWorkerId Optional Worker script tag (worker ID) to use as the application&#39;s origin. Requires traffic*type &#34;worker&#34;; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. For TCP applications, tls may be &#34;off&#34; or &#34;flexible&#34;; UDP applications require tls &#34;off&#34;.
          * 
          * @return builder
          * 
@@ -563,7 +613,7 @@ public final class SpectrumApplicationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param originWorkerId Optional Worker script tag (worker ID) to use as the application&#39;s origin. Only supported for TCP applications with traffic*type &#34;worker&#34;; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. tls may only be &#34;off&#34; or &#34;flexible&#34;.
+         * @param originWorkerId Optional Worker script tag (worker ID) to use as the application&#39;s origin. Requires traffic*type &#34;worker&#34;; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. For TCP applications, tls may be &#34;off&#34; or &#34;flexible&#34;; UDP applications require tls &#34;off&#34;.
          * 
          * @return builder
          * 
@@ -685,7 +735,6 @@ public final class SpectrumApplicationState extends com.pulumi.resources.Resourc
 
         /**
          * @param trafficType Determines how data travels from the edge to your origin. When set to &#34;direct&#34;, Spectrum will send traffic directly to your origin, and the application&#39;s type is derived from the `protocol`. When set to &#34;http&#34; or &#34;https&#34;, Spectrum will apply Cloudflare&#39;s HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to &#34;worker&#34;, traffic is sent to the Worker specified by `originWorkerId`.
-         * Available values: &#34;direct&#34;, &#34;http&#34;, &#34;https&#34;, &#34;worker&#34;.
          * 
          * @return builder
          * 
@@ -697,7 +746,6 @@ public final class SpectrumApplicationState extends com.pulumi.resources.Resourc
 
         /**
          * @param trafficType Determines how data travels from the edge to your origin. When set to &#34;direct&#34;, Spectrum will send traffic directly to your origin, and the application&#39;s type is derived from the `protocol`. When set to &#34;http&#34; or &#34;https&#34;, Spectrum will apply Cloudflare&#39;s HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to &#34;worker&#34;, traffic is sent to the Worker specified by `originWorkerId`.
-         * Available values: &#34;direct&#34;, &#34;http&#34;, &#34;https&#34;, &#34;worker&#34;.
          * 
          * @return builder
          * 

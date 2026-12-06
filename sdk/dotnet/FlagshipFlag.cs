@@ -54,9 +54,9 @@ namespace Pulumi.Cloudflare
     ///                 },
     ///             },
     ///         },
-    ///         Variations = 
+    ///         Variations = new Dictionary&lt;string, object?&gt;
     ///         {
-    ///             { "foo", "string" },
+    ///             ["foo"] = "string",
     ///         },
     ///         Description = "description",
     ///         Metadata = new Dictionary&lt;string, object?&gt;
@@ -141,10 +141,10 @@ namespace Pulumi.Cloudflare
         public Output<string> UpdatedBy { get; private set; } = null!;
 
         /// <summary>
-        /// Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
+        /// Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
         /// </summary>
         [Output("variations")]
-        public Output<ImmutableDictionary<string, string>> Variations { get; private set; } = null!;
+        public Output<object> Variations { get; private set; } = null!;
 
 
         /// <summary>
@@ -254,17 +254,11 @@ namespace Pulumi.Cloudflare
         [Obsolete(@"This attribute is deprecated.")]
         public Input<string>? Type { get; set; }
 
-        [Input("variations", required: true)]
-        private InputMap<string>? _variations;
-
         /// <summary>
-        /// Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
+        /// Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
         /// </summary>
-        public InputMap<string> Variations
-        {
-            get => _variations ?? (_variations = new InputMap<string>());
-            set => _variations = value;
-        }
+        [Input("variations", required: true)]
+        public Input<object> Variations { get; set; } = null!;
 
         public FlagshipFlagArgs()
         {
@@ -342,17 +336,11 @@ namespace Pulumi.Cloudflare
         [Input("updatedBy")]
         public Input<string>? UpdatedBy { get; set; }
 
-        [Input("variations")]
-        private InputMap<string>? _variations;
-
         /// <summary>
-        /// Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
+        /// Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
         /// </summary>
-        public InputMap<string> Variations
-        {
-            get => _variations ?? (_variations = new InputMap<string>());
-            set => _variations = value;
-        }
+        [Input("variations")]
+        public Input<object>? Variations { get; set; }
 
         public FlagshipFlagState()
         {

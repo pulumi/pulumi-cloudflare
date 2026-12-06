@@ -585,6 +585,12 @@ class AccessPolicy(pulumi.CustomResource):
 
         - `Access: Apps and Policies Read`
         - `Access: Apps and Policies Write`
+        - `Access: Policies Read`
+        - `Access: Policies Write`
+        - `Individual Access Policy Admin`
+        - `Individual Access Policy Read`
+        - `Zero Trust Read`
+        - `Zero Trust Write`
 
         ## Example Usage
 
@@ -689,6 +695,12 @@ class AccessPolicy(pulumi.CustomResource):
 
         - `Access: Apps and Policies Read`
         - `Access: Apps and Policies Write`
+        - `Access: Policies Read`
+        - `Access: Policies Write`
+        - `Individual Access Policy Admin`
+        - `Individual Access Policy Read`
+        - `Zero Trust Read`
+        - `Zero Trust Write`
 
         ## Example Usage
 

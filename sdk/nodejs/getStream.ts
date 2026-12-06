@@ -9,6 +9,8 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `AI Search Index Engine`
+ * - `Stream Metadata Read`
  * - `Stream Read`
  * - `Stream Write`
  *
@@ -71,9 +73,18 @@ export interface GetStreamResult {
      */
     readonly creator: string;
     /**
+     * The account's unique customer code.
+     */
+    readonly customerCode: string;
+    /**
      * The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
      */
     readonly duration: number;
+    /**
+     * Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+     * Available values: "default", "previewFirst".
+     */
+    readonly encodingMode: string;
     /**
      * A Cloudflare-generated unique identifier for a media item.
      */
@@ -104,6 +115,11 @@ export interface GetStreamResult {
      * The video's preview page URI. This field is omitted until encoding is complete.
      */
     readonly preview: string;
+    /**
+     * Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+     * Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+     */
+    readonly previewStatus: string;
     /**
      * Public details for the video including title, share link, channel link, and logo.
      */
@@ -157,6 +173,8 @@ export interface GetStreamResult {
 /**
  * Accepted Permissions
  *
+ * - `AI Search Index Engine`
+ * - `Stream Metadata Read`
  * - `Stream Read`
  * - `Stream Write`
  *

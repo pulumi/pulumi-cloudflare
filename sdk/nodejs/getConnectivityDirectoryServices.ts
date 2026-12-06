@@ -7,6 +7,12 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
+ * Accepted Permissions
+ *
+ * - `Connectivity Directory Admin`
+ * - `Connectivity Directory Bind`
+ * - `Connectivity Directory Read`
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -69,6 +75,12 @@ export interface GetConnectivityDirectoryServicesResult {
     readonly type?: string;
 }
 /**
+ * Accepted Permissions
+ *
+ * - `Connectivity Directory Admin`
+ * - `Connectivity Directory Bind`
+ * - `Connectivity Directory Read`
+ *
  * ## Example Usage
  *
  * ```typescript

@@ -27,7 +27,7 @@ class GetStreamResult:
     """
     A collection of values returned by getStream.
     """
-    def __init__(__self__, account_id=None, allowed_origins=None, clipped_from=None, created=None, creator=None, duration=None, identifier=None, input=None, live_input=None, max_duration_seconds=None, max_size_bytes=None, meta=None, modified=None, playback=None, preview=None, public_details=None, ready_to_stream=None, ready_to_stream_at=None, require_signed_urls=None, scheduled_deletion=None, size=None, status=None, thumbnail=None, thumbnail_timestamp_pct=None, uid=None, upload_expiry=None, uploaded=None, watermark=None):
+    def __init__(__self__, account_id=None, allowed_origins=None, clipped_from=None, created=None, creator=None, customer_code=None, duration=None, encoding_mode=None, identifier=None, input=None, live_input=None, max_duration_seconds=None, max_size_bytes=None, meta=None, modified=None, playback=None, preview=None, preview_status=None, public_details=None, ready_to_stream=None, ready_to_stream_at=None, require_signed_urls=None, scheduled_deletion=None, size=None, status=None, thumbnail=None, thumbnail_timestamp_pct=None, uid=None, upload_expiry=None, uploaded=None, watermark=None):
         if account_id and not isinstance(account_id, str):
             raise TypeError("Expected argument 'account_id' to be a str")
         pulumi.set(__self__, "account_id", account_id)
@@ -43,9 +43,15 @@ class GetStreamResult:
         if creator and not isinstance(creator, str):
             raise TypeError("Expected argument 'creator' to be a str")
         pulumi.set(__self__, "creator", creator)
+        if customer_code and not isinstance(customer_code, str):
+            raise TypeError("Expected argument 'customer_code' to be a str")
+        pulumi.set(__self__, "customer_code", customer_code)
         if duration and not isinstance(duration, float):
             raise TypeError("Expected argument 'duration' to be a float")
         pulumi.set(__self__, "duration", duration)
+        if encoding_mode and not isinstance(encoding_mode, str):
+            raise TypeError("Expected argument 'encoding_mode' to be a str")
+        pulumi.set(__self__, "encoding_mode", encoding_mode)
         if identifier and not isinstance(identifier, str):
             raise TypeError("Expected argument 'identifier' to be a str")
         pulumi.set(__self__, "identifier", identifier)
@@ -73,6 +79,9 @@ class GetStreamResult:
         if preview and not isinstance(preview, str):
             raise TypeError("Expected argument 'preview' to be a str")
         pulumi.set(__self__, "preview", preview)
+        if preview_status and not isinstance(preview_status, str):
+            raise TypeError("Expected argument 'preview_status' to be a str")
+        pulumi.set(__self__, "preview_status", preview_status)
         if public_details and not isinstance(public_details, dict):
             raise TypeError("Expected argument 'public_details' to be a dict")
         pulumi.set(__self__, "public_details", public_details)
@@ -154,12 +163,29 @@ class GetStreamResult:
         return pulumi.get(self, "creator")
 
     @_builtins.property
+    @pulumi.getter(name="customerCode")
+    def customer_code(self) -> _builtins.str:
+        """
+        The account's unique customer code.
+        """
+        return pulumi.get(self, "customer_code")
+
+    @_builtins.property
     @pulumi.getter
     def duration(self) -> _builtins.float:
         """
         The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
         """
         return pulumi.get(self, "duration")
+
+    @_builtins.property
+    @pulumi.getter(name="encodingMode")
+    def encoding_mode(self) -> _builtins.str:
+        """
+        Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+        Available values: "default", "previewFirst".
+        """
+        return pulumi.get(self, "encoding_mode")
 
     @_builtins.property
     @pulumi.getter
@@ -226,6 +252,15 @@ class GetStreamResult:
         The video's preview page URI. This field is omitted until encoding is complete.
         """
         return pulumi.get(self, "preview")
+
+    @_builtins.property
+    @pulumi.getter(name="previewStatus")
+    def preview_status(self) -> _builtins.str:
+        """
+        Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+        Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+        """
+        return pulumi.get(self, "preview_status")
 
     @_builtins.property
     @pulumi.getter(name="publicDetails")
@@ -340,7 +375,9 @@ class AwaitableGetStreamResult(GetStreamResult):
             clipped_from=self.clipped_from,
             created=self.created,
             creator=self.creator,
+            customer_code=self.customer_code,
             duration=self.duration,
+            encoding_mode=self.encoding_mode,
             identifier=self.identifier,
             input=self.input,
             live_input=self.live_input,
@@ -350,6 +387,7 @@ class AwaitableGetStreamResult(GetStreamResult):
             modified=self.modified,
             playback=self.playback,
             preview=self.preview,
+            preview_status=self.preview_status,
             public_details=self.public_details,
             ready_to_stream=self.ready_to_stream,
             ready_to_stream_at=self.ready_to_stream_at,
@@ -371,6 +409,8 @@ def get_stream(account_id: Optional[_builtins.str] = None,
     """
     Accepted Permissions
 
+    - `AI Search Index Engine`
+    - `Stream Metadata Read`
     - `Stream Read`
     - `Stream Write`
 
@@ -400,7 +440,9 @@ def get_stream(account_id: Optional[_builtins.str] = None,
         clipped_from=pulumi.get(__ret__, 'clipped_from'),
         created=pulumi.get(__ret__, 'created'),
         creator=pulumi.get(__ret__, 'creator'),
+        customer_code=pulumi.get(__ret__, 'customer_code'),
         duration=pulumi.get(__ret__, 'duration'),
+        encoding_mode=pulumi.get(__ret__, 'encoding_mode'),
         identifier=pulumi.get(__ret__, 'identifier'),
         input=pulumi.get(__ret__, 'input'),
         live_input=pulumi.get(__ret__, 'live_input'),
@@ -410,6 +452,7 @@ def get_stream(account_id: Optional[_builtins.str] = None,
         modified=pulumi.get(__ret__, 'modified'),
         playback=pulumi.get(__ret__, 'playback'),
         preview=pulumi.get(__ret__, 'preview'),
+        preview_status=pulumi.get(__ret__, 'preview_status'),
         public_details=pulumi.get(__ret__, 'public_details'),
         ready_to_stream=pulumi.get(__ret__, 'ready_to_stream'),
         ready_to_stream_at=pulumi.get(__ret__, 'ready_to_stream_at'),
@@ -429,6 +472,8 @@ def get_stream_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
     """
     Accepted Permissions
 
+    - `AI Search Index Engine`
+    - `Stream Metadata Read`
     - `Stream Read`
     - `Stream Write`
 
@@ -457,7 +502,9 @@ def get_stream_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
         clipped_from=pulumi.get(__response__, 'clipped_from'),
         created=pulumi.get(__response__, 'created'),
         creator=pulumi.get(__response__, 'creator'),
+        customer_code=pulumi.get(__response__, 'customer_code'),
         duration=pulumi.get(__response__, 'duration'),
+        encoding_mode=pulumi.get(__response__, 'encoding_mode'),
         identifier=pulumi.get(__response__, 'identifier'),
         input=pulumi.get(__response__, 'input'),
         live_input=pulumi.get(__response__, 'live_input'),
@@ -467,6 +514,7 @@ def get_stream_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
         modified=pulumi.get(__response__, 'modified'),
         playback=pulumi.get(__response__, 'playback'),
         preview=pulumi.get(__response__, 'preview'),
+        preview_status=pulumi.get(__response__, 'preview_status'),
         public_details=pulumi.get(__response__, 'public_details'),
         ready_to_stream=pulumi.get(__response__, 'ready_to_stream'),
         ready_to_stream_at=pulumi.get(__response__, 'ready_to_stream_at'),

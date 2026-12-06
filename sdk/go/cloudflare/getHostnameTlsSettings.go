@@ -33,6 +33,8 @@ import (
 //			_, err := cloudflare.GetHostnameTlsSettings(ctx, &cloudflare.LookupHostnameTlsSettingsArgs{
 //				ZoneId:    "023e105f4ecef8ad9ca31a8372d0c353",
 //				SettingId: "ciphers",
+//				Limit:     pulumi.IntRef(0),
+//				Offset:    pulumi.IntRef(0),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -54,8 +56,12 @@ func LookupHostnameTlsSettings(ctx *pulumi.Context, args *LookupHostnameTlsSetti
 
 // A collection of arguments for invoking getHostnameTlsSettings.
 type LookupHostnameTlsSettingsArgs struct {
+	// Alias for per*page. Defaults to 50 when neither per*page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000.
+	Limit *int `pulumi:"limit"`
 	// Max items to fetch, default: 1000
 	MaxItems *int `pulumi:"maxItems"`
+	// Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0.
+	Offset *int `pulumi:"offset"`
 	// The TLS Setting name.
 	// The value type depends on the setting:
 	SettingId string `pulumi:"settingId"`
@@ -65,8 +71,12 @@ type LookupHostnameTlsSettingsArgs struct {
 
 // A collection of values returned by getHostnameTlsSettings.
 type LookupHostnameTlsSettingsResult struct {
+	// Alias for per*page. Defaults to 50 when neither per*page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000.
+	Limit *int `pulumi:"limit"`
 	// Max items to fetch, default: 1000
 	MaxItems *int `pulumi:"maxItems"`
+	// Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0.
+	Offset *int `pulumi:"offset"`
 	// The items returned by the data source
 	Results []GetHostnameTlsSettingsResult `pulumi:"results"`
 	// The TLS Setting name.
@@ -83,8 +93,12 @@ func LookupHostnameTlsSettingsOutput(ctx *pulumi.Context, args LookupHostnameTls
 
 // A collection of arguments for invoking getHostnameTlsSettings.
 type LookupHostnameTlsSettingsOutputArgs struct {
+	// Alias for per*page. Defaults to 50 when neither per*page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000.
+	Limit pulumi.IntPtrInput `pulumi:"limit"`
 	// Max items to fetch, default: 1000
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
+	// Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0.
+	Offset pulumi.IntPtrInput `pulumi:"offset"`
 	// The TLS Setting name.
 	// The value type depends on the setting:
 	SettingId pulumi.StringInput `pulumi:"settingId"`
@@ -111,9 +125,19 @@ func (o LookupHostnameTlsSettingsResultOutput) ToLookupHostnameTlsSettingsResult
 	return o
 }
 
+// Alias for per*page. Defaults to 50 when neither per*page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000.
+func (o LookupHostnameTlsSettingsResultOutput) Limit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LookupHostnameTlsSettingsResult) *int { return v.Limit }).(pulumi.IntPtrOutput)
+}
+
 // Max items to fetch, default: 1000
 func (o LookupHostnameTlsSettingsResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LookupHostnameTlsSettingsResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
+}
+
+// Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0.
+func (o LookupHostnameTlsSettingsResultOutput) Offset() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LookupHostnameTlsSettingsResult) *int { return v.Offset }).(pulumi.IntPtrOutput)
 }
 
 // The items returned by the data source

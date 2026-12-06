@@ -154,6 +154,21 @@ public final class AiGatewayArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.logpushPublicKey);
     }
 
+    /**
+     * Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+     * 
+     */
+    @Import(name="multiproviderEnabled")
+    private @Nullable Output<Boolean> multiproviderEnabled;
+
+    /**
+     * @return Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+     * 
+     */
+    public Optional<Output<Boolean>> multiproviderEnabled() {
+        return Optional.ofNullable(this.multiproviderEnabled);
+    }
+
     @Import(name="otels")
     private @Nullable Output<List<AiGatewayOtelArgs>> otels;
 
@@ -307,6 +322,7 @@ public final class AiGatewayArgs extends com.pulumi.resources.ResourceArgs {
         this.logManagementStrategy = $.logManagementStrategy;
         this.logpush = $.logpush;
         this.logpushPublicKey = $.logpushPublicKey;
+        this.multiproviderEnabled = $.multiproviderEnabled;
         this.otels = $.otels;
         this.rateLimitingInterval = $.rateLimitingInterval;
         this.rateLimitingLimit = $.rateLimitingLimit;
@@ -511,6 +527,27 @@ public final class AiGatewayArgs extends com.pulumi.resources.ResourceArgs {
 
         public Builder logpushPublicKey(String logpushPublicKey) {
             return logpushPublicKey(Output.of(logpushPublicKey));
+        }
+
+        /**
+         * @param multiproviderEnabled Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder multiproviderEnabled(@Nullable Output<Boolean> multiproviderEnabled) {
+            $.multiproviderEnabled = multiproviderEnabled;
+            return this;
+        }
+
+        /**
+         * @param multiproviderEnabled Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder multiproviderEnabled(Boolean multiproviderEnabled) {
+            return multiproviderEnabled(Output.of(multiproviderEnabled));
         }
 
         public Builder otels(@Nullable Output<List<AiGatewayOtelArgs>> otels) {

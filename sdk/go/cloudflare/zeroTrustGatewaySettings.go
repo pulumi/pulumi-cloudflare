@@ -12,6 +12,11 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+// Accepted Permissions
+//
+// - `Zero Trust Read`
+// - `Zero Trust Write`
+//
 // ## Example Usage
 //
 // ```go
@@ -86,6 +91,16 @@ import (
 //					MaxTtlSecs: pulumi.Int(3600),
 //					ProtocolDetection: &cloudflare.ZeroTrustGatewaySettingsSettingsProtocolDetectionArgs{
 //						Enabled: pulumi.Bool(true),
+//					},
+//					Regions: cloudflare.ZeroTrustGatewaySettingsSettingsRegionsMap{
+//						"wnam": &cloudflare.ZeroTrustGatewaySettingsSettingsRegionsArgs{
+//							TlsDecrypt: &cloudflare.ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs{
+//								Enabled: pulumi.Bool(true),
+//							},
+//							Certificate: &cloudflare.ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs{
+//								Id: pulumi.String("d1b364c5-1311-466e-a194-f0e943e0799f"),
+//							},
+//						},
 //					},
 //					Sandbox: &cloudflare.ZeroTrustGatewaySettingsSettingsSandboxArgs{
 //						Enabled:        pulumi.Bool(true),

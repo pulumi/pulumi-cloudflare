@@ -14,6 +14,8 @@ namespace Pulumi.Cloudflare
     /// 
     /// - `Logs Read`
     /// - `Logs Write`
+    /// - `Observability Read`
+    /// - `Observability Write`
     /// 
     /// ## Example Usage
     /// 

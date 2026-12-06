@@ -80,7 +80,7 @@ namespace Pulumi.Cloudflare
         public Output<bool> Enabled { get; private set; } = null!;
 
         /// <summary>
-        /// Matching patterns to forward to your actions.
+        /// Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
         /// </summary>
         [Output("matchers")]
         public Output<ImmutableArray<Outputs.EmailRoutingRuleMatcher>> Matchers { get; private set; } = null!;
@@ -194,7 +194,7 @@ namespace Pulumi.Cloudflare
         private InputList<Inputs.EmailRoutingRuleMatcherArgs>? _matchers;
 
         /// <summary>
-        /// Matching patterns to forward to your actions.
+        /// Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
         /// </summary>
         public InputList<Inputs.EmailRoutingRuleMatcherArgs> Matchers
         {
@@ -266,7 +266,7 @@ namespace Pulumi.Cloudflare
         private InputList<Inputs.EmailRoutingRuleMatcherGetArgs>? _matchers;
 
         /// <summary>
-        /// Matching patterns to forward to your actions.
+        /// Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
         /// </summary>
         public InputList<Inputs.EmailRoutingRuleMatcherGetArgs> Matchers
         {

@@ -9,6 +9,7 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `Workers KV Storage Metadata Read`
  * - `Workers KV Storage Read`
  * - `Workers KV Storage Write`
  *
@@ -90,6 +91,7 @@ export interface GetWorkersKvNamespacesResult {
 /**
  * Accepted Permissions
  *
+ * - `Workers KV Storage Metadata Read`
  * - `Workers KV Storage Read`
  * - `Workers KV Storage Write`
  *

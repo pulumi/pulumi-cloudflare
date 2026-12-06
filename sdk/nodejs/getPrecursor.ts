@@ -7,6 +7,11 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
+ * Accepted Permissions
+ *
+ * - `Precursor Read`
+ * - `Precursor Write`
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -65,6 +70,11 @@ export interface GetPrecursorResult {
     readonly zoneId: string;
 }
 /**
+ * Accepted Permissions
+ *
+ * - `Precursor Read`
+ * - `Precursor Write`
+ *
  * ## Example Usage
  *
  * ```typescript

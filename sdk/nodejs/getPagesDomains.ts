@@ -9,6 +9,7 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `Pages Metadata Read`
  * - `Pages Read`
  * - `Pages Write`
  *
@@ -75,6 +76,7 @@ export interface GetPagesDomainsResult {
 /**
  * Accepted Permissions
  *
+ * - `Pages Metadata Read`
  * - `Pages Read`
  * - `Pages Write`
  *

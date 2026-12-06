@@ -13,6 +13,8 @@ import * as utilities from "./utilities";
  * - `Account Settings Write`
  * - `Notifications Read`
  * - `Notifications Write`
+ * - `Observability Read`
+ * - `Observability Write`
  * - `Zero Trust: PII Read`
  *
  * ## Example Usage
@@ -73,6 +75,8 @@ export interface GetNotificationPolicyWebhooksListResult {
  * - `Account Settings Write`
  * - `Notifications Read`
  * - `Notifications Write`
+ * - `Observability Read`
+ * - `Observability Write`
  * - `Zero Trust: PII Read`
  *
  * ## Example Usage

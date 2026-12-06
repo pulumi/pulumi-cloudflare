@@ -18,6 +18,11 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
+ * Accepted Permissions
+ * 
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
+ * 
  * ## Example Usage
  * 
  * <pre>
@@ -43,6 +48,9 @@ import javax.annotation.Nullable;
  * import com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsHostSelectorArgs;
  * import com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsInspectionArgs;
  * import com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsProtocolDetectionArgs;
+ * import com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsRegionsArgs;
+ * import com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs;
+ * import com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs;
  * import com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsSandboxArgs;
  * import com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsTlsDecryptArgs;
  * import java.util.ArrayList;
@@ -119,6 +127,14 @@ import javax.annotation.Nullable;
  *                 .protocolDetection(ZeroTrustGatewaySettingsSettingsProtocolDetectionArgs.builder()
  *                     .enabled(true)
  *                     .build())
+ *                 .regions(Map.of("wnam", ZeroTrustGatewaySettingsSettingsRegionsArgs.builder()
+ *                     .tlsDecrypt(ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs.builder()
+ *                         .enabled(true)
+ *                         .build())
+ *                     .certificate(ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs.builder()
+ *                         .id("d1b364c5-1311-466e-a194-f0e943e0799f")
+ *                         .build())
+ *                     .build()))
  *                 .sandbox(ZeroTrustGatewaySettingsSettingsSandboxArgs.builder()
  *                     .enabled(true)
  *                     .fallbackAction("allow")

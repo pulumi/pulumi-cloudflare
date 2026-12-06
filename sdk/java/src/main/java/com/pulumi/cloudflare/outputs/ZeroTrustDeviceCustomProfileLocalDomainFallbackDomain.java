@@ -14,12 +14,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ZeroTrustDeviceCustomProfileLocalDomainFallbackDomain {
     /**
-     * @return A description of the fallback domain, displayed in the client UI.
+     * @return A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
      * 
      */
     private @Nullable String description;
     /**
-     * @return A list of IP addresses to handle domain resolution.
+     * @return A list of IP addresses to handle domain resolution. Null is treated as an empty list.
      * 
      */
     private @Nullable List<String> dnsServers;
@@ -31,14 +31,14 @@ public final class ZeroTrustDeviceCustomProfileLocalDomainFallbackDomain {
 
     private ZeroTrustDeviceCustomProfileLocalDomainFallbackDomain() {}
     /**
-     * @return A description of the fallback domain, displayed in the client UI.
+     * @return A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
      * 
      */
     public Optional<String> description() {
         return Optional.ofNullable(this.description);
     }
     /**
-     * @return A list of IP addresses to handle domain resolution.
+     * @return A list of IP addresses to handle domain resolution. Null is treated as an empty list.
      * 
      */
     public List<String> dnsServers() {

@@ -359,6 +359,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &SecretsStore{}
 	case "cloudflare:index/secretsStoreSecret:SecretsStoreSecret":
 		r = &SecretsStoreSecret{}
+	case "cloudflare:index/securityInsightsConfiguration:SecurityInsightsConfiguration":
+		r = &SecurityInsightsConfiguration{}
+	case "cloudflare:index/securityTxt:SecurityTxt":
+		r = &SecurityTxt{}
 	case "cloudflare:index/share:Share":
 		r = &Share{}
 	case "cloudflare:index/shareRecipient:ShareRecipient":
@@ -439,6 +443,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &VulnerabilityScannerCredentialSet{}
 	case "cloudflare:index/vulnerabilityScannerTargetEnvironment:VulnerabilityScannerTargetEnvironment":
 		r = &VulnerabilityScannerTargetEnvironment{}
+	case "cloudflare:index/wafPayloadLoggingKey:WafPayloadLoggingKey":
+		r = &WafPayloadLoggingKey{}
 	case "cloudflare:index/waitingRoom:WaitingRoom":
 		r = &WaitingRoom{}
 	case "cloudflare:index/waitingRoomEvent:WaitingRoomEvent":
@@ -1547,6 +1553,16 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"cloudflare",
+		"index/securityInsightsConfiguration",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"cloudflare",
+		"index/securityTxt",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"cloudflare",
 		"index/share",
 		&module{version},
 	)
@@ -1743,6 +1759,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"cloudflare",
 		"index/vulnerabilityScannerTargetEnvironment",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"cloudflare",
+		"index/wafPayloadLoggingKey",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

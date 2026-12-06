@@ -116,8 +116,14 @@ def get_zero_trust_access_short_lived_certificate(account_id: Optional[_builtins
     """
     Accepted Permissions
 
+    - `Access: Apps Read`
+    - `Access: Apps Write`
     - `Access: Apps and Policies Read`
     - `Access: Apps and Policies Write`
+    - `Individual Access App Admin`
+    - `Individual Access App Read`
+    - `Zero Trust Read`
+    - `Zero Trust Write`
 
     ## Example Usage
 
@@ -156,8 +162,14 @@ def get_zero_trust_access_short_lived_certificate_output(account_id: pulumi.Inpu
     """
     Accepted Permissions
 
+    - `Access: Apps Read`
+    - `Access: Apps Write`
     - `Access: Apps and Policies Read`
     - `Access: Apps and Policies Write`
+    - `Individual Access App Admin`
+    - `Individual Access App Read`
+    - `Zero Trust Read`
+    - `Zero Trust Write`
 
     ## Example Usage
 

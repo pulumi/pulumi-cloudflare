@@ -13,6 +13,12 @@ namespace Pulumi.Cloudflare.Inputs
     public sealed class WorkerPreviewsBaseConfigObservabilityArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Agents observability settings for the Worker.
+        /// </summary>
+        [Input("agents")]
+        public Input<Inputs.WorkerPreviewsBaseConfigObservabilityAgentsArgs>? Agents { get; set; }
+
+        /// <summary>
         /// Whether observability is enabled for the Worker.
         /// </summary>
         [Input("enabled")]

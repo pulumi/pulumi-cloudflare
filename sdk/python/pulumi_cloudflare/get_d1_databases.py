@@ -27,10 +27,13 @@ class GetD1DatabasesResult:
     """
     A collection of values returned by getD1Databases.
     """
-    def __init__(__self__, account_id=None, max_items=None, name=None, results=None):
+    def __init__(__self__, account_id=None, fields=None, max_items=None, name=None, results=None):
         if account_id and not isinstance(account_id, str):
             raise TypeError("Expected argument 'account_id' to be a str")
         pulumi.set(__self__, "account_id", account_id)
+        if fields and not isinstance(fields, list):
+            raise TypeError("Expected argument 'fields' to be a list")
+        pulumi.set(__self__, "fields", fields)
         if max_items and not isinstance(max_items, int):
             raise TypeError("Expected argument 'max_items' to be a int")
         pulumi.set(__self__, "max_items", max_items)
@@ -48,6 +51,14 @@ class GetD1DatabasesResult:
         Account identifier tag.
         """
         return pulumi.get(self, "account_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def fields(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Comma-separated list of fields to include for each database. When omitted, every field except `recommendation_count` is returned.
+        """
+        return pulumi.get(self, "fields")
 
     @_builtins.property
     @pulumi.getter(name="maxItems")
@@ -81,18 +92,22 @@ class AwaitableGetD1DatabasesResult(GetD1DatabasesResult):
             yield self
         return GetD1DatabasesResult(
             account_id=self.account_id,
+            fields=self.fields,
             max_items=self.max_items,
             name=self.name,
             results=self.results)
 
 
 def get_d1_databases(account_id: Optional[_builtins.str] = None,
+                     fields: Optional[Sequence[_builtins.str]] = None,
                      max_items: Optional[_builtins.int] = None,
                      name: Optional[_builtins.str] = None,
                      opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetD1DatabasesResult:
     """
     Accepted Permissions
 
+    - `AI Search Index Engine`
+    - `D1 Metadata Read`
     - `D1 Read`
     - `D1 Write`
 
@@ -103,16 +118,19 @@ def get_d1_databases(account_id: Optional[_builtins.str] = None,
     import pulumi_cloudflare as cloudflare
 
     example_d1_databases = cloudflare.get_d1_databases(account_id="023e105f4ecef8ad9ca31a8372d0c353",
+        fields=["uuid"],
         name="name")
     ```
 
 
     :param _builtins.str account_id: Account identifier tag.
+    :param Sequence[_builtins.str] fields: Comma-separated list of fields to include for each database. When omitted, every field except `recommendation_count` is returned.
     :param _builtins.int max_items: Max items to fetch, default: 1000
     :param _builtins.str name: a database name to search for.
     """
     __args__ = dict()
     __args__['accountId'] = account_id
+    __args__['fields'] = fields
     __args__['maxItems'] = max_items
     __args__['name'] = name
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
@@ -120,16 +138,20 @@ def get_d1_databases(account_id: Optional[_builtins.str] = None,
 
     return AwaitableGetD1DatabasesResult(
         account_id=pulumi.get(__ret__, 'account_id'),
+        fields=pulumi.get(__ret__, 'fields'),
         max_items=pulumi.get(__ret__, 'max_items'),
         name=pulumi.get(__ret__, 'name'),
         results=pulumi.get(__ret__, 'results'))
 def get_d1_databases_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            fields: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
                             max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
                             name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetD1DatabasesResult]:
     """
     Accepted Permissions
 
+    - `AI Search Index Engine`
+    - `D1 Metadata Read`
     - `D1 Read`
     - `D1 Write`
 
@@ -140,22 +162,26 @@ def get_d1_databases_output(account_id: pulumi.Input[Optional[Optional[_builtins
     import pulumi_cloudflare as cloudflare
 
     example_d1_databases = cloudflare.get_d1_databases(account_id="023e105f4ecef8ad9ca31a8372d0c353",
+        fields=["uuid"],
         name="name")
     ```
 
 
     :param _builtins.str account_id: Account identifier tag.
+    :param Sequence[_builtins.str] fields: Comma-separated list of fields to include for each database. When omitted, every field except `recommendation_count` is returned.
     :param _builtins.int max_items: Max items to fetch, default: 1000
     :param _builtins.str name: a database name to search for.
     """
     __args__ = dict()
     __args__['accountId'] = account_id
+    __args__['fields'] = fields
     __args__['maxItems'] = max_items
     __args__['name'] = name
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('cloudflare:index/getD1Databases:getD1Databases', __args__, opts=opts, typ=GetD1DatabasesResult)
     return __ret__.apply(lambda __response__: GetD1DatabasesResult(
         account_id=pulumi.get(__response__, 'account_id'),
+        fields=pulumi.get(__response__, 'fields'),
         max_items=pulumi.get(__response__, 'max_items'),
         name=pulumi.get(__response__, 'name'),
         results=pulumi.get(__response__, 'results')))

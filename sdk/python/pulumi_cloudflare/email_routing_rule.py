@@ -33,7 +33,7 @@ class EmailRoutingRuleArgs:
         The set of arguments for constructing a EmailRoutingRule resource.
 
         :param pulumi.Input[Sequence[pulumi.Input['EmailRoutingRuleActionArgs']]] actions: List actions patterns.
-        :param pulumi.Input[Sequence[pulumi.Input['EmailRoutingRuleMatcherArgs']]] matchers: Matching patterns to forward to your actions.
+        :param pulumi.Input[Sequence[pulumi.Input['EmailRoutingRuleMatcherArgs']]] matchers: Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
         :param pulumi.Input[_builtins.str] zone_id: Identifier.
         :param pulumi.Input[_builtins.bool] enabled: Routing rule status.
         :param pulumi.Input[_builtins.str] name: Routing rule name.
@@ -75,7 +75,7 @@ class EmailRoutingRuleArgs:
     @pulumi.getter
     def matchers(self) -> pulumi.Input[Sequence[pulumi.Input['EmailRoutingRuleMatcherArgs']]]:
         """
-        Matching patterns to forward to your actions.
+        Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
         """
         return pulumi.get(self, "matchers")
 
@@ -177,7 +177,7 @@ class _EmailRoutingRuleState:
 
         :param pulumi.Input[Sequence[pulumi.Input['EmailRoutingRuleActionArgs']]] actions: List actions patterns.
         :param pulumi.Input[_builtins.bool] enabled: Routing rule status.
-        :param pulumi.Input[Sequence[pulumi.Input['EmailRoutingRuleMatcherArgs']]] matchers: Matching patterns to forward to your actions.
+        :param pulumi.Input[Sequence[pulumi.Input['EmailRoutingRuleMatcherArgs']]] matchers: Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
         :param pulumi.Input[_builtins.str] name: Routing rule name.
         :param pulumi.Input[_builtins.str] owner_worker_tag: Public tag (script_tag) of the Worker that owns this rule. Required when
                `source` is `wrangler`.
@@ -239,7 +239,7 @@ class _EmailRoutingRuleState:
     @pulumi.getter
     def matchers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['EmailRoutingRuleMatcherArgs']]]]:
         """
-        Matching patterns to forward to your actions.
+        Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
         """
         return pulumi.get(self, "matchers")
 
@@ -381,7 +381,7 @@ class EmailRoutingRule(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['EmailRoutingRuleActionArgs', 'EmailRoutingRuleActionArgsDict', 'outputs.EmailRoutingRuleAction']]]] actions: List actions patterns.
         :param pulumi.Input[_builtins.bool] enabled: Routing rule status.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['EmailRoutingRuleMatcherArgs', 'EmailRoutingRuleMatcherArgsDict', 'outputs.EmailRoutingRuleMatcher']]]] matchers: Matching patterns to forward to your actions.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['EmailRoutingRuleMatcherArgs', 'EmailRoutingRuleMatcherArgsDict', 'outputs.EmailRoutingRuleMatcher']]]] matchers: Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
         :param pulumi.Input[_builtins.str] name: Routing rule name.
         :param pulumi.Input[_builtins.str] owner_worker_tag: Public tag (script_tag) of the Worker that owns this rule. Required when
                `source` is `wrangler`.
@@ -510,7 +510,7 @@ class EmailRoutingRule(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['EmailRoutingRuleActionArgs', 'EmailRoutingRuleActionArgsDict', 'outputs.EmailRoutingRuleAction']]]] actions: List actions patterns.
         :param pulumi.Input[_builtins.bool] enabled: Routing rule status.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['EmailRoutingRuleMatcherArgs', 'EmailRoutingRuleMatcherArgsDict', 'outputs.EmailRoutingRuleMatcher']]]] matchers: Matching patterns to forward to your actions.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['EmailRoutingRuleMatcherArgs', 'EmailRoutingRuleMatcherArgsDict', 'outputs.EmailRoutingRuleMatcher']]]] matchers: Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
         :param pulumi.Input[_builtins.str] name: Routing rule name.
         :param pulumi.Input[_builtins.str] owner_worker_tag: Public tag (script_tag) of the Worker that owns this rule. Required when
                `source` is `wrangler`.
@@ -581,7 +581,7 @@ class EmailRoutingRule(pulumi.CustomResource):
     @pulumi.getter
     def matchers(self) -> pulumi.Output[Sequence['outputs.EmailRoutingRuleMatcher']]:
         """
-        Matching patterns to forward to your actions.
+        Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
         """
         return pulumi.get(self, "matchers")
 

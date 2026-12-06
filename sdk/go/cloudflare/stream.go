@@ -14,6 +14,8 @@ import (
 
 // Accepted Permissions
 //
+// - `AI Search Index Engine`
+// - `Stream Metadata Read`
 // - `Stream Read`
 // - `Stream Write`
 //
@@ -59,10 +61,15 @@ type Stream struct {
 	Created pulumi.StringOutput `pulumi:"created"`
 	// A user-defined identifier for the media creator.
 	Creator pulumi.StringPtrOutput `pulumi:"creator"`
+	// The account's unique customer code.
+	CustomerCode pulumi.StringOutput `pulumi:"customerCode"`
 	// Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients.
 	DirectUser pulumi.BoolOutput `pulumi:"directUser"`
 	// The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
 	Duration pulumi.Float64Output `pulumi:"duration"`
+	// Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+	// Available values: "default", "previewFirst".
+	EncodingMode pulumi.StringOutput `pulumi:"encodingMode"`
 	// A Cloudflare-generated unique identifier for a media item.
 	Identifier pulumi.StringPtrOutput `pulumi:"identifier"`
 	Input      StreamInputTypeOutput  `pulumi:"input"`
@@ -79,6 +86,9 @@ type Stream struct {
 	Playback StreamPlaybackOutput `pulumi:"playback"`
 	// The video's preview page URI. This field is omitted until encoding is complete.
 	Preview pulumi.StringOutput `pulumi:"preview"`
+	// Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+	// Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+	PreviewStatus pulumi.StringOutput `pulumi:"previewStatus"`
 	// Public details for the video including title, share link, channel link, and logo.
 	PublicDetails StreamPublicDetailsPtrOutput `pulumi:"publicDetails"`
 	// Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
@@ -149,10 +159,15 @@ type streamState struct {
 	Created *string `pulumi:"created"`
 	// A user-defined identifier for the media creator.
 	Creator *string `pulumi:"creator"`
+	// The account's unique customer code.
+	CustomerCode *string `pulumi:"customerCode"`
 	// Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients.
 	DirectUser *bool `pulumi:"directUser"`
 	// The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
 	Duration *float64 `pulumi:"duration"`
+	// Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+	// Available values: "default", "previewFirst".
+	EncodingMode *string `pulumi:"encodingMode"`
 	// A Cloudflare-generated unique identifier for a media item.
 	Identifier *string          `pulumi:"identifier"`
 	Input      *StreamInputType `pulumi:"input"`
@@ -169,6 +184,9 @@ type streamState struct {
 	Playback *StreamPlayback `pulumi:"playback"`
 	// The video's preview page URI. This field is omitted until encoding is complete.
 	Preview *string `pulumi:"preview"`
+	// Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+	// Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+	PreviewStatus *string `pulumi:"previewStatus"`
 	// Public details for the video including title, share link, channel link, and logo.
 	PublicDetails *StreamPublicDetails `pulumi:"publicDetails"`
 	// Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
@@ -207,10 +225,15 @@ type StreamState struct {
 	Created pulumi.StringPtrInput
 	// A user-defined identifier for the media creator.
 	Creator pulumi.StringPtrInput
+	// The account's unique customer code.
+	CustomerCode pulumi.StringPtrInput
 	// Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients.
 	DirectUser pulumi.BoolPtrInput
 	// The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
 	Duration pulumi.Float64PtrInput
+	// Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+	// Available values: "default", "previewFirst".
+	EncodingMode pulumi.StringPtrInput
 	// A Cloudflare-generated unique identifier for a media item.
 	Identifier pulumi.StringPtrInput
 	Input      StreamInputTypePtrInput
@@ -227,6 +250,9 @@ type StreamState struct {
 	Playback StreamPlaybackPtrInput
 	// The video's preview page URI. This field is omitted until encoding is complete.
 	Preview pulumi.StringPtrInput
+	// Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+	// Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+	PreviewStatus pulumi.StringPtrInput
 	// Public details for the video including title, share link, channel link, and logo.
 	PublicDetails StreamPublicDetailsPtrInput
 	// Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
@@ -435,6 +461,11 @@ func (o StreamOutput) Creator() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Stream) pulumi.StringPtrOutput { return v.Creator }).(pulumi.StringPtrOutput)
 }
 
+// The account's unique customer code.
+func (o StreamOutput) CustomerCode() pulumi.StringOutput {
+	return o.ApplyT(func(v *Stream) pulumi.StringOutput { return v.CustomerCode }).(pulumi.StringOutput)
+}
+
 // Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients.
 func (o StreamOutput) DirectUser() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Stream) pulumi.BoolOutput { return v.DirectUser }).(pulumi.BoolOutput)
@@ -443,6 +474,12 @@ func (o StreamOutput) DirectUser() pulumi.BoolOutput {
 // The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
 func (o StreamOutput) Duration() pulumi.Float64Output {
 	return o.ApplyT(func(v *Stream) pulumi.Float64Output { return v.Duration }).(pulumi.Float64Output)
+}
+
+// Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+// Available values: "default", "previewFirst".
+func (o StreamOutput) EncodingMode() pulumi.StringOutput {
+	return o.ApplyT(func(v *Stream) pulumi.StringOutput { return v.EncodingMode }).(pulumi.StringOutput)
 }
 
 // A Cloudflare-generated unique identifier for a media item.
@@ -486,6 +523,12 @@ func (o StreamOutput) Playback() StreamPlaybackOutput {
 // The video's preview page URI. This field is omitted until encoding is complete.
 func (o StreamOutput) Preview() pulumi.StringOutput {
 	return o.ApplyT(func(v *Stream) pulumi.StringOutput { return v.Preview }).(pulumi.StringOutput)
+}
+
+// Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+// Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+func (o StreamOutput) PreviewStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v *Stream) pulumi.StringOutput { return v.PreviewStatus }).(pulumi.StringOutput)
 }
 
 // Public details for the video including title, share link, channel link, and logo.

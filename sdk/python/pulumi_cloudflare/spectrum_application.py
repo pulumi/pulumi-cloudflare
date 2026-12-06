@@ -25,6 +25,7 @@ class SpectrumApplicationArgs:
                  protocol: pulumi.Input[_builtins.str],
                  zone_id: pulumi.Input[_builtins.str],
                  argo_smart_routing: pulumi.Input[Optional[_builtins.bool]] = None,
+                 edge_alpn_protocols: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  edge_ips: pulumi.Input[Optional['SpectrumApplicationEdgeIpsArgs']] = None,
                  ip_firewall: pulumi.Input[Optional[_builtins.bool]] = None,
                  origin_directs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -43,6 +44,8 @@ class SpectrumApplicationArgs:
         :param pulumi.Input[_builtins.str] zone_id: Zone identifier.
         :param pulumi.Input[_builtins.bool] argo_smart_routing: Enables Argo Smart Routing for this application.
                Notes: Only available for TCP or UDP applications with traffic_type set to "direct".
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] edge_alpn_protocols: ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+               Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
         :param pulumi.Input['SpectrumApplicationEdgeIpsArgs'] edge_ips: The anycast edge IP configuration for the hostname of this application.
         :param pulumi.Input[_builtins.bool] ip_firewall: Enables IP Access Rules for this application.
                Notes: Only available for TCP applications.
@@ -50,13 +53,12 @@ class SpectrumApplicationArgs:
         :param pulumi.Input['SpectrumApplicationOriginDnsArgs'] origin_dns: The name and type of DNS record for the Spectrum application.
         :param Any origin_port: The destination port at the origin. Only specified in conjunction with origin_dns. May use an integer to specify a single origin port, for example `1000`, or a string to specify a range of origin ports, for example `"1000-2000"`.
                Notes: If specifying a port range, the number of ports in the range must match the number of ports specified in the "protocol" field.
-        :param pulumi.Input[_builtins.str] origin_worker_id: Optional Worker script tag (worker ID) to use as the application's origin. Only supported for TCP applications with traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. tls may only be "off" or "flexible".
+        :param pulumi.Input[_builtins.str] origin_worker_id: Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off".
         :param pulumi.Input[_builtins.str] proxy_protocol: Enables Proxy Protocol to the origin. Refer to [Enable Proxy protocol](https://developers.cloudflare.com/spectrum/getting-started/proxy-protocol/) for implementation details on PROXY Protocol V1, PROXY Protocol V2, and Simple Proxy Protocol.
                Available values: "off", "v1", "v2", "simple".
         :param pulumi.Input[_builtins.str] tls: The type of TLS termination associated with the application.
                Available values: "off", "flexible", "full", "strict".
         :param pulumi.Input[_builtins.str] traffic_type: Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`.
-               Available values: "direct", "http", "https", "worker".
         :param pulumi.Input[_builtins.str] virtual_network_id: Optional UUID of a virtual network for routing origin traffic through tunnel virtual networks.
         """
         pulumi.set(__self__, "dns", dns)
@@ -64,6 +66,8 @@ class SpectrumApplicationArgs:
         pulumi.set(__self__, "zone_id", zone_id)
         if argo_smart_routing is not None:
             pulumi.set(__self__, "argo_smart_routing", argo_smart_routing)
+        if edge_alpn_protocols is not None:
+            pulumi.set(__self__, "edge_alpn_protocols", edge_alpn_protocols)
         if edge_ips is not None:
             pulumi.set(__self__, "edge_ips", edge_ips)
         if ip_firewall is not None:
@@ -135,6 +139,19 @@ class SpectrumApplicationArgs:
         pulumi.set(self, "argo_smart_routing", value)
 
     @_builtins.property
+    @pulumi.getter(name="edgeAlpnProtocols")
+    def edge_alpn_protocols(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+        Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
+        """
+        return pulumi.get(self, "edge_alpn_protocols")
+
+    @edge_alpn_protocols.setter
+    def edge_alpn_protocols(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "edge_alpn_protocols", value)
+
+    @_builtins.property
     @pulumi.getter(name="edgeIps")
     def edge_ips(self) -> pulumi.Input[Optional['SpectrumApplicationEdgeIpsArgs']]:
         """
@@ -200,7 +217,7 @@ class SpectrumApplicationArgs:
     @pulumi.getter(name="originWorkerId")
     def origin_worker_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Optional Worker script tag (worker ID) to use as the application's origin. Only supported for TCP applications with traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. tls may only be "off" or "flexible".
+        Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off".
         """
         return pulumi.get(self, "origin_worker_id")
 
@@ -239,7 +256,6 @@ class SpectrumApplicationArgs:
     def traffic_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`.
-        Available values: "direct", "http", "https", "worker".
         """
         return pulumi.get(self, "traffic_type")
 
@@ -266,6 +282,7 @@ class _SpectrumApplicationState:
                  argo_smart_routing: pulumi.Input[Optional[_builtins.bool]] = None,
                  created_on: pulumi.Input[Optional[_builtins.str]] = None,
                  dns: pulumi.Input[Optional['SpectrumApplicationDnsArgs']] = None,
+                 edge_alpn_protocols: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  edge_ips: pulumi.Input[Optional['SpectrumApplicationEdgeIpsArgs']] = None,
                  ip_firewall: pulumi.Input[Optional[_builtins.bool]] = None,
                  modified_on: pulumi.Input[Optional[_builtins.str]] = None,
@@ -288,6 +305,8 @@ class _SpectrumApplicationState:
                Notes: Only available for TCP or UDP applications with traffic_type set to "direct".
         :param pulumi.Input[_builtins.str] created_on: When the Application was created.
         :param pulumi.Input['SpectrumApplicationDnsArgs'] dns: The name and type of DNS record for the Spectrum application.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] edge_alpn_protocols: ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+               Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
         :param pulumi.Input['SpectrumApplicationEdgeIpsArgs'] edge_ips: The anycast edge IP configuration for the hostname of this application.
         :param pulumi.Input[_builtins.bool] ip_firewall: Enables IP Access Rules for this application.
                Notes: Only available for TCP applications.
@@ -296,7 +315,7 @@ class _SpectrumApplicationState:
         :param pulumi.Input['SpectrumApplicationOriginDnsArgs'] origin_dns: The name and type of DNS record for the Spectrum application.
         :param Any origin_port: The destination port at the origin. Only specified in conjunction with origin_dns. May use an integer to specify a single origin port, for example `1000`, or a string to specify a range of origin ports, for example `"1000-2000"`.
                Notes: If specifying a port range, the number of ports in the range must match the number of ports specified in the "protocol" field.
-        :param pulumi.Input[_builtins.str] origin_worker_id: Optional Worker script tag (worker ID) to use as the application's origin. Only supported for TCP applications with traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. tls may only be "off" or "flexible".
+        :param pulumi.Input[_builtins.str] origin_worker_id: Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off".
         :param pulumi.Input[_builtins.str] origin_worker_name: Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved.
         :param pulumi.Input[_builtins.str] origin_worker_status: Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins.
                Available values: "available", "not_found", "unknown".
@@ -306,7 +325,6 @@ class _SpectrumApplicationState:
         :param pulumi.Input[_builtins.str] tls: The type of TLS termination associated with the application.
                Available values: "off", "flexible", "full", "strict".
         :param pulumi.Input[_builtins.str] traffic_type: Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`.
-               Available values: "direct", "http", "https", "worker".
         :param pulumi.Input[_builtins.str] virtual_network_id: Optional UUID of a virtual network for routing origin traffic through tunnel virtual networks.
         :param pulumi.Input[_builtins.str] zone_id: Zone identifier.
         """
@@ -316,6 +334,8 @@ class _SpectrumApplicationState:
             pulumi.set(__self__, "created_on", created_on)
         if dns is not None:
             pulumi.set(__self__, "dns", dns)
+        if edge_alpn_protocols is not None:
+            pulumi.set(__self__, "edge_alpn_protocols", edge_alpn_protocols)
         if edge_ips is not None:
             pulumi.set(__self__, "edge_ips", edge_ips)
         if ip_firewall is not None:
@@ -383,6 +403,19 @@ class _SpectrumApplicationState:
     @dns.setter
     def dns(self, value: pulumi.Input[Optional['SpectrumApplicationDnsArgs']]):
         pulumi.set(self, "dns", value)
+
+    @_builtins.property
+    @pulumi.getter(name="edgeAlpnProtocols")
+    def edge_alpn_protocols(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+        Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
+        """
+        return pulumi.get(self, "edge_alpn_protocols")
+
+    @edge_alpn_protocols.setter
+    def edge_alpn_protocols(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "edge_alpn_protocols", value)
 
     @_builtins.property
     @pulumi.getter(name="edgeIps")
@@ -462,7 +495,7 @@ class _SpectrumApplicationState:
     @pulumi.getter(name="originWorkerId")
     def origin_worker_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Optional Worker script tag (worker ID) to use as the application's origin. Only supported for TCP applications with traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. tls may only be "off" or "flexible".
+        Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off".
         """
         return pulumi.get(self, "origin_worker_id")
 
@@ -538,7 +571,6 @@ class _SpectrumApplicationState:
     def traffic_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`.
-        Available values: "direct", "http", "https", "worker".
         """
         return pulumi.get(self, "traffic_type")
 
@@ -579,6 +611,7 @@ class SpectrumApplication(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  argo_smart_routing: pulumi.Input[Optional[_builtins.bool]] = None,
                  dns: pulumi.Input[Optional[Union['SpectrumApplicationDnsArgs', 'SpectrumApplicationDnsArgsDict', 'outputs.SpectrumApplicationDns']]] = None,
+                 edge_alpn_protocols: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  edge_ips: pulumi.Input[Optional[Union['SpectrumApplicationEdgeIpsArgs', 'SpectrumApplicationEdgeIpsArgsDict', 'outputs.SpectrumApplicationEdgeIps']]] = None,
                  ip_firewall: pulumi.Input[Optional[_builtins.bool]] = None,
                  origin_directs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -613,6 +646,7 @@ class SpectrumApplication(pulumi.CustomResource):
             protocol="tcp/22",
             traffic_type="direct",
             argo_smart_routing=True,
+            edge_alpn_protocols=["h2"],
             edge_ips={
                 "connectivity": "all",
                 "type": "dynamic",
@@ -643,6 +677,8 @@ class SpectrumApplication(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] argo_smart_routing: Enables Argo Smart Routing for this application.
                Notes: Only available for TCP or UDP applications with traffic_type set to "direct".
         :param pulumi.Input[Union['SpectrumApplicationDnsArgs', 'SpectrumApplicationDnsArgsDict', 'outputs.SpectrumApplicationDns']] dns: The name and type of DNS record for the Spectrum application.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] edge_alpn_protocols: ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+               Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
         :param pulumi.Input[Union['SpectrumApplicationEdgeIpsArgs', 'SpectrumApplicationEdgeIpsArgsDict', 'outputs.SpectrumApplicationEdgeIps']] edge_ips: The anycast edge IP configuration for the hostname of this application.
         :param pulumi.Input[_builtins.bool] ip_firewall: Enables IP Access Rules for this application.
                Notes: Only available for TCP applications.
@@ -650,14 +686,13 @@ class SpectrumApplication(pulumi.CustomResource):
         :param pulumi.Input[Union['SpectrumApplicationOriginDnsArgs', 'SpectrumApplicationOriginDnsArgsDict', 'outputs.SpectrumApplicationOriginDns']] origin_dns: The name and type of DNS record for the Spectrum application.
         :param Any origin_port: The destination port at the origin. Only specified in conjunction with origin_dns. May use an integer to specify a single origin port, for example `1000`, or a string to specify a range of origin ports, for example `"1000-2000"`.
                Notes: If specifying a port range, the number of ports in the range must match the number of ports specified in the "protocol" field.
-        :param pulumi.Input[_builtins.str] origin_worker_id: Optional Worker script tag (worker ID) to use as the application's origin. Only supported for TCP applications with traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. tls may only be "off" or "flexible".
+        :param pulumi.Input[_builtins.str] origin_worker_id: Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off".
         :param pulumi.Input[_builtins.str] protocol: The port configuration at Cloudflare's edge. May specify a single port, for example `"tcp/1000"`, or a range of ports, for example `"tcp/1000-2000"`.
         :param pulumi.Input[_builtins.str] proxy_protocol: Enables Proxy Protocol to the origin. Refer to [Enable Proxy protocol](https://developers.cloudflare.com/spectrum/getting-started/proxy-protocol/) for implementation details on PROXY Protocol V1, PROXY Protocol V2, and Simple Proxy Protocol.
                Available values: "off", "v1", "v2", "simple".
         :param pulumi.Input[_builtins.str] tls: The type of TLS termination associated with the application.
                Available values: "off", "flexible", "full", "strict".
         :param pulumi.Input[_builtins.str] traffic_type: Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`.
-               Available values: "direct", "http", "https", "worker".
         :param pulumi.Input[_builtins.str] virtual_network_id: Optional UUID of a virtual network for routing origin traffic through tunnel virtual networks.
         :param pulumi.Input[_builtins.str] zone_id: Zone identifier.
         """
@@ -688,6 +723,7 @@ class SpectrumApplication(pulumi.CustomResource):
             protocol="tcp/22",
             traffic_type="direct",
             argo_smart_routing=True,
+            edge_alpn_protocols=["h2"],
             edge_ips={
                 "connectivity": "all",
                 "type": "dynamic",
@@ -730,6 +766,7 @@ class SpectrumApplication(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  argo_smart_routing: pulumi.Input[Optional[_builtins.bool]] = None,
                  dns: pulumi.Input[Optional[Union['SpectrumApplicationDnsArgs', 'SpectrumApplicationDnsArgsDict', 'outputs.SpectrumApplicationDns']]] = None,
+                 edge_alpn_protocols: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  edge_ips: pulumi.Input[Optional[Union['SpectrumApplicationEdgeIpsArgs', 'SpectrumApplicationEdgeIpsArgsDict', 'outputs.SpectrumApplicationEdgeIps']]] = None,
                  ip_firewall: pulumi.Input[Optional[_builtins.bool]] = None,
                  origin_directs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -755,6 +792,7 @@ class SpectrumApplication(pulumi.CustomResource):
             if dns is None and not opts.urn:
                 raise TypeError("Missing required property 'dns'")
             __props__.__dict__["dns"] = dns
+            __props__.__dict__["edge_alpn_protocols"] = edge_alpn_protocols
             __props__.__dict__["edge_ips"] = edge_ips
             __props__.__dict__["ip_firewall"] = ip_firewall
             __props__.__dict__["origin_directs"] = origin_directs
@@ -788,6 +826,7 @@ class SpectrumApplication(pulumi.CustomResource):
             argo_smart_routing: pulumi.Input[Optional[_builtins.bool]] = None,
             created_on: pulumi.Input[Optional[_builtins.str]] = None,
             dns: pulumi.Input[Optional[Union['SpectrumApplicationDnsArgs', 'SpectrumApplicationDnsArgsDict', 'outputs.SpectrumApplicationDns']]] = None,
+            edge_alpn_protocols: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             edge_ips: pulumi.Input[Optional[Union['SpectrumApplicationEdgeIpsArgs', 'SpectrumApplicationEdgeIpsArgsDict', 'outputs.SpectrumApplicationEdgeIps']]] = None,
             ip_firewall: pulumi.Input[Optional[_builtins.bool]] = None,
             modified_on: pulumi.Input[Optional[_builtins.str]] = None,
@@ -814,6 +853,8 @@ class SpectrumApplication(pulumi.CustomResource):
                Notes: Only available for TCP or UDP applications with traffic_type set to "direct".
         :param pulumi.Input[_builtins.str] created_on: When the Application was created.
         :param pulumi.Input[Union['SpectrumApplicationDnsArgs', 'SpectrumApplicationDnsArgsDict', 'outputs.SpectrumApplicationDns']] dns: The name and type of DNS record for the Spectrum application.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] edge_alpn_protocols: ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+               Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
         :param pulumi.Input[Union['SpectrumApplicationEdgeIpsArgs', 'SpectrumApplicationEdgeIpsArgsDict', 'outputs.SpectrumApplicationEdgeIps']] edge_ips: The anycast edge IP configuration for the hostname of this application.
         :param pulumi.Input[_builtins.bool] ip_firewall: Enables IP Access Rules for this application.
                Notes: Only available for TCP applications.
@@ -822,7 +863,7 @@ class SpectrumApplication(pulumi.CustomResource):
         :param pulumi.Input[Union['SpectrumApplicationOriginDnsArgs', 'SpectrumApplicationOriginDnsArgsDict', 'outputs.SpectrumApplicationOriginDns']] origin_dns: The name and type of DNS record for the Spectrum application.
         :param Any origin_port: The destination port at the origin. Only specified in conjunction with origin_dns. May use an integer to specify a single origin port, for example `1000`, or a string to specify a range of origin ports, for example `"1000-2000"`.
                Notes: If specifying a port range, the number of ports in the range must match the number of ports specified in the "protocol" field.
-        :param pulumi.Input[_builtins.str] origin_worker_id: Optional Worker script tag (worker ID) to use as the application's origin. Only supported for TCP applications with traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. tls may only be "off" or "flexible".
+        :param pulumi.Input[_builtins.str] origin_worker_id: Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off".
         :param pulumi.Input[_builtins.str] origin_worker_name: Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved.
         :param pulumi.Input[_builtins.str] origin_worker_status: Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins.
                Available values: "available", "not_found", "unknown".
@@ -832,7 +873,6 @@ class SpectrumApplication(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] tls: The type of TLS termination associated with the application.
                Available values: "off", "flexible", "full", "strict".
         :param pulumi.Input[_builtins.str] traffic_type: Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`.
-               Available values: "direct", "http", "https", "worker".
         :param pulumi.Input[_builtins.str] virtual_network_id: Optional UUID of a virtual network for routing origin traffic through tunnel virtual networks.
         :param pulumi.Input[_builtins.str] zone_id: Zone identifier.
         """
@@ -843,6 +883,7 @@ class SpectrumApplication(pulumi.CustomResource):
         __props__.__dict__["argo_smart_routing"] = argo_smart_routing
         __props__.__dict__["created_on"] = created_on
         __props__.__dict__["dns"] = dns
+        __props__.__dict__["edge_alpn_protocols"] = edge_alpn_protocols
         __props__.__dict__["edge_ips"] = edge_ips
         __props__.__dict__["ip_firewall"] = ip_firewall
         __props__.__dict__["modified_on"] = modified_on
@@ -866,6 +907,7 @@ class SpectrumApplication(pulumi.CustomResource):
             argo_smart_routing: pulumi.Input[Optional[_builtins.bool]] = None,
             created_on: pulumi.Input[Optional[_builtins.str]] = None,
             dns: pulumi.Input[Optional[Union['SpectrumApplicationDnsArgs', 'SpectrumApplicationDnsArgsDict', 'outputs.SpectrumApplicationDns']]] = None,
+            edge_alpn_protocols: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             edge_ips: pulumi.Input[Optional[Union['SpectrumApplicationEdgeIpsArgs', 'SpectrumApplicationEdgeIpsArgsDict', 'outputs.SpectrumApplicationEdgeIps']]] = None,
             ip_firewall: pulumi.Input[Optional[_builtins.bool]] = None,
             modified_on: pulumi.Input[Optional[_builtins.str]] = None,
@@ -885,6 +927,7 @@ class SpectrumApplication(pulumi.CustomResource):
         __props__["argoSmartRouting"] = argo_smart_routing
         __props__["createdOn"] = created_on
         __props__["dns"] = dns
+        __props__["edgeAlpnProtocols"] = edge_alpn_protocols
         __props__["edgeIps"] = edge_ips
         __props__["ipFirewall"] = ip_firewall
         __props__["modifiedOn"] = modified_on
@@ -926,6 +969,15 @@ class SpectrumApplication(pulumi.CustomResource):
         The name and type of DNS record for the Spectrum application.
         """
         return pulumi.get(self, "dns")
+
+    @_builtins.property
+    @pulumi.getter(name="edgeAlpnProtocols")
+    def edge_alpn_protocols(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+        Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
+        """
+        return pulumi.get(self, "edge_alpn_protocols")
 
     @_builtins.property
     @pulumi.getter(name="edgeIps")
@@ -981,7 +1033,7 @@ class SpectrumApplication(pulumi.CustomResource):
     @pulumi.getter(name="originWorkerId")
     def origin_worker_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Optional Worker script tag (worker ID) to use as the application's origin. Only supported for TCP applications with traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. tls may only be "off" or "flexible".
+        Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off".
         """
         return pulumi.get(self, "origin_worker_id")
 
@@ -1033,7 +1085,6 @@ class SpectrumApplication(pulumi.CustomResource):
     def traffic_type(self) -> pulumi.Output[_builtins.str]:
         """
         Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`.
-        Available values: "direct", "http", "https", "worker".
         """
         return pulumi.get(self, "traffic_type")
 

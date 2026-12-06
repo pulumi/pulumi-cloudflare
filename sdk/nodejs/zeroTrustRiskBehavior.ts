@@ -19,10 +19,11 @@ import * as utilities from "./utilities";
  * import * as cloudflare from "@pulumi/cloudflare";
  *
  * const exampleZeroTrustRiskBehavior = new cloudflare.ZeroTrustRiskBehavior("example_zero_trust_risk_behavior", {
- *     accountId: "account_id",
+ *     accountId: "0ee7ea44703746e777422a5a11d797b9",
  *     behaviors: {
  *         foo: {
  *             enabled: true,
+ *             points: 50,
  *             riskLevel: "info",
  *         },
  *     },
@@ -73,6 +74,9 @@ export class ZeroTrustRiskBehavior extends pulumi.CustomResource {
     }
 
     declare public readonly accountId: pulumi.Output<string>;
+    /**
+     * Settings for each behavior to update, keyed by behavior ID.
+     */
     declare public readonly behaviors: pulumi.Output<{[key: string]: outputs.ZeroTrustRiskBehaviorBehaviors}>;
 
     /**
@@ -113,6 +117,9 @@ export class ZeroTrustRiskBehavior extends pulumi.CustomResource {
  */
 export interface ZeroTrustRiskBehaviorState {
     accountId?: pulumi.Input<string | undefined>;
+    /**
+     * Settings for each behavior to update, keyed by behavior ID.
+     */
     behaviors?: pulumi.Input<{[key: string]: pulumi.Input<inputs.ZeroTrustRiskBehaviorBehaviors>} | undefined>;
 }
 
@@ -121,5 +128,8 @@ export interface ZeroTrustRiskBehaviorState {
  */
 export interface ZeroTrustRiskBehaviorArgs {
     accountId: pulumi.Input<string>;
+    /**
+     * Settings for each behavior to update, keyed by behavior ID.
+     */
     behaviors: pulumi.Input<{[key: string]: pulumi.Input<inputs.ZeroTrustRiskBehaviorBehaviors>}>;
 }

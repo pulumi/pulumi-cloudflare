@@ -3,6 +3,7 @@
 
 package com.pulumi.cloudflare.inputs;
 
+import com.pulumi.cloudflare.inputs.WorkerPreviewsBaseConfigObservabilityAgentsArgs;
 import com.pulumi.cloudflare.inputs.WorkerPreviewsBaseConfigObservabilityIssuesArgs;
 import com.pulumi.cloudflare.inputs.WorkerPreviewsBaseConfigObservabilityLogsArgs;
 import com.pulumi.cloudflare.inputs.WorkerPreviewsBaseConfigObservabilityTracesArgs;
@@ -18,6 +19,21 @@ import javax.annotation.Nullable;
 public final class WorkerPreviewsBaseConfigObservabilityArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final WorkerPreviewsBaseConfigObservabilityArgs Empty = new WorkerPreviewsBaseConfigObservabilityArgs();
+
+    /**
+     * Agents observability settings for the Worker.
+     * 
+     */
+    @Import(name="agents")
+    private @Nullable Output<WorkerPreviewsBaseConfigObservabilityAgentsArgs> agents;
+
+    /**
+     * @return Agents observability settings for the Worker.
+     * 
+     */
+    public Optional<Output<WorkerPreviewsBaseConfigObservabilityAgentsArgs>> agents() {
+        return Optional.ofNullable(this.agents);
+    }
 
     /**
      * Whether observability is enabled for the Worker.
@@ -112,6 +128,7 @@ public final class WorkerPreviewsBaseConfigObservabilityArgs extends com.pulumi.
     private WorkerPreviewsBaseConfigObservabilityArgs() {}
 
     private WorkerPreviewsBaseConfigObservabilityArgs(WorkerPreviewsBaseConfigObservabilityArgs $) {
+        this.agents = $.agents;
         this.enabled = $.enabled;
         this.headSamplingRate = $.headSamplingRate;
         this.issues = $.issues;
@@ -136,6 +153,27 @@ public final class WorkerPreviewsBaseConfigObservabilityArgs extends com.pulumi.
 
         public Builder(WorkerPreviewsBaseConfigObservabilityArgs defaults) {
             $ = new WorkerPreviewsBaseConfigObservabilityArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param agents Agents observability settings for the Worker.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder agents(@Nullable Output<WorkerPreviewsBaseConfigObservabilityAgentsArgs> agents) {
+            $.agents = agents;
+            return this;
+        }
+
+        /**
+         * @param agents Agents observability settings for the Worker.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder agents(WorkerPreviewsBaseConfigObservabilityAgentsArgs agents) {
+            return agents(Output.of(agents));
         }
 
         /**

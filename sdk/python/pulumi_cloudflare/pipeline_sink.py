@@ -129,20 +129,26 @@ class _PipelineSinkState:
                  config: pulumi.Input[Optional['PipelineSinkConfigArgs']] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  format: pulumi.Input[Optional['PipelineSinkFormatArgs']] = None,
+                 latest: pulumi.Input[Optional[_builtins.int]] = None,
                  modified_at: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  schema: pulumi.Input[Optional['PipelineSinkSchemaArgs']] = None,
-                 type: pulumi.Input[Optional[_builtins.str]] = None):
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 used_bies: pulumi.Input[Optional[Sequence[pulumi.Input['PipelineSinkUsedByArgs']]]] = None,
+                 version: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Input properties used for looking up and filtering PipelineSink resources.
 
         :param pulumi.Input[_builtins.str] account_id: Specifies the public ID of the account.
         :param pulumi.Input['PipelineSinkConfigArgs'] config: Defines the configuration of the R2 Sink.
         :param pulumi.Input['PipelineSinkFormatArgs'] format: Defines the output data format of a sink.
+        :param pulumi.Input[_builtins.int] latest: Indicates the latest version of this sink.
         :param pulumi.Input[_builtins.str] name: Defines the name of the Sink.
         :param pulumi.Input['PipelineSinkSchemaArgs'] schema: Defines the schema of the events in the data stream.
         :param pulumi.Input[_builtins.str] type: Specifies the type of sink.
                Available values: "r2", "r2*data*catalog", "basin_catalog".
+        :param pulumi.Input[Sequence[pulumi.Input['PipelineSinkUsedByArgs']]] used_bies: Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+        :param pulumi.Input[_builtins.int] version: Indicates the version of this sink.
         """
         if account_id is not None:
             pulumi.set(__self__, "account_id", account_id)
@@ -152,6 +158,8 @@ class _PipelineSinkState:
             pulumi.set(__self__, "created_at", created_at)
         if format is not None:
             pulumi.set(__self__, "format", format)
+        if latest is not None:
+            pulumi.set(__self__, "latest", latest)
         if modified_at is not None:
             pulumi.set(__self__, "modified_at", modified_at)
         if name is not None:
@@ -160,6 +168,10 @@ class _PipelineSinkState:
             pulumi.set(__self__, "schema", schema)
         if type is not None:
             pulumi.set(__self__, "type", type)
+        if used_bies is not None:
+            pulumi.set(__self__, "used_bies", used_bies)
+        if version is not None:
+            pulumi.set(__self__, "version", version)
 
     @_builtins.property
     @pulumi.getter(name="accountId")
@@ -207,6 +219,18 @@ class _PipelineSinkState:
         pulumi.set(self, "format", value)
 
     @_builtins.property
+    @pulumi.getter
+    def latest(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Indicates the latest version of this sink.
+        """
+        return pulumi.get(self, "latest")
+
+    @latest.setter
+    def latest(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "latest", value)
+
+    @_builtins.property
     @pulumi.getter(name="modifiedAt")
     def modified_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "modified_at")
@@ -251,6 +275,30 @@ class _PipelineSinkState:
     @type.setter
     def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="usedBies")
+    def used_bies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PipelineSinkUsedByArgs']]]]:
+        """
+        Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+        """
+        return pulumi.get(self, "used_bies")
+
+    @used_bies.setter
+    def used_bies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['PipelineSinkUsedByArgs']]]]):
+        pulumi.set(self, "used_bies", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Indicates the version of this sink.
+        """
+        return pulumi.get(self, "version")
+
+    @version.setter
+    def version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "version", value)
 
 
 @pulumi.type_token("cloudflare:index/pipelineSink:PipelineSink")
@@ -455,7 +503,10 @@ class PipelineSink(pulumi.CustomResource):
                 raise TypeError("Missing required property 'type'")
             __props__.__dict__["type"] = type
             __props__.__dict__["created_at"] = None
+            __props__.__dict__["latest"] = None
             __props__.__dict__["modified_at"] = None
+            __props__.__dict__["used_bies"] = None
+            __props__.__dict__["version"] = None
         super(PipelineSink, __self__).__init__(
             'cloudflare:index/pipelineSink:PipelineSink',
             resource_name,
@@ -470,10 +521,13 @@ class PipelineSink(pulumi.CustomResource):
             config: pulumi.Input[Optional[Union['PipelineSinkConfigArgs', 'PipelineSinkConfigArgsDict', 'outputs.PipelineSinkConfig']]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             format: pulumi.Input[Optional[Union['PipelineSinkFormatArgs', 'PipelineSinkFormatArgsDict', 'outputs.PipelineSinkFormat']]] = None,
+            latest: pulumi.Input[Optional[_builtins.int]] = None,
             modified_at: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             schema: pulumi.Input[Optional[Union['PipelineSinkSchemaArgs', 'PipelineSinkSchemaArgsDict', 'outputs.PipelineSinkSchema']]] = None,
-            type: pulumi.Input[Optional[_builtins.str]] = None) -> 'PipelineSink':
+            type: pulumi.Input[Optional[_builtins.str]] = None,
+            used_bies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PipelineSinkUsedByArgs', 'PipelineSinkUsedByArgsDict', 'outputs.PipelineSinkUsedBy']]]]] = None,
+            version: pulumi.Input[Optional[_builtins.int]] = None) -> 'PipelineSink':
         """
         Get an existing PipelineSink resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -484,10 +538,13 @@ class PipelineSink(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] account_id: Specifies the public ID of the account.
         :param pulumi.Input[Union['PipelineSinkConfigArgs', 'PipelineSinkConfigArgsDict', 'outputs.PipelineSinkConfig']] config: Defines the configuration of the R2 Sink.
         :param pulumi.Input[Union['PipelineSinkFormatArgs', 'PipelineSinkFormatArgsDict', 'outputs.PipelineSinkFormat']] format: Defines the output data format of a sink.
+        :param pulumi.Input[_builtins.int] latest: Indicates the latest version of this sink.
         :param pulumi.Input[_builtins.str] name: Defines the name of the Sink.
         :param pulumi.Input[Union['PipelineSinkSchemaArgs', 'PipelineSinkSchemaArgsDict', 'outputs.PipelineSinkSchema']] schema: Defines the schema of the events in the data stream.
         :param pulumi.Input[_builtins.str] type: Specifies the type of sink.
                Available values: "r2", "r2*data*catalog", "basin_catalog".
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PipelineSinkUsedByArgs', 'PipelineSinkUsedByArgsDict', 'outputs.PipelineSinkUsedBy']]]] used_bies: Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+        :param pulumi.Input[_builtins.int] version: Indicates the version of this sink.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -497,10 +554,13 @@ class PipelineSink(pulumi.CustomResource):
         __props__.__dict__["config"] = config
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["format"] = format
+        __props__.__dict__["latest"] = latest
         __props__.__dict__["modified_at"] = modified_at
         __props__.__dict__["name"] = name
         __props__.__dict__["schema"] = schema
         __props__.__dict__["type"] = type
+        __props__.__dict__["used_bies"] = used_bies
+        __props__.__dict__["version"] = version
         return PipelineSink(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -510,19 +570,25 @@ class PipelineSink(pulumi.CustomResource):
             config: pulumi.Input[Optional[Union['PipelineSinkConfigArgs', 'PipelineSinkConfigArgsDict', 'outputs.PipelineSinkConfig']]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             format: pulumi.Input[Optional[Union['PipelineSinkFormatArgs', 'PipelineSinkFormatArgsDict', 'outputs.PipelineSinkFormat']]] = None,
+            latest: pulumi.Input[Optional[_builtins.int]] = None,
             modified_at: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             schema: pulumi.Input[Optional[Union['PipelineSinkSchemaArgs', 'PipelineSinkSchemaArgsDict', 'outputs.PipelineSinkSchema']]] = None,
-            type: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            type: pulumi.Input[Optional[_builtins.str]] = None,
+            used_bies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PipelineSinkUsedByArgs', 'PipelineSinkUsedByArgsDict', 'outputs.PipelineSinkUsedBy']]]]] = None,
+            version: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["accountId"] = account_id
         __props__["config"] = config
         __props__["createdAt"] = created_at
         __props__["format"] = format
+        __props__["latest"] = latest
         __props__["modifiedAt"] = modified_at
         __props__["name"] = name
         __props__["schema"] = schema
         __props__["type"] = type
+        __props__["usedBies"] = used_bies
+        __props__["version"] = version
         return pulumi.runtime.exists_resource(None, 'cloudflare:index/pipelineSink:PipelineSink', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -555,6 +621,14 @@ class PipelineSink(pulumi.CustomResource):
         return pulumi.get(self, "format")
 
     @_builtins.property
+    @pulumi.getter
+    def latest(self) -> pulumi.Output[_builtins.int]:
+        """
+        Indicates the latest version of this sink.
+        """
+        return pulumi.get(self, "latest")
+
+    @_builtins.property
     @pulumi.getter(name="modifiedAt")
     def modified_at(self) -> pulumi.Output[_builtins.str]:
         return pulumi.get(self, "modified_at")
@@ -583,4 +657,20 @@ class PipelineSink(pulumi.CustomResource):
         Available values: "r2", "r2*data*catalog", "basin_catalog".
         """
         return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="usedBies")
+    def used_bies(self) -> pulumi.Output[Sequence['outputs.PipelineSinkUsedBy']]:
+        """
+        Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+        """
+        return pulumi.get(self, "used_bies")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> pulumi.Output[_builtins.int]:
+        """
+        Indicates the version of this sink.
+        """
+        return pulumi.get(self, "version")
 

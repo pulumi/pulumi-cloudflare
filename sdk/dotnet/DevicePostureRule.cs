@@ -14,6 +14,8 @@ namespace Pulumi.Cloudflare
     /// 
     /// - `Zero Trust Write`
     /// 
+    /// &gt; For rules of type `Gateway`, `Warp` and `Tanium`, the API ignores `Description`, `Expiration`, `Input`, `Match` and `Schedule`. Terraform keeps the configured values in state so they don't show as drift, but they have no effect, and the provider warns about them at plan time.
+    /// 
     /// ## Example Usage
     /// 
     /// ```csharp

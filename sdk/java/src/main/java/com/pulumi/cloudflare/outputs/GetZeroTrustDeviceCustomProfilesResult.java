@@ -57,7 +57,7 @@ public final class GetZeroTrustDeviceCustomProfilesResult {
      */
     private Boolean default_;
     /**
-     * @return A description of the policy.
+     * @return A description of the profile.
      * 
      */
     private String description;
@@ -76,6 +76,11 @@ public final class GetZeroTrustDeviceCustomProfilesResult {
      * 
      */
     private Boolean enableDeviceCredentialAuthentication;
+    /**
+     * @return Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+     * 
+     */
+    private Boolean enableNetbt;
     /**
      * @return Whether the policy will be applied to matching devices.
      * 
@@ -126,7 +131,7 @@ public final class GetZeroTrustDeviceCustomProfilesResult {
      */
     private Double precedence;
     /**
-     * @return The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+     * @return The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
      * Available values: &#34;warp&#34;, &#34;browserExtension&#34;.
      * 
      */
@@ -225,7 +230,7 @@ public final class GetZeroTrustDeviceCustomProfilesResult {
         return this.default_;
     }
     /**
-     * @return A description of the policy.
+     * @return A description of the profile.
      * 
      */
     public String description() {
@@ -251,6 +256,13 @@ public final class GetZeroTrustDeviceCustomProfilesResult {
      */
     public Boolean enableDeviceCredentialAuthentication() {
         return this.enableDeviceCredentialAuthentication;
+    }
+    /**
+     * @return Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+     * 
+     */
+    public Boolean enableNetbt() {
+        return this.enableNetbt;
     }
     /**
      * @return Whether the policy will be applied to matching devices.
@@ -328,7 +340,7 @@ public final class GetZeroTrustDeviceCustomProfilesResult {
         return this.precedence;
     }
     /**
-     * @return The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+     * @return The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
      * Available values: &#34;warp&#34;, &#34;browserExtension&#34;.
      * 
      */
@@ -416,6 +428,7 @@ public final class GetZeroTrustDeviceCustomProfilesResult {
         private Boolean disableAutoFallback;
         private List<GetZeroTrustDeviceCustomProfilesResultDnsSearchSuffix> dnsSearchSuffixes;
         private Boolean enableDeviceCredentialAuthentication;
+        private Boolean enableNetbt;
         private Boolean enabled;
         private Boolean excludeOfficeIps;
         private List<GetZeroTrustDeviceCustomProfilesResultExclude> excludes;
@@ -453,6 +466,7 @@ public final class GetZeroTrustDeviceCustomProfilesResult {
     	      this.disableAutoFallback = defaults.disableAutoFallback;
     	      this.dnsSearchSuffixes = defaults.dnsSearchSuffixes;
     	      this.enableDeviceCredentialAuthentication = defaults.enableDeviceCredentialAuthentication;
+    	      this.enableNetbt = defaults.enableNetbt;
     	      this.enabled = defaults.enabled;
     	      this.excludeOfficeIps = defaults.excludeOfficeIps;
     	      this.excludes = defaults.excludes;
@@ -567,6 +581,14 @@ public final class GetZeroTrustDeviceCustomProfilesResult {
               throw new MissingRequiredPropertyException("GetZeroTrustDeviceCustomProfilesResult", "enableDeviceCredentialAuthentication");
             }
             this.enableDeviceCredentialAuthentication = enableDeviceCredentialAuthentication;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder enableNetbt(Boolean enableNetbt) {
+            if (enableNetbt == null) {
+              throw new MissingRequiredPropertyException("GetZeroTrustDeviceCustomProfilesResult", "enableNetbt");
+            }
+            this.enableNetbt = enableNetbt;
             return this;
         }
         @CustomType.Setter
@@ -778,6 +800,7 @@ public final class GetZeroTrustDeviceCustomProfilesResult {
             _resultValue.disableAutoFallback = disableAutoFallback;
             _resultValue.dnsSearchSuffixes = dnsSearchSuffixes;
             _resultValue.enableDeviceCredentialAuthentication = enableDeviceCredentialAuthentication;
+            _resultValue.enableNetbt = enableNetbt;
             _resultValue.enabled = enabled;
             _resultValue.excludeOfficeIps = excludeOfficeIps;
             _resultValue.excludes = excludes;

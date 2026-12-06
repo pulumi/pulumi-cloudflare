@@ -7,6 +7,7 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `Auto Rag Write Run Engine`
  * - `Workers R2 Storage Write`
  *
  * ## Example Usage
@@ -77,6 +78,10 @@ export class R2Bucket extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly creationDate: pulumi.Output<string>;
     /**
+     * Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can't be emptied. Objects protected by bucket lock rules can't be deleted, and in-progress multipart uploads aren't aborted, so a bucket that has any of these still can't be deleted. This setting exists only in Terraform and isn't sent to the Cloudflare API. Defaults to `false`.
+     */
+    declare public readonly forceDestroy: pulumi.Output<boolean | undefined>;
+    /**
      * Jurisdiction where objects in this bucket are guaranteed to be stored.
      * Available values: "default", "eu", "fedramp", "us".
      */
@@ -111,6 +116,7 @@ export class R2Bucket extends pulumi.CustomResource {
             const state = argsOrState as R2BucketState | undefined;
             resourceInputs["accountId"] = state?.accountId;
             resourceInputs["creationDate"] = state?.creationDate;
+            resourceInputs["forceDestroy"] = state?.forceDestroy;
             resourceInputs["jurisdiction"] = state?.jurisdiction;
             resourceInputs["location"] = state?.location;
             resourceInputs["name"] = state?.name;
@@ -124,6 +130,7 @@ export class R2Bucket extends pulumi.CustomResource {
                 throw new Error("Missing required property 'name'");
             }
             resourceInputs["accountId"] = args?.accountId;
+            resourceInputs["forceDestroy"] = args?.forceDestroy;
             resourceInputs["jurisdiction"] = args?.jurisdiction;
             resourceInputs["location"] = args?.location;
             resourceInputs["name"] = args?.name;
@@ -147,6 +154,10 @@ export interface R2BucketState {
      * Creation timestamp.
      */
     creationDate?: pulumi.Input<string | undefined>;
+    /**
+     * Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can't be emptied. Objects protected by bucket lock rules can't be deleted, and in-progress multipart uploads aren't aborted, so a bucket that has any of these still can't be deleted. This setting exists only in Terraform and isn't sent to the Cloudflare API. Defaults to `false`.
+     */
+    forceDestroy?: pulumi.Input<boolean | undefined>;
     /**
      * Jurisdiction where objects in this bucket are guaranteed to be stored.
      * Available values: "default", "eu", "fedramp", "us".
@@ -176,6 +187,10 @@ export interface R2BucketArgs {
      * Cloudflare account ID that owns the R2 resource.
      */
     accountId: pulumi.Input<string>;
+    /**
+     * Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can't be emptied. Objects protected by bucket lock rules can't be deleted, and in-progress multipart uploads aren't aborted, so a bucket that has any of these still can't be deleted. This setting exists only in Terraform and isn't sent to the Cloudflare API. Defaults to `false`.
+     */
+    forceDestroy?: pulumi.Input<boolean | undefined>;
     /**
      * Jurisdiction where objects in this bucket are guaranteed to be stored.
      * Available values: "default", "eu", "fedramp", "us".

@@ -261,9 +261,19 @@ public final class ZeroTrustAccessAiControlsMcpServerState extends com.pulumi.re
         return Optional.ofNullable(this.secureWebGateway);
     }
 
+    /**
+     * Current sync state of the server
+     * Available values: &#34;waiting&#34;, &#34;ready&#34;, &#34;stale&#34;, &#34;error&#34;.
+     * 
+     */
     @Import(name="status")
     private @Nullable Output<String> status;
 
+    /**
+     * @return Current sync state of the server
+     * Available values: &#34;waiting&#34;, &#34;ready&#34;, &#34;stale&#34;, &#34;error&#34;.
+     * 
+     */
     public Optional<Output<String>> status() {
         return Optional.ofNullable(this.status);
     }
@@ -698,11 +708,25 @@ public final class ZeroTrustAccessAiControlsMcpServerState extends com.pulumi.re
             return secureWebGateway(Output.of(secureWebGateway));
         }
 
+        /**
+         * @param status Current sync state of the server
+         * Available values: &#34;waiting&#34;, &#34;ready&#34;, &#34;stale&#34;, &#34;error&#34;.
+         * 
+         * @return builder
+         * 
+         */
         public Builder status(@Nullable Output<String> status) {
             $.status = status;
             return this;
         }
 
+        /**
+         * @param status Current sync state of the server
+         * Available values: &#34;waiting&#34;, &#34;ready&#34;, &#34;stale&#34;, &#34;error&#34;.
+         * 
+         * @return builder
+         * 
+         */
         public Builder status(String status) {
             return status(Output.of(status));
         }

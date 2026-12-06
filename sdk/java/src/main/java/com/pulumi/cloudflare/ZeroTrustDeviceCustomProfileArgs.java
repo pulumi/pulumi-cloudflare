@@ -17,6 +17,7 @@ import java.lang.Boolean;
 import java.lang.Double;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -76,6 +77,48 @@ public final class ZeroTrustDeviceCustomProfileArgs extends com.pulumi.resources
      */
     public Optional<Output<Boolean>> allowedToLeave() {
         return Optional.ofNullable(this.allowedToLeave);
+    }
+
+    /**
+     * Deprecated and unused. This field is ignored by the server.
+     * 
+     * @deprecated This attribute is deprecated.
+     * 
+     */
+    @Deprecated
+    @Import(name="alwaysExcludes")
+    private @Nullable Output<List<Map<String,String>>> alwaysExcludes;
+
+    /**
+     * @return Deprecated and unused. This field is ignored by the server.
+     * 
+     * @deprecated This attribute is deprecated.
+     * 
+     */
+    @Deprecated
+    public Optional<Output<List<Map<String,String>>>> alwaysExcludes() {
+        return Optional.ofNullable(this.alwaysExcludes);
+    }
+
+    /**
+     * Deprecated and unused. This field is ignored by the server.
+     * 
+     * @deprecated This attribute is deprecated.
+     * 
+     */
+    @Deprecated
+    @Import(name="alwaysIncludes")
+    private @Nullable Output<List<Map<String,String>>> alwaysIncludes;
+
+    /**
+     * @return Deprecated and unused. This field is ignored by the server.
+     * 
+     * @deprecated This attribute is deprecated.
+     * 
+     */
+    @Deprecated
+    public Optional<Output<List<Map<String,String>>>> alwaysIncludes() {
+        return Optional.ofNullable(this.alwaysIncludes);
     }
 
     /**
@@ -184,6 +227,21 @@ public final class ZeroTrustDeviceCustomProfileArgs extends com.pulumi.resources
     }
 
     /**
+     * Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+     * 
+     */
+    @Import(name="enableNetbt")
+    private @Nullable Output<Boolean> enableNetbt;
+
+    /**
+     * @return Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+     * 
+     */
+    public Optional<Output<Boolean>> enableNetbt() {
+        return Optional.ofNullable(this.enableNetbt);
+    }
+
+    /**
      * Whether the policy will be applied to matching devices.
      * 
      */
@@ -259,14 +317,14 @@ public final class ZeroTrustDeviceCustomProfileArgs extends com.pulumi.resources
     }
 
     /**
-     * The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+     * The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
      * 
      */
     @Import(name="lanAllowMinutes")
     private @Nullable Output<Double> lanAllowMinutes;
 
     /**
-     * @return The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+     * @return The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
      * 
      */
     public Optional<Output<Double>> lanAllowMinutes() {
@@ -274,14 +332,14 @@ public final class ZeroTrustDeviceCustomProfileArgs extends com.pulumi.resources
     }
 
     /**
-     * The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+     * The size of the subnet for the local access network. Set to null to unset.
      * 
      */
     @Import(name="lanAllowSubnetSize")
     private @Nullable Output<Double> lanAllowSubnetSize;
 
     /**
-     * @return The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+     * @return The size of the subnet for the local access network. Set to null to unset.
      * 
      */
     public Optional<Output<Double>> lanAllowSubnetSize() {
@@ -334,7 +392,7 @@ public final class ZeroTrustDeviceCustomProfileArgs extends com.pulumi.resources
     }
 
     /**
-     * The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+     * The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
      * Available values: &#34;warp&#34;, &#34;browserExtension&#34;.
      * 
      */
@@ -342,7 +400,7 @@ public final class ZeroTrustDeviceCustomProfileArgs extends com.pulumi.resources
     private @Nullable Output<String> profileType;
 
     /**
-     * @return The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+     * @return The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
      * Available values: &#34;warp&#34;, &#34;browserExtension&#34;.
      * 
      */
@@ -385,6 +443,27 @@ public final class ZeroTrustDeviceCustomProfileArgs extends com.pulumi.resources
 
     public Optional<Output<ZeroTrustDeviceCustomProfileServiceModeV2Args>> serviceModeV2() {
         return Optional.ofNullable(this.serviceModeV2);
+    }
+
+    /**
+     * Deprecated and unused. This field is ignored by the server.
+     * 
+     * @deprecated This attribute is deprecated.
+     * 
+     */
+    @Deprecated
+    @Import(name="speedTestSettings")
+    private @Nullable Output<Map<String,String>> speedTestSettings;
+
+    /**
+     * @return Deprecated and unused. This field is ignored by the server.
+     * 
+     * @deprecated This attribute is deprecated.
+     * 
+     */
+    @Deprecated
+    public Optional<Output<Map<String,String>>> speedTestSettings() {
+        return Optional.ofNullable(this.speedTestSettings);
     }
 
     /**
@@ -469,6 +548,8 @@ public final class ZeroTrustDeviceCustomProfileArgs extends com.pulumi.resources
         this.allowModeSwitch = $.allowModeSwitch;
         this.allowUpdates = $.allowUpdates;
         this.allowedToLeave = $.allowedToLeave;
+        this.alwaysExcludes = $.alwaysExcludes;
+        this.alwaysIncludes = $.alwaysIncludes;
         this.autoConnect = $.autoConnect;
         this.browserExtensionConfig = $.browserExtensionConfig;
         this.captivePortal = $.captivePortal;
@@ -476,6 +557,7 @@ public final class ZeroTrustDeviceCustomProfileArgs extends com.pulumi.resources
         this.disableAutoFallback = $.disableAutoFallback;
         this.dnsSearchSuffixes = $.dnsSearchSuffixes;
         this.enableDeviceCredentialAuthentication = $.enableDeviceCredentialAuthentication;
+        this.enableNetbt = $.enableNetbt;
         this.enabled = $.enabled;
         this.excludeOfficeIps = $.excludeOfficeIps;
         this.excludes = $.excludes;
@@ -490,6 +572,7 @@ public final class ZeroTrustDeviceCustomProfileArgs extends com.pulumi.resources
         this.registerInterfaceIpWithDns = $.registerInterfaceIpWithDns;
         this.sccmVpnBoundarySupport = $.sccmVpnBoundarySupport;
         this.serviceModeV2 = $.serviceModeV2;
+        this.speedTestSettings = $.speedTestSettings;
         this.supportUrl = $.supportUrl;
         this.switchLocked = $.switchLocked;
         this.tunnelProtocol = $.tunnelProtocol;
@@ -585,6 +668,86 @@ public final class ZeroTrustDeviceCustomProfileArgs extends com.pulumi.resources
          */
         public Builder allowedToLeave(Boolean allowedToLeave) {
             return allowedToLeave(Output.of(allowedToLeave));
+        }
+
+        /**
+         * @param alwaysExcludes Deprecated and unused. This field is ignored by the server.
+         * 
+         * @return builder
+         * 
+         * @deprecated This attribute is deprecated.
+         * 
+         */
+        @Deprecated
+        public Builder alwaysExcludes(@Nullable Output<List<Map<String,String>>> alwaysExcludes) {
+            $.alwaysExcludes = alwaysExcludes;
+            return this;
+        }
+
+        /**
+         * @param alwaysExcludes Deprecated and unused. This field is ignored by the server.
+         * 
+         * @return builder
+         * 
+         * @deprecated This attribute is deprecated.
+         * 
+         */
+        @Deprecated
+        public Builder alwaysExcludes(List<Map<String,String>> alwaysExcludes) {
+            return alwaysExcludes(Output.of(alwaysExcludes));
+        }
+
+        /**
+         * @param alwaysExcludes Deprecated and unused. This field is ignored by the server.
+         * 
+         * @return builder
+         * 
+         * @deprecated This attribute is deprecated.
+         * 
+         */
+        @Deprecated
+        public Builder alwaysExcludes(Map<String,String>... alwaysExcludes) {
+            return alwaysExcludes(List.of(alwaysExcludes));
+        }
+
+        /**
+         * @param alwaysIncludes Deprecated and unused. This field is ignored by the server.
+         * 
+         * @return builder
+         * 
+         * @deprecated This attribute is deprecated.
+         * 
+         */
+        @Deprecated
+        public Builder alwaysIncludes(@Nullable Output<List<Map<String,String>>> alwaysIncludes) {
+            $.alwaysIncludes = alwaysIncludes;
+            return this;
+        }
+
+        /**
+         * @param alwaysIncludes Deprecated and unused. This field is ignored by the server.
+         * 
+         * @return builder
+         * 
+         * @deprecated This attribute is deprecated.
+         * 
+         */
+        @Deprecated
+        public Builder alwaysIncludes(List<Map<String,String>> alwaysIncludes) {
+            return alwaysIncludes(Output.of(alwaysIncludes));
+        }
+
+        /**
+         * @param alwaysIncludes Deprecated and unused. This field is ignored by the server.
+         * 
+         * @return builder
+         * 
+         * @deprecated This attribute is deprecated.
+         * 
+         */
+        @Deprecated
+        public Builder alwaysIncludes(Map<String,String>... alwaysIncludes) {
+            return alwaysIncludes(List.of(alwaysIncludes));
         }
 
         /**
@@ -745,6 +908,27 @@ public final class ZeroTrustDeviceCustomProfileArgs extends com.pulumi.resources
         }
 
         /**
+         * @param enableNetbt Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enableNetbt(@Nullable Output<Boolean> enableNetbt) {
+            $.enableNetbt = enableNetbt;
+            return this;
+        }
+
+        /**
+         * @param enableNetbt Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enableNetbt(Boolean enableNetbt) {
+            return enableNetbt(Output.of(enableNetbt));
+        }
+
+        /**
          * @param enabled Whether the policy will be applied to matching devices.
          * 
          * @return builder
@@ -870,7 +1054,7 @@ public final class ZeroTrustDeviceCustomProfileArgs extends com.pulumi.resources
         }
 
         /**
-         * @param lanAllowMinutes The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+         * @param lanAllowMinutes The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
          * 
          * @return builder
          * 
@@ -881,7 +1065,7 @@ public final class ZeroTrustDeviceCustomProfileArgs extends com.pulumi.resources
         }
 
         /**
-         * @param lanAllowMinutes The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+         * @param lanAllowMinutes The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
          * 
          * @return builder
          * 
@@ -891,7 +1075,7 @@ public final class ZeroTrustDeviceCustomProfileArgs extends com.pulumi.resources
         }
 
         /**
-         * @param lanAllowSubnetSize The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+         * @param lanAllowSubnetSize The size of the subnet for the local access network. Set to null to unset.
          * 
          * @return builder
          * 
@@ -902,7 +1086,7 @@ public final class ZeroTrustDeviceCustomProfileArgs extends com.pulumi.resources
         }
 
         /**
-         * @param lanAllowSubnetSize The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+         * @param lanAllowSubnetSize The size of the subnet for the local access network. Set to null to unset.
          * 
          * @return builder
          * 
@@ -975,7 +1159,7 @@ public final class ZeroTrustDeviceCustomProfileArgs extends com.pulumi.resources
         }
 
         /**
-         * @param profileType The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+         * @param profileType The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
          * Available values: &#34;warp&#34;, &#34;browserExtension&#34;.
          * 
          * @return builder
@@ -987,7 +1171,7 @@ public final class ZeroTrustDeviceCustomProfileArgs extends com.pulumi.resources
         }
 
         /**
-         * @param profileType The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+         * @param profileType The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
          * Available values: &#34;warp&#34;, &#34;browserExtension&#34;.
          * 
          * @return builder
@@ -1046,6 +1230,33 @@ public final class ZeroTrustDeviceCustomProfileArgs extends com.pulumi.resources
 
         public Builder serviceModeV2(ZeroTrustDeviceCustomProfileServiceModeV2Args serviceModeV2) {
             return serviceModeV2(Output.of(serviceModeV2));
+        }
+
+        /**
+         * @param speedTestSettings Deprecated and unused. This field is ignored by the server.
+         * 
+         * @return builder
+         * 
+         * @deprecated This attribute is deprecated.
+         * 
+         */
+        @Deprecated
+        public Builder speedTestSettings(@Nullable Output<Map<String,String>> speedTestSettings) {
+            $.speedTestSettings = speedTestSettings;
+            return this;
+        }
+
+        /**
+         * @param speedTestSettings Deprecated and unused. This field is ignored by the server.
+         * 
+         * @return builder
+         * 
+         * @deprecated This attribute is deprecated.
+         * 
+         */
+        @Deprecated
+        public Builder speedTestSettings(Map<String,String> speedTestSettings) {
+            return speedTestSettings(Output.of(speedTestSettings));
         }
 
         /**

@@ -13,6 +13,7 @@ import (
 
 // Accepted Permissions
 //
+// - `Workers KV Storage Metadata Read`
 // - `Workers KV Storage Read`
 // - `Workers KV Storage Write`
 //

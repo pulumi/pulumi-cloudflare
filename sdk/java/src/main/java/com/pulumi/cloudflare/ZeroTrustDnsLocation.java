@@ -154,14 +154,14 @@ public class ZeroTrustDnsLocation extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="dns64Enabled", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> dns64Enabled;
+    private Output<Boolean> dns64Enabled;
 
     /**
      * @return Enable DNS64 synthesis for DNS queries matched to this location. When updating a location, omitting this field resets it to false.
      * 
      */
-    public Output<Optional<Boolean>> dns64Enabled() {
-        return Codegen.optional(this.dns64Enabled);
+    public Output<Boolean> dns64Enabled() {
+        return this.dns64Enabled;
     }
     /**
      * Specify the identifier of the pair of IPv4 addresses assigned to this location. When creating a location, if this field is absent or set to null, the pair of shared IPv4 addresses (0e4a32c6-6fb8-4858-9296-98f51631e8e6) is auto-assigned. When updating a location, if this field is absent or set to null, the pre-assigned pair remains unchanged.

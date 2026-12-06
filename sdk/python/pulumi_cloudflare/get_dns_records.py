@@ -28,13 +28,16 @@ class GetDnsRecordsResult:
     """
     A collection of values returned by getDnsRecords.
     """
-    def __init__(__self__, comment=None, content=None, direction=None, include_shadow_metadata=None, match=None, max_items=None, name=None, order=None, proxied=None, results=None, search=None, shadowed_by_name=None, shadowing_name=None, tag=None, tag_match=None, type=None, zone_id=None):
+    def __init__(__self__, comment=None, content=None, cursor=None, direction=None, include_shadow_metadata=None, match=None, max_items=None, name=None, order=None, prev_cursor=None, proxied=None, results=None, search=None, shadowed_by_name=None, shadowing_name=None, tag=None, tag_match=None, type=None, zone_id=None):
         if comment and not isinstance(comment, dict):
             raise TypeError("Expected argument 'comment' to be a dict")
         pulumi.set(__self__, "comment", comment)
         if content and not isinstance(content, dict):
             raise TypeError("Expected argument 'content' to be a dict")
         pulumi.set(__self__, "content", content)
+        if cursor and not isinstance(cursor, str):
+            raise TypeError("Expected argument 'cursor' to be a str")
+        pulumi.set(__self__, "cursor", cursor)
         if direction and not isinstance(direction, str):
             raise TypeError("Expected argument 'direction' to be a str")
         pulumi.set(__self__, "direction", direction)
@@ -53,6 +56,9 @@ class GetDnsRecordsResult:
         if order and not isinstance(order, str):
             raise TypeError("Expected argument 'order' to be a str")
         pulumi.set(__self__, "order", order)
+        if prev_cursor and not isinstance(prev_cursor, str):
+            raise TypeError("Expected argument 'prev_cursor' to be a str")
+        pulumi.set(__self__, "prev_cursor", prev_cursor)
         if proxied and not isinstance(proxied, bool):
             raise TypeError("Expected argument 'proxied' to be a bool")
         pulumi.set(__self__, "proxied", proxied)
@@ -90,6 +96,14 @@ class GetDnsRecordsResult:
     @pulumi.getter
     def content(self) -> Optional['outputs.GetDnsRecordsContentResult']:
         return pulumi.get(self, "content")
+
+    @_builtins.property
+    @pulumi.getter
+    def cursor(self) -> Optional[_builtins.str]:
+        """
+        Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prev_cursor`.
+        """
+        return pulumi.get(self, "cursor")
 
     @_builtins.property
     @pulumi.getter
@@ -135,9 +149,17 @@ class GetDnsRecordsResult:
     def order(self) -> _builtins.str:
         """
         Field to order DNS records by.
-        Available values: "type", "name", "content", "ttl", "proxied".
+        Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
         """
         return pulumi.get(self, "order")
+
+    @_builtins.property
+    @pulumi.getter(name="prevCursor")
+    def prev_cursor(self) -> Optional[_builtins.str]:
+        """
+        Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+        """
+        return pulumi.get(self, "prev_cursor")
 
     @_builtins.property
     @pulumi.getter
@@ -188,7 +210,7 @@ class GetDnsRecordsResult:
     @pulumi.getter(name="tagMatch")
     def tag_match(self) -> _builtins.str:
         """
-        Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+        Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
         Available values: "any", "all".
         """
         return pulumi.get(self, "tag_match")
@@ -219,12 +241,14 @@ class AwaitableGetDnsRecordsResult(GetDnsRecordsResult):
         return GetDnsRecordsResult(
             comment=self.comment,
             content=self.content,
+            cursor=self.cursor,
             direction=self.direction,
             include_shadow_metadata=self.include_shadow_metadata,
             match=self.match,
             max_items=self.max_items,
             name=self.name,
             order=self.order,
+            prev_cursor=self.prev_cursor,
             proxied=self.proxied,
             results=self.results,
             search=self.search,
@@ -238,12 +262,14 @@ class AwaitableGetDnsRecordsResult(GetDnsRecordsResult):
 
 def get_dns_records(comment: Optional[Union['GetDnsRecordsCommentArgs', 'GetDnsRecordsCommentArgsDict', 'outputs.GetDnsRecordsCommentResult']] = None,
                     content: Optional[Union['GetDnsRecordsContentArgs', 'GetDnsRecordsContentArgsDict', 'outputs.GetDnsRecordsContentResult']] = None,
+                    cursor: Optional[_builtins.str] = None,
                     direction: Optional[_builtins.str] = None,
                     include_shadow_metadata: Optional[_builtins.bool] = None,
                     match: Optional[_builtins.str] = None,
                     max_items: Optional[_builtins.int] = None,
                     name: Optional[Union['GetDnsRecordsNameArgs', 'GetDnsRecordsNameArgsDict', 'outputs.GetDnsRecordsNameResult']] = None,
                     order: Optional[_builtins.str] = None,
+                    prev_cursor: Optional[_builtins.str] = None,
                     proxied: Optional[_builtins.bool] = None,
                     search: Optional[_builtins.str] = None,
                     shadowed_by_name: Optional[_builtins.str] = None,
@@ -280,12 +306,14 @@ def get_dns_records(comment: Optional[Union['GetDnsRecordsCommentArgs', 'GetDnsR
             "exact": "127.0.0.1",
             "startswith": "127.0.",
         },
+        cursor="cursor",
         name={
             "contains": "w.example.",
             "endswith": ".example.com",
             "exact": "www.example.com",
             "startswith": "www.example",
         },
+        prev_cursor="x",
         search="www.cloudflare.com",
         shadowed_by_name="sub.example.com",
         shadowing_name="www.sub.example.com",
@@ -301,6 +329,7 @@ def get_dns_records(comment: Optional[Union['GetDnsRecordsCommentArgs', 'GetDnsR
     ```
 
 
+    :param _builtins.str cursor: Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prev_cursor`.
     :param _builtins.str direction: Direction to order DNS records in.
            Available values: "asc", "desc".
     :param _builtins.bool include_shadow_metadata: Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
@@ -308,12 +337,13 @@ def get_dns_records(comment: Optional[Union['GetDnsRecordsCommentArgs', 'GetDnsR
            Available values: "any", "all".
     :param _builtins.int max_items: Max items to fetch, default: 1000
     :param _builtins.str order: Field to order DNS records by.
-           Available values: "type", "name", "content", "ttl", "proxied".
+           Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
+    :param _builtins.str prev_cursor: Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
     :param _builtins.bool proxied: Whether the record is receiving the performance and security benefits of Cloudflare.
     :param _builtins.str search: Allows searching in multiple properties of a DNS record simultaneously. This parameter is intended for human users, not automation. Its exact behavior is intentionally left unspecified and is subject to change in the future. This parameter works independently of the `match` setting. For automated searches, please use the other available parameters.
     :param _builtins.str shadowed_by_name: Filters the response to records at or below the specified NS delegation name. NS, DS, and NSEC records at the delegation name are excluded because they are not shadowed by that delegation. Those record types are included only when they exist below the delegation. The value must be a non-apex subdomain of the zone. Requires `include_shadow_metadata=true`. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
     :param _builtins.str shadowing_name: Returns NS records that shadow the given name, searching at the name itself and each of its ancestor names within the zone, excluding the zone apex. The value must be a subdomain of the zone; the zone apex is not accepted. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
-    :param _builtins.str tag_match: Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+    :param _builtins.str tag_match: Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
            Available values: "any", "all".
     :param _builtins.str type: Record type.
            Available values: "A", "AAAA", "CAA", "CERT", "CNAME", "DNSKEY", "DS", "HTTPS", "LOC", "MX", "NAPTR", "NS", "OPENPGPKEY", "PTR", "SMIMEA", "SRV", "SSHFP", "SVCB", "TLSA", "TXT", "URI".
@@ -322,12 +352,14 @@ def get_dns_records(comment: Optional[Union['GetDnsRecordsCommentArgs', 'GetDnsR
     __args__ = dict()
     __args__['comment'] = comment
     __args__['content'] = content
+    __args__['cursor'] = cursor
     __args__['direction'] = direction
     __args__['includeShadowMetadata'] = include_shadow_metadata
     __args__['match'] = match
     __args__['maxItems'] = max_items
     __args__['name'] = name
     __args__['order'] = order
+    __args__['prevCursor'] = prev_cursor
     __args__['proxied'] = proxied
     __args__['search'] = search
     __args__['shadowedByName'] = shadowed_by_name
@@ -342,12 +374,14 @@ def get_dns_records(comment: Optional[Union['GetDnsRecordsCommentArgs', 'GetDnsR
     return AwaitableGetDnsRecordsResult(
         comment=pulumi.get(__ret__, 'comment'),
         content=pulumi.get(__ret__, 'content'),
+        cursor=pulumi.get(__ret__, 'cursor'),
         direction=pulumi.get(__ret__, 'direction'),
         include_shadow_metadata=pulumi.get(__ret__, 'include_shadow_metadata'),
         match=pulumi.get(__ret__, 'match'),
         max_items=pulumi.get(__ret__, 'max_items'),
         name=pulumi.get(__ret__, 'name'),
         order=pulumi.get(__ret__, 'order'),
+        prev_cursor=pulumi.get(__ret__, 'prev_cursor'),
         proxied=pulumi.get(__ret__, 'proxied'),
         results=pulumi.get(__ret__, 'results'),
         search=pulumi.get(__ret__, 'search'),
@@ -359,12 +393,14 @@ def get_dns_records(comment: Optional[Union['GetDnsRecordsCommentArgs', 'GetDnsR
         zone_id=pulumi.get(__ret__, 'zone_id'))
 def get_dns_records_output(comment: pulumi.Input[Optional[Optional[Union['GetDnsRecordsCommentArgs', 'GetDnsRecordsCommentArgsDict', 'outputs.GetDnsRecordsCommentResult']]]] = None,
                            content: pulumi.Input[Optional[Optional[Union['GetDnsRecordsContentArgs', 'GetDnsRecordsContentArgsDict', 'outputs.GetDnsRecordsContentResult']]]] = None,
+                           cursor: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                            direction: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                            include_shadow_metadata: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
                            match: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                            max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
                            name: pulumi.Input[Optional[Optional[Union['GetDnsRecordsNameArgs', 'GetDnsRecordsNameArgsDict', 'outputs.GetDnsRecordsNameResult']]]] = None,
                            order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           prev_cursor: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                            proxied: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
                            search: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                            shadowed_by_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -401,12 +437,14 @@ def get_dns_records_output(comment: pulumi.Input[Optional[Optional[Union['GetDns
             "exact": "127.0.0.1",
             "startswith": "127.0.",
         },
+        cursor="cursor",
         name={
             "contains": "w.example.",
             "endswith": ".example.com",
             "exact": "www.example.com",
             "startswith": "www.example",
         },
+        prev_cursor="x",
         search="www.cloudflare.com",
         shadowed_by_name="sub.example.com",
         shadowing_name="www.sub.example.com",
@@ -422,6 +460,7 @@ def get_dns_records_output(comment: pulumi.Input[Optional[Optional[Union['GetDns
     ```
 
 
+    :param _builtins.str cursor: Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prev_cursor`.
     :param _builtins.str direction: Direction to order DNS records in.
            Available values: "asc", "desc".
     :param _builtins.bool include_shadow_metadata: Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
@@ -429,12 +468,13 @@ def get_dns_records_output(comment: pulumi.Input[Optional[Optional[Union['GetDns
            Available values: "any", "all".
     :param _builtins.int max_items: Max items to fetch, default: 1000
     :param _builtins.str order: Field to order DNS records by.
-           Available values: "type", "name", "content", "ttl", "proxied".
+           Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
+    :param _builtins.str prev_cursor: Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
     :param _builtins.bool proxied: Whether the record is receiving the performance and security benefits of Cloudflare.
     :param _builtins.str search: Allows searching in multiple properties of a DNS record simultaneously. This parameter is intended for human users, not automation. Its exact behavior is intentionally left unspecified and is subject to change in the future. This parameter works independently of the `match` setting. For automated searches, please use the other available parameters.
     :param _builtins.str shadowed_by_name: Filters the response to records at or below the specified NS delegation name. NS, DS, and NSEC records at the delegation name are excluded because they are not shadowed by that delegation. Those record types are included only when they exist below the delegation. The value must be a non-apex subdomain of the zone. Requires `include_shadow_metadata=true`. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
     :param _builtins.str shadowing_name: Returns NS records that shadow the given name, searching at the name itself and each of its ancestor names within the zone, excluding the zone apex. The value must be a subdomain of the zone; the zone apex is not accepted. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
-    :param _builtins.str tag_match: Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+    :param _builtins.str tag_match: Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
            Available values: "any", "all".
     :param _builtins.str type: Record type.
            Available values: "A", "AAAA", "CAA", "CERT", "CNAME", "DNSKEY", "DS", "HTTPS", "LOC", "MX", "NAPTR", "NS", "OPENPGPKEY", "PTR", "SMIMEA", "SRV", "SSHFP", "SVCB", "TLSA", "TXT", "URI".
@@ -443,12 +483,14 @@ def get_dns_records_output(comment: pulumi.Input[Optional[Optional[Union['GetDns
     __args__ = dict()
     __args__['comment'] = comment
     __args__['content'] = content
+    __args__['cursor'] = cursor
     __args__['direction'] = direction
     __args__['includeShadowMetadata'] = include_shadow_metadata
     __args__['match'] = match
     __args__['maxItems'] = max_items
     __args__['name'] = name
     __args__['order'] = order
+    __args__['prevCursor'] = prev_cursor
     __args__['proxied'] = proxied
     __args__['search'] = search
     __args__['shadowedByName'] = shadowed_by_name
@@ -462,12 +504,14 @@ def get_dns_records_output(comment: pulumi.Input[Optional[Optional[Union['GetDns
     return __ret__.apply(lambda __response__: GetDnsRecordsResult(
         comment=pulumi.get(__response__, 'comment'),
         content=pulumi.get(__response__, 'content'),
+        cursor=pulumi.get(__response__, 'cursor'),
         direction=pulumi.get(__response__, 'direction'),
         include_shadow_metadata=pulumi.get(__response__, 'include_shadow_metadata'),
         match=pulumi.get(__response__, 'match'),
         max_items=pulumi.get(__response__, 'max_items'),
         name=pulumi.get(__response__, 'name'),
         order=pulumi.get(__response__, 'order'),
+        prev_cursor=pulumi.get(__response__, 'prev_cursor'),
         proxied=pulumi.get(__response__, 'proxied'),
         results=pulumi.get(__response__, 'results'),
         search=pulumi.get(__response__, 'search'),

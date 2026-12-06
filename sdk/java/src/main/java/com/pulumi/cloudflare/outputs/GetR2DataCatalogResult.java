@@ -29,6 +29,11 @@ public final class GetR2DataCatalogResult {
      */
     private String bucketName;
     /**
+     * @return Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+     * 
+     */
+    private String catalogUri;
+    /**
      * @return Shows the credential configuration status.
      * Available values: &#34;present&#34;, &#34;absent&#34;.
      * 
@@ -82,6 +87,13 @@ public final class GetR2DataCatalogResult {
      */
     public String bucketName() {
         return this.bucketName;
+    }
+    /**
+     * @return Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+     * 
+     */
+    public String catalogUri() {
+        return this.catalogUri;
     }
     /**
      * @return Shows the credential configuration status.
@@ -140,6 +152,7 @@ public final class GetR2DataCatalogResult {
         private @Nullable String accountId;
         private String bucket;
         private String bucketName;
+        private String catalogUri;
         private String credentialStatus;
         private String id;
         private String jurisdiction;
@@ -152,6 +165,7 @@ public final class GetR2DataCatalogResult {
     	      this.accountId = defaults.accountId;
     	      this.bucket = defaults.bucket;
     	      this.bucketName = defaults.bucketName;
+    	      this.catalogUri = defaults.catalogUri;
     	      this.credentialStatus = defaults.credentialStatus;
     	      this.id = defaults.id;
     	      this.jurisdiction = defaults.jurisdiction;
@@ -180,6 +194,14 @@ public final class GetR2DataCatalogResult {
               throw new MissingRequiredPropertyException("GetR2DataCatalogResult", "bucketName");
             }
             this.bucketName = bucketName;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder catalogUri(String catalogUri) {
+            if (catalogUri == null) {
+              throw new MissingRequiredPropertyException("GetR2DataCatalogResult", "catalogUri");
+            }
+            this.catalogUri = catalogUri;
             return this;
         }
         @CustomType.Setter
@@ -235,6 +257,7 @@ public final class GetR2DataCatalogResult {
             _resultValue.accountId = accountId;
             _resultValue.bucket = bucket;
             _resultValue.bucketName = bucketName;
+            _resultValue.catalogUri = catalogUri;
             _resultValue.credentialStatus = credentialStatus;
             _resultValue.id = id;
             _resultValue.jurisdiction = jurisdiction;

@@ -17,6 +17,7 @@ import javax.annotation.Nullable;
 /**
  * Accepted Permissions
  * 
+ * - `Workers Metadata Read-Only`
  * - `Workers Routes Read`
  * - `Workers Routes Write`
  * 

@@ -27,12 +27,13 @@ namespace Pulumi.Cloudflare
     /// {
     ///     var exampleZeroTrustRiskBehavior = new Cloudflare.ZeroTrustRiskBehavior("example_zero_trust_risk_behavior", new()
     ///     {
-    ///         AccountId = "account_id",
+    ///         AccountId = "0ee7ea44703746e777422a5a11d797b9",
     ///         Behaviors = 
     ///         {
     ///             { "foo", new Cloudflare.Inputs.ZeroTrustRiskBehaviorBehaviorsArgs
     ///             {
     ///                 Enabled = true,
+    ///                 Points = 50,
     ///                 RiskLevel = "info",
     ///             } },
     ///         },
@@ -52,6 +53,9 @@ namespace Pulumi.Cloudflare
         [Output("accountId")]
         public Output<string> AccountId { get; private set; } = null!;
 
+        /// <summary>
+        /// Settings for each behavior to update, keyed by behavior ID.
+        /// </summary>
         [Output("behaviors")]
         public Output<ImmutableDictionary<string, Outputs.RiskBehaviorBehaviors>> Behaviors { get; private set; } = null!;
 
@@ -110,6 +114,10 @@ namespace Pulumi.Cloudflare
 
         [Input("behaviors", required: true)]
         private InputMap<Inputs.RiskBehaviorBehaviorsArgs>? _behaviors;
+
+        /// <summary>
+        /// Settings for each behavior to update, keyed by behavior ID.
+        /// </summary>
         public InputMap<Inputs.RiskBehaviorBehaviorsArgs> Behaviors
         {
             get => _behaviors ?? (_behaviors = new InputMap<Inputs.RiskBehaviorBehaviorsArgs>());
@@ -129,6 +137,10 @@ namespace Pulumi.Cloudflare
 
         [Input("behaviors")]
         private InputMap<Inputs.RiskBehaviorBehaviorsGetArgs>? _behaviors;
+
+        /// <summary>
+        /// Settings for each behavior to update, keyed by behavior ID.
+        /// </summary>
         public InputMap<Inputs.RiskBehaviorBehaviorsGetArgs> Behaviors
         {
             get => _behaviors ?? (_behaviors = new InputMap<Inputs.RiskBehaviorBehaviorsGetArgs>());

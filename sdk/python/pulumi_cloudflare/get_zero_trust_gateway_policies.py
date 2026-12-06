@@ -122,6 +122,11 @@ def get_zero_trust_gateway_policies(account_id: Optional[_builtins.str] = None,
                                     search: Optional[_builtins.str] = None,
                                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetZeroTrustGatewayPoliciesResult:
     """
+    Accepted Permissions
+
+    - `Zero Trust Read`
+    - `Zero Trust Write`
+
     ## Example Usage
 
     ```python
@@ -170,6 +175,11 @@ def get_zero_trust_gateway_policies_output(account_id: pulumi.Input[Optional[Opt
                                            search: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustGatewayPoliciesResult]:
     """
+    Accepted Permissions
+
+    - `Zero Trust Read`
+    - `Zero Trust Write`
+
     ## Example Usage
 
     ```python

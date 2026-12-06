@@ -31,7 +31,7 @@ public final class GetEmailRoutingRulesResult {
      */
     private String id;
     /**
-     * @return Matching patterns to forward to your actions.
+     * @return Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
      * 
      */
     private List<GetEmailRoutingRulesResultMatcher> matchers;
@@ -77,7 +77,7 @@ public final class GetEmailRoutingRulesResult {
         return this.id;
     }
     /**
-     * @return Matching patterns to forward to your actions.
+     * @return Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
      * 
      */
     public List<GetEmailRoutingRulesResultMatcher> matchers() {

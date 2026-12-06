@@ -9,8 +9,14 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `Access: Apps Read`
+ * - `Access: Apps Write`
  * - `Access: Apps and Policies Read`
  * - `Access: Apps and Policies Write`
+ * - `Individual Access App Admin`
+ * - `Individual Access App Read`
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
  *
  * ## Example Usage
  *
@@ -76,8 +82,14 @@ export interface GetZeroTrustAccessShortLivedCertificatesResult {
 /**
  * Accepted Permissions
  *
+ * - `Access: Apps Read`
+ * - `Access: Apps Write`
  * - `Access: Apps and Policies Read`
  * - `Access: Apps and Policies Write`
+ * - `Individual Access App Admin`
+ * - `Individual Access App Read`
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
  *
  * ## Example Usage
  *

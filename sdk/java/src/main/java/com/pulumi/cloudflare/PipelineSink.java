@@ -9,11 +9,14 @@ import com.pulumi.cloudflare.inputs.PipelineSinkState;
 import com.pulumi.cloudflare.outputs.PipelineSinkConfig;
 import com.pulumi.cloudflare.outputs.PipelineSinkFormat;
 import com.pulumi.cloudflare.outputs.PipelineSinkSchema;
+import com.pulumi.cloudflare.outputs.PipelineSinkUsedBy;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
+import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
@@ -163,6 +166,20 @@ public class PipelineSink extends com.pulumi.resources.CustomResource {
     public Output<Optional<PipelineSinkFormat>> format() {
         return Codegen.optional(this.format);
     }
+    /**
+     * Indicates the latest version of this sink.
+     * 
+     */
+    @Export(name="latest", refs={Integer.class}, tree="[0]")
+    private Output<Integer> latest;
+
+    /**
+     * @return Indicates the latest version of this sink.
+     * 
+     */
+    public Output<Integer> latest() {
+        return this.latest;
+    }
     @Export(name="modifiedAt", refs={String.class}, tree="[0]")
     private Output<String> modifiedAt;
 
@@ -212,6 +229,34 @@ public class PipelineSink extends com.pulumi.resources.CustomResource {
      */
     public Output<String> type() {
         return this.type;
+    }
+    /**
+     * Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+     * 
+     */
+    @Export(name="usedBies", refs={List.class,PipelineSinkUsedBy.class}, tree="[0,1]")
+    private Output<List<PipelineSinkUsedBy>> usedBies;
+
+    /**
+     * @return Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+     * 
+     */
+    public Output<List<PipelineSinkUsedBy>> usedBies() {
+        return this.usedBies;
+    }
+    /**
+     * Indicates the version of this sink.
+     * 
+     */
+    @Export(name="version", refs={Integer.class}, tree="[0]")
+    private Output<Integer> version;
+
+    /**
+     * @return Indicates the version of this sink.
+     * 
+     */
+    public Output<Integer> version() {
+        return this.version;
     }
 
     /**

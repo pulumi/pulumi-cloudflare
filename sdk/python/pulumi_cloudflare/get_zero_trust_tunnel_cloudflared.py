@@ -246,6 +246,9 @@ def get_zero_trust_tunnel_cloudflared(account_id: Optional[_builtins.str] = None
     - `Cloudflare One Connectors Write`
     - `Cloudflare Tunnel Read`
     - `Cloudflare Tunnel Write`
+    - `Connectivity Directory Admin`
+    - `Connectivity Directory Bind`
+    - `Connectivity Directory Read`
 
     ## Example Usage
 
@@ -298,6 +301,9 @@ def get_zero_trust_tunnel_cloudflared_output(account_id: pulumi.Input[Optional[O
     - `Cloudflare One Connectors Write`
     - `Cloudflare Tunnel Read`
     - `Cloudflare Tunnel Write`
+    - `Connectivity Directory Admin`
+    - `Connectivity Directory Bind`
+    - `Connectivity Directory Read`
 
     ## Example Usage
 

@@ -3,6 +3,7 @@
 
 package com.pulumi.cloudflare.outputs;
 
+import com.pulumi.cloudflare.outputs.GetWorkerObservabilityAgents;
 import com.pulumi.cloudflare.outputs.GetWorkerObservabilityIssues;
 import com.pulumi.cloudflare.outputs.GetWorkerObservabilityLogs;
 import com.pulumi.cloudflare.outputs.GetWorkerObservabilityTraces;
@@ -14,6 +15,11 @@ import java.util.Objects;
 
 @CustomType
 public final class GetWorkerObservability {
+    /**
+     * @return Agents observability settings for the Worker.
+     * 
+     */
+    private GetWorkerObservabilityAgents agents;
     /**
      * @return Whether observability is enabled for the Worker.
      * 
@@ -46,6 +52,13 @@ public final class GetWorkerObservability {
     private GetWorkerObservabilityTraces traces;
 
     private GetWorkerObservability() {}
+    /**
+     * @return Agents observability settings for the Worker.
+     * 
+     */
+    public GetWorkerObservabilityAgents agents() {
+        return this.agents;
+    }
     /**
      * @return Whether observability is enabled for the Worker.
      * 
@@ -98,6 +111,7 @@ public final class GetWorkerObservability {
     }
     @CustomType.Builder
     public static final class Builder {
+        private GetWorkerObservabilityAgents agents;
         private Boolean enabled;
         private Double headSamplingRate;
         private GetWorkerObservabilityIssues issues;
@@ -107,6 +121,7 @@ public final class GetWorkerObservability {
         public Builder() {}
         public Builder(GetWorkerObservability defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.agents = defaults.agents;
     	      this.enabled = defaults.enabled;
     	      this.headSamplingRate = defaults.headSamplingRate;
     	      this.issues = defaults.issues;
@@ -115,6 +130,14 @@ public final class GetWorkerObservability {
     	      this.traces = defaults.traces;
         }
 
+        @CustomType.Setter
+        public Builder agents(GetWorkerObservabilityAgents agents) {
+            if (agents == null) {
+              throw new MissingRequiredPropertyException("GetWorkerObservability", "agents");
+            }
+            this.agents = agents;
+            return this;
+        }
         @CustomType.Setter
         public Builder enabled(Boolean enabled) {
             if (enabled == null) {
@@ -165,6 +188,7 @@ public final class GetWorkerObservability {
         }
         public GetWorkerObservability build() {
             final var _resultValue = new GetWorkerObservability();
+            _resultValue.agents = agents;
             _resultValue.enabled = enabled;
             _resultValue.headSamplingRate = headSamplingRate;
             _resultValue.issues = issues;

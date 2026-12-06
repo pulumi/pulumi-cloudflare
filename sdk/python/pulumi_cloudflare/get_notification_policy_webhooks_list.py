@@ -84,6 +84,8 @@ def get_notification_policy_webhooks_list(account_id: Optional[_builtins.str] = 
     - `Account Settings Write`
     - `Notifications Read`
     - `Notifications Write`
+    - `Observability Read`
+    - `Observability Write`
     - `Zero Trust: PII Read`
 
     ## Example Usage
@@ -119,6 +121,8 @@ def get_notification_policy_webhooks_list_output(account_id: pulumi.Input[Option
     - `Account Settings Write`
     - `Notifications Read`
     - `Notifications Write`
+    - `Observability Read`
+    - `Observability Write`
     - `Zero Trust: PII Read`
 
     ## Example Usage

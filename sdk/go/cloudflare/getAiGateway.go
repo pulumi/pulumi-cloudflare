@@ -13,8 +13,11 @@ import (
 
 // Accepted Permissions
 //
+// - `AI Gateway Metadata Read`
 // - `AI Gateway Read`
 // - `AI Gateway Write`
+// - `AI Search Index Engine`
+// - `Auto Rag Write Run Engine`
 //
 // ## Example Usage
 //
@@ -81,18 +84,22 @@ type LookupAiGatewayResult struct {
 	Filter      *GetAiGatewayFilter    `pulumi:"filter"`
 	Guardrails  GetAiGatewayGuardrails `pulumi:"guardrails"`
 	// Unique identifier of the AI Gateway within the account.
-	Id                string `pulumi:"id"`
+	Id string `pulumi:"id"`
+	// Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+	InternalId        string `pulumi:"internalId"`
 	IsDefault         bool   `pulumi:"isDefault"`
 	LogClassification bool   `pulumi:"logClassification"`
 	LogManagement     int    `pulumi:"logManagement"`
 	// Available values: "STOP*INSERTING", "DELETE*OLDEST".
-	LogManagementStrategy string             `pulumi:"logManagementStrategy"`
-	Logpush               bool               `pulumi:"logpush"`
-	LogpushPublicKey      string             `pulumi:"logpushPublicKey"`
-	ModifiedAt            string             `pulumi:"modifiedAt"`
-	Otels                 []GetAiGatewayOtel `pulumi:"otels"`
-	RateLimitingInterval  int                `pulumi:"rateLimitingInterval"`
-	RateLimitingLimit     int                `pulumi:"rateLimitingLimit"`
+	LogManagementStrategy string `pulumi:"logManagementStrategy"`
+	Logpush               bool   `pulumi:"logpush"`
+	LogpushPublicKey      string `pulumi:"logpushPublicKey"`
+	ModifiedAt            string `pulumi:"modifiedAt"`
+	// Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+	MultiproviderEnabled bool               `pulumi:"multiproviderEnabled"`
+	Otels                []GetAiGatewayOtel `pulumi:"otels"`
+	RateLimitingInterval int                `pulumi:"rateLimitingInterval"`
+	RateLimitingLimit    int                `pulumi:"rateLimitingLimit"`
 	// Available values: "fixed", "sliding".
 	RateLimitingTechnique string `pulumi:"rateLimitingTechnique"`
 	// Backoff strategy for retry delays
@@ -203,6 +210,11 @@ func (o LookupAiGatewayResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAiGatewayResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+func (o LookupAiGatewayResultOutput) InternalId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupAiGatewayResult) string { return v.InternalId }).(pulumi.StringOutput)
+}
+
 func (o LookupAiGatewayResultOutput) IsDefault() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupAiGatewayResult) bool { return v.IsDefault }).(pulumi.BoolOutput)
 }
@@ -230,6 +242,11 @@ func (o LookupAiGatewayResultOutput) LogpushPublicKey() pulumi.StringOutput {
 
 func (o LookupAiGatewayResultOutput) ModifiedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAiGatewayResult) string { return v.ModifiedAt }).(pulumi.StringOutput)
+}
+
+// Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+func (o LookupAiGatewayResultOutput) MultiproviderEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupAiGatewayResult) bool { return v.MultiproviderEnabled }).(pulumi.BoolOutput)
 }
 
 func (o LookupAiGatewayResultOutput) Otels() GetAiGatewayOtelArrayOutput {

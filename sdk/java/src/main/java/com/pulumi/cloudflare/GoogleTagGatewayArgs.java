@@ -48,18 +48,24 @@ public final class GoogleTagGatewayArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Hides the original client IP address from Google when enabled.
+     * Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+     * 
+     * @deprecated This attribute is deprecated.
      * 
      */
-    @Import(name="hideOriginalIp", required=true)
-    private Output<Boolean> hideOriginalIp;
+    @Deprecated
+    @Import(name="hideOriginalIp")
+    private @Nullable Output<Boolean> hideOriginalIp;
 
     /**
-     * @return Hides the original client IP address from Google when enabled.
+     * @return Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+     * 
+     * @deprecated This attribute is deprecated.
      * 
      */
-    public Output<Boolean> hideOriginalIp() {
-        return this.hideOriginalIp;
+    @Deprecated
+    public Optional<Output<Boolean>> hideOriginalIp() {
+        return Optional.ofNullable(this.hideOriginalIp);
     }
 
     /**
@@ -179,22 +185,28 @@ public final class GoogleTagGatewayArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param hideOriginalIp Hides the original client IP address from Google when enabled.
+         * @param hideOriginalIp Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
          * 
          * @return builder
          * 
+         * @deprecated This attribute is deprecated.
+         * 
          */
-        public Builder hideOriginalIp(Output<Boolean> hideOriginalIp) {
+        @Deprecated
+        public Builder hideOriginalIp(@Nullable Output<Boolean> hideOriginalIp) {
             $.hideOriginalIp = hideOriginalIp;
             return this;
         }
 
         /**
-         * @param hideOriginalIp Hides the original client IP address from Google when enabled.
+         * @param hideOriginalIp Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
          * 
          * @return builder
          * 
+         * @deprecated This attribute is deprecated.
+         * 
          */
+        @Deprecated
         public Builder hideOriginalIp(Boolean hideOriginalIp) {
             return hideOriginalIp(Output.of(hideOriginalIp));
         }
@@ -268,9 +280,6 @@ public final class GoogleTagGatewayArgs extends com.pulumi.resources.ResourceArg
             }
             if ($.endpoint == null) {
                 throw new MissingRequiredPropertyException("GoogleTagGatewayArgs", "endpoint");
-            }
-            if ($.hideOriginalIp == null) {
-                throw new MissingRequiredPropertyException("GoogleTagGatewayArgs", "hideOriginalIp");
             }
             if ($.measurementId == null) {
                 throw new MissingRequiredPropertyException("GoogleTagGatewayArgs", "measurementId");

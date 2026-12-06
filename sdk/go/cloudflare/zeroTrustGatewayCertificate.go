@@ -12,6 +12,11 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+// Accepted Permissions
+//
+// - `Zero Trust Read`
+// - `Zero Trust Write`
+//
 // ## Example Usage
 //
 // ```go
@@ -28,6 +33,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := cloudflare.NewZeroTrustGatewayCertificate(ctx, "example_zero_trust_gateway_certificate", &cloudflare.ZeroTrustGatewayCertificateArgs{
 //				AccountId:          pulumi.String("699d98642c564d2e855e9661899b7252"),
+//				Region:             pulumi.String("wnam"),
 //				ValidityPeriodDays: pulumi.Int(1826),
 //			})
 //			if err != nil {
@@ -66,14 +72,14 @@ type ZeroTrustGatewayCertificate struct {
 	IssuerOrg pulumi.StringOutput `pulumi:"issuerOrg"`
 	// Provide the entire issuer field of the certificate (read-only).
 	IssuerRaw pulumi.StringOutput `pulumi:"issuerRaw"`
-	// Indicate the read-only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
+	// Pin the generated certificate authority's key material to one of the account's selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
 	Region pulumi.StringOutput `pulumi:"region"`
 	// Indicate the read-only certificate type, BYO-PKI (custom) or Gateway-managed.
 	// Available values: "custom", "gatewayManaged".
 	Type       pulumi.StringOutput `pulumi:"type"`
 	UpdatedAt  pulumi.StringOutput `pulumi:"updatedAt"`
 	UploadedOn pulumi.StringOutput `pulumi:"uploadedOn"`
-	// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+	// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
 	ValidityPeriodDays pulumi.IntPtrOutput `pulumi:"validityPeriodDays"`
 }
 
@@ -129,14 +135,14 @@ type zeroTrustGatewayCertificateState struct {
 	IssuerOrg *string `pulumi:"issuerOrg"`
 	// Provide the entire issuer field of the certificate (read-only).
 	IssuerRaw *string `pulumi:"issuerRaw"`
-	// Indicate the read-only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
+	// Pin the generated certificate authority's key material to one of the account's selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
 	Region *string `pulumi:"region"`
 	// Indicate the read-only certificate type, BYO-PKI (custom) or Gateway-managed.
 	// Available values: "custom", "gatewayManaged".
 	Type       *string `pulumi:"type"`
 	UpdatedAt  *string `pulumi:"updatedAt"`
 	UploadedOn *string `pulumi:"uploadedOn"`
-	// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+	// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
 	ValidityPeriodDays *int `pulumi:"validityPeriodDays"`
 }
 
@@ -160,14 +166,14 @@ type ZeroTrustGatewayCertificateState struct {
 	IssuerOrg pulumi.StringPtrInput
 	// Provide the entire issuer field of the certificate (read-only).
 	IssuerRaw pulumi.StringPtrInput
-	// Indicate the read-only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
+	// Pin the generated certificate authority's key material to one of the account's selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
 	Region pulumi.StringPtrInput
 	// Indicate the read-only certificate type, BYO-PKI (custom) or Gateway-managed.
 	// Available values: "custom", "gatewayManaged".
 	Type       pulumi.StringPtrInput
 	UpdatedAt  pulumi.StringPtrInput
 	UploadedOn pulumi.StringPtrInput
-	// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+	// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
 	ValidityPeriodDays pulumi.IntPtrInput
 }
 
@@ -186,7 +192,9 @@ type zeroTrustGatewayCertificateArgs struct {
 	AccountId string `pulumi:"accountId"`
 	// Whether to activate the certificate on Cloudflare's edge. When true, the certificate will be activated. When false, the certificate will be deactivated at the edge. This is a Terraform-only field and does not appear in the API response. Monitor `bindingStatus` for the activation status. Once a certificate is activated, you may use the certificate to intercept traffic
 	Activate *bool `pulumi:"activate"`
-	// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+	// Pin the generated certificate authority's key material to one of the account's selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+	Region *string `pulumi:"region"`
+	// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
 	ValidityPeriodDays *int `pulumi:"validityPeriodDays"`
 }
 
@@ -196,7 +204,9 @@ type ZeroTrustGatewayCertificateArgs struct {
 	AccountId pulumi.StringInput
 	// Whether to activate the certificate on Cloudflare's edge. When true, the certificate will be activated. When false, the certificate will be deactivated at the edge. This is a Terraform-only field and does not appear in the API response. Monitor `bindingStatus` for the activation status. Once a certificate is activated, you may use the certificate to intercept traffic
 	Activate pulumi.BoolPtrInput
-	// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+	// Pin the generated certificate authority's key material to one of the account's selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+	Region pulumi.StringPtrInput
+	// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
 	ValidityPeriodDays pulumi.IntPtrInput
 }
 
@@ -336,7 +346,7 @@ func (o ZeroTrustGatewayCertificateOutput) IssuerRaw() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZeroTrustGatewayCertificate) pulumi.StringOutput { return v.IssuerRaw }).(pulumi.StringOutput)
 }
 
-// Indicate the read-only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
+// Pin the generated certificate authority's key material to one of the account's selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
 func (o ZeroTrustGatewayCertificateOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZeroTrustGatewayCertificate) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
@@ -355,7 +365,7 @@ func (o ZeroTrustGatewayCertificateOutput) UploadedOn() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZeroTrustGatewayCertificate) pulumi.StringOutput { return v.UploadedOn }).(pulumi.StringOutput)
 }
 
-// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
 func (o ZeroTrustGatewayCertificateOutput) ValidityPeriodDays() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ZeroTrustGatewayCertificate) pulumi.IntPtrOutput { return v.ValidityPeriodDays }).(pulumi.IntPtrOutput)
 }

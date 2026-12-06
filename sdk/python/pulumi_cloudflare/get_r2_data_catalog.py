@@ -27,7 +27,7 @@ class GetR2DataCatalogResult:
     """
     A collection of values returned by getR2DataCatalog.
     """
-    def __init__(__self__, account_id=None, bucket=None, bucket_name=None, credential_status=None, id=None, jurisdiction=None, maintenance_config=None, name=None, status=None):
+    def __init__(__self__, account_id=None, bucket=None, bucket_name=None, catalog_uri=None, credential_status=None, id=None, jurisdiction=None, maintenance_config=None, name=None, status=None):
         if account_id and not isinstance(account_id, str):
             raise TypeError("Expected argument 'account_id' to be a str")
         pulumi.set(__self__, "account_id", account_id)
@@ -37,6 +37,9 @@ class GetR2DataCatalogResult:
         if bucket_name and not isinstance(bucket_name, str):
             raise TypeError("Expected argument 'bucket_name' to be a str")
         pulumi.set(__self__, "bucket_name", bucket_name)
+        if catalog_uri and not isinstance(catalog_uri, str):
+            raise TypeError("Expected argument 'catalog_uri' to be a str")
+        pulumi.set(__self__, "catalog_uri", catalog_uri)
         if credential_status and not isinstance(credential_status, str):
             raise TypeError("Expected argument 'credential_status' to be a str")
         pulumi.set(__self__, "credential_status", credential_status)
@@ -79,6 +82,14 @@ class GetR2DataCatalogResult:
         Specifies the R2 bucket name.
         """
         return pulumi.get(self, "bucket_name")
+
+    @_builtins.property
+    @pulumi.getter(name="catalogUri")
+    def catalog_uri(self) -> _builtins.str:
+        """
+        Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+        """
+        return pulumi.get(self, "catalog_uri")
 
     @_builtins.property
     @pulumi.getter(name="credentialStatus")
@@ -140,6 +151,7 @@ class AwaitableGetR2DataCatalogResult(GetR2DataCatalogResult):
             account_id=self.account_id,
             bucket=self.bucket,
             bucket_name=self.bucket_name,
+            catalog_uri=self.catalog_uri,
             credential_status=self.credential_status,
             id=self.id,
             jurisdiction=self.jurisdiction,
@@ -156,6 +168,7 @@ def get_r2_data_catalog(account_id: Optional[_builtins.str] = None,
 
     - `Workers R2 Data Catalog Read`
     - `Workers R2 Data Catalog Write`
+    - `Workers R2 SQL Read`
 
     ## Example Usage
 
@@ -181,6 +194,7 @@ def get_r2_data_catalog(account_id: Optional[_builtins.str] = None,
         account_id=pulumi.get(__ret__, 'account_id'),
         bucket=pulumi.get(__ret__, 'bucket'),
         bucket_name=pulumi.get(__ret__, 'bucket_name'),
+        catalog_uri=pulumi.get(__ret__, 'catalog_uri'),
         credential_status=pulumi.get(__ret__, 'credential_status'),
         id=pulumi.get(__ret__, 'id'),
         jurisdiction=pulumi.get(__ret__, 'jurisdiction'),
@@ -195,6 +209,7 @@ def get_r2_data_catalog_output(account_id: pulumi.Input[Optional[Optional[_built
 
     - `Workers R2 Data Catalog Read`
     - `Workers R2 Data Catalog Write`
+    - `Workers R2 SQL Read`
 
     ## Example Usage
 
@@ -219,6 +234,7 @@ def get_r2_data_catalog_output(account_id: pulumi.Input[Optional[Optional[_built
         account_id=pulumi.get(__response__, 'account_id'),
         bucket=pulumi.get(__response__, 'bucket'),
         bucket_name=pulumi.get(__response__, 'bucket_name'),
+        catalog_uri=pulumi.get(__response__, 'catalog_uri'),
         credential_status=pulumi.get(__response__, 'credential_status'),
         id=pulumi.get(__response__, 'id'),
         jurisdiction=pulumi.get(__response__, 'jurisdiction'),

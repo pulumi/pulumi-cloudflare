@@ -14,11 +14,11 @@ namespace Pulumi.Cloudflare.Outputs
     public sealed class WorkersScriptPlacement
     {
         /// <summary>
-        /// TCP host and port for targeted placement.
+        /// Not supported: setting it fails validation. Use mode='targeted' and target = [{ host = "db.example.com:5432" }] instead.
         /// </summary>
         public readonly string? Host;
         /// <summary>
-        /// HTTP hostname for targeted placement.
+        /// Not supported: setting it fails validation. Use mode='targeted' and target = [{ hostname = "api.example.com" }] instead.
         /// </summary>
         public readonly string? Hostname;
         /// <summary>
@@ -26,20 +26,21 @@ namespace Pulumi.Cloudflare.Outputs
         /// </summary>
         public readonly string? LastAnalyzedAt;
         /// <summary>
-        /// Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
+        /// Placement mode. "smart" enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). "targeted" runs the Worker near the one entry in target, which is required.
+        /// Available values: "smart", "targeted".
         /// </summary>
         public readonly string? Mode;
         /// <summary>
-        /// Cloud region for targeted placement in format 'provider:region'.
+        /// Not supported: setting it fails validation. Use mode='targeted' and target = [{ region = "aws:us-east-1" }] instead.
         /// </summary>
         public readonly string? Region;
         /// <summary>
         /// Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-        /// Available values: "SUCCESS", "UNSUPPORTED_APPLICATION", "INSUFFICIENT_INVOCATIONS".
+        /// Available values: "SUCCESS", "UNSUPPORTED*APPLICATION", "INSUFFICIENT*INVOCATIONS".
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// Array of placement targets (currently limited to single target).
+        /// Array of placement targets (currently limited to single target). Requires mode='targeted'.
         /// </summary>
         public readonly ImmutableArray<Outputs.WorkersScriptPlacementTarget> Targets;
 

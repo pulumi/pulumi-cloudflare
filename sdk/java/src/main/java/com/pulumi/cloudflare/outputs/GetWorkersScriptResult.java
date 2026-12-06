@@ -24,6 +24,10 @@ public final class GetWorkersScriptResult {
      * 
      */
     private String id;
+    /**
+     * @return The script of a Worker in service worker syntax.
+     * 
+     */
     private String script;
     /**
      * @return Name of the script.
@@ -49,6 +53,10 @@ public final class GetWorkersScriptResult {
     public String id() {
         return this.id;
     }
+    /**
+     * @return The script of a Worker in service worker syntax.
+     * 
+     */
     public String script() {
         return this.script;
     }

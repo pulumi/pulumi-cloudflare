@@ -12,6 +12,11 @@ namespace Pulumi.Cloudflare
     public static class GetEmailSendingSubdomain
     {
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Email Sending Read`
+        /// - `Email Sending Write`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -35,6 +40,11 @@ namespace Pulumi.Cloudflare
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetEmailSendingSubdomainResult>("cloudflare:index/getEmailSendingSubdomain:getEmailSendingSubdomain", args ?? new GetEmailSendingSubdomainArgs(), options.WithDefaults());
 
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Email Sending Read`
+        /// - `Email Sending Write`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -58,6 +68,11 @@ namespace Pulumi.Cloudflare
             => global::Pulumi.Deployment.Instance.Invoke<GetEmailSendingSubdomainResult>("cloudflare:index/getEmailSendingSubdomain:getEmailSendingSubdomain", args ?? new GetEmailSendingSubdomainInvokeArgs(), options.WithDefaults());
 
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Email Sending Read`
+        /// - `Email Sending Write`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp

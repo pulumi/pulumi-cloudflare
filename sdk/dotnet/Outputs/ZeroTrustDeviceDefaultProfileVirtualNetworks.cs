@@ -20,13 +20,13 @@ namespace Pulumi.Cloudflare.Outputs
         /// <summary>
         /// The default virtual network ID. Must be included in the `Allowed` list.
         /// </summary>
-        public readonly string Default;
+        public readonly string? Default;
 
         [OutputConstructor]
         private ZeroTrustDeviceDefaultProfileVirtualNetworks(
             ImmutableArray<string> alloweds,
 
-            string @default)
+            string? @default)
         {
             Alloweds = alloweds;
             Default = @default;

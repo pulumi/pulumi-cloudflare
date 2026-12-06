@@ -24,9 +24,17 @@ public final class RiskBehaviorState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.accountId);
     }
 
+    /**
+     * Settings for each behavior to update, keyed by behavior ID.
+     * 
+     */
     @Import(name="behaviors")
     private @Nullable Output<Map<String,RiskBehaviorBehaviorsArgs>> behaviors;
 
+    /**
+     * @return Settings for each behavior to update, keyed by behavior ID.
+     * 
+     */
     public Optional<Output<Map<String,RiskBehaviorBehaviorsArgs>>> behaviors() {
         return Optional.ofNullable(this.behaviors);
     }
@@ -65,11 +73,23 @@ public final class RiskBehaviorState extends com.pulumi.resources.ResourceArgs {
             return accountId(Output.of(accountId));
         }
 
+        /**
+         * @param behaviors Settings for each behavior to update, keyed by behavior ID.
+         * 
+         * @return builder
+         * 
+         */
         public Builder behaviors(@Nullable Output<Map<String,RiskBehaviorBehaviorsArgs>> behaviors) {
             $.behaviors = behaviors;
             return this;
         }
 
+        /**
+         * @param behaviors Settings for each behavior to update, keyed by behavior ID.
+         * 
+         * @return builder
+         * 
+         */
         public Builder behaviors(Map<String,RiskBehaviorBehaviorsArgs> behaviors) {
             return behaviors(Output.of(behaviors));
         }

@@ -61,6 +61,8 @@ type Pipeline struct {
 	ModifiedAt    pulumi.StringOutput `pulumi:"modifiedAt"`
 	// Specifies the name of the Pipeline.
 	Name pulumi.StringOutput `pulumi:"name"`
+	// Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+	Outdated pulumi.BoolOutput `pulumi:"outdated"`
 	// Specifies SQL for the Pipeline processing flow.
 	Sql pulumi.StringOutput `pulumi:"sql"`
 	// Indicates the current status of the Pipeline.
@@ -116,6 +118,8 @@ type pipelineState struct {
 	ModifiedAt    *string `pulumi:"modifiedAt"`
 	// Specifies the name of the Pipeline.
 	Name *string `pulumi:"name"`
+	// Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+	Outdated *bool `pulumi:"outdated"`
 	// Specifies SQL for the Pipeline processing flow.
 	Sql *string `pulumi:"sql"`
 	// Indicates the current status of the Pipeline.
@@ -133,6 +137,8 @@ type PipelineState struct {
 	ModifiedAt    pulumi.StringPtrInput
 	// Specifies the name of the Pipeline.
 	Name pulumi.StringPtrInput
+	// Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+	Outdated pulumi.BoolPtrInput
 	// Specifies SQL for the Pipeline processing flow.
 	Sql pulumi.StringPtrInput
 	// Indicates the current status of the Pipeline.
@@ -278,6 +284,11 @@ func (o PipelineOutput) ModifiedAt() pulumi.StringOutput {
 // Specifies the name of the Pipeline.
 func (o PipelineOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Pipeline) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
+}
+
+// Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+func (o PipelineOutput) Outdated() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Pipeline) pulumi.BoolOutput { return v.Outdated }).(pulumi.BoolOutput)
 }
 
 // Specifies SQL for the Pipeline processing flow.

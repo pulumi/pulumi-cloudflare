@@ -14,12 +14,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class WorkerScriptPlacement {
     /**
-     * @return TCP host and port for targeted placement.
+     * @return Not supported: setting it fails validation. Use mode=&#39;targeted&#39; and target = [{ host = &#34;db.example.com:5432&#34; }] instead.
      * 
      */
     private @Nullable String host;
     /**
-     * @return HTTP hostname for targeted placement.
+     * @return Not supported: setting it fails validation. Use mode=&#39;targeted&#39; and target = [{ hostname = &#34;api.example.com&#34; }] instead.
      * 
      */
     private @Nullable String hostname;
@@ -29,37 +29,38 @@ public final class WorkerScriptPlacement {
      */
     private @Nullable String lastAnalyzedAt;
     /**
-     * @return Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
+     * @return Placement mode. &#34;smart&#34; enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). &#34;targeted&#34; runs the Worker near the one entry in target, which is required.
+     * Available values: &#34;smart&#34;, &#34;targeted&#34;.
      * 
      */
     private @Nullable String mode;
     /**
-     * @return Cloud region for targeted placement in format &#39;provider:region&#39;.
+     * @return Not supported: setting it fails validation. Use mode=&#39;targeted&#39; and target = [{ region = &#34;aws:us-east-1&#34; }] instead.
      * 
      */
     private @Nullable String region;
     /**
      * @return Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-     * Available values: &#34;SUCCESS&#34;, &#34;UNSUPPORTED_APPLICATION&#34;, &#34;INSUFFICIENT_INVOCATIONS&#34;.
+     * Available values: &#34;SUCCESS&#34;, &#34;UNSUPPORTED*APPLICATION&#34;, &#34;INSUFFICIENT*INVOCATIONS&#34;.
      * 
      */
     private @Nullable String status;
     /**
-     * @return Array of placement targets (currently limited to single target).
+     * @return Array of placement targets (currently limited to single target). Requires mode=&#39;targeted&#39;.
      * 
      */
     private @Nullable List<WorkerScriptPlacementTarget> targets;
 
     private WorkerScriptPlacement() {}
     /**
-     * @return TCP host and port for targeted placement.
+     * @return Not supported: setting it fails validation. Use mode=&#39;targeted&#39; and target = [{ host = &#34;db.example.com:5432&#34; }] instead.
      * 
      */
     public Optional<String> host() {
         return Optional.ofNullable(this.host);
     }
     /**
-     * @return HTTP hostname for targeted placement.
+     * @return Not supported: setting it fails validation. Use mode=&#39;targeted&#39; and target = [{ hostname = &#34;api.example.com&#34; }] instead.
      * 
      */
     public Optional<String> hostname() {
@@ -73,14 +74,15 @@ public final class WorkerScriptPlacement {
         return Optional.ofNullable(this.lastAnalyzedAt);
     }
     /**
-     * @return Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
+     * @return Placement mode. &#34;smart&#34; enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). &#34;targeted&#34; runs the Worker near the one entry in target, which is required.
+     * Available values: &#34;smart&#34;, &#34;targeted&#34;.
      * 
      */
     public Optional<String> mode() {
         return Optional.ofNullable(this.mode);
     }
     /**
-     * @return Cloud region for targeted placement in format &#39;provider:region&#39;.
+     * @return Not supported: setting it fails validation. Use mode=&#39;targeted&#39; and target = [{ region = &#34;aws:us-east-1&#34; }] instead.
      * 
      */
     public Optional<String> region() {
@@ -88,14 +90,14 @@ public final class WorkerScriptPlacement {
     }
     /**
      * @return Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-     * Available values: &#34;SUCCESS&#34;, &#34;UNSUPPORTED_APPLICATION&#34;, &#34;INSUFFICIENT_INVOCATIONS&#34;.
+     * Available values: &#34;SUCCESS&#34;, &#34;UNSUPPORTED*APPLICATION&#34;, &#34;INSUFFICIENT*INVOCATIONS&#34;.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return Array of placement targets (currently limited to single target).
+     * @return Array of placement targets (currently limited to single target). Requires mode=&#39;targeted&#39;.
      * 
      */
     public List<WorkerScriptPlacementTarget> targets() {

@@ -22,7 +22,7 @@ import * as utilities from "./utilities";
  *     accountId: "account_id",
  *     frequency: "monthly",
  *     ratePlan: {
- *         id: "free",
+ *         id: "business",
  *         currency: "USD",
  *         externallyManaged: false,
  *         isContract: false,

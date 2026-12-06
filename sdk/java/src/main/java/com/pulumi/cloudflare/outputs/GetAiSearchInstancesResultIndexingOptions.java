@@ -12,6 +12,11 @@ import java.util.Objects;
 @CustomType
 public final class GetAiSearchInstancesResultIndexingOptions {
     /**
+     * @return Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item&#39;s context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance&#39;s AI Gateway. Changing this triggers a full re-index. Defaults to false.
+     * 
+     */
+    private Boolean fileSummary;
+    /**
      * @return Available values: &#34;porter&#34;, &#34;trigram&#34;.
      * 
      */
@@ -19,6 +24,13 @@ public final class GetAiSearchInstancesResultIndexingOptions {
     private Boolean useOcr;
 
     private GetAiSearchInstancesResultIndexingOptions() {}
+    /**
+     * @return Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item&#39;s context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance&#39;s AI Gateway. Changing this triggers a full re-index. Defaults to false.
+     * 
+     */
+    public Boolean fileSummary() {
+        return this.fileSummary;
+    }
     /**
      * @return Available values: &#34;porter&#34;, &#34;trigram&#34;.
      * 
@@ -39,15 +51,25 @@ public final class GetAiSearchInstancesResultIndexingOptions {
     }
     @CustomType.Builder
     public static final class Builder {
+        private Boolean fileSummary;
         private String keywordTokenizer;
         private Boolean useOcr;
         public Builder() {}
         public Builder(GetAiSearchInstancesResultIndexingOptions defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.fileSummary = defaults.fileSummary;
     	      this.keywordTokenizer = defaults.keywordTokenizer;
     	      this.useOcr = defaults.useOcr;
         }
 
+        @CustomType.Setter
+        public Builder fileSummary(Boolean fileSummary) {
+            if (fileSummary == null) {
+              throw new MissingRequiredPropertyException("GetAiSearchInstancesResultIndexingOptions", "fileSummary");
+            }
+            this.fileSummary = fileSummary;
+            return this;
+        }
         @CustomType.Setter
         public Builder keywordTokenizer(String keywordTokenizer) {
             if (keywordTokenizer == null) {
@@ -66,6 +88,7 @@ public final class GetAiSearchInstancesResultIndexingOptions {
         }
         public GetAiSearchInstancesResultIndexingOptions build() {
             final var _resultValue = new GetAiSearchInstancesResultIndexingOptions();
+            _resultValue.fileSummary = fileSummary;
             _resultValue.keywordTokenizer = keywordTokenizer;
             _resultValue.useOcr = useOcr;
             return _resultValue;

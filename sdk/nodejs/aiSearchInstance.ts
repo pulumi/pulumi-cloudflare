@@ -7,6 +7,14 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
+ * Accepted Permissions
+ *
+ * - `AI Search Metadata Read`
+ * - `AI Search Read`
+ * - `AI Search Write`
+ * - `Auto Rag Read`
+ * - `Auto Rag Write`
+ *
  * ## Import
  *
  * ```sh
@@ -117,10 +125,23 @@ export class AiSearchInstance extends pulumi.CustomResource {
      * Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
      */
     declare public readonly scoreThreshold: pulumi.Output<number>;
+    /**
+     * The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+     */
     declare public readonly source: pulumi.Output<string | undefined>;
     declare public readonly sourceParams: pulumi.Output<outputs.AiSearchInstanceSourceParams>;
     declare public /*out*/ readonly status: pulumi.Output<string>;
+    /**
+     * Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+     *
+     * @deprecated This attribute is deprecated.
+     */
     declare public readonly summarization: pulumi.Output<boolean>;
+    /**
+     * Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+     *
+     * @deprecated This attribute is deprecated.
+     */
     declare public readonly summarizationModel: pulumi.Output<string | undefined>;
     /**
      * Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h).
@@ -128,12 +149,17 @@ export class AiSearchInstance extends pulumi.CustomResource {
      */
     declare public readonly syncInterval: pulumi.Output<number>;
     declare public readonly systemPromptAisearch: pulumi.Output<string | undefined>;
+    /**
+     * Deprecated and has no effect. Use indexing*options.file*summary instead.
+     *
+     * @deprecated This attribute is deprecated.
+     */
     declare public readonly systemPromptIndexSummarization: pulumi.Output<string | undefined>;
     declare public readonly systemPromptRewriteQuery: pulumi.Output<string | undefined>;
     declare public readonly tokenId: pulumi.Output<string>;
     /**
-     * Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-     * Available values: "r2", "web-crawler".
+     * Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+     * Available values: "r2", "web-crawler", "d1".
      */
     declare public readonly type: pulumi.Output<string>;
 
@@ -325,10 +351,23 @@ export interface AiSearchInstanceState {
      * Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
      */
     scoreThreshold?: pulumi.Input<number | undefined>;
+    /**
+     * The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+     */
     source?: pulumi.Input<string | undefined>;
     sourceParams?: pulumi.Input<inputs.AiSearchInstanceSourceParams | undefined>;
     status?: pulumi.Input<string | undefined>;
+    /**
+     * Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+     *
+     * @deprecated This attribute is deprecated.
+     */
     summarization?: pulumi.Input<boolean | undefined>;
+    /**
+     * Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+     *
+     * @deprecated This attribute is deprecated.
+     */
     summarizationModel?: pulumi.Input<string | undefined>;
     /**
      * Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h).
@@ -336,12 +375,17 @@ export interface AiSearchInstanceState {
      */
     syncInterval?: pulumi.Input<number | undefined>;
     systemPromptAisearch?: pulumi.Input<string | undefined>;
+    /**
+     * Deprecated and has no effect. Use indexing*options.file*summary instead.
+     *
+     * @deprecated This attribute is deprecated.
+     */
     systemPromptIndexSummarization?: pulumi.Input<string | undefined>;
     systemPromptRewriteQuery?: pulumi.Input<string | undefined>;
     tokenId?: pulumi.Input<string | undefined>;
     /**
-     * Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-     * Available values: "r2", "web-crawler".
+     * Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+     * Available values: "r2", "web-crawler", "d1".
      */
     type?: pulumi.Input<string | undefined>;
 }
@@ -407,9 +451,22 @@ export interface AiSearchInstanceArgs {
      * Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
      */
     scoreThreshold?: pulumi.Input<number | undefined>;
+    /**
+     * The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+     */
     source?: pulumi.Input<string | undefined>;
     sourceParams?: pulumi.Input<inputs.AiSearchInstanceSourceParams | undefined>;
+    /**
+     * Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+     *
+     * @deprecated This attribute is deprecated.
+     */
     summarization?: pulumi.Input<boolean | undefined>;
+    /**
+     * Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+     *
+     * @deprecated This attribute is deprecated.
+     */
     summarizationModel?: pulumi.Input<string | undefined>;
     /**
      * Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h).
@@ -417,12 +474,17 @@ export interface AiSearchInstanceArgs {
      */
     syncInterval?: pulumi.Input<number | undefined>;
     systemPromptAisearch?: pulumi.Input<string | undefined>;
+    /**
+     * Deprecated and has no effect. Use indexing*options.file*summary instead.
+     *
+     * @deprecated This attribute is deprecated.
+     */
     systemPromptIndexSummarization?: pulumi.Input<string | undefined>;
     systemPromptRewriteQuery?: pulumi.Input<string | undefined>;
     tokenId?: pulumi.Input<string | undefined>;
     /**
-     * Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-     * Available values: "r2", "web-crawler".
+     * Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+     * Available values: "r2", "web-crawler", "d1".
      */
     type?: pulumi.Input<string | undefined>;
 }

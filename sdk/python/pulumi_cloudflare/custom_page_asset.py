@@ -232,6 +232,15 @@ class CustomPageAsset(pulumi.CustomResource):
                  zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
+        Accepted Permissions
+
+        - `Account Custom Asset Read`
+        - `Account Custom Asset Write`
+        - `Account Custom Error Rules Read`
+        - `Account Custom Error Rules Write`
+        - `Account Custom Pages Read`
+        - `Account Custom Pages Write`
+
         ## Example Usage
 
         ```python
@@ -267,6 +276,15 @@ class CustomPageAsset(pulumi.CustomResource):
                  args: CustomPageAssetArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
+        Accepted Permissions
+
+        - `Account Custom Asset Read`
+        - `Account Custom Asset Write`
+        - `Account Custom Error Rules Read`
+        - `Account Custom Error Rules Write`
+        - `Account Custom Pages Read`
+        - `Account Custom Pages Write`
+
         ## Example Usage
 
         ```python

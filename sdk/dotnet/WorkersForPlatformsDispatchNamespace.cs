@@ -12,6 +12,11 @@ namespace Pulumi.Cloudflare
     /// <summary>
     /// Accepted Permissions
     /// 
+    /// - `Workers Admin`
+    /// - `Workers Content Read-Only`
+    /// - `Workers Editor`
+    /// - `Workers Metadata Read-Only`
+    /// - `Workers Namespace Admin`
     /// - `Workers Scripts Read`
     /// - `Workers Scripts Write`
     /// - `Workers Tail Read`
@@ -30,6 +35,7 @@ namespace Pulumi.Cloudflare
     ///     {
     ///         AccountId = "023e105f4ecef8ad9ca31a8372d0c353",
     ///         Name = "my-dispatch-namespace",
+    ///         TrustedWorkers = false,
     ///     });
     /// 
     /// });
@@ -165,6 +171,12 @@ namespace Pulumi.Cloudflare
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        /// <summary>
+        /// Whether the Workers in the namespace are executed in a "trusted" manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are "untrusted".
+        /// </summary>
+        [Input("trustedWorkers")]
+        public Input<bool>? TrustedWorkers { get; set; }
 
         public WorkersForPlatformsDispatchNamespaceArgs()
         {

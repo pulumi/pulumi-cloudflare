@@ -102,8 +102,12 @@ def get_zero_trust_access_key_configuration(account_id: Optional[_builtins.str] 
     """
     Accepted Permissions
 
+    - `Access: Keys Read`
+    - `Access: Keys Write`
     - `Access: Organizations, Identity Providers, and Groups Read`
     - `Access: Organizations, Identity Providers, and Groups Write`
+    - `Zero Trust Read`
+    - `Zero Trust Write`
 
     ## Example Usage
 
@@ -133,8 +137,12 @@ def get_zero_trust_access_key_configuration_output(account_id: pulumi.Input[Opti
     """
     Accepted Permissions
 
+    - `Access: Keys Read`
+    - `Access: Keys Write`
     - `Access: Organizations, Identity Providers, and Groups Read`
     - `Access: Organizations, Identity Providers, and Groups Write`
+    - `Zero Trust Read`
+    - `Zero Trust Write`
 
     ## Example Usage
 

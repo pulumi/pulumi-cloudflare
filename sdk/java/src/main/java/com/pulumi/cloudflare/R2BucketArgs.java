@@ -6,6 +6,7 @@ package com.pulumi.cloudflare;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -29,6 +30,21 @@ public final class R2BucketArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Output<String> accountId() {
         return this.accountId;
+    }
+
+    /**
+     * Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can&#39;t be emptied. Objects protected by bucket lock rules can&#39;t be deleted, and in-progress multipart uploads aren&#39;t aborted, so a bucket that has any of these still can&#39;t be deleted. This setting exists only in Terraform and isn&#39;t sent to the Cloudflare API. Defaults to `false`.
+     * 
+     */
+    @Import(name="forceDestroy")
+    private @Nullable Output<Boolean> forceDestroy;
+
+    /**
+     * @return Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can&#39;t be emptied. Objects protected by bucket lock rules can&#39;t be deleted, and in-progress multipart uploads aren&#39;t aborted, so a bucket that has any of these still can&#39;t be deleted. This setting exists only in Terraform and isn&#39;t sent to the Cloudflare API. Defaults to `false`.
+     * 
+     */
+    public Optional<Output<Boolean>> forceDestroy() {
+        return Optional.ofNullable(this.forceDestroy);
     }
 
     /**
@@ -101,6 +117,7 @@ public final class R2BucketArgs extends com.pulumi.resources.ResourceArgs {
 
     private R2BucketArgs(R2BucketArgs $) {
         this.accountId = $.accountId;
+        this.forceDestroy = $.forceDestroy;
         this.jurisdiction = $.jurisdiction;
         this.location = $.location;
         this.name = $.name;
@@ -144,6 +161,27 @@ public final class R2BucketArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder accountId(String accountId) {
             return accountId(Output.of(accountId));
+        }
+
+        /**
+         * @param forceDestroy Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can&#39;t be emptied. Objects protected by bucket lock rules can&#39;t be deleted, and in-progress multipart uploads aren&#39;t aborted, so a bucket that has any of these still can&#39;t be deleted. This setting exists only in Terraform and isn&#39;t sent to the Cloudflare API. Defaults to `false`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder forceDestroy(@Nullable Output<Boolean> forceDestroy) {
+            $.forceDestroy = forceDestroy;
+            return this;
+        }
+
+        /**
+         * @param forceDestroy Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can&#39;t be emptied. Objects protected by bucket lock rules can&#39;t be deleted, and in-progress multipart uploads aren&#39;t aborted, so a bucket that has any of these still can&#39;t be deleted. This setting exists only in Terraform and isn&#39;t sent to the Cloudflare API. Defaults to `false`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder forceDestroy(Boolean forceDestroy) {
+            return forceDestroy(Output.of(forceDestroy));
         }
 
         /**

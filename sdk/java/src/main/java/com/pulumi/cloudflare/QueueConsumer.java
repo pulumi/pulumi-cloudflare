@@ -18,8 +18,13 @@ import javax.annotation.Nullable;
 /**
  * Accepted Permissions
  * 
+ * - `Queues Metadata Read`
  * - `Queues Read`
  * - `Queues Write`
+ * - `Workers Admin`
+ * - `Workers Content Read-Only`
+ * - `Workers Editor`
+ * - `Workers Metadata Read-Only`
  * - `Workers Scripts Read`
  * - `Workers Scripts Write`
  * 
@@ -70,7 +75,9 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * &gt; This resource does not currently support `pulumi import`.
+ * ```sh
+ * $ pulumi import cloudflare:index/queueConsumer:QueueConsumer example &#39;&lt;account_id&gt;/&lt;queue_id&gt;/&lt;consumer_id&gt;&#39;
+ * ```
  * 
  */
 @ResourceType(type="cloudflare:index/queueConsumer:QueueConsumer")

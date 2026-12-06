@@ -23,6 +23,11 @@ public final class GetDnsRecordsInvokeResult {
     private @Nullable GetDnsRecordsComment comment;
     private @Nullable GetDnsRecordsContent content;
     /**
+     * @return Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prevCursor`.
+     * 
+     */
+    private @Nullable String cursor;
+    /**
      * @return Direction to order DNS records in.
      * Available values: &#34;asc&#34;, &#34;desc&#34;.
      * 
@@ -47,10 +52,15 @@ public final class GetDnsRecordsInvokeResult {
     private @Nullable GetDnsRecordsName name;
     /**
      * @return Field to order DNS records by.
-     * Available values: &#34;type&#34;, &#34;name&#34;, &#34;content&#34;, &#34;ttl&#34;, &#34;proxied&#34;.
+     * Available values: &#34;type&#34;, &#34;name&#34;, &#34;content&#34;, &#34;ttl&#34;, &#34;proxied&#34;, &#34;created*on&#34;, &#34;modified*on&#34;.
      * 
      */
     private String order;
+    /**
+     * @return Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+     * 
+     */
+    private @Nullable String prevCursor;
     /**
      * @return Whether the record is receiving the performance and security benefits of Cloudflare.
      * 
@@ -78,7 +88,7 @@ public final class GetDnsRecordsInvokeResult {
     private @Nullable String shadowingName;
     private @Nullable GetDnsRecordsTag tag;
     /**
-     * @return Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren&#39;t related to tags.
+     * @return Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren&#39;t related to tags. The legacy `tag-match` parameter is an alias for this parameter.
      * Available values: &#34;any&#34;, &#34;all&#34;.
      * 
      */
@@ -101,6 +111,13 @@ public final class GetDnsRecordsInvokeResult {
     }
     public Optional<GetDnsRecordsContent> content() {
         return Optional.ofNullable(this.content);
+    }
+    /**
+     * @return Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prevCursor`.
+     * 
+     */
+    public Optional<String> cursor() {
+        return Optional.ofNullable(this.cursor);
     }
     /**
      * @return Direction to order DNS records in.
@@ -137,11 +154,18 @@ public final class GetDnsRecordsInvokeResult {
     }
     /**
      * @return Field to order DNS records by.
-     * Available values: &#34;type&#34;, &#34;name&#34;, &#34;content&#34;, &#34;ttl&#34;, &#34;proxied&#34;.
+     * Available values: &#34;type&#34;, &#34;name&#34;, &#34;content&#34;, &#34;ttl&#34;, &#34;proxied&#34;, &#34;created*on&#34;, &#34;modified*on&#34;.
      * 
      */
     public String order() {
         return this.order;
+    }
+    /**
+     * @return Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+     * 
+     */
+    public Optional<String> prevCursor() {
+        return Optional.ofNullable(this.prevCursor);
     }
     /**
      * @return Whether the record is receiving the performance and security benefits of Cloudflare.
@@ -182,7 +206,7 @@ public final class GetDnsRecordsInvokeResult {
         return Optional.ofNullable(this.tag);
     }
     /**
-     * @return Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren&#39;t related to tags.
+     * @return Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren&#39;t related to tags. The legacy `tag-match` parameter is an alias for this parameter.
      * Available values: &#34;any&#34;, &#34;all&#34;.
      * 
      */
@@ -216,12 +240,14 @@ public final class GetDnsRecordsInvokeResult {
     public static final class Builder {
         private @Nullable GetDnsRecordsComment comment;
         private @Nullable GetDnsRecordsContent content;
+        private @Nullable String cursor;
         private String direction;
         private Boolean includeShadowMetadata;
         private String match;
         private @Nullable Integer maxItems;
         private @Nullable GetDnsRecordsName name;
         private String order;
+        private @Nullable String prevCursor;
         private Boolean proxied;
         private List<GetDnsRecordsResult> results;
         private @Nullable String search;
@@ -236,12 +262,14 @@ public final class GetDnsRecordsInvokeResult {
     	      Objects.requireNonNull(defaults);
     	      this.comment = defaults.comment;
     	      this.content = defaults.content;
+    	      this.cursor = defaults.cursor;
     	      this.direction = defaults.direction;
     	      this.includeShadowMetadata = defaults.includeShadowMetadata;
     	      this.match = defaults.match;
     	      this.maxItems = defaults.maxItems;
     	      this.name = defaults.name;
     	      this.order = defaults.order;
+    	      this.prevCursor = defaults.prevCursor;
     	      this.proxied = defaults.proxied;
     	      this.results = defaults.results;
     	      this.search = defaults.search;
@@ -263,6 +291,12 @@ public final class GetDnsRecordsInvokeResult {
         public Builder content(@Nullable GetDnsRecordsContent content) {
 
             this.content = content;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder cursor(@Nullable String cursor) {
+
+            this.cursor = cursor;
             return this;
         }
         @CustomType.Setter
@@ -307,6 +341,12 @@ public final class GetDnsRecordsInvokeResult {
               throw new MissingRequiredPropertyException("GetDnsRecordsInvokeResult", "order");
             }
             this.order = order;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder prevCursor(@Nullable String prevCursor) {
+
+            this.prevCursor = prevCursor;
             return this;
         }
         @CustomType.Setter
@@ -376,12 +416,14 @@ public final class GetDnsRecordsInvokeResult {
             final var _resultValue = new GetDnsRecordsInvokeResult();
             _resultValue.comment = comment;
             _resultValue.content = content;
+            _resultValue.cursor = cursor;
             _resultValue.direction = direction;
             _resultValue.includeShadowMetadata = includeShadowMetadata;
             _resultValue.match = match;
             _resultValue.maxItems = maxItems;
             _resultValue.name = name;
             _resultValue.order = order;
+            _resultValue.prevCursor = prevCursor;
             _resultValue.proxied = proxied;
             _resultValue.results = results;
             _resultValue.search = search;

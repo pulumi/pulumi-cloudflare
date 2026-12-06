@@ -28,7 +28,7 @@ class GetSpectrumApplicationResult:
     """
     A collection of values returned by getSpectrumApplication.
     """
-    def __init__(__self__, app_id=None, argo_smart_routing=None, created_on=None, dns=None, edge_ips=None, filter=None, id=None, ip_firewall=None, modified_on=None, origin_directs=None, origin_dns=None, origin_port=None, origin_worker_id=None, origin_worker_name=None, origin_worker_status=None, protocol=None, proxy_protocol=None, tls=None, traffic_type=None, virtual_network_id=None, zone_id=None):
+    def __init__(__self__, app_id=None, argo_smart_routing=None, created_on=None, dns=None, edge_alpn_protocols=None, edge_ips=None, filter=None, id=None, ip_firewall=None, modified_on=None, origin_directs=None, origin_dns=None, origin_port=None, origin_worker_id=None, origin_worker_name=None, origin_worker_status=None, protocol=None, proxy_protocol=None, tls=None, traffic_type=None, virtual_network_id=None, zone_id=None):
         if app_id and not isinstance(app_id, str):
             raise TypeError("Expected argument 'app_id' to be a str")
         pulumi.set(__self__, "app_id", app_id)
@@ -41,6 +41,9 @@ class GetSpectrumApplicationResult:
         if dns and not isinstance(dns, dict):
             raise TypeError("Expected argument 'dns' to be a dict")
         pulumi.set(__self__, "dns", dns)
+        if edge_alpn_protocols and not isinstance(edge_alpn_protocols, list):
+            raise TypeError("Expected argument 'edge_alpn_protocols' to be a list")
+        pulumi.set(__self__, "edge_alpn_protocols", edge_alpn_protocols)
         if edge_ips and not isinstance(edge_ips, dict):
             raise TypeError("Expected argument 'edge_ips' to be a dict")
         pulumi.set(__self__, "edge_ips", edge_ips)
@@ -127,6 +130,15 @@ class GetSpectrumApplicationResult:
         return pulumi.get(self, "dns")
 
     @_builtins.property
+    @pulumi.getter(name="edgeAlpnProtocols")
+    def edge_alpn_protocols(self) -> Sequence[_builtins.str]:
+        """
+        ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+        Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
+        """
+        return pulumi.get(self, "edge_alpn_protocols")
+
+    @_builtins.property
     @pulumi.getter(name="edgeIps")
     def edge_ips(self) -> 'outputs.GetSpectrumApplicationEdgeIpsResult':
         """
@@ -193,7 +205,7 @@ class GetSpectrumApplicationResult:
     @pulumi.getter(name="originWorkerId")
     def origin_worker_id(self) -> _builtins.str:
         """
-        Optional Worker script tag (worker ID) to use as the application's origin. Only supported for TCP applications with traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. tls may only be "off" or "flexible".
+        Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off".
         """
         return pulumi.get(self, "origin_worker_id")
 
@@ -245,16 +257,12 @@ class GetSpectrumApplicationResult:
     def traffic_type(self) -> _builtins.str:
         """
         Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`.
-        Available values: "direct", "http", "https", "worker".
         """
         return pulumi.get(self, "traffic_type")
 
     @_builtins.property
     @pulumi.getter(name="virtualNetworkId")
     def virtual_network_id(self) -> _builtins.str:
-        """
-        Optional UUID of a virtual network for routing origin traffic through tunnel virtual networks.
-        """
         return pulumi.get(self, "virtual_network_id")
 
     @_builtins.property
@@ -276,6 +284,7 @@ class AwaitableGetSpectrumApplicationResult(GetSpectrumApplicationResult):
             argo_smart_routing=self.argo_smart_routing,
             created_on=self.created_on,
             dns=self.dns,
+            edge_alpn_protocols=self.edge_alpn_protocols,
             edge_ips=self.edge_ips,
             filter=self.filter,
             id=self.id,
@@ -331,6 +340,7 @@ def get_spectrum_application(app_id: Optional[_builtins.str] = None,
         argo_smart_routing=pulumi.get(__ret__, 'argo_smart_routing'),
         created_on=pulumi.get(__ret__, 'created_on'),
         dns=pulumi.get(__ret__, 'dns'),
+        edge_alpn_protocols=pulumi.get(__ret__, 'edge_alpn_protocols'),
         edge_ips=pulumi.get(__ret__, 'edge_ips'),
         filter=pulumi.get(__ret__, 'filter'),
         id=pulumi.get(__ret__, 'id'),
@@ -383,6 +393,7 @@ def get_spectrum_application_output(app_id: pulumi.Input[Optional[Optional[_buil
         argo_smart_routing=pulumi.get(__response__, 'argo_smart_routing'),
         created_on=pulumi.get(__response__, 'created_on'),
         dns=pulumi.get(__response__, 'dns'),
+        edge_alpn_protocols=pulumi.get(__response__, 'edge_alpn_protocols'),
         edge_ips=pulumi.get(__response__, 'edge_ips'),
         filter=pulumi.get(__response__, 'filter'),
         id=pulumi.get(__response__, 'id'),

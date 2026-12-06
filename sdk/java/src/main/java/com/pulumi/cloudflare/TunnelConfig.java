@@ -15,6 +15,7 @@ import com.pulumi.core.internal.Codegen;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
@@ -26,6 +27,9 @@ import javax.annotation.Nullable;
  * - `Cloudflare One Connectors Write`
  * - `Cloudflare Tunnel Read`
  * - `Cloudflare Tunnel Write`
+ * - `Connectivity Directory Admin`
+ * - `Connectivity Directory Bind`
+ * - `Connectivity Directory Read`
  * 
  * ## Example Usage
  * 
@@ -147,14 +151,14 @@ public class TunnelConfig extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="config", refs={TunnelConfigConfig.class}, tree="[0]")
-    private Output<TunnelConfigConfig> config;
+    private Output</* @Nullable */ TunnelConfigConfig> config;
 
     /**
      * @return The tunnel configuration and ingress rules.
      * 
      */
-    public Output<TunnelConfigConfig> config() {
-        return this.config;
+    public Output<Optional<TunnelConfigConfig>> config() {
+        return Codegen.optional(this.config);
     }
     @Export(name="createdAt", refs={String.class}, tree="[0]")
     private Output<String> createdAt;

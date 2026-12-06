@@ -9,8 +9,13 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `Queues Metadata Read`
  * - `Queues Read`
  * - `Queues Write`
+ * - `Workers Admin`
+ * - `Workers Content Read-Only`
+ * - `Workers Editor`
+ * - `Workers Metadata Read-Only`
  * - `Workers Scripts Read`
  * - `Workers Scripts Write`
  *
@@ -24,6 +29,10 @@ import * as utilities from "./utilities";
  *     accountId: "023e105f4ecef8ad9ca31a8372d0c353",
  *     queueName: "example-queue",
  *     jurisdiction: "eu",
+ *     settings: {
+ *         deliveryDelay: 5,
+ *         messageRetentionPeriod: 3600,
+ *     },
  * });
  * ```
  *
@@ -88,6 +97,9 @@ export class Queue extends pulumi.CustomResource {
     declare public /*out*/ readonly producersTotalCount: pulumi.Output<number>;
     declare public /*out*/ readonly queueId: pulumi.Output<string>;
     declare public readonly queueName: pulumi.Output<string>;
+    /**
+     * Optional delivery and message retention settings for the new queue.
+     */
     declare public readonly settings: pulumi.Output<outputs.QueueSettings>;
 
     /**
@@ -159,6 +171,9 @@ export interface QueueState {
     producersTotalCount?: pulumi.Input<number | undefined>;
     queueId?: pulumi.Input<string | undefined>;
     queueName?: pulumi.Input<string | undefined>;
+    /**
+     * Optional delivery and message retention settings for the new queue.
+     */
     settings?: pulumi.Input<inputs.QueueSettings | undefined>;
 }
 
@@ -175,5 +190,8 @@ export interface QueueArgs {
      */
     jurisdiction?: pulumi.Input<string | undefined>;
     queueName: pulumi.Input<string>;
+    /**
+     * Optional delivery and message retention settings for the new queue.
+     */
     settings?: pulumi.Input<inputs.QueueSettings | undefined>;
 }

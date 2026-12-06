@@ -66,6 +66,21 @@ public final class LogpushJobState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Sanitized destination descriptor with credentials removed.
+     * 
+     */
+    @Import(name="destinationName")
+    private @Nullable Output<String> destinationName;
+
+    /**
+     * @return Sanitized destination descriptor with credentials removed.
+     * 
+     */
+    public Optional<Output<String>> destinationName() {
+        return Optional.ofNullable(this.destinationName);
+    }
+
+    /**
      * Flag that indicates if the job is enabled.
      * 
      */
@@ -327,6 +342,7 @@ public final class LogpushJobState extends com.pulumi.resources.ResourceArgs {
         this.accountId = $.accountId;
         this.dataset = $.dataset;
         this.destinationConf = $.destinationConf;
+        this.destinationName = $.destinationName;
         this.enabled = $.enabled;
         this.errorMessage = $.errorMessage;
         this.filter = $.filter;
@@ -426,6 +442,27 @@ public final class LogpushJobState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder destinationConf(String destinationConf) {
             return destinationConf(Output.of(destinationConf));
+        }
+
+        /**
+         * @param destinationName Sanitized destination descriptor with credentials removed.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder destinationName(@Nullable Output<String> destinationName) {
+            $.destinationName = destinationName;
+            return this;
+        }
+
+        /**
+         * @param destinationName Sanitized destination descriptor with credentials removed.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder destinationName(String destinationName) {
+            return destinationName(Output.of(destinationName));
         }
 
         /**

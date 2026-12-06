@@ -93,8 +93,13 @@ def get_queue_consumers(account_id: Optional[_builtins.str] = None,
     """
     Accepted Permissions
 
+    - `Queues Metadata Read`
     - `Queues Read`
     - `Queues Write`
+    - `Workers Admin`
+    - `Workers Content Read-Only`
+    - `Workers Editor`
+    - `Workers Metadata Read-Only`
     - `Workers Scripts Read`
     - `Workers Scripts Write`
 
@@ -132,8 +137,13 @@ def get_queue_consumers_output(account_id: pulumi.Input[Optional[Optional[_built
     """
     Accepted Permissions
 
+    - `Queues Metadata Read`
     - `Queues Read`
     - `Queues Write`
+    - `Workers Admin`
+    - `Workers Content Read-Only`
+    - `Workers Editor`
+    - `Workers Metadata Read-Only`
     - `Workers Scripts Read`
     - `Workers Scripts Write`
 

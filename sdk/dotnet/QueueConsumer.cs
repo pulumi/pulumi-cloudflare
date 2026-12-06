@@ -12,8 +12,13 @@ namespace Pulumi.Cloudflare
     /// <summary>
     /// Accepted Permissions
     /// 
+    /// - `Queues Metadata Read`
     /// - `Queues Read`
     /// - `Queues Write`
+    /// - `Workers Admin`
+    /// - `Workers Content Read-Only`
+    /// - `Workers Editor`
+    /// - `Workers Metadata Read-Only`
     /// - `Workers Scripts Read`
     /// - `Workers Scripts Write`
     /// 
@@ -49,7 +54,9 @@ namespace Pulumi.Cloudflare
     /// 
     /// ## Import
     /// 
-    /// &gt; This resource does not currently support `pulumi import`.
+    /// ```sh
+    /// $ pulumi import cloudflare:index/queueConsumer:QueueConsumer example '&lt;account_id&gt;/&lt;queue_id&gt;/&lt;consumer_id&gt;'
+    /// ```
     /// </summary>
     [CloudflareResourceType("cloudflare:index/queueConsumer:QueueConsumer")]
     public partial class QueueConsumer : global::Pulumi.CustomResource

@@ -44,7 +44,7 @@ public final class GetZeroTrustGatewayPoliciesResult {
      */
     private Boolean enabled;
     /**
-     * @return Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+     * @return Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
      * 
      */
     private GetZeroTrustGatewayPoliciesResultExpiration expiration;
@@ -156,7 +156,7 @@ public final class GetZeroTrustGatewayPoliciesResult {
         return this.enabled;
     }
     /**
-     * @return Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+     * @return Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
      * 
      */
     public GetZeroTrustGatewayPoliciesResultExpiration expiration() {

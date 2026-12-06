@@ -11,12 +11,39 @@ namespace Pulumi.Cloudflare
 {
     public static class GetAiSearchNamespaces
     {
+        /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `AI Search Metadata Read`
+        /// - `AI Search Read`
+        /// - `AI Search Write`
+        /// - `Auto Rag Read`
+        /// - `Auto Rag Write`
+        /// </summary>
         public static Task<GetAiSearchNamespacesResult> InvokeAsync(GetAiSearchNamespacesArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetAiSearchNamespacesResult>("cloudflare:index/getAiSearchNamespaces:getAiSearchNamespaces", args ?? new GetAiSearchNamespacesArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `AI Search Metadata Read`
+        /// - `AI Search Read`
+        /// - `AI Search Write`
+        /// - `Auto Rag Read`
+        /// - `Auto Rag Write`
+        /// </summary>
         public static Output<GetAiSearchNamespacesResult> Invoke(GetAiSearchNamespacesInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetAiSearchNamespacesResult>("cloudflare:index/getAiSearchNamespaces:getAiSearchNamespaces", args ?? new GetAiSearchNamespacesInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `AI Search Metadata Read`
+        /// - `AI Search Read`
+        /// - `AI Search Write`
+        /// - `Auto Rag Read`
+        /// - `Auto Rag Write`
+        /// </summary>
         public static Output<GetAiSearchNamespacesResult> Invoke(GetAiSearchNamespacesInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetAiSearchNamespacesResult>("cloudflare:index/getAiSearchNamespaces:getAiSearchNamespaces", args ?? new GetAiSearchNamespacesInvokeArgs(), options.WithDefaults());
     }

@@ -3,8 +3,10 @@
 
 package com.pulumi.cloudflare.outputs;
 
+import com.pulumi.cloudflare.outputs.ZeroTrustAccessApplicationDestinationOverride;
 import com.pulumi.core.annotations.CustomType;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -32,6 +34,11 @@ public final class ZeroTrustAccessApplicationDestination {
      * 
      */
     private @Nullable String mcpServerId;
+    /**
+     * @return Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+     * 
+     */
+    private @Nullable List<ZeroTrustAccessApplicationDestinationOverride> overrides;
     /**
      * @return The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
      * 
@@ -89,6 +96,13 @@ public final class ZeroTrustAccessApplicationDestination {
         return Optional.ofNullable(this.mcpServerId);
     }
     /**
+     * @return Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+     * 
+     */
+    public List<ZeroTrustAccessApplicationDestinationOverride> overrides() {
+        return this.overrides == null ? List.of() : this.overrides;
+    }
+    /**
      * @return The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
      * 
      */
@@ -137,6 +151,7 @@ public final class ZeroTrustAccessApplicationDestination {
         private @Nullable String hostname;
         private @Nullable String l4Protocol;
         private @Nullable String mcpServerId;
+        private @Nullable List<ZeroTrustAccessApplicationDestinationOverride> overrides;
         private @Nullable String portRange;
         private @Nullable String type;
         private @Nullable String uri;
@@ -149,6 +164,7 @@ public final class ZeroTrustAccessApplicationDestination {
     	      this.hostname = defaults.hostname;
     	      this.l4Protocol = defaults.l4Protocol;
     	      this.mcpServerId = defaults.mcpServerId;
+    	      this.overrides = defaults.overrides;
     	      this.portRange = defaults.portRange;
     	      this.type = defaults.type;
     	      this.uri = defaults.uri;
@@ -179,6 +195,15 @@ public final class ZeroTrustAccessApplicationDestination {
 
             this.mcpServerId = mcpServerId;
             return this;
+        }
+        @CustomType.Setter
+        public Builder overrides(@Nullable List<ZeroTrustAccessApplicationDestinationOverride> overrides) {
+
+            this.overrides = overrides;
+            return this;
+        }
+        public Builder overrides(ZeroTrustAccessApplicationDestinationOverride... overrides) {
+            return overrides(List.of(overrides));
         }
         @CustomType.Setter
         public Builder portRange(@Nullable String portRange) {
@@ -216,6 +241,7 @@ public final class ZeroTrustAccessApplicationDestination {
             _resultValue.hostname = hostname;
             _resultValue.l4Protocol = l4Protocol;
             _resultValue.mcpServerId = mcpServerId;
+            _resultValue.overrides = overrides;
             _resultValue.portRange = portRange;
             _resultValue.type = type;
             _resultValue.uri = uri;

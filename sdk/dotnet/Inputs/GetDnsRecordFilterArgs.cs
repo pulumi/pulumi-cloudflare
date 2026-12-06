@@ -19,6 +19,12 @@ namespace Pulumi.Cloudflare.Inputs
         public Input<Inputs.GetDnsRecordFilterContentInputArgs>? Content { get; set; }
 
         /// <summary>
+        /// Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `Page` and `PrevCursor`.
+        /// </summary>
+        [Input("cursor")]
+        public Input<string>? Cursor { get; set; }
+
+        /// <summary>
         /// Direction to order DNS records in.
         /// Available values: "asc", "desc".
         /// </summary>
@@ -37,10 +43,16 @@ namespace Pulumi.Cloudflare.Inputs
 
         /// <summary>
         /// Field to order DNS records by.
-        /// Available values: "type", "name", "content", "ttl", "proxied".
+        /// Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
         /// </summary>
         [Input("order", required: true)]
         public Input<string> Order { get; set; } = null!;
+
+        /// <summary>
+        /// Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `Page` and `Cursor`.
+        /// </summary>
+        [Input("prevCursor")]
+        public Input<string>? PrevCursor { get; set; }
 
         /// <summary>
         /// Whether the record is receiving the performance and security benefits of Cloudflare.
@@ -70,7 +82,7 @@ namespace Pulumi.Cloudflare.Inputs
         public Input<Inputs.GetDnsRecordFilterTagInputArgs>? Tag { get; set; }
 
         /// <summary>
-        /// Whether to match all tag search requirements or at least one (any). If set to `All`, acts like a logical AND between tag filters. If set to `Any`, acts like a logical OR instead. Note that the regular `Match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+        /// Whether to match all tag search requirements or at least one (any). If set to `All`, acts like a logical AND between tag filters. If set to `Any`, acts like a logical OR instead. Note that the regular `Match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
         /// Available values: "any", "all".
         /// </summary>
         [Input("tagMatch", required: true)]

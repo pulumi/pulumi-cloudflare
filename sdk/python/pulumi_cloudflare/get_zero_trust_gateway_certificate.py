@@ -160,7 +160,7 @@ class GetZeroTrustGatewayCertificateResult:
     @pulumi.getter
     def region(self) -> _builtins.str:
         """
-        Indicate the read-only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
+        Indicate the read-only Data Localization Suite region the certificate authority's key material is pinned to. This corresponds to one of the regions selected for the account via the account region setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates that were created without a region.
         """
         return pulumi.get(self, "region")
 
@@ -211,6 +211,11 @@ def get_zero_trust_gateway_certificate(account_id: Optional[_builtins.str] = Non
                                        certificate_id: Optional[_builtins.str] = None,
                                        opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetZeroTrustGatewayCertificateResult:
     """
+    Accepted Permissions
+
+    - `Zero Trust Read`
+    - `Zero Trust Write`
+
     ## Example Usage
 
     ```python
@@ -251,6 +256,11 @@ def get_zero_trust_gateway_certificate_output(account_id: pulumi.Input[Optional[
                                               certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustGatewayCertificateResult]:
     """
+    Accepted Permissions
+
+    - `Zero Trust Read`
+    - `Zero Trust Write`
+
     ## Example Usage
 
     ```python

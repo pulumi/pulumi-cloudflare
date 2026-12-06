@@ -332,6 +332,31 @@ class Ruleset(pulumi.CustomResource):
             }])
         ```
 
+        ## Rules passed through a module variable
+
+        When `rules` reach this resource through a module variable with an object type,
+        Terraform silently drops every attribute the type doesn't declare. Those fields
+        arrive as `null`, and the plan shows them being removed, even right after
+        `pulumi import`. Fields often missed this way include
+        `action_parameters.phases`, `products`, `ruleset`, `rulesets` and `rules`, and
+        `ratelimit.counting_expression`.
+
+        > Don't apply a plan that shows these removals. The apply removes the fields
+           from the live rules.
+
+        Declare every attribute your rules use in the variable's type:
+
+        ```python
+        import pulumi
+
+        config = pulumi.Config()
+        rules = config.require_object("rules")
+        ```
+
+        Or use `type = any` for the variable. To check, evaluate the rules value the
+        module passes to this resource in `terraform console`. Dropped fields are
+        missing from it.
+
         ## Import
 
         ```sh
@@ -377,6 +402,31 @@ class Ruleset(pulumi.CustomResource):
                 "ref": "my_rule",
             }])
         ```
+
+        ## Rules passed through a module variable
+
+        When `rules` reach this resource through a module variable with an object type,
+        Terraform silently drops every attribute the type doesn't declare. Those fields
+        arrive as `null`, and the plan shows them being removed, even right after
+        `pulumi import`. Fields often missed this way include
+        `action_parameters.phases`, `products`, `ruleset`, `rulesets` and `rules`, and
+        `ratelimit.counting_expression`.
+
+        > Don't apply a plan that shows these removals. The apply removes the fields
+           from the live rules.
+
+        Declare every attribute your rules use in the variable's type:
+
+        ```python
+        import pulumi
+
+        config = pulumi.Config()
+        rules = config.require_object("rules")
+        ```
+
+        Or use `type = any` for the variable. To check, evaluate the rules value the
+        module passes to this resource in `terraform console`. Dropped fields are
+        missing from it.
 
         ## Import
 

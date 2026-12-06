@@ -113,6 +113,11 @@ import * as utilities from "./utilities";
  *     },
  *     observability: {
  *         enabled: true,
+ *         agents: {
+ *             enabled: true,
+ *             headSamplingRate: 0.1,
+ *             persist: true,
+ *         },
  *         headSamplingRate: 0.1,
  *         issues: {
  *             enabled: true,
@@ -342,7 +347,7 @@ export class WorkersScript extends pulumi.CustomResource {
      */
     declare public readonly packageDependencies: pulumi.Output<outputs.WorkersScriptPackageDependency[] | undefined>;
     /**
-     * Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+     * Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
      */
     declare public readonly placement: pulumi.Output<outputs.WorkersScriptPlacement>;
     /**
@@ -628,7 +633,7 @@ export interface WorkersScriptState {
      */
     packageDependencies?: pulumi.Input<pulumi.Input<inputs.WorkersScriptPackageDependency>[] | undefined>;
     /**
-     * Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+     * Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
      */
     placement?: pulumi.Input<inputs.WorkersScriptPlacement | undefined>;
     /**
@@ -768,7 +773,7 @@ export interface WorkersScriptArgs {
      */
     packageDependencies?: pulumi.Input<pulumi.Input<inputs.WorkersScriptPackageDependency>[] | undefined>;
     /**
-     * Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+     * Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
      */
     placement?: pulumi.Input<inputs.WorkersScriptPlacement | undefined>;
     /**

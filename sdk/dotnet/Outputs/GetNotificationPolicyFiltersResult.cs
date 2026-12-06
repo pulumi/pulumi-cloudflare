@@ -38,9 +38,29 @@ namespace Pulumi.Cloudflare.Outputs
         /// </summary>
         public readonly ImmutableArray<string> AlertTriggerPreferences;
         /// <summary>
+        /// Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+        /// </summary>
+        public readonly ImmutableArray<string> AlertTriggerPreferencesLongWindows;
+        /// <summary>
+        /// Usage depends on specific alert type. Takes at most one value, a number as a string.
+        /// </summary>
+        public readonly ImmutableArray<string> AlertTriggerPreferencesMinimumThresholds;
+        /// <summary>
+        /// Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `&lt;` unless alert*trigger*preferences is threshold.
+        /// </summary>
+        public readonly ImmutableArray<string> AlertTriggerPreferencesOperators;
+        /// <summary>
+        /// Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+        /// </summary>
+        public readonly ImmutableArray<string> AlertTriggerPreferencesShortWindows;
+        /// <summary>
         /// Usage depends on specific alert type
         /// </summary>
         public readonly ImmutableArray<string> AlertTriggerPreferencesValues;
+        /// <summary>
+        /// Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+        /// </summary>
+        public readonly ImmutableArray<string> CheckIds;
         /// <summary>
         /// Used for configuring load*balancing*pool*enablement*alert
         /// </summary>
@@ -61,6 +81,10 @@ namespace Pulumi.Cloudflare.Outputs
         /// Used for configuring pages*event*alert
         /// </summary>
         public readonly ImmutableArray<string> Events;
+        /// <summary>
+        /// Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum.
+        /// </summary>
+        public readonly ImmutableArray<string> ExecutionIntervals;
         /// <summary>
         /// Usage depends on specific alert type
         /// </summary>
@@ -126,6 +150,10 @@ namespace Pulumi.Cloudflare.Outputs
         /// </summary>
         public readonly ImmutableArray<string> Protocols;
         /// <summary>
+        /// Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+        /// </summary>
+        public readonly ImmutableArray<string> QueryIds;
+        /// <summary>
         /// Usage depends on specific alert type
         /// </summary>
         public readonly ImmutableArray<string> QueryTags;
@@ -146,6 +174,10 @@ namespace Pulumi.Cloudflare.Outputs
         /// </summary>
         public readonly ImmutableArray<string> Slos;
         /// <summary>
+        /// Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+        /// </summary>
+        public readonly ImmutableArray<string> Sources;
+        /// <summary>
         /// Used for configuring health*check*status_notification
         /// </summary>
         public readonly ImmutableArray<string> Statuses;
@@ -165,6 +197,10 @@ namespace Pulumi.Cloudflare.Outputs
         /// Access service token IDs to include for expiring*service*token_alert. Omit this property to include all current and future service tokens.
         /// </summary>
         public readonly ImmutableArray<string> TokenIds;
+        /// <summary>
+        /// Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+        /// </summary>
+        public readonly ImmutableArray<string> TotalSpendDollars;
         /// <summary>
         /// Used for configuring traffic*anomalies*alert
         /// </summary>
@@ -204,7 +240,17 @@ namespace Pulumi.Cloudflare.Outputs
 
             ImmutableArray<string> alertTriggerPreferences,
 
+            ImmutableArray<string> alertTriggerPreferencesLongWindows,
+
+            ImmutableArray<string> alertTriggerPreferencesMinimumThresholds,
+
+            ImmutableArray<string> alertTriggerPreferencesOperators,
+
+            ImmutableArray<string> alertTriggerPreferencesShortWindows,
+
             ImmutableArray<string> alertTriggerPreferencesValues,
+
+            ImmutableArray<string> checkIds,
 
             ImmutableArray<string> enableds,
 
@@ -215,6 +261,8 @@ namespace Pulumi.Cloudflare.Outputs
             ImmutableArray<string> eventTypes,
 
             ImmutableArray<string> events,
+
+            ImmutableArray<string> executionIntervals,
 
             ImmutableArray<string> groupBies,
 
@@ -248,6 +296,8 @@ namespace Pulumi.Cloudflare.Outputs
 
             ImmutableArray<string> protocols,
 
+            ImmutableArray<string> queryIds,
+
             ImmutableArray<string> queryTags,
 
             ImmutableArray<string> requestsPerSeconds,
@@ -258,6 +308,8 @@ namespace Pulumi.Cloudflare.Outputs
 
             ImmutableArray<string> slos,
 
+            ImmutableArray<string> sources,
+
             ImmutableArray<string> statuses,
 
             ImmutableArray<string> targetHostnames,
@@ -267,6 +319,8 @@ namespace Pulumi.Cloudflare.Outputs
             ImmutableArray<string> targetZoneNames,
 
             ImmutableArray<string> tokenIds,
+
+            ImmutableArray<string> totalSpendDollars,
 
             ImmutableArray<string> trafficExclusions,
 
@@ -286,12 +340,18 @@ namespace Pulumi.Cloudflare.Outputs
             AffectedLocations = affectedLocations;
             AirportCodes = airportCodes;
             AlertTriggerPreferences = alertTriggerPreferences;
+            AlertTriggerPreferencesLongWindows = alertTriggerPreferencesLongWindows;
+            AlertTriggerPreferencesMinimumThresholds = alertTriggerPreferencesMinimumThresholds;
+            AlertTriggerPreferencesOperators = alertTriggerPreferencesOperators;
+            AlertTriggerPreferencesShortWindows = alertTriggerPreferencesShortWindows;
             AlertTriggerPreferencesValues = alertTriggerPreferencesValues;
+            CheckIds = checkIds;
             Enableds = enableds;
             Environments = environments;
             EventSources = eventSources;
             EventTypes = eventTypes;
             Events = events;
+            ExecutionIntervals = executionIntervals;
             GroupBies = groupBies;
             HealthCheckIds = healthCheckIds;
             IncidentImpacts = incidentImpacts;
@@ -308,16 +368,19 @@ namespace Pulumi.Cloudflare.Outputs
             Products = products;
             ProjectIds = projectIds;
             Protocols = protocols;
+            QueryIds = queryIds;
             QueryTags = queryTags;
             RequestsPerSeconds = requestsPerSeconds;
             Selectors = selectors;
             Services = services;
             Slos = slos;
+            Sources = sources;
             Statuses = statuses;
             TargetHostnames = targetHostnames;
             TargetIps = targetIps;
             TargetZoneNames = targetZoneNames;
             TokenIds = tokenIds;
+            TotalSpendDollars = totalSpendDollars;
             TrafficExclusions = trafficExclusions;
             TunnelIds = tunnelIds;
             TunnelNames = tunnelNames;

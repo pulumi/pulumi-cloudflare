@@ -46,7 +46,7 @@ public final class GetZeroTrustDevicePostureRulesResultInput {
     private String cn;
     /**
      * @return Compliance Status.
-     * Available values: &#34;compliant&#34;, &#34;noncompliant&#34;, &#34;unknown&#34;, &#34;notapplicable&#34;, &#34;ingraceperiod&#34;, &#34;error&#34;.
+     * Available values: &#34;compliant&#34;, &#34;noncompliant&#34;, &#34;unknown&#34;, &#34;notapplicable&#34;, &#34;ingraceperiod&#34;, &#34;error&#34;, &#34;conflict&#34;, &#34;configmanager&#34;.
      * 
      */
     private String complianceStatus;
@@ -291,7 +291,7 @@ public final class GetZeroTrustDevicePostureRulesResultInput {
     }
     /**
      * @return Compliance Status.
-     * Available values: &#34;compliant&#34;, &#34;noncompliant&#34;, &#34;unknown&#34;, &#34;notapplicable&#34;, &#34;ingraceperiod&#34;, &#34;error&#34;.
+     * Available values: &#34;compliant&#34;, &#34;noncompliant&#34;, &#34;unknown&#34;, &#34;notapplicable&#34;, &#34;ingraceperiod&#34;, &#34;error&#34;, &#34;conflict&#34;, &#34;configmanager&#34;.
      * 
      */
     public String complianceStatus() {

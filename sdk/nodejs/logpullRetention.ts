@@ -9,6 +9,8 @@ import * as utilities from "./utilities";
  *
  * - `Logs Read`
  * - `Logs Write`
+ * - `Observability Read`
+ * - `Observability Write`
  *
  * ## Example Usage
  *

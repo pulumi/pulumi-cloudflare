@@ -50,8 +50,8 @@ import javax.annotation.Nullable;
  *             .zoneId("023e105f4ecef8ad9ca31a8372d0c353")
  *             .enabled(true)
  *             .endpoint("/metrics")
- *             .hideOriginalIp(true)
  *             .measurementId("GTM-P2F3N47Q")
+ *             .hideOriginalIp(true)
  *             .setUpTag(true)
  *             .build());
  * 
@@ -98,14 +98,17 @@ public class GoogleTagGateway extends com.pulumi.resources.CustomResource {
         return this.endpoint;
     }
     /**
-     * Hides the original client IP address from Google when enabled.
+     * Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+     * 
+     * @deprecated This attribute is deprecated.
      * 
      */
+    @Deprecated
     @Export(name="hideOriginalIp", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> hideOriginalIp;
 
     /**
-     * @return Hides the original client IP address from Google when enabled.
+     * @return Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
      * 
      */
     public Output<Boolean> hideOriginalIp() {

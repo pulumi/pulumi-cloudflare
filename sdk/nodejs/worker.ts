@@ -32,6 +32,11 @@ import * as utilities from "./utilities";
  *     name: "my-worker",
  *     logpush: true,
  *     observability: {
+ *         agents: {
+ *             enabled: true,
+ *             headSamplingRate: 1,
+ *             persist: true,
+ *         },
  *         enabled: true,
  *         headSamplingRate: 1,
  *         issues: {
@@ -69,6 +74,11 @@ import * as utilities from "./utilities";
  *         },
  *         logpush: true,
  *         observability: {
+ *             agents: {
+ *                 enabled: true,
+ *                 headSamplingRate: 1,
+ *                 persist: true,
+ *             },
  *             enabled: true,
  *             headSamplingRate: 1,
  *             issues: {

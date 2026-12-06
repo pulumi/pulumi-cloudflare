@@ -71,6 +71,11 @@ export interface GetSpectrumApplicationResult {
      */
     readonly dns: outputs.GetSpectrumApplicationDns;
     /**
+     * ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+     * Notes: Requires tls "flexible", "full" or "strict", and is not available with trafficType "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
+     */
+    readonly edgeAlpnProtocols: string[];
+    /**
      * The anycast edge IP configuration for the hostname of this application.
      */
     readonly edgeIps: outputs.GetSpectrumApplicationEdgeIps;
@@ -102,7 +107,7 @@ export interface GetSpectrumApplicationResult {
      */
     readonly originPort: any;
     /**
-     * Optional Worker script tag (worker ID) to use as the application's origin. Only supported for TCP applications with traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. tls may only be "off" or "flexible".
+     * Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off".
      */
     readonly originWorkerId: string;
     /**
@@ -130,12 +135,8 @@ export interface GetSpectrumApplicationResult {
     readonly tls: string;
     /**
      * Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `originWorkerId`.
-     * Available values: "direct", "http", "https", "worker".
      */
     readonly trafficType: string;
-    /**
-     * Optional UUID of a virtual network for routing origin traffic through tunnel virtual networks.
-     */
     readonly virtualNetworkId: string;
     /**
      * Zone identifier.

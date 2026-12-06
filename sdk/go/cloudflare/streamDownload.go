@@ -14,6 +14,8 @@ import (
 
 // Accepted Permissions
 //
+// - `AI Search Index Engine`
+// - `Stream Metadata Read`
 // - `Stream Read`
 // - `Stream Write`
 //

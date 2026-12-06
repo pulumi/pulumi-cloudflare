@@ -257,6 +257,8 @@ class _ZeroTrustAccessAiControlsMcpServerState:
         :param pulumi.Input[_builtins.str] name: Display name for the MCP server.
         :param pulumi.Input[_builtins.str] registered_at: Timestamp of the most recent successful admin OAuth registration.
         :param pulumi.Input[_builtins.bool] secure_web_gateway: Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
+        :param pulumi.Input[_builtins.str] status: Current sync state of the server
+               Available values: "waiting", "ready", "stale", "error".
         :param pulumi.Input[Sequence[pulumi.Input['ZeroTrustAccessAiControlsMcpServerUpdatedPromptArgs']]] updated_prompts: Server-wide prompt capability overrides.
         :param pulumi.Input[Sequence[pulumi.Input['ZeroTrustAccessAiControlsMcpServerUpdatedToolArgs']]] updated_tools: Server-wide tool capability overrides.
         :param pulumi.Input[_builtins.str] zero_trust_access_ai_controls_mcp_server_id: Unique identifier for the MCP server.
@@ -541,6 +543,10 @@ class _ZeroTrustAccessAiControlsMcpServerState:
     @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Current sync state of the server
+        Available values: "waiting", "ready", "stale", "error".
+        """
         return pulumi.get(self, "status")
 
     @status.setter
@@ -859,6 +865,8 @@ class ZeroTrustAccessAiControlsMcpServer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: Display name for the MCP server.
         :param pulumi.Input[_builtins.str] registered_at: Timestamp of the most recent successful admin OAuth registration.
         :param pulumi.Input[_builtins.bool] secure_web_gateway: Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
+        :param pulumi.Input[_builtins.str] status: Current sync state of the server
+               Available values: "waiting", "ready", "stale", "error".
         :param pulumi.Input[Sequence[pulumi.Input[Union['ZeroTrustAccessAiControlsMcpServerUpdatedPromptArgs', 'ZeroTrustAccessAiControlsMcpServerUpdatedPromptArgsDict', 'outputs.ZeroTrustAccessAiControlsMcpServerUpdatedPrompt']]]] updated_prompts: Server-wide prompt capability overrides.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ZeroTrustAccessAiControlsMcpServerUpdatedToolArgs', 'ZeroTrustAccessAiControlsMcpServerUpdatedToolArgsDict', 'outputs.ZeroTrustAccessAiControlsMcpServerUpdatedTool']]]] updated_tools: Server-wide tool capability overrides.
         :param pulumi.Input[_builtins.str] zero_trust_access_ai_controls_mcp_server_id: Unique identifier for the MCP server.
@@ -1096,6 +1104,10 @@ class ZeroTrustAccessAiControlsMcpServer(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
+        """
+        Current sync state of the server
+        Available values: "waiting", "ready", "stale", "error".
+        """
         return pulumi.get(self, "status")
 
     @_builtins.property

@@ -36,6 +36,21 @@ public final class GetDnsRecordsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
+     * Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prevCursor`.
+     * 
+     */
+    @Import(name="cursor")
+    private @Nullable Output<String> cursor;
+
+    /**
+     * @return Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prevCursor`.
+     * 
+     */
+    public Optional<Output<String>> cursor() {
+        return Optional.ofNullable(this.cursor);
+    }
+
+    /**
      * Direction to order DNS records in.
      * Available values: &#34;asc&#34;, &#34;desc&#34;.
      * 
@@ -108,7 +123,7 @@ public final class GetDnsRecordsArgs extends com.pulumi.resources.InvokeArgs {
 
     /**
      * Field to order DNS records by.
-     * Available values: &#34;type&#34;, &#34;name&#34;, &#34;content&#34;, &#34;ttl&#34;, &#34;proxied&#34;.
+     * Available values: &#34;type&#34;, &#34;name&#34;, &#34;content&#34;, &#34;ttl&#34;, &#34;proxied&#34;, &#34;created*on&#34;, &#34;modified*on&#34;.
      * 
      */
     @Import(name="order")
@@ -116,11 +131,26 @@ public final class GetDnsRecordsArgs extends com.pulumi.resources.InvokeArgs {
 
     /**
      * @return Field to order DNS records by.
-     * Available values: &#34;type&#34;, &#34;name&#34;, &#34;content&#34;, &#34;ttl&#34;, &#34;proxied&#34;.
+     * Available values: &#34;type&#34;, &#34;name&#34;, &#34;content&#34;, &#34;ttl&#34;, &#34;proxied&#34;, &#34;created*on&#34;, &#34;modified*on&#34;.
      * 
      */
     public Optional<Output<String>> order() {
         return Optional.ofNullable(this.order);
+    }
+
+    /**
+     * Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+     * 
+     */
+    @Import(name="prevCursor")
+    private @Nullable Output<String> prevCursor;
+
+    /**
+     * @return Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+     * 
+     */
+    public Optional<Output<String>> prevCursor() {
+        return Optional.ofNullable(this.prevCursor);
     }
 
     /**
@@ -191,7 +221,7 @@ public final class GetDnsRecordsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren&#39;t related to tags.
+     * Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren&#39;t related to tags. The legacy `tag-match` parameter is an alias for this parameter.
      * Available values: &#34;any&#34;, &#34;all&#34;.
      * 
      */
@@ -199,7 +229,7 @@ public final class GetDnsRecordsArgs extends com.pulumi.resources.InvokeArgs {
     private @Nullable Output<String> tagMatch;
 
     /**
-     * @return Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren&#39;t related to tags.
+     * @return Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren&#39;t related to tags. The legacy `tag-match` parameter is an alias for this parameter.
      * Available values: &#34;any&#34;, &#34;all&#34;.
      * 
      */
@@ -244,12 +274,14 @@ public final class GetDnsRecordsArgs extends com.pulumi.resources.InvokeArgs {
     private GetDnsRecordsArgs(GetDnsRecordsArgs $) {
         this.comment = $.comment;
         this.content = $.content;
+        this.cursor = $.cursor;
         this.direction = $.direction;
         this.includeShadowMetadata = $.includeShadowMetadata;
         this.match = $.match;
         this.maxItems = $.maxItems;
         this.name = $.name;
         this.order = $.order;
+        this.prevCursor = $.prevCursor;
         this.proxied = $.proxied;
         this.search = $.search;
         this.shadowedByName = $.shadowedByName;
@@ -294,6 +326,27 @@ public final class GetDnsRecordsArgs extends com.pulumi.resources.InvokeArgs {
 
         public Builder content(GetDnsRecordsContentArgs content) {
             return content(Output.of(content));
+        }
+
+        /**
+         * @param cursor Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prevCursor`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cursor(@Nullable Output<String> cursor) {
+            $.cursor = cursor;
+            return this;
+        }
+
+        /**
+         * @param cursor Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prevCursor`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cursor(String cursor) {
+            return cursor(Output.of(cursor));
         }
 
         /**
@@ -395,7 +448,7 @@ public final class GetDnsRecordsArgs extends com.pulumi.resources.InvokeArgs {
 
         /**
          * @param order Field to order DNS records by.
-         * Available values: &#34;type&#34;, &#34;name&#34;, &#34;content&#34;, &#34;ttl&#34;, &#34;proxied&#34;.
+         * Available values: &#34;type&#34;, &#34;name&#34;, &#34;content&#34;, &#34;ttl&#34;, &#34;proxied&#34;, &#34;created*on&#34;, &#34;modified*on&#34;.
          * 
          * @return builder
          * 
@@ -407,13 +460,34 @@ public final class GetDnsRecordsArgs extends com.pulumi.resources.InvokeArgs {
 
         /**
          * @param order Field to order DNS records by.
-         * Available values: &#34;type&#34;, &#34;name&#34;, &#34;content&#34;, &#34;ttl&#34;, &#34;proxied&#34;.
+         * Available values: &#34;type&#34;, &#34;name&#34;, &#34;content&#34;, &#34;ttl&#34;, &#34;proxied&#34;, &#34;created*on&#34;, &#34;modified*on&#34;.
          * 
          * @return builder
          * 
          */
         public Builder order(String order) {
             return order(Output.of(order));
+        }
+
+        /**
+         * @param prevCursor Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder prevCursor(@Nullable Output<String> prevCursor) {
+            $.prevCursor = prevCursor;
+            return this;
+        }
+
+        /**
+         * @param prevCursor Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder prevCursor(String prevCursor) {
+            return prevCursor(Output.of(prevCursor));
         }
 
         /**
@@ -510,7 +584,7 @@ public final class GetDnsRecordsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param tagMatch Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren&#39;t related to tags.
+         * @param tagMatch Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren&#39;t related to tags. The legacy `tag-match` parameter is an alias for this parameter.
          * Available values: &#34;any&#34;, &#34;all&#34;.
          * 
          * @return builder
@@ -522,7 +596,7 @@ public final class GetDnsRecordsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param tagMatch Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren&#39;t related to tags.
+         * @param tagMatch Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren&#39;t related to tags. The legacy `tag-match` parameter is an alias for this parameter.
          * Available values: &#34;any&#34;, &#34;all&#34;.
          * 
          * @return builder

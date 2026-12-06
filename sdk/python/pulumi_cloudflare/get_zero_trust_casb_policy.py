@@ -210,6 +210,8 @@ def get_zero_trust_casb_policy(account_id: Optional[_builtins.str] = None,
     """
     Accepted Permissions
 
+    - `CASB Read`
+    - `CASB Write`
     - `Zero Trust Read`
     - `Zero Trust Write`
 
@@ -250,6 +252,8 @@ def get_zero_trust_casb_policy_output(account_id: pulumi.Input[Optional[_builtin
     """
     Accepted Permissions
 
+    - `CASB Read`
+    - `CASB Write`
     - `Zero Trust Read`
     - `Zero Trust Write`
 

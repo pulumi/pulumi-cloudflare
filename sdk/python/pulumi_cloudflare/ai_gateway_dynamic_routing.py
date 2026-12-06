@@ -212,8 +212,11 @@ class AiGatewayDynamicRouting(pulumi.CustomResource):
         """
         Accepted Permissions
 
+        - `AI Gateway Metadata Read`
         - `AI Gateway Read`
         - `AI Gateway Write`
+        - `AI Search Index Engine`
+        - `Auto Rag Write Run Engine`
 
         ## Example Usage
 
@@ -255,8 +258,11 @@ class AiGatewayDynamicRouting(pulumi.CustomResource):
         """
         Accepted Permissions
 
+        - `AI Gateway Metadata Read`
         - `AI Gateway Read`
         - `AI Gateway Write`
+        - `AI Search Index Engine`
+        - `Auto Rag Write Run Engine`
 
         ## Example Usage
 

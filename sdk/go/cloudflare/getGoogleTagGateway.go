@@ -64,7 +64,9 @@ type LookupGoogleTagGatewayResult struct {
 	Enabled bool `pulumi:"enabled"`
 	// Specifies the endpoint path for proxying Google Tag Manager requests. Use an absolute path starting with '/', with no nested paths and alphanumeric characters only (e.g. /metrics).
 	Endpoint string `pulumi:"endpoint"`
-	// Hides the original client IP address from Google when enabled.
+	// Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+	//
+	// Deprecated: This attribute is deprecated.
 	HideOriginalIp bool `pulumi:"hideOriginalIp"`
 	// Identifier.
 	Id string `pulumi:"id"`
@@ -116,7 +118,9 @@ func (o LookupGoogleTagGatewayResultOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupGoogleTagGatewayResult) string { return v.Endpoint }).(pulumi.StringOutput)
 }
 
-// Hides the original client IP address from Google when enabled.
+// Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+//
+// Deprecated: This attribute is deprecated.
 func (o LookupGoogleTagGatewayResultOutput) HideOriginalIp() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupGoogleTagGatewayResult) bool { return v.HideOriginalIp }).(pulumi.BoolOutput)
 }

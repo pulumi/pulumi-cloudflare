@@ -189,6 +189,8 @@ class RegionalHostname(pulumi.CustomResource):
         """
         Accepted Permissions
 
+        - `DLS: Read`
+        - `DLS: Write`
         - `DNS Read`
         - `DNS Write`
 
@@ -228,6 +230,8 @@ class RegionalHostname(pulumi.CustomResource):
         """
         Accepted Permissions
 
+        - `DLS: Read`
+        - `DLS: Write`
         - `DNS Read`
         - `DNS Write`
 

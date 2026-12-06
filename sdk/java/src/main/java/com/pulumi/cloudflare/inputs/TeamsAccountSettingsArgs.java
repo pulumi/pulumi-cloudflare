@@ -15,11 +15,14 @@ import com.pulumi.cloudflare.inputs.TeamsAccountSettingsFipsArgs;
 import com.pulumi.cloudflare.inputs.TeamsAccountSettingsHostSelectorArgs;
 import com.pulumi.cloudflare.inputs.TeamsAccountSettingsInspectionArgs;
 import com.pulumi.cloudflare.inputs.TeamsAccountSettingsProtocolDetectionArgs;
+import com.pulumi.cloudflare.inputs.TeamsAccountSettingsRegionsArgs;
 import com.pulumi.cloudflare.inputs.TeamsAccountSettingsSandboxArgs;
 import com.pulumi.cloudflare.inputs.TeamsAccountSettingsTlsDecryptArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Integer;
+import java.lang.String;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -231,6 +234,21 @@ public final class TeamsAccountSettingsArgs extends com.pulumi.resources.Resourc
     }
 
     /**
+     * Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+     * 
+     */
+    @Import(name="regions")
+    private @Nullable Output<Map<String,TeamsAccountSettingsRegionsArgs>> regions;
+
+    /**
+     * @return Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+     * 
+     */
+    public Optional<Output<Map<String,TeamsAccountSettingsRegionsArgs>>> regions() {
+        return Optional.ofNullable(this.regions);
+    }
+
+    /**
      * Specify whether to enable the sandbox.
      * 
      */
@@ -276,6 +294,7 @@ public final class TeamsAccountSettingsArgs extends com.pulumi.resources.Resourc
         this.inspection = $.inspection;
         this.maxTtlSecs = $.maxTtlSecs;
         this.protocolDetection = $.protocolDetection;
+        this.regions = $.regions;
         this.sandbox = $.sandbox;
         this.tlsDecrypt = $.tlsDecrypt;
     }
@@ -575,6 +594,27 @@ public final class TeamsAccountSettingsArgs extends com.pulumi.resources.Resourc
          */
         public Builder protocolDetection(TeamsAccountSettingsProtocolDetectionArgs protocolDetection) {
             return protocolDetection(Output.of(protocolDetection));
+        }
+
+        /**
+         * @param regions Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder regions(@Nullable Output<Map<String,TeamsAccountSettingsRegionsArgs>> regions) {
+            $.regions = regions;
+            return this;
+        }
+
+        /**
+         * @param regions Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder regions(Map<String,TeamsAccountSettingsRegionsArgs> regions) {
+            return regions(Output.of(regions));
         }
 
         /**

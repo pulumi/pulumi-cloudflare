@@ -14,6 +14,9 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `AI Search Index Engine`
+        /// - `Auto Rag Write Run Engine`
+        /// - `Workers R2 Storage Metadata Read`
         /// - `Workers R2 Storage Read`
         /// - `Workers R2 Storage Write`
         /// 
@@ -43,6 +46,9 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `AI Search Index Engine`
+        /// - `Auto Rag Write Run Engine`
+        /// - `Workers R2 Storage Metadata Read`
         /// - `Workers R2 Storage Read`
         /// - `Workers R2 Storage Write`
         /// 
@@ -72,6 +78,9 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `AI Search Index Engine`
+        /// - `Auto Rag Write Run Engine`
+        /// - `Workers R2 Storage Metadata Read`
         /// - `Workers R2 Storage Read`
         /// - `Workers R2 Storage Write`
         /// 

@@ -14,6 +14,11 @@ import (
 
 // Accepted Permissions
 //
+// - `Workers Admin`
+// - `Workers Content Read-Only`
+// - `Workers Editor`
+// - `Workers Metadata Read-Only`
+// - `Workers Namespace Admin`
 // - `Workers Scripts Read`
 // - `Workers Scripts Write`
 // - `Workers Tail Read`
@@ -33,8 +38,9 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := cloudflare.NewWorkersForPlatformsDispatchNamespace(ctx, "example_workers_for_platforms_dispatch_namespace", &cloudflare.WorkersForPlatformsDispatchNamespaceArgs{
-//				AccountId: pulumi.String("023e105f4ecef8ad9ca31a8372d0c353"),
-//				Name:      pulumi.String("my-dispatch-namespace"),
+//				AccountId:      pulumi.String("023e105f4ecef8ad9ca31a8372d0c353"),
+//				Name:           pulumi.String("my-dispatch-namespace"),
+//				TrustedWorkers: pulumi.Bool(false),
 //			})
 //			if err != nil {
 //				return err
@@ -174,6 +180,8 @@ type workersForPlatformsDispatchNamespaceArgs struct {
 	AccountId string `pulumi:"accountId"`
 	// The name of the dispatch namespace.
 	Name *string `pulumi:"name"`
+	// Whether the Workers in the namespace are executed in a "trusted" manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are "untrusted".
+	TrustedWorkers *bool `pulumi:"trustedWorkers"`
 }
 
 // The set of arguments for constructing a WorkersForPlatformsDispatchNamespace resource.
@@ -182,6 +190,8 @@ type WorkersForPlatformsDispatchNamespaceArgs struct {
 	AccountId pulumi.StringInput
 	// The name of the dispatch namespace.
 	Name pulumi.StringPtrInput
+	// Whether the Workers in the namespace are executed in a "trusted" manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are "untrusted".
+	TrustedWorkers pulumi.BoolPtrInput
 }
 
 func (WorkersForPlatformsDispatchNamespaceArgs) ElementType() reflect.Type {

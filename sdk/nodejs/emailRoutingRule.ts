@@ -91,7 +91,7 @@ export class EmailRoutingRule extends pulumi.CustomResource {
      */
     declare public readonly enabled: pulumi.Output<boolean>;
     /**
-     * Matching patterns to forward to your actions.
+     * Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
      */
     declare public readonly matchers: pulumi.Output<outputs.EmailRoutingRuleMatcher[]>;
     /**
@@ -186,7 +186,7 @@ export interface EmailRoutingRuleState {
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Matching patterns to forward to your actions.
+     * Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
      */
     matchers?: pulumi.Input<pulumi.Input<inputs.EmailRoutingRuleMatcher>[] | undefined>;
     /**
@@ -234,7 +234,7 @@ export interface EmailRoutingRuleArgs {
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Matching patterns to forward to your actions.
+     * Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
      */
     matchers: pulumi.Input<pulumi.Input<inputs.EmailRoutingRuleMatcher>[]>;
     /**

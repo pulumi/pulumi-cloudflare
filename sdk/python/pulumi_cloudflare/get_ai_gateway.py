@@ -28,7 +28,7 @@ class GetAiGatewayResult:
     """
     A collection of values returned by getAiGateway.
     """
-    def __init__(__self__, account_id=None, authentication=None, byok_only=None, cache_invalidate_on_update=None, cache_ttl=None, collect_logs=None, created_at=None, dlp=None, fedramp_level=None, fedramp_mode=None, filter=None, guardrails=None, id=None, is_default=None, log_classification=None, log_management=None, log_management_strategy=None, logpush=None, logpush_public_key=None, modified_at=None, otels=None, rate_limiting_interval=None, rate_limiting_limit=None, rate_limiting_technique=None, retry_backoff=None, retry_delay=None, retry_max_attempts=None, spend_limits=None, store_id=None, stripe=None, workers_ai_billing_mode=None, zdr=None):
+    def __init__(__self__, account_id=None, authentication=None, byok_only=None, cache_invalidate_on_update=None, cache_ttl=None, collect_logs=None, created_at=None, dlp=None, fedramp_level=None, fedramp_mode=None, filter=None, guardrails=None, id=None, internal_id=None, is_default=None, log_classification=None, log_management=None, log_management_strategy=None, logpush=None, logpush_public_key=None, modified_at=None, multiprovider_enabled=None, otels=None, rate_limiting_interval=None, rate_limiting_limit=None, rate_limiting_technique=None, retry_backoff=None, retry_delay=None, retry_max_attempts=None, spend_limits=None, store_id=None, stripe=None, workers_ai_billing_mode=None, zdr=None):
         if account_id and not isinstance(account_id, str):
             raise TypeError("Expected argument 'account_id' to be a str")
         pulumi.set(__self__, "account_id", account_id)
@@ -68,6 +68,9 @@ class GetAiGatewayResult:
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
+        if internal_id and not isinstance(internal_id, str):
+            raise TypeError("Expected argument 'internal_id' to be a str")
+        pulumi.set(__self__, "internal_id", internal_id)
         if is_default and not isinstance(is_default, bool):
             raise TypeError("Expected argument 'is_default' to be a bool")
         pulumi.set(__self__, "is_default", is_default)
@@ -89,6 +92,9 @@ class GetAiGatewayResult:
         if modified_at and not isinstance(modified_at, str):
             raise TypeError("Expected argument 'modified_at' to be a str")
         pulumi.set(__self__, "modified_at", modified_at)
+        if multiprovider_enabled and not isinstance(multiprovider_enabled, bool):
+            raise TypeError("Expected argument 'multiprovider_enabled' to be a bool")
+        pulumi.set(__self__, "multiprovider_enabled", multiprovider_enabled)
         if otels and not isinstance(otels, list):
             raise TypeError("Expected argument 'otels' to be a list")
         pulumi.set(__self__, "otels", otels)
@@ -209,6 +215,14 @@ class GetAiGatewayResult:
         return pulumi.get(self, "id")
 
     @_builtins.property
+    @pulumi.getter(name="internalId")
+    def internal_id(self) -> _builtins.str:
+        """
+        Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+        """
+        return pulumi.get(self, "internal_id")
+
+    @_builtins.property
     @pulumi.getter(name="isDefault")
     def is_default(self) -> _builtins.bool:
         return pulumi.get(self, "is_default")
@@ -245,6 +259,14 @@ class GetAiGatewayResult:
     @pulumi.getter(name="modifiedAt")
     def modified_at(self) -> _builtins.str:
         return pulumi.get(self, "modified_at")
+
+    @_builtins.property
+    @pulumi.getter(name="multiproviderEnabled")
+    def multiprovider_enabled(self) -> _builtins.bool:
+        """
+        Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+        """
+        return pulumi.get(self, "multiprovider_enabled")
 
     @_builtins.property
     @pulumi.getter
@@ -346,6 +368,7 @@ class AwaitableGetAiGatewayResult(GetAiGatewayResult):
             filter=self.filter,
             guardrails=self.guardrails,
             id=self.id,
+            internal_id=self.internal_id,
             is_default=self.is_default,
             log_classification=self.log_classification,
             log_management=self.log_management,
@@ -353,6 +376,7 @@ class AwaitableGetAiGatewayResult(GetAiGatewayResult):
             logpush=self.logpush,
             logpush_public_key=self.logpush_public_key,
             modified_at=self.modified_at,
+            multiprovider_enabled=self.multiprovider_enabled,
             otels=self.otels,
             rate_limiting_interval=self.rate_limiting_interval,
             rate_limiting_limit=self.rate_limiting_limit,
@@ -374,8 +398,11 @@ def get_ai_gateway(account_id: Optional[_builtins.str] = None,
     """
     Accepted Permissions
 
+    - `AI Gateway Metadata Read`
     - `AI Gateway Read`
     - `AI Gateway Write`
+    - `AI Search Index Engine`
+    - `Auto Rag Write Run Engine`
 
     ## Example Usage
 
@@ -411,6 +438,7 @@ def get_ai_gateway(account_id: Optional[_builtins.str] = None,
         filter=pulumi.get(__ret__, 'filter'),
         guardrails=pulumi.get(__ret__, 'guardrails'),
         id=pulumi.get(__ret__, 'id'),
+        internal_id=pulumi.get(__ret__, 'internal_id'),
         is_default=pulumi.get(__ret__, 'is_default'),
         log_classification=pulumi.get(__ret__, 'log_classification'),
         log_management=pulumi.get(__ret__, 'log_management'),
@@ -418,6 +446,7 @@ def get_ai_gateway(account_id: Optional[_builtins.str] = None,
         logpush=pulumi.get(__ret__, 'logpush'),
         logpush_public_key=pulumi.get(__ret__, 'logpush_public_key'),
         modified_at=pulumi.get(__ret__, 'modified_at'),
+        multiprovider_enabled=pulumi.get(__ret__, 'multiprovider_enabled'),
         otels=pulumi.get(__ret__, 'otels'),
         rate_limiting_interval=pulumi.get(__ret__, 'rate_limiting_interval'),
         rate_limiting_limit=pulumi.get(__ret__, 'rate_limiting_limit'),
@@ -437,8 +466,11 @@ def get_ai_gateway_output(account_id: pulumi.Input[Optional[Optional[_builtins.s
     """
     Accepted Permissions
 
+    - `AI Gateway Metadata Read`
     - `AI Gateway Read`
     - `AI Gateway Write`
+    - `AI Search Index Engine`
+    - `Auto Rag Write Run Engine`
 
     ## Example Usage
 
@@ -473,6 +505,7 @@ def get_ai_gateway_output(account_id: pulumi.Input[Optional[Optional[_builtins.s
         filter=pulumi.get(__response__, 'filter'),
         guardrails=pulumi.get(__response__, 'guardrails'),
         id=pulumi.get(__response__, 'id'),
+        internal_id=pulumi.get(__response__, 'internal_id'),
         is_default=pulumi.get(__response__, 'is_default'),
         log_classification=pulumi.get(__response__, 'log_classification'),
         log_management=pulumi.get(__response__, 'log_management'),
@@ -480,6 +513,7 @@ def get_ai_gateway_output(account_id: pulumi.Input[Optional[Optional[_builtins.s
         logpush=pulumi.get(__response__, 'logpush'),
         logpush_public_key=pulumi.get(__response__, 'logpush_public_key'),
         modified_at=pulumi.get(__response__, 'modified_at'),
+        multiprovider_enabled=pulumi.get(__response__, 'multiprovider_enabled'),
         otels=pulumi.get(__response__, 'otels'),
         rate_limiting_interval=pulumi.get(__response__, 'rate_limiting_interval'),
         rate_limiting_limit=pulumi.get(__response__, 'rate_limiting_limit'),

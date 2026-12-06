@@ -45,6 +45,11 @@ import (
 //				Name:      pulumi.String("my-worker"),
 //				Logpush:   pulumi.Bool(true),
 //				Observability: &cloudflare.WorkerObservabilityArgs{
+//					Agents: &cloudflare.WorkerObservabilityAgentsArgs{
+//						Enabled:          pulumi.Bool(true),
+//						HeadSamplingRate: pulumi.Float64(1),
+//						Persist:          pulumi.Bool(true),
+//					},
 //					Enabled:          pulumi.Bool(true),
 //					HeadSamplingRate: pulumi.Float64(1),
 //					Issues: &cloudflare.WorkerObservabilityIssuesArgs{
@@ -59,7 +64,7 @@ import (
 //						InvocationLogs:   pulumi.Bool(true),
 //						Persist:          pulumi.Bool(true),
 //					},
-//					RedactQueryString: true,
+//					RedactQueryString: pulumi.Bool(true),
 //					Traces: &cloudflare.WorkerObservabilityTracesArgs{
 //						Destinations: pulumi.StringArray{
 //							pulumi.String("string"),
@@ -86,6 +91,11 @@ import (
 //					},
 //					Logpush: pulumi.Bool(true),
 //					Observability: &cloudflare.WorkerPreviewsBaseConfigObservabilityArgs{
+//						Agents: &cloudflare.WorkerPreviewsBaseConfigObservabilityAgentsArgs{
+//							Enabled:          pulumi.Bool(true),
+//							HeadSamplingRate: pulumi.Float64(1),
+//							Persist:          pulumi.Bool(true),
+//						},
 //						Enabled:          pulumi.Bool(true),
 //						HeadSamplingRate: pulumi.Float64(1),
 //						Issues: &cloudflare.WorkerPreviewsBaseConfigObservabilityIssuesArgs{

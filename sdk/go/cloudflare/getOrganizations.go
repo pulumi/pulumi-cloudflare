@@ -56,7 +56,7 @@ import (
 //				PageSize:  pulumi.IntRef(0),
 //				PageToken: pulumi.StringRef("page_token"),
 //				Parent: cloudflare.GetOrganizationsParent{
-//					Id: "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
+//					Id: pulumi.StringRef("a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8"),
 //				},
 //			}, nil)
 //			if err != nil {

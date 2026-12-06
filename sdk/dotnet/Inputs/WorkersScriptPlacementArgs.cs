@@ -13,13 +13,13 @@ namespace Pulumi.Cloudflare.Inputs
     public sealed class WorkersScriptPlacementArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// TCP host and port for targeted placement.
+        /// Not supported: setting it fails validation. Use mode='targeted' and target = [{ host = "db.example.com:5432" }] instead.
         /// </summary>
         [Input("host")]
         public Input<string>? Host { get; set; }
 
         /// <summary>
-        /// HTTP hostname for targeted placement.
+        /// Not supported: setting it fails validation. Use mode='targeted' and target = [{ hostname = "api.example.com" }] instead.
         /// </summary>
         [Input("hostname")]
         public Input<string>? Hostname { get; set; }
@@ -31,20 +31,21 @@ namespace Pulumi.Cloudflare.Inputs
         public Input<string>? LastAnalyzedAt { get; set; }
 
         /// <summary>
-        /// Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
+        /// Placement mode. "smart" enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). "targeted" runs the Worker near the one entry in target, which is required.
+        /// Available values: "smart", "targeted".
         /// </summary>
         [Input("mode")]
         public Input<string>? Mode { get; set; }
 
         /// <summary>
-        /// Cloud region for targeted placement in format 'provider:region'.
+        /// Not supported: setting it fails validation. Use mode='targeted' and target = [{ region = "aws:us-east-1" }] instead.
         /// </summary>
         [Input("region")]
         public Input<string>? Region { get; set; }
 
         /// <summary>
         /// Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-        /// Available values: "SUCCESS", "UNSUPPORTED_APPLICATION", "INSUFFICIENT_INVOCATIONS".
+        /// Available values: "SUCCESS", "UNSUPPORTED*APPLICATION", "INSUFFICIENT*INVOCATIONS".
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -53,7 +54,7 @@ namespace Pulumi.Cloudflare.Inputs
         private InputList<Inputs.WorkersScriptPlacementTargetArgs>? _targets;
 
         /// <summary>
-        /// Array of placement targets (currently limited to single target).
+        /// Array of placement targets (currently limited to single target). Requires mode='targeted'.
         /// </summary>
         public InputList<Inputs.WorkersScriptPlacementTargetArgs> Targets
         {

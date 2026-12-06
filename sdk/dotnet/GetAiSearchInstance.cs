@@ -11,12 +11,39 @@ namespace Pulumi.Cloudflare
 {
     public static class GetAiSearchInstance
     {
+        /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `AI Search Metadata Read`
+        /// - `AI Search Read`
+        /// - `AI Search Write`
+        /// - `Auto Rag Read`
+        /// - `Auto Rag Write`
+        /// </summary>
         public static Task<GetAiSearchInstanceResult> InvokeAsync(GetAiSearchInstanceArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetAiSearchInstanceResult>("cloudflare:index/getAiSearchInstance:getAiSearchInstance", args ?? new GetAiSearchInstanceArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `AI Search Metadata Read`
+        /// - `AI Search Read`
+        /// - `AI Search Write`
+        /// - `Auto Rag Read`
+        /// - `Auto Rag Write`
+        /// </summary>
         public static Output<GetAiSearchInstanceResult> Invoke(GetAiSearchInstanceInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetAiSearchInstanceResult>("cloudflare:index/getAiSearchInstance:getAiSearchInstance", args ?? new GetAiSearchInstanceInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `AI Search Metadata Read`
+        /// - `AI Search Read`
+        /// - `AI Search Write`
+        /// - `Auto Rag Read`
+        /// - `Auto Rag Write`
+        /// </summary>
         public static Output<GetAiSearchInstanceResult> Invoke(GetAiSearchInstanceInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetAiSearchInstanceResult>("cloudflare:index/getAiSearchInstance:getAiSearchInstance", args ?? new GetAiSearchInstanceInvokeArgs(), options.WithDefaults());
     }
@@ -136,6 +163,9 @@ namespace Pulumi.Cloudflare
         /// Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
         /// </summary>
         public readonly double ScoreThreshold;
+        /// <summary>
+        /// The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+        /// </summary>
         public readonly string Source;
         public readonly Outputs.GetAiSearchInstanceSourceParamsResult SourceParams;
         public readonly string Status;
@@ -146,8 +176,8 @@ namespace Pulumi.Cloudflare
         public readonly double SyncInterval;
         public readonly string TokenId;
         /// <summary>
-        /// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-        /// Available values: "r2", "web-crawler".
+        /// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+        /// Available values: "r2", "web-crawler", "d1".
         /// </summary>
         public readonly string Type;
 

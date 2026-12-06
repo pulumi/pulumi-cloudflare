@@ -15,6 +15,7 @@ import com.pulumi.core.internal.Codegen;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
@@ -26,6 +27,9 @@ import javax.annotation.Nullable;
  * - `Cloudflare One Connectors Write`
  * - `Cloudflare Tunnel Read`
  * - `Cloudflare Tunnel Write`
+ * - `Connectivity Directory Admin`
+ * - `Connectivity Directory Bind`
+ * - `Connectivity Directory Read`
  * 
  * ## Example Usage
  * 
@@ -144,14 +148,14 @@ public class ZeroTrustTunnelCloudflaredConfig extends com.pulumi.resources.Custo
      * 
      */
     @Export(name="config", refs={ZeroTrustTunnelCloudflaredConfigConfig.class}, tree="[0]")
-    private Output<ZeroTrustTunnelCloudflaredConfigConfig> config;
+    private Output</* @Nullable */ ZeroTrustTunnelCloudflaredConfigConfig> config;
 
     /**
      * @return The tunnel configuration and ingress rules.
      * 
      */
-    public Output<ZeroTrustTunnelCloudflaredConfigConfig> config() {
-        return this.config;
+    public Output<Optional<ZeroTrustTunnelCloudflaredConfigConfig>> config() {
+        return Codegen.optional(this.config);
     }
     @Export(name="createdAt", refs={String.class}, tree="[0]")
     private Output<String> createdAt;

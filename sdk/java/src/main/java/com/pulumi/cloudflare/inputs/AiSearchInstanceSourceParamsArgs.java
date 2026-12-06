@@ -3,6 +3,7 @@
 
 package com.pulumi.cloudflare.inputs;
 
+import com.pulumi.cloudflare.inputs.AiSearchInstanceSourceParamsD1Args;
 import com.pulumi.cloudflare.inputs.AiSearchInstanceSourceParamsWebCrawlerArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
@@ -16,6 +17,21 @@ import javax.annotation.Nullable;
 public final class AiSearchInstanceSourceParamsArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final AiSearchInstanceSourceParamsArgs Empty = new AiSearchInstanceSourceParamsArgs();
+
+    /**
+     * D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row&#39;s item key, `&lt;id&gt;.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+     * 
+     */
+    @Import(name="d1")
+    private @Nullable Output<AiSearchInstanceSourceParamsD1Args> d1;
+
+    /**
+     * @return D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row&#39;s item key, `&lt;id&gt;.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+     * 
+     */
+    public Optional<Output<AiSearchInstanceSourceParamsD1Args>> d1() {
+        return Optional.ofNullable(this.d1);
+    }
 
     /**
      * List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
@@ -71,6 +87,7 @@ public final class AiSearchInstanceSourceParamsArgs extends com.pulumi.resources
     private AiSearchInstanceSourceParamsArgs() {}
 
     private AiSearchInstanceSourceParamsArgs(AiSearchInstanceSourceParamsArgs $) {
+        this.d1 = $.d1;
         this.excludeItems = $.excludeItems;
         this.includeItems = $.includeItems;
         this.prefix = $.prefix;
@@ -94,6 +111,27 @@ public final class AiSearchInstanceSourceParamsArgs extends com.pulumi.resources
 
         public Builder(AiSearchInstanceSourceParamsArgs defaults) {
             $ = new AiSearchInstanceSourceParamsArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param d1 D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row&#39;s item key, `&lt;id&gt;.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder d1(@Nullable Output<AiSearchInstanceSourceParamsD1Args> d1) {
+            $.d1 = d1;
+            return this;
+        }
+
+        /**
+         * @param d1 D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row&#39;s item key, `&lt;id&gt;.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder d1(AiSearchInstanceSourceParamsD1Args d1) {
+            return d1(Output.of(d1));
         }
 
         /**

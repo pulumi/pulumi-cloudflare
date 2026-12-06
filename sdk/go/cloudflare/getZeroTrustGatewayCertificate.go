@@ -11,6 +11,11 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+// Accepted Permissions
+//
+// - `Zero Trust Read`
+// - `Zero Trust Write`
+//
 // ## Example Usage
 //
 // ```go
@@ -78,7 +83,7 @@ type LookupZeroTrustGatewayCertificateResult struct {
 	IssuerOrg string `pulumi:"issuerOrg"`
 	// Provide the entire issuer field of the certificate (read-only).
 	IssuerRaw string `pulumi:"issuerRaw"`
-	// Indicate the read-only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
+	// Indicate the read-only Data Localization Suite region the certificate authority's key material is pinned to. This corresponds to one of the regions selected for the account via the account region setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates that were created without a region.
 	Region string `pulumi:"region"`
 	// Indicate the read-only certificate type, BYO-PKI (custom) or Gateway-managed.
 	// Available values: "custom", "gatewayManaged".
@@ -173,7 +178,7 @@ func (o LookupZeroTrustGatewayCertificateResultOutput) IssuerRaw() pulumi.String
 	return o.ApplyT(func(v LookupZeroTrustGatewayCertificateResult) string { return v.IssuerRaw }).(pulumi.StringOutput)
 }
 
-// Indicate the read-only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
+// Indicate the read-only Data Localization Suite region the certificate authority's key material is pinned to. This corresponds to one of the regions selected for the account via the account region setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates that were created without a region.
 func (o LookupZeroTrustGatewayCertificateResultOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupZeroTrustGatewayCertificateResult) string { return v.Region }).(pulumi.StringOutput)
 }

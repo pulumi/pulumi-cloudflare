@@ -20,6 +20,23 @@ public final class AiSearchInstanceSourceParamsWebCrawlerParseOptionsArgs extend
     public static final AiSearchInstanceSourceParamsWebCrawlerParseOptionsArgs Empty = new AiSearchInstanceSourceParamsWebCrawlerParseOptionsArgs();
 
     /**
+     * Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `useBrowserRendering` is false.
+     * Available values: &#34;load&#34;, &#34;domcontentloaded&#34;, &#34;networkidle0&#34;, &#34;networkidle2&#34;.
+     * 
+     */
+    @Import(name="browserRenderingWaitUntil")
+    private @Nullable Output<String> browserRenderingWaitUntil;
+
+    /**
+     * @return Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `useBrowserRendering` is false.
+     * Available values: &#34;load&#34;, &#34;domcontentloaded&#34;, &#34;networkidle0&#34;, &#34;networkidle2&#34;.
+     * 
+     */
+    public Optional<Output<String>> browserRenderingWaitUntil() {
+        return Optional.ofNullable(this.browserRenderingWaitUntil);
+    }
+
+    /**
      * List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.
      * 
      */
@@ -81,6 +98,7 @@ public final class AiSearchInstanceSourceParamsWebCrawlerParseOptionsArgs extend
     private AiSearchInstanceSourceParamsWebCrawlerParseOptionsArgs() {}
 
     private AiSearchInstanceSourceParamsWebCrawlerParseOptionsArgs(AiSearchInstanceSourceParamsWebCrawlerParseOptionsArgs $) {
+        this.browserRenderingWaitUntil = $.browserRenderingWaitUntil;
         this.contentSelectors = $.contentSelectors;
         this.includeHeaders = $.includeHeaders;
         this.includeImages = $.includeImages;
@@ -104,6 +122,29 @@ public final class AiSearchInstanceSourceParamsWebCrawlerParseOptionsArgs extend
 
         public Builder(AiSearchInstanceSourceParamsWebCrawlerParseOptionsArgs defaults) {
             $ = new AiSearchInstanceSourceParamsWebCrawlerParseOptionsArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param browserRenderingWaitUntil Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `useBrowserRendering` is false.
+         * Available values: &#34;load&#34;, &#34;domcontentloaded&#34;, &#34;networkidle0&#34;, &#34;networkidle2&#34;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder browserRenderingWaitUntil(@Nullable Output<String> browserRenderingWaitUntil) {
+            $.browserRenderingWaitUntil = browserRenderingWaitUntil;
+            return this;
+        }
+
+        /**
+         * @param browserRenderingWaitUntil Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `useBrowserRendering` is false.
+         * Available values: &#34;load&#34;, &#34;domcontentloaded&#34;, &#34;networkidle0&#34;, &#34;networkidle2&#34;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder browserRenderingWaitUntil(String browserRenderingWaitUntil) {
+            return browserRenderingWaitUntil(Output.of(browserRenderingWaitUntil));
         }
 
         /**

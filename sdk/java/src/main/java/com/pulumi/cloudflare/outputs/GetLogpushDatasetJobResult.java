@@ -38,6 +38,11 @@ public final class GetLogpushDatasetJobResult {
      */
     private String destinationConf;
     /**
+     * @return Sanitized destination descriptor with credentials removed.
+     * 
+     */
+    private String destinationName;
+    /**
      * @return Flag that indicates if the job is enabled.
      * 
      */
@@ -151,6 +156,13 @@ public final class GetLogpushDatasetJobResult {
      */
     public String destinationConf() {
         return this.destinationConf;
+    }
+    /**
+     * @return Sanitized destination descriptor with credentials removed.
+     * 
+     */
+    public String destinationName() {
+        return this.destinationName;
     }
     /**
      * @return Flag that indicates if the job is enabled.
@@ -279,6 +291,7 @@ public final class GetLogpushDatasetJobResult {
         private String dataset;
         private String datasetId;
         private String destinationConf;
+        private String destinationName;
         private Boolean enabled;
         private String errorMessage;
         private Boolean filterAttackTraffic;
@@ -301,6 +314,7 @@ public final class GetLogpushDatasetJobResult {
     	      this.dataset = defaults.dataset;
     	      this.datasetId = defaults.datasetId;
     	      this.destinationConf = defaults.destinationConf;
+    	      this.destinationName = defaults.destinationName;
     	      this.enabled = defaults.enabled;
     	      this.errorMessage = defaults.errorMessage;
     	      this.filterAttackTraffic = defaults.filterAttackTraffic;
@@ -346,6 +360,14 @@ public final class GetLogpushDatasetJobResult {
               throw new MissingRequiredPropertyException("GetLogpushDatasetJobResult", "destinationConf");
             }
             this.destinationConf = destinationConf;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder destinationName(String destinationName) {
+            if (destinationName == null) {
+              throw new MissingRequiredPropertyException("GetLogpushDatasetJobResult", "destinationName");
+            }
+            this.destinationName = destinationName;
             return this;
         }
         @CustomType.Setter
@@ -472,6 +494,7 @@ public final class GetLogpushDatasetJobResult {
             _resultValue.dataset = dataset;
             _resultValue.datasetId = datasetId;
             _resultValue.destinationConf = destinationConf;
+            _resultValue.destinationName = destinationName;
             _resultValue.enabled = enabled;
             _resultValue.errorMessage = errorMessage;
             _resultValue.filterAttackTraffic = filterAttackTraffic;

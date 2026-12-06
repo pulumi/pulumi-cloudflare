@@ -22,6 +22,7 @@ import java.lang.Boolean;
 import java.lang.Double;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
@@ -65,14 +66,18 @@ import javax.annotation.Nullable;
  *             .allowModeSwitch(true)
  *             .allowUpdates(true)
  *             .allowedToLeave(true)
+ *             .alwaysExcludes(Map.of("foo", "bar"))
+ *             .alwaysIncludes(Map.of("foo", "bar"))
  *             .autoConnect(0.0)
  *             .captivePortal(180.0)
+ *             .description("Policy for test teams.")
  *             .disableAutoFallback(true)
  *             .dnsSearchSuffixes(ZeroTrustDeviceDefaultProfileDnsSearchSuffixArgs.builder()
  *                 .suffix("internal.corp")
  *                 .description("Example internal domains")
  *                 .build())
  *             .enableDeviceCredentialAuthentication(false)
+ *             .enableNetbt(false)
  *             .excludes(ZeroTrustDeviceDefaultProfileExcludeArgs.builder()
  *                 .address("192.0.2.0/24")
  *                 .description("Exclude testing domains from the tunnel")
@@ -98,6 +103,7 @@ import javax.annotation.Nullable;
  *                 .mode("proxy")
  *                 .port(3000.0)
  *                 .build())
+ *             .speedTestSettings(Map.of("foo", "bar"))
  *             .supportUrl("https://1.1.1.1/help")
  *             .switchLocked(true)
  *             .tunnelProtocol("wireguard")
@@ -171,6 +177,40 @@ public class ZeroTrustDeviceDefaultProfile extends com.pulumi.resources.CustomRe
         return this.allowedToLeave;
     }
     /**
+     * Deprecated and unused. This field is ignored by the server.
+     * 
+     * @deprecated This attribute is deprecated.
+     * 
+     */
+    @Deprecated
+    @Export(name="alwaysExcludes", refs={List.class,Map.class,String.class}, tree="[0,[1,2,2]]")
+    private Output</* @Nullable */ List<Map<String,String>>> alwaysExcludes;
+
+    /**
+     * @return Deprecated and unused. This field is ignored by the server.
+     * 
+     */
+    public Output<Optional<List<Map<String,String>>>> alwaysExcludes() {
+        return Codegen.optional(this.alwaysExcludes);
+    }
+    /**
+     * Deprecated and unused. This field is ignored by the server.
+     * 
+     * @deprecated This attribute is deprecated.
+     * 
+     */
+    @Deprecated
+    @Export(name="alwaysIncludes", refs={List.class,Map.class,String.class}, tree="[0,[1,2,2]]")
+    private Output</* @Nullable */ List<Map<String,String>>> alwaysIncludes;
+
+    /**
+     * @return Deprecated and unused. This field is ignored by the server.
+     * 
+     */
+    public Output<Optional<List<Map<String,String>>>> alwaysIncludes() {
+        return Codegen.optional(this.alwaysIncludes);
+    }
+    /**
      * The amount of time in seconds to reconnect after having been disabled.
      * 
      */
@@ -213,6 +253,20 @@ public class ZeroTrustDeviceDefaultProfile extends com.pulumi.resources.CustomRe
         return this.default_;
     }
     /**
+     * A description of the profile. Set to null to unset.
+     * 
+     */
+    @Export(name="description", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> description;
+
+    /**
+     * @return A description of the profile. Set to null to unset.
+     * 
+     */
+    public Output<Optional<String>> description() {
+        return Codegen.optional(this.description);
+    }
+    /**
      * If the `dnsServer` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
      * 
      */
@@ -253,6 +307,20 @@ public class ZeroTrustDeviceDefaultProfile extends com.pulumi.resources.CustomRe
      */
     public Output<Boolean> enableDeviceCredentialAuthentication() {
         return this.enableDeviceCredentialAuthentication;
+    }
+    /**
+     * Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+     * 
+     */
+    @Export(name="enableNetbt", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> enableNetbt;
+
+    /**
+     * @return Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+     * 
+     */
+    public Output<Boolean> enableNetbt() {
+        return this.enableNetbt;
     }
     /**
      * Whether the policy will be applied to matching devices.
@@ -337,28 +405,28 @@ public class ZeroTrustDeviceDefaultProfile extends com.pulumi.resources.CustomRe
         return this.includes;
     }
     /**
-     * The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+     * The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
      * 
      */
     @Export(name="lanAllowMinutes", refs={Double.class}, tree="[0]")
     private Output</* @Nullable */ Double> lanAllowMinutes;
 
     /**
-     * @return The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+     * @return The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
      * 
      */
     public Output<Optional<Double>> lanAllowMinutes() {
         return Codegen.optional(this.lanAllowMinutes);
     }
     /**
-     * The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+     * The size of the subnet for the local access network. Set to null to unset.
      * 
      */
     @Export(name="lanAllowSubnetSize", refs={Double.class}, tree="[0]")
     private Output</* @Nullable */ Double> lanAllowSubnetSize;
 
     /**
-     * @return The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+     * @return The size of the subnet for the local access network. Set to null to unset.
      * 
      */
     public Output<Optional<Double>> lanAllowSubnetSize() {
@@ -371,7 +439,7 @@ public class ZeroTrustDeviceDefaultProfile extends com.pulumi.resources.CustomRe
         return this.policyId;
     }
     /**
-     * The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+     * The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
      * Available values: &#34;warp&#34;, &#34;browserExtension&#34;.
      * 
      */
@@ -379,7 +447,7 @@ public class ZeroTrustDeviceDefaultProfile extends com.pulumi.resources.CustomRe
     private Output<String> profileType;
 
     /**
-     * @return The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+     * @return The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
      * Available values: &#34;warp&#34;, &#34;browserExtension&#34;.
      * 
      */
@@ -419,6 +487,23 @@ public class ZeroTrustDeviceDefaultProfile extends com.pulumi.resources.CustomRe
 
     public Output<ZeroTrustDeviceDefaultProfileServiceModeV2> serviceModeV2() {
         return this.serviceModeV2;
+    }
+    /**
+     * Deprecated and unused. This field is ignored by the server.
+     * 
+     * @deprecated This attribute is deprecated.
+     * 
+     */
+    @Deprecated
+    @Export(name="speedTestSettings", refs={Map.class,String.class}, tree="[0,1,1]")
+    private Output</* @Nullable */ Map<String,String>> speedTestSettings;
+
+    /**
+     * @return Deprecated and unused. This field is ignored by the server.
+     * 
+     */
+    public Output<Optional<Map<String,String>>> speedTestSettings() {
+        return Codegen.optional(this.speedTestSettings);
     }
     /**
      * The URL to launch when the Send Feedback button is clicked.
@@ -477,14 +562,14 @@ public class ZeroTrustDeviceDefaultProfile extends com.pulumi.resources.CustomRe
         return this.uninstallProtection;
     }
     /**
-     * Virtual network access settings for the device.
+     * Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtualNetworks` for the first time; either may be omitted when updating an existing configuration.
      * 
      */
     @Export(name="virtualNetworks", refs={ZeroTrustDeviceDefaultProfileVirtualNetworks.class}, tree="[0]")
     private Output</* @Nullable */ ZeroTrustDeviceDefaultProfileVirtualNetworks> virtualNetworks;
 
     /**
-     * @return Virtual network access settings for the device.
+     * @return Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtualNetworks` for the first time; either may be omitted when updating an existing configuration.
      * 
      */
     public Output<Optional<ZeroTrustDeviceDefaultProfileVirtualNetworks>> virtualNetworks() {

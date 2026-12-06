@@ -156,7 +156,7 @@ namespace Pulumi.Cloudflare.Inputs
         private InputList<string>? _idpPublicCerts;
 
         /// <summary>
-        /// X509 certificate to verify the signature in the SAML authentication response
+        /// X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `MetadataUrl`.
         /// </summary>
         public InputList<string> IdpPublicCerts
         {
@@ -186,6 +186,12 @@ namespace Pulumi.Cloudflare.Inputs
         /// </summary>
         [Input("maxSsoUrlLength")]
         public Input<int>? MaxSsoUrlLength { get; set; }
+
+        /// <summary>
+        /// HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `IdpPublicCerts`.
+        /// </summary>
+        [Input("metadataUrl")]
+        public Input<string>? MetadataUrl { get; set; }
 
         /// <summary>
         /// Your okta account url

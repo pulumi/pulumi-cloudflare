@@ -12,6 +12,8 @@ namespace Pulumi.Cloudflare
     public static class GetRuleset
     {
         /// <summary>
+        /// &gt; By default, this data source stores every rule of the ruleset in `Rules`. A managed ruleset can have thousands of rules, which makes the state large and plans slow. Set `IncludeRules = false` when you only need the ruleset's other attributes, such as its ID to deploy a managed ruleset. To look up the IDs of all the rulesets in an account or zone, use the `cloudflare.getRulesets` data source instead, which never includes rules.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -26,6 +28,26 @@ namespace Pulumi.Cloudflare
         ///     {
         ///         ZoneId = "9f1839b6152d298aca64c4e906b6d074",
         ///         Id = "2f2feab2026849078ba485f918791bdc",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ### Without rules
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Cloudflare = Pulumi.Cloudflare;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var managed = Cloudflare.GetRuleset.Invoke(new()
+        ///     {
+        ///         ZoneId = "9f1839b6152d298aca64c4e906b6d074",
+        ///         Id = "efb7b8c949ac4650a09736fc376e9aee",
+        ///         IncludeRules = false,
         ///     });
         /// 
         /// });
@@ -35,6 +57,8 @@ namespace Pulumi.Cloudflare
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetRulesetResult>("cloudflare:index/getRuleset:getRuleset", args ?? new GetRulesetArgs(), options.WithDefaults());
 
         /// <summary>
+        /// &gt; By default, this data source stores every rule of the ruleset in `Rules`. A managed ruleset can have thousands of rules, which makes the state large and plans slow. Set `IncludeRules = false` when you only need the ruleset's other attributes, such as its ID to deploy a managed ruleset. To look up the IDs of all the rulesets in an account or zone, use the `cloudflare.getRulesets` data source instead, which never includes rules.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -53,11 +77,33 @@ namespace Pulumi.Cloudflare
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Without rules
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Cloudflare = Pulumi.Cloudflare;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var managed = Cloudflare.GetRuleset.Invoke(new()
+        ///     {
+        ///         ZoneId = "9f1839b6152d298aca64c4e906b6d074",
+        ///         Id = "efb7b8c949ac4650a09736fc376e9aee",
+        ///         IncludeRules = false,
+        ///     });
+        /// 
+        /// });
+        /// ```
         /// </summary>
         public static Output<GetRulesetResult> Invoke(GetRulesetInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetRulesetResult>("cloudflare:index/getRuleset:getRuleset", args ?? new GetRulesetInvokeArgs(), options.WithDefaults());
 
         /// <summary>
+        /// &gt; By default, this data source stores every rule of the ruleset in `Rules`. A managed ruleset can have thousands of rules, which makes the state large and plans slow. Set `IncludeRules = false` when you only need the ruleset's other attributes, such as its ID to deploy a managed ruleset. To look up the IDs of all the rulesets in an account or zone, use the `cloudflare.getRulesets` data source instead, which never includes rules.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -72,6 +118,26 @@ namespace Pulumi.Cloudflare
         ///     {
         ///         ZoneId = "9f1839b6152d298aca64c4e906b6d074",
         ///         Id = "2f2feab2026849078ba485f918791bdc",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ### Without rules
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Cloudflare = Pulumi.Cloudflare;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var managed = Cloudflare.GetRuleset.Invoke(new()
+        ///     {
+        ///         ZoneId = "9f1839b6152d298aca64c4e906b6d074",
+        ///         Id = "efb7b8c949ac4650a09736fc376e9aee",
+        ///         IncludeRules = false,
         ///     });
         /// 
         /// });
@@ -95,6 +161,12 @@ namespace Pulumi.Cloudflare
         /// </summary>
         [Input("id")]
         public string? Id { get; set; }
+
+        /// <summary>
+        /// Whether to store the ruleset's rules in `Rules`. Defaults to `True`. Set to `False` when you only need the ruleset's other attributes, such as its ID. A managed ruleset can have thousands of rules, which makes the state large and plans slow.
+        /// </summary>
+        [Input("includeRules")]
+        public bool? IncludeRules { get; set; }
 
         /// <summary>
         /// The unique ID of the ruleset.
@@ -128,6 +200,12 @@ namespace Pulumi.Cloudflare
         /// </summary>
         [Input("id")]
         public Input<string>? Id { get; set; }
+
+        /// <summary>
+        /// Whether to store the ruleset's rules in `Rules`. Defaults to `True`. Set to `False` when you only need the ruleset's other attributes, such as its ID. A managed ruleset can have thousands of rules, which makes the state large and plans slow.
+        /// </summary>
+        [Input("includeRules")]
+        public Input<bool>? IncludeRules { get; set; }
 
         /// <summary>
         /// The unique ID of the ruleset.
@@ -164,6 +242,10 @@ namespace Pulumi.Cloudflare
         /// The unique ID of the ruleset.
         /// </summary>
         public readonly string? Id;
+        /// <summary>
+        /// Whether to store the ruleset's rules in `Rules`. Defaults to `True`. Set to `False` when you only need the ruleset's other attributes, such as its ID. A managed ruleset can have thousands of rules, which makes the state large and plans slow.
+        /// </summary>
+        public readonly bool? IncludeRules;
         /// <summary>
         /// The kind of the ruleset.
         /// Available values: "managed", "custom", "root", "zone".
@@ -208,6 +290,8 @@ namespace Pulumi.Cloudflare
 
             string? id,
 
+            bool? includeRules,
+
             string kind,
 
             string lastUpdated,
@@ -227,6 +311,7 @@ namespace Pulumi.Cloudflare
             AccountId = accountId;
             Description = description;
             Id = id;
+            IncludeRules = includeRules;
             Kind = kind;
             LastUpdated = lastUpdated;
             Name = name;

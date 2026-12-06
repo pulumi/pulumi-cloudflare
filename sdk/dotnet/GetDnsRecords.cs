@@ -46,6 +46,7 @@ namespace Pulumi.Cloudflare
         ///             Exact = "127.0.0.1",
         ///             Startswith = "127.0.",
         ///         },
+        ///         Cursor = "cursor",
         ///         Name = new Cloudflare.Inputs.GetDnsRecordsNameInputArgs
         ///         {
         ///             Contains = "w.example.",
@@ -53,6 +54,7 @@ namespace Pulumi.Cloudflare
         ///             Exact = "www.example.com",
         ///             Startswith = "www.example",
         ///         },
+        ///         PrevCursor = "x",
         ///         Search = "www.cloudflare.com",
         ///         ShadowedByName = "sub.example.com",
         ///         ShadowingName = "www.sub.example.com",
@@ -109,6 +111,7 @@ namespace Pulumi.Cloudflare
         ///             Exact = "127.0.0.1",
         ///             Startswith = "127.0.",
         ///         },
+        ///         Cursor = "cursor",
         ///         Name = new Cloudflare.Inputs.GetDnsRecordsNameInputArgs
         ///         {
         ///             Contains = "w.example.",
@@ -116,6 +119,7 @@ namespace Pulumi.Cloudflare
         ///             Exact = "www.example.com",
         ///             Startswith = "www.example",
         ///         },
+        ///         PrevCursor = "x",
         ///         Search = "www.cloudflare.com",
         ///         ShadowedByName = "sub.example.com",
         ///         ShadowingName = "www.sub.example.com",
@@ -172,6 +176,7 @@ namespace Pulumi.Cloudflare
         ///             Exact = "127.0.0.1",
         ///             Startswith = "127.0.",
         ///         },
+        ///         Cursor = "cursor",
         ///         Name = new Cloudflare.Inputs.GetDnsRecordsNameInputArgs
         ///         {
         ///             Contains = "w.example.",
@@ -179,6 +184,7 @@ namespace Pulumi.Cloudflare
         ///             Exact = "www.example.com",
         ///             Startswith = "www.example",
         ///         },
+        ///         PrevCursor = "x",
         ///         Search = "www.cloudflare.com",
         ///         ShadowedByName = "sub.example.com",
         ///         ShadowingName = "www.sub.example.com",
@@ -211,6 +217,12 @@ namespace Pulumi.Cloudflare
         public Inputs.GetDnsRecordsContentArgs? Content { get; set; }
 
         /// <summary>
+        /// Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `Page` and `PrevCursor`.
+        /// </summary>
+        [Input("cursor")]
+        public string? Cursor { get; set; }
+
+        /// <summary>
         /// Direction to order DNS records in.
         /// Available values: "asc", "desc".
         /// </summary>
@@ -241,10 +253,16 @@ namespace Pulumi.Cloudflare
 
         /// <summary>
         /// Field to order DNS records by.
-        /// Available values: "type", "name", "content", "ttl", "proxied".
+        /// Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
         /// </summary>
         [Input("order")]
         public string? Order { get; set; }
+
+        /// <summary>
+        /// Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `Page` and `Cursor`.
+        /// </summary>
+        [Input("prevCursor")]
+        public string? PrevCursor { get; set; }
 
         /// <summary>
         /// Whether the record is receiving the performance and security benefits of Cloudflare.
@@ -274,7 +292,7 @@ namespace Pulumi.Cloudflare
         public Inputs.GetDnsRecordsTagArgs? Tag { get; set; }
 
         /// <summary>
-        /// Whether to match all tag search requirements or at least one (any). If set to `All`, acts like a logical AND between tag filters. If set to `Any`, acts like a logical OR instead. Note that the regular `Match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+        /// Whether to match all tag search requirements or at least one (any). If set to `All`, acts like a logical AND between tag filters. If set to `Any`, acts like a logical OR instead. Note that the regular `Match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
         /// Available values: "any", "all".
         /// </summary>
         [Input("tagMatch")]
@@ -308,6 +326,12 @@ namespace Pulumi.Cloudflare
         public Input<Inputs.GetDnsRecordsContentInputArgs>? Content { get; set; }
 
         /// <summary>
+        /// Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `Page` and `PrevCursor`.
+        /// </summary>
+        [Input("cursor")]
+        public Input<string>? Cursor { get; set; }
+
+        /// <summary>
         /// Direction to order DNS records in.
         /// Available values: "asc", "desc".
         /// </summary>
@@ -338,10 +362,16 @@ namespace Pulumi.Cloudflare
 
         /// <summary>
         /// Field to order DNS records by.
-        /// Available values: "type", "name", "content", "ttl", "proxied".
+        /// Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
         /// </summary>
         [Input("order")]
         public Input<string>? Order { get; set; }
+
+        /// <summary>
+        /// Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `Page` and `Cursor`.
+        /// </summary>
+        [Input("prevCursor")]
+        public Input<string>? PrevCursor { get; set; }
 
         /// <summary>
         /// Whether the record is receiving the performance and security benefits of Cloudflare.
@@ -371,7 +401,7 @@ namespace Pulumi.Cloudflare
         public Input<Inputs.GetDnsRecordsTagInputArgs>? Tag { get; set; }
 
         /// <summary>
-        /// Whether to match all tag search requirements or at least one (any). If set to `All`, acts like a logical AND between tag filters. If set to `Any`, acts like a logical OR instead. Note that the regular `Match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+        /// Whether to match all tag search requirements or at least one (any). If set to `All`, acts like a logical AND between tag filters. If set to `Any`, acts like a logical OR instead. Note that the regular `Match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
         /// Available values: "any", "all".
         /// </summary>
         [Input("tagMatch")]
@@ -403,6 +433,10 @@ namespace Pulumi.Cloudflare
         public readonly Outputs.GetDnsRecordsCommentResult? Comment;
         public readonly Outputs.GetDnsRecordsContentResult? Content;
         /// <summary>
+        /// Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `Page` and `PrevCursor`.
+        /// </summary>
+        public readonly string? Cursor;
+        /// <summary>
         /// Direction to order DNS records in.
         /// Available values: "asc", "desc".
         /// </summary>
@@ -423,9 +457,13 @@ namespace Pulumi.Cloudflare
         public readonly Outputs.GetDnsRecordsNameResult? Name;
         /// <summary>
         /// Field to order DNS records by.
-        /// Available values: "type", "name", "content", "ttl", "proxied".
+        /// Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
         /// </summary>
         public readonly string Order;
+        /// <summary>
+        /// Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `Page` and `Cursor`.
+        /// </summary>
+        public readonly string? PrevCursor;
         /// <summary>
         /// Whether the record is receiving the performance and security benefits of Cloudflare.
         /// </summary>
@@ -448,7 +486,7 @@ namespace Pulumi.Cloudflare
         public readonly string? ShadowingName;
         public readonly Outputs.GetDnsRecordsTagResult? Tag;
         /// <summary>
-        /// Whether to match all tag search requirements or at least one (any). If set to `All`, acts like a logical AND between tag filters. If set to `Any`, acts like a logical OR instead. Note that the regular `Match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+        /// Whether to match all tag search requirements or at least one (any). If set to `All`, acts like a logical AND between tag filters. If set to `Any`, acts like a logical OR instead. Note that the regular `Match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
         /// Available values: "any", "all".
         /// </summary>
         public readonly string TagMatch;
@@ -468,6 +506,8 @@ namespace Pulumi.Cloudflare
 
             Outputs.GetDnsRecordsContentResult? content,
 
+            string? cursor,
+
             string direction,
 
             bool includeShadowMetadata,
@@ -479,6 +519,8 @@ namespace Pulumi.Cloudflare
             Outputs.GetDnsRecordsNameResult? name,
 
             string order,
+
+            string? prevCursor,
 
             bool proxied,
 
@@ -500,12 +542,14 @@ namespace Pulumi.Cloudflare
         {
             Comment = comment;
             Content = content;
+            Cursor = cursor;
             Direction = direction;
             IncludeShadowMetadata = includeShadowMetadata;
             Match = match;
             MaxItems = maxItems;
             Name = name;
             Order = order;
+            PrevCursor = prevCursor;
             Proxied = proxied;
             Results = results;
             Search = search;

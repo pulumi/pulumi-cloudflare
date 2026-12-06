@@ -12,6 +12,8 @@ import * as utilities from "./utilities";
  * - `Billing Read`
  * - `Billing Write`
  *
+ * > Zones on the Free plan normally have no zone subscription. For these zones the API returns `404 Not Found` with error code `1207` ("The zone does not have an active core subscription"), and this data source fails.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -89,6 +91,8 @@ export interface GetZoneSubscriptionResult {
  *
  * - `Billing Read`
  * - `Billing Write`
+ *
+ * > Zones on the Free plan normally have no zone subscription. For these zones the API returns `404 Not Found` with error code `1207` ("The zone does not have an active core subscription"), and this data source fails.
  *
  * ## Example Usage
  *

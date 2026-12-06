@@ -85,6 +85,10 @@ export class Pipeline extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
+     * Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+     */
+    declare public /*out*/ readonly outdated: pulumi.Output<boolean>;
+    /**
      * Specifies SQL for the Pipeline processing flow.
      */
     declare public readonly sql: pulumi.Output<string>;
@@ -115,6 +119,7 @@ export class Pipeline extends pulumi.CustomResource {
             resourceInputs["failureReason"] = state?.failureReason;
             resourceInputs["modifiedAt"] = state?.modifiedAt;
             resourceInputs["name"] = state?.name;
+            resourceInputs["outdated"] = state?.outdated;
             resourceInputs["sql"] = state?.sql;
             resourceInputs["status"] = state?.status;
             resourceInputs["tables"] = state?.tables;
@@ -135,6 +140,7 @@ export class Pipeline extends pulumi.CustomResource {
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["failureReason"] = undefined /*out*/;
             resourceInputs["modifiedAt"] = undefined /*out*/;
+            resourceInputs["outdated"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["tables"] = undefined /*out*/;
         }
@@ -161,6 +167,10 @@ export interface PipelineState {
      * Specifies the name of the Pipeline.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+     */
+    outdated?: pulumi.Input<boolean | undefined>;
     /**
      * Specifies SQL for the Pipeline processing flow.
      */

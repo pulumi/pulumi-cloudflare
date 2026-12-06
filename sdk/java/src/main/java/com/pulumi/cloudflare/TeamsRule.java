@@ -22,6 +22,11 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
+ * Accepted Permissions
+ * 
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
+ * 
  * ## Example Usage
  * 
  * <pre>
@@ -265,14 +270,14 @@ public class TeamsRule extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> description;
+    private Output<String> description;
 
     /**
      * @return Specify the rule description.
      * 
      */
-    public Output<Optional<String>> description() {
-        return Codegen.optional(this.description);
+    public Output<String> description() {
+        return this.description;
     }
     /**
      * Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
@@ -303,18 +308,18 @@ public class TeamsRule extends com.pulumi.resources.CustomResource {
         return this.enabled;
     }
     /**
-     * Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+     * Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
      * 
      */
     @Export(name="expiration", refs={TeamsRuleExpiration.class}, tree="[0]")
-    private Output<TeamsRuleExpiration> expiration;
+    private Output</* @Nullable */ TeamsRuleExpiration> expiration;
 
     /**
-     * @return Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+     * @return Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
      * 
      */
-    public Output<TeamsRuleExpiration> expiration() {
-        return this.expiration;
+    public Output<Optional<TeamsRuleExpiration>> expiration() {
+        return Codegen.optional(this.expiration);
     }
     /**
      * Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
@@ -391,28 +396,28 @@ public class TeamsRule extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="ruleSettings", refs={TeamsRuleRuleSettings.class}, tree="[0]")
-    private Output<TeamsRuleRuleSettings> ruleSettings;
+    private Output</* @Nullable */ TeamsRuleRuleSettings> ruleSettings;
 
     /**
      * @return Defines settings for this rule. Settings apply only to specific rule types and must use compatible selectors. If Terraform detects drift, confirm the setting supports your rule type and check whether the API modifies the value. Use API-returned values in your configuration to prevent drift.
      * 
      */
-    public Output<TeamsRuleRuleSettings> ruleSettings() {
-        return this.ruleSettings;
+    public Output<Optional<TeamsRuleRuleSettings>> ruleSettings() {
+        return Codegen.optional(this.ruleSettings);
     }
     /**
      * Defines the schedule for activating DNS policies. Settable only for `dns` and `dnsResolver` rules.
      * 
      */
     @Export(name="schedule", refs={TeamsRuleSchedule.class}, tree="[0]")
-    private Output<TeamsRuleSchedule> schedule;
+    private Output</* @Nullable */ TeamsRuleSchedule> schedule;
 
     /**
      * @return Defines the schedule for activating DNS policies. Settable only for `dns` and `dnsResolver` rules.
      * 
      */
-    public Output<TeamsRuleSchedule> schedule() {
-        return this.schedule;
+    public Output<Optional<TeamsRuleSchedule>> schedule() {
+        return Codegen.optional(this.schedule);
     }
     /**
      * Indicate that this rule is sharable via the Orgs API.

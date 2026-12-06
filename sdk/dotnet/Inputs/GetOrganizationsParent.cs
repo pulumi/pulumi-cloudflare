@@ -16,8 +16,8 @@ namespace Pulumi.Cloudflare.Inputs
         /// Filter the list of organizations to the ones that are a sub-organization
         /// of the specified organization.
         /// </summary>
-        [Input("id", required: true)]
-        public string Id { get; set; } = null!;
+        [Input("id")]
+        public string? Id { get; set; }
 
         public GetOrganizationsParentArgs()
         {

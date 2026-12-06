@@ -30,6 +30,7 @@ class QueueArgs:
 
         :param pulumi.Input[_builtins.str] account_id: A Resource identifier.
         :param pulumi.Input[_builtins.str] jurisdiction: Available values: "eu", "us", "fedramp".
+        :param pulumi.Input['QueueSettingsArgs'] settings: Optional delivery and message retention settings for the new queue.
         """
         pulumi.set(__self__, "account_id", account_id)
         pulumi.set(__self__, "queue_name", queue_name)
@@ -74,6 +75,9 @@ class QueueArgs:
     @_builtins.property
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional['QueueSettingsArgs']]:
+        """
+        Optional delivery and message retention settings for the new queue.
+        """
         return pulumi.get(self, "settings")
 
     @settings.setter
@@ -100,6 +104,7 @@ class _QueueState:
 
         :param pulumi.Input[_builtins.str] account_id: A Resource identifier.
         :param pulumi.Input[_builtins.str] jurisdiction: Available values: "eu", "us", "fedramp".
+        :param pulumi.Input['QueueSettingsArgs'] settings: Optional delivery and message retention settings for the new queue.
         """
         if account_id is not None:
             pulumi.set(__self__, "account_id", account_id)
@@ -223,6 +228,9 @@ class _QueueState:
     @_builtins.property
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional['QueueSettingsArgs']]:
+        """
+        Optional delivery and message retention settings for the new queue.
+        """
         return pulumi.get(self, "settings")
 
     @settings.setter
@@ -244,8 +252,13 @@ class Queue(pulumi.CustomResource):
         """
         Accepted Permissions
 
+        - `Queues Metadata Read`
         - `Queues Read`
         - `Queues Write`
+        - `Workers Admin`
+        - `Workers Content Read-Only`
+        - `Workers Editor`
+        - `Workers Metadata Read-Only`
         - `Workers Scripts Read`
         - `Workers Scripts Write`
 
@@ -258,7 +271,11 @@ class Queue(pulumi.CustomResource):
         example_queue = cloudflare.Queue("example_queue",
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             queue_name="example-queue",
-            jurisdiction="eu")
+            jurisdiction="eu",
+            settings={
+                "delivery_delay": float(5),
+                "message_retention_period": float(3600),
+            })
         ```
 
         ## Import
@@ -272,6 +289,7 @@ class Queue(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] account_id: A Resource identifier.
         :param pulumi.Input[_builtins.str] jurisdiction: Available values: "eu", "us", "fedramp".
+        :param pulumi.Input[Union['QueueSettingsArgs', 'QueueSettingsArgsDict', 'outputs.QueueSettings']] settings: Optional delivery and message retention settings for the new queue.
         """
         ...
     @overload
@@ -282,8 +300,13 @@ class Queue(pulumi.CustomResource):
         """
         Accepted Permissions
 
+        - `Queues Metadata Read`
         - `Queues Read`
         - `Queues Write`
+        - `Workers Admin`
+        - `Workers Content Read-Only`
+        - `Workers Editor`
+        - `Workers Metadata Read-Only`
         - `Workers Scripts Read`
         - `Workers Scripts Write`
 
@@ -296,7 +319,11 @@ class Queue(pulumi.CustomResource):
         example_queue = cloudflare.Queue("example_queue",
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             queue_name="example-queue",
-            jurisdiction="eu")
+            jurisdiction="eu",
+            settings={
+                "delivery_delay": float(5),
+                "message_retention_period": float(3600),
+            })
         ```
 
         ## Import
@@ -379,6 +406,7 @@ class Queue(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] account_id: A Resource identifier.
         :param pulumi.Input[_builtins.str] jurisdiction: Available values: "eu", "us", "fedramp".
+        :param pulumi.Input[Union['QueueSettingsArgs', 'QueueSettingsArgsDict', 'outputs.QueueSettings']] settings: Optional delivery and message retention settings for the new queue.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -484,5 +512,8 @@ class Queue(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter
     def settings(self) -> pulumi.Output['outputs.QueueSettings']:
+        """
+        Optional delivery and message retention settings for the new queue.
+        """
         return pulumi.get(self, "settings")
 

@@ -18,6 +18,21 @@ public final class GetHostnameTlsSettingsArgs extends com.pulumi.resources.Invok
     public static final GetHostnameTlsSettingsArgs Empty = new GetHostnameTlsSettingsArgs();
 
     /**
+     * Alias for per*page. Defaults to 50 when neither per*page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000.
+     * 
+     */
+    @Import(name="limit")
+    private @Nullable Output<Integer> limit;
+
+    /**
+     * @return Alias for per*page. Defaults to 50 when neither per*page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000.
+     * 
+     */
+    public Optional<Output<Integer>> limit() {
+        return Optional.ofNullable(this.limit);
+    }
+
+    /**
      * Max items to fetch, default: 1000
      * 
      */
@@ -30,6 +45,21 @@ public final class GetHostnameTlsSettingsArgs extends com.pulumi.resources.Invok
      */
     public Optional<Output<Integer>> maxItems() {
         return Optional.ofNullable(this.maxItems);
+    }
+
+    /**
+     * Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0.
+     * 
+     */
+    @Import(name="offset")
+    private @Nullable Output<Integer> offset;
+
+    /**
+     * @return Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0.
+     * 
+     */
+    public Optional<Output<Integer>> offset() {
+        return Optional.ofNullable(this.offset);
     }
 
     /**
@@ -67,7 +97,9 @@ public final class GetHostnameTlsSettingsArgs extends com.pulumi.resources.Invok
     private GetHostnameTlsSettingsArgs() {}
 
     private GetHostnameTlsSettingsArgs(GetHostnameTlsSettingsArgs $) {
+        this.limit = $.limit;
         this.maxItems = $.maxItems;
+        this.offset = $.offset;
         this.settingId = $.settingId;
         this.zoneId = $.zoneId;
     }
@@ -91,6 +123,27 @@ public final class GetHostnameTlsSettingsArgs extends com.pulumi.resources.Invok
         }
 
         /**
+         * @param limit Alias for per*page. Defaults to 50 when neither per*page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder limit(@Nullable Output<Integer> limit) {
+            $.limit = limit;
+            return this;
+        }
+
+        /**
+         * @param limit Alias for per*page. Defaults to 50 when neither per*page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder limit(Integer limit) {
+            return limit(Output.of(limit));
+        }
+
+        /**
          * @param maxItems Max items to fetch, default: 1000
          * 
          * @return builder
@@ -109,6 +162,27 @@ public final class GetHostnameTlsSettingsArgs extends com.pulumi.resources.Invok
          */
         public Builder maxItems(Integer maxItems) {
             return maxItems(Output.of(maxItems));
+        }
+
+        /**
+         * @param offset Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder offset(@Nullable Output<Integer> offset) {
+            $.offset = offset;
+            return this;
+        }
+
+        /**
+         * @param offset Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder offset(Integer offset) {
+            return offset(Output.of(offset));
         }
 
         /**

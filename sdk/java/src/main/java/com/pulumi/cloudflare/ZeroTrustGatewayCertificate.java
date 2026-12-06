@@ -17,6 +17,11 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
+ * Accepted Permissions
+ * 
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
+ * 
  * ## Example Usage
  * 
  * <pre>
@@ -43,6 +48,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var exampleZeroTrustGatewayCertificate = new ZeroTrustGatewayCertificate("exampleZeroTrustGatewayCertificate", ZeroTrustGatewayCertificateArgs.builder()
  *             .accountId("699d98642c564d2e855e9661899b7252")
+ *             .region("wnam")
  *             .validityPeriodDays(1826)
  *             .build());
  * 
@@ -187,14 +193,14 @@ public class ZeroTrustGatewayCertificate extends com.pulumi.resources.CustomReso
         return this.issuerRaw;
     }
     /**
-     * Indicate the read-only region the certificate authority&#39;s key material is pinned to. Omitted for certificates that were created without a region.
+     * Pin the generated certificate authority&#39;s key material to one of the account&#39;s selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
      * 
      */
     @Export(name="region", refs={String.class}, tree="[0]")
     private Output<String> region;
 
     /**
-     * @return Indicate the read-only region the certificate authority&#39;s key material is pinned to. Omitted for certificates that were created without a region.
+     * @return Pin the generated certificate authority&#39;s key material to one of the account&#39;s selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
      * 
      */
     public Output<String> region() {
@@ -229,14 +235,14 @@ public class ZeroTrustGatewayCertificate extends com.pulumi.resources.CustomReso
         return this.uploadedOn;
     }
     /**
-     * Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+     * Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
      * 
      */
     @Export(name="validityPeriodDays", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> validityPeriodDays;
 
     /**
-     * @return Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+     * @return Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
      * 
      */
     public Output<Optional<Integer>> validityPeriodDays() {

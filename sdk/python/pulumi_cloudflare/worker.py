@@ -428,6 +428,11 @@ class Worker(pulumi.CustomResource):
             name="my-worker",
             logpush=True,
             observability={
+                "agents": {
+                    "enabled": True,
+                    "head_sampling_rate": float(1),
+                    "persist": True,
+                },
                 "enabled": True,
                 "head_sampling_rate": float(1),
                 "issues": {
@@ -465,6 +470,11 @@ class Worker(pulumi.CustomResource):
                 },
                 "logpush": True,
                 "observability": {
+                    "agents": {
+                        "enabled": True,
+                        "head_sampling_rate": float(1),
+                        "persist": True,
+                    },
                     "enabled": True,
                     "head_sampling_rate": float(1),
                     "issues": {
@@ -557,6 +567,11 @@ class Worker(pulumi.CustomResource):
             name="my-worker",
             logpush=True,
             observability={
+                "agents": {
+                    "enabled": True,
+                    "head_sampling_rate": float(1),
+                    "persist": True,
+                },
                 "enabled": True,
                 "head_sampling_rate": float(1),
                 "issues": {
@@ -594,6 +609,11 @@ class Worker(pulumi.CustomResource):
                 },
                 "logpush": True,
                 "observability": {
+                    "agents": {
+                        "enabled": True,
+                        "head_sampling_rate": float(1),
+                        "persist": True,
+                    },
                     "enabled": True,
                     "head_sampling_rate": float(1),
                     "issues": {

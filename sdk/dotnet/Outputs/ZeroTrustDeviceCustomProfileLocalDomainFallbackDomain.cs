@@ -14,11 +14,11 @@ namespace Pulumi.Cloudflare.Outputs
     public sealed class ZeroTrustDeviceCustomProfileLocalDomainFallbackDomain
     {
         /// <summary>
-        /// A description of the fallback domain, displayed in the client UI.
+        /// A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
         /// </summary>
         public readonly string? Description;
         /// <summary>
-        /// A list of IP addresses to handle domain resolution.
+        /// A list of IP addresses to handle domain resolution. Null is treated as an empty list.
         /// </summary>
         public readonly ImmutableArray<string> DnsServers;
         /// <summary>

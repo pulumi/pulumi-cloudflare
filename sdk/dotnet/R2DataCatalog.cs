@@ -14,6 +14,7 @@ namespace Pulumi.Cloudflare
     /// 
     /// - `Workers R2 Data Catalog Read`
     /// - `Workers R2 Data Catalog Write`
+    /// - `Workers R2 SQL Read`
     /// 
     /// ## Example Usage
     /// 
@@ -64,6 +65,12 @@ namespace Pulumi.Cloudflare
         /// </summary>
         [Output("bucketName")]
         public Output<string> BucketName { get; private set; } = null!;
+
+        /// <summary>
+        /// Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+        /// </summary>
+        [Output("catalogUri")]
+        public Output<string> CatalogUri { get; private set; } = null!;
 
         /// <summary>
         /// Contains request to store catalog credentials.
@@ -192,6 +199,12 @@ namespace Pulumi.Cloudflare
         /// </summary>
         [Input("bucketName")]
         public Input<string>? BucketName { get; set; }
+
+        /// <summary>
+        /// Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+        /// </summary>
+        [Input("catalogUri")]
+        public Input<string>? CatalogUri { get; set; }
 
         /// <summary>
         /// Contains request to store catalog credentials.

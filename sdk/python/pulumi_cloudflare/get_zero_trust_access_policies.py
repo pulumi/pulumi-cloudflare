@@ -82,6 +82,12 @@ def get_zero_trust_access_policies(account_id: Optional[_builtins.str] = None,
 
     - `Access: Apps and Policies Read`
     - `Access: Apps and Policies Write`
+    - `Access: Policies Read`
+    - `Access: Policies Write`
+    - `Individual Access Policy Admin`
+    - `Individual Access Policy Read`
+    - `Zero Trust Read`
+    - `Zero Trust Write`
 
     ## Example Usage
 
@@ -114,6 +120,12 @@ def get_zero_trust_access_policies_output(account_id: pulumi.Input[Optional[Opti
 
     - `Access: Apps and Policies Read`
     - `Access: Apps and Policies Write`
+    - `Access: Policies Read`
+    - `Access: Policies Write`
+    - `Individual Access Policy Admin`
+    - `Individual Access Policy Read`
+    - `Zero Trust Read`
+    - `Zero Trust Write`
 
     ## Example Usage
 

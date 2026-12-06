@@ -12,6 +12,11 @@ namespace Pulumi.Cloudflare
     public static class GetZeroTrustGatewayCertificate
     {
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Zero Trust Read`
+        /// - `Zero Trust Write`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -35,6 +40,11 @@ namespace Pulumi.Cloudflare
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetZeroTrustGatewayCertificateResult>("cloudflare:index/getZeroTrustGatewayCertificate:getZeroTrustGatewayCertificate", args ?? new GetZeroTrustGatewayCertificateArgs(), options.WithDefaults());
 
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Zero Trust Read`
+        /// - `Zero Trust Write`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -58,6 +68,11 @@ namespace Pulumi.Cloudflare
             => global::Pulumi.Deployment.Instance.Invoke<GetZeroTrustGatewayCertificateResult>("cloudflare:index/getZeroTrustGatewayCertificate:getZeroTrustGatewayCertificate", args ?? new GetZeroTrustGatewayCertificateInvokeArgs(), options.WithDefaults());
 
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Zero Trust Read`
+        /// - `Zero Trust Write`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -166,7 +181,7 @@ namespace Pulumi.Cloudflare
         /// </summary>
         public readonly string IssuerRaw;
         /// <summary>
-        /// Indicate the read-only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
+        /// Indicate the read-only Data Localization Suite region the certificate authority's key material is pinned to. This corresponds to one of the regions selected for the account via the account region setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates that were created without a region.
         /// </summary>
         public readonly string Region;
         /// <summary>

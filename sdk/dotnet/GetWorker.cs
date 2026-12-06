@@ -188,9 +188,13 @@ namespace Pulumi.Cloudflare
         public readonly string DeployedOn;
         public readonly Outputs.GetWorkerFilterResult? Filter;
         /// <summary>
-        /// Identifier for the Worker, which can be ID or name.
+        /// Lookup identifier for the Worker, which can be ID or name. Use ImmutableId for the immutable Worker ID returned by the API.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// Immutable ID of the Worker returned by the API, independent of whether WorkerId is an ID or name. Use this ID when scoping account API tokens to the Worker.
+        /// </summary>
+        public readonly string ImmutableId;
         /// <summary>
         /// Whether logpush is enabled for the Worker.
         /// </summary>
@@ -244,6 +248,8 @@ namespace Pulumi.Cloudflare
 
             string id,
 
+            string immutableId,
+
             bool logpush,
 
             string name,
@@ -269,6 +275,7 @@ namespace Pulumi.Cloudflare
             DeployedOn = deployedOn;
             Filter = filter;
             Id = id;
+            ImmutableId = immutableId;
             Logpush = logpush;
             Name = name;
             Observability = observability;
