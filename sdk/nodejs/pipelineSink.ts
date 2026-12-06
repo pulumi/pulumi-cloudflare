@@ -123,6 +123,10 @@ export class PipelineSink extends pulumi.CustomResource {
      * Defines the output data format of a sink.
      */
     declare public readonly format: pulumi.Output<outputs.PipelineSinkFormat | undefined>;
+    /**
+     * Indicates the latest version of this sink.
+     */
+    declare public /*out*/ readonly latest: pulumi.Output<number>;
     declare public /*out*/ readonly modifiedAt: pulumi.Output<string>;
     /**
      * Defines the name of the Sink.
@@ -137,6 +141,14 @@ export class PipelineSink extends pulumi.CustomResource {
      * Available values: "r2", "r2*data*catalog", "basinCatalog".
      */
     declare public readonly type: pulumi.Output<string>;
+    /**
+     * Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+     */
+    declare public /*out*/ readonly usedBies: pulumi.Output<outputs.PipelineSinkUsedBy[]>;
+    /**
+     * Indicates the version of this sink.
+     */
+    declare public /*out*/ readonly version: pulumi.Output<number>;
 
     /**
      * Create a PipelineSink resource with the given unique name, arguments, and options.
@@ -155,10 +167,13 @@ export class PipelineSink extends pulumi.CustomResource {
             resourceInputs["config"] = state?.config;
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["format"] = state?.format;
+            resourceInputs["latest"] = state?.latest;
             resourceInputs["modifiedAt"] = state?.modifiedAt;
             resourceInputs["name"] = state?.name;
             resourceInputs["schema"] = state?.schema;
             resourceInputs["type"] = state?.type;
+            resourceInputs["usedBies"] = state?.usedBies;
+            resourceInputs["version"] = state?.version;
         } else {
             const args = argsOrState as PipelineSinkArgs | undefined;
             if (args?.accountId === undefined && !opts.urn) {
@@ -177,7 +192,10 @@ export class PipelineSink extends pulumi.CustomResource {
             resourceInputs["schema"] = args?.schema;
             resourceInputs["type"] = args?.type;
             resourceInputs["createdAt"] = undefined /*out*/;
+            resourceInputs["latest"] = undefined /*out*/;
             resourceInputs["modifiedAt"] = undefined /*out*/;
+            resourceInputs["usedBies"] = undefined /*out*/;
+            resourceInputs["version"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(PipelineSink.__pulumiType, name, resourceInputs, opts);
@@ -201,6 +219,10 @@ export interface PipelineSinkState {
      * Defines the output data format of a sink.
      */
     format?: pulumi.Input<inputs.PipelineSinkFormat | undefined>;
+    /**
+     * Indicates the latest version of this sink.
+     */
+    latest?: pulumi.Input<number | undefined>;
     modifiedAt?: pulumi.Input<string | undefined>;
     /**
      * Defines the name of the Sink.
@@ -215,6 +237,14 @@ export interface PipelineSinkState {
      * Available values: "r2", "r2*data*catalog", "basinCatalog".
      */
     type?: pulumi.Input<string | undefined>;
+    /**
+     * Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+     */
+    usedBies?: pulumi.Input<pulumi.Input<inputs.PipelineSinkUsedBy>[] | undefined>;
+    /**
+     * Indicates the version of this sink.
+     */
+    version?: pulumi.Input<number | undefined>;
 }
 
 /**

@@ -85,6 +85,12 @@ namespace Pulumi.Cloudflare.Inputs
             set => _requires = value;
         }
 
+        /// <summary>
+        /// The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application's `SessionDuration`. Only for policies created in the application (with `Include`), and not supported by infrastructure applications.
+        /// </summary>
+        [Input("sessionDuration")]
+        public Input<string>? SessionDuration { get; set; }
+
         public ZeroTrustAccessApplicationPolicyGetArgs()
         {
         }

@@ -220,7 +220,10 @@ namespace Pulumi.Cloudflare
         public Output<string> AuthorId { get; private set; } = null!;
 
         /// <summary>
-        /// List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+        /// Bindings attached to the version, as an array of objects that
+        /// each name themselves. A create or patch request can send
+        /// `Bindings` or `Env`, and a read returns both. A request that
+        /// sends both fails with error 10021.
         /// </summary>
         [Output("bindings")]
         public Output<ImmutableArray<Outputs.WorkerVersionBinding>> Bindings { get; private set; } = null!;
@@ -454,7 +457,10 @@ namespace Pulumi.Cloudflare
         private InputList<Inputs.WorkerVersionBindingArgs>? _bindings;
 
         /// <summary>
-        /// List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+        /// Bindings attached to the version, as an array of objects that
+        /// each name themselves. A create or patch request can send
+        /// `Bindings` or `Env`, and a read returns both. A request that
+        /// sends both fails with error 10021.
         /// </summary>
         public InputList<Inputs.WorkerVersionBindingArgs> Bindings
         {
@@ -647,7 +653,10 @@ namespace Pulumi.Cloudflare
         private InputList<Inputs.WorkerVersionBindingGetArgs>? _bindings;
 
         /// <summary>
-        /// List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+        /// Bindings attached to the version, as an array of objects that
+        /// each name themselves. A create or patch request can send
+        /// `Bindings` or `Env`, and a read returns both. A request that
+        /// sends both fails with error 10021.
         /// </summary>
         public InputList<Inputs.WorkerVersionBindingGetArgs> Bindings
         {

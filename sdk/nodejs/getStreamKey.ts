@@ -7,6 +7,7 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `Stream Metadata Read`
  * - `Stream Read`
  * - `Stream Write`
  *
@@ -18,6 +19,7 @@ import * as utilities from "./utilities";
  *
  * const exampleStreamKey = cloudflare.getStreamKey({
  *     accountId: "023e105f4ecef8ad9ca31a8372d0c353",
+ *     keyId: "023e105f4ecef8ad9ca31a8372d0c353",
  * });
  * ```
  */
@@ -26,6 +28,7 @@ export function getStreamKey(args?: GetStreamKeyArgs, opts?: pulumi.InvokeOption
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("cloudflare:index/getStreamKey:getStreamKey", {
         "accountId": args.accountId,
+        "keyId": args.keyId,
     }, opts);
 }
 
@@ -37,6 +40,10 @@ export interface GetStreamKeyArgs {
      * Identifier.
      */
     accountId?: string;
+    /**
+     * The unique identifier for the signing key. Set it to select a key of the account. When it is not set, the account's only key is used. It is required when the account has several keys, since none is preferred.
+     */
+    keyId?: string;
 }
 
 /**
@@ -56,13 +63,14 @@ export interface GetStreamKeyResult {
      */
     readonly id: string;
     /**
-     * The unique identifier for the signing key.
+     * The unique identifier for the signing key. Set it to select a key of the account. When it is not set, the account's only key is used. It is required when the account has several keys, since none is preferred.
      */
     readonly keyId: string;
 }
 /**
  * Accepted Permissions
  *
+ * - `Stream Metadata Read`
  * - `Stream Read`
  * - `Stream Write`
  *
@@ -74,6 +82,7 @@ export interface GetStreamKeyResult {
  *
  * const exampleStreamKey = cloudflare.getStreamKey({
  *     accountId: "023e105f4ecef8ad9ca31a8372d0c353",
+ *     keyId: "023e105f4ecef8ad9ca31a8372d0c353",
  * });
  * ```
  */
@@ -82,6 +91,7 @@ export function getStreamKeyOutput(args?: GetStreamKeyOutputArgs, opts?: pulumi.
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("cloudflare:index/getStreamKey:getStreamKey", {
         "accountId": args.accountId,
+        "keyId": args.keyId,
     }, opts);
 }
 
@@ -93,4 +103,8 @@ export interface GetStreamKeyOutputArgs {
      * Identifier.
      */
     accountId?: pulumi.Input<string | undefined>;
+    /**
+     * The unique identifier for the signing key. Set it to select a key of the account. When it is not set, the account's only key is used. It is required when the account has several keys, since none is preferred.
+     */
+    keyId?: pulumi.Input<string | undefined>;
 }

@@ -139,7 +139,14 @@ def get_ai_search_instances(account_id: Optional[_builtins.str] = None,
                             search: Optional[_builtins.str] = None,
                             opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAiSearchInstancesResult:
     """
-    Use this data source to access information about an existing resource.
+    Accepted Permissions
+
+    - `AI Search Metadata Read`
+    - `AI Search Read`
+    - `AI Search Write`
+    - `Auto Rag Read`
+    - `Auto Rag Write`
+
 
     :param _builtins.str hostname: Return only instances with this exact Search for Agents hostname (case-insensitive).
     :param _builtins.int max_items: Max items to fetch, default: 1000
@@ -178,7 +185,14 @@ def get_ai_search_instances_output(account_id: pulumi.Input[Optional[Optional[_b
                                    search: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAiSearchInstancesResult]:
     """
-    Use this data source to access information about an existing resource.
+    Accepted Permissions
+
+    - `AI Search Metadata Read`
+    - `AI Search Read`
+    - `AI Search Write`
+    - `Auto Rag Read`
+    - `Auto Rag Write`
+
 
     :param _builtins.str hostname: Return only instances with this exact Search for Agents hostname (case-insensitive).
     :param _builtins.int max_items: Max items to fetch, default: 1000

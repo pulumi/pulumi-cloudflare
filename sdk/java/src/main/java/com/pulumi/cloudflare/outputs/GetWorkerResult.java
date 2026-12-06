@@ -37,10 +37,15 @@ public final class GetWorkerResult {
     private String deployedOn;
     private @Nullable GetWorkerFilter filter;
     /**
-     * @return Identifier for the Worker, which can be ID or name.
+     * @return Lookup identifier for the Worker, which can be ID or name. Use immutableId for the immutable Worker ID returned by the API.
      * 
      */
     private String id;
+    /**
+     * @return Immutable ID of the Worker returned by the API, independent of whether workerId is an ID or name. Use this ID when scoping account API tokens to the Worker.
+     * 
+     */
+    private String immutableId;
     /**
      * @return Whether logpush is enabled for the Worker.
      * 
@@ -118,11 +123,18 @@ public final class GetWorkerResult {
         return Optional.ofNullable(this.filter);
     }
     /**
-     * @return Identifier for the Worker, which can be ID or name.
+     * @return Lookup identifier for the Worker, which can be ID or name. Use immutableId for the immutable Worker ID returned by the API.
      * 
      */
     public String id() {
         return this.id;
+    }
+    /**
+     * @return Immutable ID of the Worker returned by the API, independent of whether workerId is an ID or name. Use this ID when scoping account API tokens to the Worker.
+     * 
+     */
+    public String immutableId() {
+        return this.immutableId;
     }
     /**
      * @return Whether logpush is enabled for the Worker.
@@ -209,6 +221,7 @@ public final class GetWorkerResult {
         private String deployedOn;
         private @Nullable GetWorkerFilter filter;
         private String id;
+        private String immutableId;
         private Boolean logpush;
         private String name;
         private GetWorkerObservability observability;
@@ -227,6 +240,7 @@ public final class GetWorkerResult {
     	      this.deployedOn = defaults.deployedOn;
     	      this.filter = defaults.filter;
     	      this.id = defaults.id;
+    	      this.immutableId = defaults.immutableId;
     	      this.logpush = defaults.logpush;
     	      this.name = defaults.name;
     	      this.observability = defaults.observability;
@@ -273,6 +287,14 @@ public final class GetWorkerResult {
               throw new MissingRequiredPropertyException("GetWorkerResult", "id");
             }
             this.id = id;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder immutableId(String immutableId) {
+            if (immutableId == null) {
+              throw new MissingRequiredPropertyException("GetWorkerResult", "immutableId");
+            }
+            this.immutableId = immutableId;
             return this;
         }
         @CustomType.Setter
@@ -366,6 +388,7 @@ public final class GetWorkerResult {
             _resultValue.deployedOn = deployedOn;
             _resultValue.filter = filter;
             _resultValue.id = id;
+            _resultValue.immutableId = immutableId;
             _resultValue.logpush = logpush;
             _resultValue.name = name;
             _resultValue.observability = observability;

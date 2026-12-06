@@ -6,28 +6,53 @@ package com.pulumi.cloudflare.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class ZeroTrustRiskBehaviorBehaviors {
-    private Boolean enabled;
     /**
-     * @return Available values: &#34;info&#34;, &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;.
+     * @return Whether the behavior counts toward the risk score.
      * 
      */
-    private String riskLevel;
+    private Boolean enabled;
+    /**
+     * @return Risk score points of the behavior. A null value is the same as an omitted value.
+     * 
+     */
+    private @Nullable Integer points;
+    /**
+     * @return Risk level of a behavior or an event.
+     * Available values: &#34;info&#34;, &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;.
+     * 
+     */
+    private @Nullable String riskLevel;
 
     private ZeroTrustRiskBehaviorBehaviors() {}
+    /**
+     * @return Whether the behavior counts toward the risk score.
+     * 
+     */
     public Boolean enabled() {
         return this.enabled;
     }
     /**
-     * @return Available values: &#34;info&#34;, &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;.
+     * @return Risk score points of the behavior. A null value is the same as an omitted value.
      * 
      */
-    public String riskLevel() {
-        return this.riskLevel;
+    public Optional<Integer> points() {
+        return Optional.ofNullable(this.points);
+    }
+    /**
+     * @return Risk level of a behavior or an event.
+     * Available values: &#34;info&#34;, &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;.
+     * 
+     */
+    public Optional<String> riskLevel() {
+        return Optional.ofNullable(this.riskLevel);
     }
 
     public static Builder builder() {
@@ -40,11 +65,13 @@ public final class ZeroTrustRiskBehaviorBehaviors {
     @CustomType.Builder
     public static final class Builder {
         private Boolean enabled;
-        private String riskLevel;
+        private @Nullable Integer points;
+        private @Nullable String riskLevel;
         public Builder() {}
         public Builder(ZeroTrustRiskBehaviorBehaviors defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.enabled = defaults.enabled;
+    	      this.points = defaults.points;
     	      this.riskLevel = defaults.riskLevel;
         }
 
@@ -57,16 +84,21 @@ public final class ZeroTrustRiskBehaviorBehaviors {
             return this;
         }
         @CustomType.Setter
-        public Builder riskLevel(String riskLevel) {
-            if (riskLevel == null) {
-              throw new MissingRequiredPropertyException("ZeroTrustRiskBehaviorBehaviors", "riskLevel");
-            }
+        public Builder points(@Nullable Integer points) {
+
+            this.points = points;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder riskLevel(@Nullable String riskLevel) {
+
             this.riskLevel = riskLevel;
             return this;
         }
         public ZeroTrustRiskBehaviorBehaviors build() {
             final var _resultValue = new ZeroTrustRiskBehaviorBehaviors();
             _resultValue.enabled = enabled;
+            _resultValue.points = points;
             _resultValue.riskLevel = riskLevel;
             return _resultValue;
         }

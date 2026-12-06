@@ -11,6 +11,15 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+// Accepted Permissions
+//
+// - `Account Custom Asset Read`
+// - `Account Custom Asset Write`
+// - `Account Custom Error Rules Read`
+// - `Account Custom Error Rules Write`
+// - `Account Custom Pages Read`
+// - `Account Custom Pages Write`
+//
 // ## Example Usage
 //
 // ```go

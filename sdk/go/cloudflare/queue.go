@@ -14,8 +14,13 @@ import (
 
 // Accepted Permissions
 //
+// - `Queues Metadata Read`
 // - `Queues Read`
 // - `Queues Write`
+// - `Workers Admin`
+// - `Workers Content Read-Only`
+// - `Workers Editor`
+// - `Workers Metadata Read-Only`
 // - `Workers Scripts Read`
 // - `Workers Scripts Write`
 //
@@ -37,6 +42,10 @@ import (
 //				AccountId:    pulumi.String("023e105f4ecef8ad9ca31a8372d0c353"),
 //				QueueName:    pulumi.String("example-queue"),
 //				Jurisdiction: pulumi.String("eu"),
+//				Settings: &cloudflare.QueueSettingsArgs{
+//					DeliveryDelay:          pulumi.Float64(5),
+//					MessageRetentionPeriod: pulumi.Float64(3600),
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -67,7 +76,8 @@ type Queue struct {
 	ProducersTotalCount pulumi.Float64Output     `pulumi:"producersTotalCount"`
 	QueueId             pulumi.StringOutput      `pulumi:"queueId"`
 	QueueName           pulumi.StringOutput      `pulumi:"queueName"`
-	Settings            QueueSettingsOutput      `pulumi:"settings"`
+	// Optional delivery and message retention settings for the new queue.
+	Settings QueueSettingsOutput `pulumi:"settings"`
 }
 
 // NewQueue registers a new resource with the given unique name, arguments, and options.
@@ -118,7 +128,8 @@ type queueState struct {
 	ProducersTotalCount *float64        `pulumi:"producersTotalCount"`
 	QueueId             *string         `pulumi:"queueId"`
 	QueueName           *string         `pulumi:"queueName"`
-	Settings            *QueueSettings  `pulumi:"settings"`
+	// Optional delivery and message retention settings for the new queue.
+	Settings *QueueSettings `pulumi:"settings"`
 }
 
 type QueueState struct {
@@ -134,7 +145,8 @@ type QueueState struct {
 	ProducersTotalCount pulumi.Float64PtrInput
 	QueueId             pulumi.StringPtrInput
 	QueueName           pulumi.StringPtrInput
-	Settings            QueueSettingsPtrInput
+	// Optional delivery and message retention settings for the new queue.
+	Settings QueueSettingsPtrInput
 }
 
 func (QueueState) ElementType() reflect.Type {
@@ -151,9 +163,10 @@ type queueArgs struct {
 	// A Resource identifier.
 	AccountId string `pulumi:"accountId"`
 	// Available values: "eu", "us", "fedramp".
-	Jurisdiction *string        `pulumi:"jurisdiction"`
-	QueueName    string         `pulumi:"queueName"`
-	Settings     *QueueSettings `pulumi:"settings"`
+	Jurisdiction *string `pulumi:"jurisdiction"`
+	QueueName    string  `pulumi:"queueName"`
+	// Optional delivery and message retention settings for the new queue.
+	Settings *QueueSettings `pulumi:"settings"`
 }
 
 // The set of arguments for constructing a Queue resource.
@@ -163,7 +176,8 @@ type QueueArgs struct {
 	// Available values: "eu", "us", "fedramp".
 	Jurisdiction pulumi.StringPtrInput
 	QueueName    pulumi.StringInput
-	Settings     QueueSettingsPtrInput
+	// Optional delivery and message retention settings for the new queue.
+	Settings QueueSettingsPtrInput
 }
 
 func (QueueArgs) ElementType() reflect.Type {
@@ -295,6 +309,7 @@ func (o QueueOutput) QueueName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Queue) pulumi.StringOutput { return v.QueueName }).(pulumi.StringOutput)
 }
 
+// Optional delivery and message retention settings for the new queue.
 func (o QueueOutput) Settings() QueueSettingsOutput {
 	return o.ApplyT(func(v *Queue) QueueSettingsOutput { return v.Settings }).(QueueSettingsOutput)
 }

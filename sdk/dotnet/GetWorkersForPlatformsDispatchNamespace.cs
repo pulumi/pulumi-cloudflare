@@ -14,6 +14,11 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `Workers Admin`
+        /// - `Workers Content Read-Only`
+        /// - `Workers Editor`
+        /// - `Workers Metadata Read-Only`
+        /// - `Workers Namespace Admin`
         /// - `Workers Scripts Read`
         /// - `Workers Scripts Write`
         /// - `Workers Tail Read`
@@ -43,6 +48,11 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `Workers Admin`
+        /// - `Workers Content Read-Only`
+        /// - `Workers Editor`
+        /// - `Workers Metadata Read-Only`
+        /// - `Workers Namespace Admin`
         /// - `Workers Scripts Read`
         /// - `Workers Scripts Write`
         /// - `Workers Tail Read`
@@ -72,6 +82,11 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `Workers Admin`
+        /// - `Workers Content Read-Only`
+        /// - `Workers Editor`
+        /// - `Workers Metadata Read-Only`
+        /// - `Workers Namespace Admin`
         /// - `Workers Scripts Read`
         /// - `Workers Scripts Write`
         /// - `Workers Tail Read`

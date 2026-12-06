@@ -25,6 +25,7 @@ import javax.annotation.Nullable;
 /**
  * Accepted Permissions
  * 
+ * - `Pages Metadata Read`
  * - `Pages Read`
  * - `Pages Write`
  * 

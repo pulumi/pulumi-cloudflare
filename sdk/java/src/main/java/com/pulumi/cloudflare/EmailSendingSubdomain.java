@@ -15,6 +15,11 @@ import java.lang.String;
 import javax.annotation.Nullable;
 
 /**
+ * Accepted Permissions
+ * 
+ * - `Email Sending Read`
+ * - `Email Sending Write`
+ * 
  * ## Example Usage
  * 
  * <pre>

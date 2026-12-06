@@ -290,7 +290,7 @@ class ZeroTrustConnectivitySettings(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="icmpProxyEnabled")
-    def icmp_proxy_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
+    def icmp_proxy_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
         A flag to enable the ICMP proxy for the account network.
         """
@@ -298,7 +298,7 @@ class ZeroTrustConnectivitySettings(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="offrampWarpEnabled")
-    def offramp_warp_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
+    def offramp_warp_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
         A flag to enable WARP to WARP traffic.
         """

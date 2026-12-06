@@ -13,6 +13,10 @@ namespace Pulumi.Cloudflare.Outputs
     [OutputType]
     public sealed class GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsResult
     {
+        /// <summary>
+        /// Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+        /// </summary>
+        public readonly string BrowserRenderingWaitUntil;
         public readonly ImmutableArray<Outputs.GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsContentSelectorResult> ContentSelectors;
         public readonly ImmutableDictionary<string, string> IncludeHeaders;
         public readonly bool IncludeImages;
@@ -21,6 +25,8 @@ namespace Pulumi.Cloudflare.Outputs
 
         [OutputConstructor]
         private GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsResult(
+            string browserRenderingWaitUntil,
+
             ImmutableArray<Outputs.GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsContentSelectorResult> contentSelectors,
 
             ImmutableDictionary<string, string> includeHeaders,
@@ -31,6 +37,7 @@ namespace Pulumi.Cloudflare.Outputs
 
             bool useBrowserRendering)
         {
+            BrowserRenderingWaitUntil = browserRenderingWaitUntil;
             ContentSelectors = contentSelectors;
             IncludeHeaders = includeHeaders;
             IncludeImages = includeImages;

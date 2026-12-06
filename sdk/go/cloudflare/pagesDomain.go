@@ -14,6 +14,7 @@ import (
 
 // Accepted Permissions
 //
+// - `Pages Metadata Read`
 // - `Pages Read`
 // - `Pages Write`
 //

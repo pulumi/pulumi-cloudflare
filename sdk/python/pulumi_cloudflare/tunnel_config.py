@@ -219,6 +219,9 @@ class TunnelConfig(pulumi.CustomResource):
         - `Cloudflare One Connectors Write`
         - `Cloudflare Tunnel Read`
         - `Cloudflare Tunnel Write`
+        - `Connectivity Directory Admin`
+        - `Connectivity Directory Bind`
+        - `Connectivity Directory Read`
 
         ## Example Usage
 
@@ -310,6 +313,9 @@ class TunnelConfig(pulumi.CustomResource):
         - `Cloudflare One Connectors Write`
         - `Cloudflare Tunnel Read`
         - `Cloudflare Tunnel Write`
+        - `Connectivity Directory Admin`
+        - `Connectivity Directory Bind`
+        - `Connectivity Directory Read`
 
         ## Example Usage
 
@@ -489,7 +495,7 @@ class TunnelConfig(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def config(self) -> pulumi.Output['outputs.TunnelConfigConfig']:
+    def config(self) -> pulumi.Output[Optional['outputs.TunnelConfigConfig']]:
         """
         The tunnel configuration and ingress rules.
         """

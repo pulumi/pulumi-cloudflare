@@ -3,6 +3,7 @@
 
 package com.pulumi.cloudflare.outputs;
 
+import com.pulumi.cloudflare.outputs.GetAiSearchInstancesResultSourceParamsD1;
 import com.pulumi.cloudflare.outputs.GetAiSearchInstancesResultSourceParamsWebCrawler;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -12,6 +13,11 @@ import java.util.Objects;
 
 @CustomType
 public final class GetAiSearchInstancesResultSourceParams {
+    /**
+     * @return D1 source configuration of a d1 instance.
+     * 
+     */
+    private GetAiSearchInstancesResultSourceParamsD1 d1;
     private List<String> excludeItems;
     private List<String> includeItems;
     private String prefix;
@@ -19,6 +25,13 @@ public final class GetAiSearchInstancesResultSourceParams {
     private GetAiSearchInstancesResultSourceParamsWebCrawler webCrawler;
 
     private GetAiSearchInstancesResultSourceParams() {}
+    /**
+     * @return D1 source configuration of a d1 instance.
+     * 
+     */
+    public GetAiSearchInstancesResultSourceParamsD1 d1() {
+        return this.d1;
+    }
     public List<String> excludeItems() {
         return this.excludeItems;
     }
@@ -44,6 +57,7 @@ public final class GetAiSearchInstancesResultSourceParams {
     }
     @CustomType.Builder
     public static final class Builder {
+        private GetAiSearchInstancesResultSourceParamsD1 d1;
         private List<String> excludeItems;
         private List<String> includeItems;
         private String prefix;
@@ -52,6 +66,7 @@ public final class GetAiSearchInstancesResultSourceParams {
         public Builder() {}
         public Builder(GetAiSearchInstancesResultSourceParams defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.d1 = defaults.d1;
     	      this.excludeItems = defaults.excludeItems;
     	      this.includeItems = defaults.includeItems;
     	      this.prefix = defaults.prefix;
@@ -59,6 +74,14 @@ public final class GetAiSearchInstancesResultSourceParams {
     	      this.webCrawler = defaults.webCrawler;
         }
 
+        @CustomType.Setter
+        public Builder d1(GetAiSearchInstancesResultSourceParamsD1 d1) {
+            if (d1 == null) {
+              throw new MissingRequiredPropertyException("GetAiSearchInstancesResultSourceParams", "d1");
+            }
+            this.d1 = d1;
+            return this;
+        }
         @CustomType.Setter
         public Builder excludeItems(List<String> excludeItems) {
             if (excludeItems == null) {
@@ -107,6 +130,7 @@ public final class GetAiSearchInstancesResultSourceParams {
         }
         public GetAiSearchInstancesResultSourceParams build() {
             final var _resultValue = new GetAiSearchInstancesResultSourceParams();
+            _resultValue.d1 = d1;
             _resultValue.excludeItems = excludeItems;
             _resultValue.includeItems = includeItems;
             _resultValue.prefix = prefix;

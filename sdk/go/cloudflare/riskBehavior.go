@@ -32,10 +32,11 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := cloudflare.NewZeroTrustRiskBehavior(ctx, "example_zero_trust_risk_behavior", &cloudflare.ZeroTrustRiskBehaviorArgs{
-//				AccountId: pulumi.String("account_id"),
+//				AccountId: pulumi.String("0ee7ea44703746e777422a5a11d797b9"),
 //				Behaviors: cloudflare.ZeroTrustRiskBehaviorBehaviorsMap{
 //					"foo": &cloudflare.ZeroTrustRiskBehaviorBehaviorsArgs{
 //						Enabled:   pulumi.Bool(true),
+//						Points:    pulumi.Int(50),
 //						RiskLevel: pulumi.String("info"),
 //					},
 //				},
@@ -57,7 +58,8 @@ import (
 type RiskBehavior struct {
 	pulumi.CustomResourceState
 
-	AccountId pulumi.StringOutput            `pulumi:"accountId"`
+	AccountId pulumi.StringOutput `pulumi:"accountId"`
+	// Settings for each behavior to update, keyed by behavior ID.
 	Behaviors RiskBehaviorBehaviorsMapOutput `pulumi:"behaviors"`
 }
 
@@ -103,12 +105,14 @@ func GetRiskBehavior(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering RiskBehavior resources.
 type riskBehaviorState struct {
-	AccountId *string                          `pulumi:"accountId"`
+	AccountId *string `pulumi:"accountId"`
+	// Settings for each behavior to update, keyed by behavior ID.
 	Behaviors map[string]RiskBehaviorBehaviors `pulumi:"behaviors"`
 }
 
 type RiskBehaviorState struct {
 	AccountId pulumi.StringPtrInput
+	// Settings for each behavior to update, keyed by behavior ID.
 	Behaviors RiskBehaviorBehaviorsMapInput
 }
 
@@ -123,13 +127,15 @@ func RiskBehaviorExists(ctx *pulumi.Context,
 }
 
 type riskBehaviorArgs struct {
-	AccountId string                           `pulumi:"accountId"`
+	AccountId string `pulumi:"accountId"`
+	// Settings for each behavior to update, keyed by behavior ID.
 	Behaviors map[string]RiskBehaviorBehaviors `pulumi:"behaviors"`
 }
 
 // The set of arguments for constructing a RiskBehavior resource.
 type RiskBehaviorArgs struct {
 	AccountId pulumi.StringInput
+	// Settings for each behavior to update, keyed by behavior ID.
 	Behaviors RiskBehaviorBehaviorsMapInput
 }
 
@@ -224,6 +230,7 @@ func (o RiskBehaviorOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RiskBehavior) pulumi.StringOutput { return v.AccountId }).(pulumi.StringOutput)
 }
 
+// Settings for each behavior to update, keyed by behavior ID.
 func (o RiskBehaviorOutput) Behaviors() RiskBehaviorBehaviorsMapOutput {
 	return o.ApplyT(func(v *RiskBehavior) RiskBehaviorBehaviorsMapOutput { return v.Behaviors }).(RiskBehaviorBehaviorsMapOutput)
 }

@@ -12,8 +12,13 @@ namespace Pulumi.Cloudflare
     /// <summary>
     /// Accepted Permissions
     /// 
+    /// - `Queues Metadata Read`
     /// - `Queues Read`
     /// - `Queues Write`
+    /// - `Workers Admin`
+    /// - `Workers Content Read-Only`
+    /// - `Workers Editor`
+    /// - `Workers Metadata Read-Only`
     /// - `Workers Scripts Read`
     /// - `Workers Scripts Write`
     /// 
@@ -32,6 +37,11 @@ namespace Pulumi.Cloudflare
     ///         AccountId = "023e105f4ecef8ad9ca31a8372d0c353",
     ///         QueueName = "example-queue",
     ///         Jurisdiction = "eu",
+    ///         Settings = new Cloudflare.Inputs.QueueSettingsArgs
+    ///         {
+    ///             DeliveryDelay = 5.0,
+    ///             MessageRetentionPeriod = 3600.0,
+    ///         },
     ///     });
     /// 
     /// });
@@ -82,6 +92,9 @@ namespace Pulumi.Cloudflare
         [Output("queueName")]
         public Output<string> QueueName { get; private set; } = null!;
 
+        /// <summary>
+        /// Optional delivery and message retention settings for the new queue.
+        /// </summary>
         [Output("settings")]
         public Output<Outputs.QueueSettings> Settings { get; private set; } = null!;
 
@@ -146,6 +159,9 @@ namespace Pulumi.Cloudflare
         [Input("queueName", required: true)]
         public Input<string> QueueName { get; set; } = null!;
 
+        /// <summary>
+        /// Optional delivery and message retention settings for the new queue.
+        /// </summary>
         [Input("settings")]
         public Input<Inputs.QueueSettingsArgs>? Settings { get; set; }
 
@@ -203,6 +219,9 @@ namespace Pulumi.Cloudflare
         [Input("queueName")]
         public Input<string>? QueueName { get; set; }
 
+        /// <summary>
+        /// Optional delivery and message retention settings for the new queue.
+        /// </summary>
         [Input("settings")]
         public Input<Inputs.QueueSettingsGetArgs>? Settings { get; set; }
 

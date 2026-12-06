@@ -116,9 +116,11 @@ type ZeroTrustAccessAiControlsMcpServer struct {
 	// Timestamp of the most recent successful admin OAuth registration.
 	RegisteredAt pulumi.StringOutput `pulumi:"registeredAt"`
 	// Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
-	SecureWebGateway pulumi.BoolOutput           `pulumi:"secureWebGateway"`
-	Status           pulumi.StringOutput         `pulumi:"status"`
-	Tools            pulumi.StringMapArrayOutput `pulumi:"tools"`
+	SecureWebGateway pulumi.BoolOutput `pulumi:"secureWebGateway"`
+	// Current sync state of the server
+	// Available values: "waiting", "ready", "stale", "error".
+	Status pulumi.StringOutput         `pulumi:"status"`
+	Tools  pulumi.StringMapArrayOutput `pulumi:"tools"`
 	// Server-wide prompt capability overrides.
 	UpdatedPrompts ZeroTrustAccessAiControlsMcpServerUpdatedPromptArrayOutput `pulumi:"updatedPrompts"`
 	// Server-wide tool capability overrides.
@@ -216,9 +218,11 @@ type zeroTrustAccessAiControlsMcpServerState struct {
 	// Timestamp of the most recent successful admin OAuth registration.
 	RegisteredAt *string `pulumi:"registeredAt"`
 	// Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
-	SecureWebGateway *bool               `pulumi:"secureWebGateway"`
-	Status           *string             `pulumi:"status"`
-	Tools            []map[string]string `pulumi:"tools"`
+	SecureWebGateway *bool `pulumi:"secureWebGateway"`
+	// Current sync state of the server
+	// Available values: "waiting", "ready", "stale", "error".
+	Status *string             `pulumi:"status"`
+	Tools  []map[string]string `pulumi:"tools"`
 	// Server-wide prompt capability overrides.
 	UpdatedPrompts []ZeroTrustAccessAiControlsMcpServerUpdatedPrompt `pulumi:"updatedPrompts"`
 	// Server-wide tool capability overrides.
@@ -262,8 +266,10 @@ type ZeroTrustAccessAiControlsMcpServerState struct {
 	RegisteredAt pulumi.StringPtrInput
 	// Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
 	SecureWebGateway pulumi.BoolPtrInput
-	Status           pulumi.StringPtrInput
-	Tools            pulumi.StringMapArrayInput
+	// Current sync state of the server
+	// Available values: "waiting", "ready", "stale", "error".
+	Status pulumi.StringPtrInput
+	Tools  pulumi.StringMapArrayInput
 	// Server-wide prompt capability overrides.
 	UpdatedPrompts ZeroTrustAccessAiControlsMcpServerUpdatedPromptArrayInput
 	// Server-wide tool capability overrides.
@@ -525,6 +531,8 @@ func (o ZeroTrustAccessAiControlsMcpServerOutput) SecureWebGateway() pulumi.Bool
 	return o.ApplyT(func(v *ZeroTrustAccessAiControlsMcpServer) pulumi.BoolOutput { return v.SecureWebGateway }).(pulumi.BoolOutput)
 }
 
+// Current sync state of the server
+// Available values: "waiting", "ready", "stale", "error".
 func (o ZeroTrustAccessAiControlsMcpServerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ZeroTrustAccessAiControlsMcpServer) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

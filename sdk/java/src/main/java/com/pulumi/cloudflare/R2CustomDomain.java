@@ -20,6 +20,9 @@ import javax.annotation.Nullable;
 /**
  * Accepted Permissions
  * 
+ * - `AI Search Index Engine`
+ * - `Auto Rag Write Run Engine`
+ * - `Workers R2 Storage Metadata Read`
  * - `Workers R2 Storage Read`
  * - `Workers R2 Storage Write`
  * 
@@ -64,7 +67,17 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * &gt; This resource does not currently support `pulumi import`.
+ * Import a domain on a bucket in the default jurisdiction
+ * 
+ * ```sh
+ * $ pulumi import cloudflare:index/r2CustomDomain:R2CustomDomain example &#39;&lt;account_id&gt;/&lt;bucket_name&gt;/&lt;domain&gt;&#39;
+ * ```
+ * 
+ * Import a domain on a bucket in another jurisdiction, such as eu or fedramp
+ * 
+ * ```sh
+ * $ pulumi import cloudflare:index/r2CustomDomain:R2CustomDomain example &#39;&lt;account_id&gt;/&lt;bucket_name&gt;/&lt;domain&gt;/&lt;jurisdiction&gt;&#39;
+ * ```
  * 
  */
 @ResourceType(type="cloudflare:index/r2CustomDomain:R2CustomDomain")

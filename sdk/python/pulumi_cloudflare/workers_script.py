@@ -83,7 +83,7 @@ class WorkersScriptArgs:
         :param pulumi.Input['WorkersScriptMigrationsArgs'] migrations: Migrations to apply for Durable Objects associated with this Worker.
         :param pulumi.Input['WorkersScriptObservabilityArgs'] observability: Observability settings for the Worker.
         :param pulumi.Input[Sequence[pulumi.Input['WorkersScriptPackageDependencyArgs']]] package_dependencies: The list of npm packages that were installed and used when this Worker was built.
-        :param pulumi.Input['WorkersScriptPlacementArgs'] placement: Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+        :param pulumi.Input['WorkersScriptPlacementArgs'] placement: Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
         :param pulumi.Input[Sequence[pulumi.Input['WorkersScriptTailConsumerArgs']]] tail_consumers: List of Workers that will consume logs from the attached Worker.
         :param pulumi.Input[_builtins.str] usage_model: Usage model for the Worker invocations.
                Available values: "standard", "bundled", "unbound".
@@ -465,7 +465,7 @@ class WorkersScriptArgs:
     @pulumi.getter
     def placement(self) -> pulumi.Input[Optional['WorkersScriptPlacementArgs']]:
         """
-        Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+        Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
         """
         return pulumi.get(self, "placement")
 
@@ -584,7 +584,7 @@ class _WorkersScriptState:
         :param pulumi.Input[Sequence[pulumi.Input['WorkersScriptNamedHandlerArgs']]] named_handlers: Named exports, such as Durable Object class implementations and named entrypoints.
         :param pulumi.Input['WorkersScriptObservabilityArgs'] observability: Observability settings for the Worker.
         :param pulumi.Input[Sequence[pulumi.Input['WorkersScriptPackageDependencyArgs']]] package_dependencies: The list of npm packages that were installed and used when this Worker was built.
-        :param pulumi.Input['WorkersScriptPlacementArgs'] placement: Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+        :param pulumi.Input['WorkersScriptPlacementArgs'] placement: Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
         :param pulumi.Input[_builtins.str] placement_mode: Available values: "smart", "targeted".
         :param pulumi.Input[_builtins.str] placement_status: Available values: "SUCCESS", "UNSUPPORTED*APPLICATION", "INSUFFICIENT*INVOCATIONS".
         :param pulumi.Input[_builtins.str] script_name: Name of the script, used in URLs and route configuration.
@@ -1097,7 +1097,7 @@ class _WorkersScriptState:
     @pulumi.getter
     def placement(self) -> pulumi.Input[Optional['WorkersScriptPlacementArgs']]:
         """
-        Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+        Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
         """
         return pulumi.get(self, "placement")
 
@@ -1321,6 +1321,11 @@ class WorkersScript(pulumi.CustomResource):
             },
             observability={
                 "enabled": True,
+                "agents": {
+                    "enabled": True,
+                    "head_sampling_rate": 0.1,
+                    "persist": True,
+                },
                 "head_sampling_rate": 0.1,
                 "issues": {
                     "enabled": True,
@@ -1401,7 +1406,7 @@ class WorkersScript(pulumi.CustomResource):
         :param pulumi.Input[Union['WorkersScriptMigrationsArgs', 'WorkersScriptMigrationsArgsDict', 'outputs.WorkersScriptMigrations']] migrations: Migrations to apply for Durable Objects associated with this Worker.
         :param pulumi.Input[Union['WorkersScriptObservabilityArgs', 'WorkersScriptObservabilityArgsDict', 'outputs.WorkersScriptObservability']] observability: Observability settings for the Worker.
         :param pulumi.Input[Sequence[pulumi.Input[Union['WorkersScriptPackageDependencyArgs', 'WorkersScriptPackageDependencyArgsDict', 'outputs.WorkersScriptPackageDependency']]]] package_dependencies: The list of npm packages that were installed and used when this Worker was built.
-        :param pulumi.Input[Union['WorkersScriptPlacementArgs', 'WorkersScriptPlacementArgsDict', 'outputs.WorkersScriptPlacement']] placement: Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+        :param pulumi.Input[Union['WorkersScriptPlacementArgs', 'WorkersScriptPlacementArgsDict', 'outputs.WorkersScriptPlacement']] placement: Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
         :param pulumi.Input[_builtins.str] script_name: Name of the script, used in URLs and route configuration.
         :param pulumi.Input[Sequence[pulumi.Input[Union['WorkersScriptTailConsumerArgs', 'WorkersScriptTailConsumerArgsDict', 'outputs.WorkersScriptTailConsumer']]]] tail_consumers: List of Workers that will consume logs from the attached Worker.
         :param pulumi.Input[_builtins.str] usage_model: Usage model for the Worker invocations.
@@ -1520,6 +1525,11 @@ class WorkersScript(pulumi.CustomResource):
             },
             observability={
                 "enabled": True,
+                "agents": {
+                    "enabled": True,
+                    "head_sampling_rate": 0.1,
+                    "persist": True,
+                },
                 "head_sampling_rate": 0.1,
                 "issues": {
                     "enabled": True,
@@ -1765,7 +1775,7 @@ class WorkersScript(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['WorkersScriptNamedHandlerArgs', 'WorkersScriptNamedHandlerArgsDict', 'outputs.WorkersScriptNamedHandler']]]] named_handlers: Named exports, such as Durable Object class implementations and named entrypoints.
         :param pulumi.Input[Union['WorkersScriptObservabilityArgs', 'WorkersScriptObservabilityArgsDict', 'outputs.WorkersScriptObservability']] observability: Observability settings for the Worker.
         :param pulumi.Input[Sequence[pulumi.Input[Union['WorkersScriptPackageDependencyArgs', 'WorkersScriptPackageDependencyArgsDict', 'outputs.WorkersScriptPackageDependency']]]] package_dependencies: The list of npm packages that were installed and used when this Worker was built.
-        :param pulumi.Input[Union['WorkersScriptPlacementArgs', 'WorkersScriptPlacementArgsDict', 'outputs.WorkersScriptPlacement']] placement: Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+        :param pulumi.Input[Union['WorkersScriptPlacementArgs', 'WorkersScriptPlacementArgsDict', 'outputs.WorkersScriptPlacement']] placement: Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
         :param pulumi.Input[_builtins.str] placement_mode: Available values: "smart", "targeted".
         :param pulumi.Input[_builtins.str] placement_status: Available values: "SUCCESS", "UNSUPPORTED*APPLICATION", "INSUFFICIENT*INVOCATIONS".
         :param pulumi.Input[_builtins.str] script_name: Name of the script, used in URLs and route configuration.
@@ -2188,7 +2198,7 @@ class WorkersScript(pulumi.CustomResource):
     @pulumi.getter
     def placement(self) -> pulumi.Output['outputs.WorkersScriptPlacement']:
         """
-        Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+        Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
         """
         return pulumi.get(self, "placement")
 

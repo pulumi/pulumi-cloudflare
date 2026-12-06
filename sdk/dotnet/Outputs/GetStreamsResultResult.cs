@@ -30,9 +30,18 @@ namespace Pulumi.Cloudflare.Outputs
         /// </summary>
         public readonly string Creator;
         /// <summary>
+        /// The account's unique customer code.
+        /// </summary>
+        public readonly string CustomerCode;
+        /// <summary>
         /// The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
         /// </summary>
         public readonly double Duration;
+        /// <summary>
+        /// Specifies whether to generate a preview rendition before the standard encoding ladder. `Default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+        /// Available values: "default", "previewFirst".
+        /// </summary>
+        public readonly string EncodingMode;
         public readonly Outputs.GetStreamsResultInputResult Input;
         /// <summary>
         /// The live input ID used to upload a video with Stream Live.
@@ -59,6 +68,11 @@ namespace Pulumi.Cloudflare.Outputs
         /// The video's preview page URI. This field is omitted until encoding is complete.
         /// </summary>
         public readonly string Preview;
+        /// <summary>
+        /// Reports the current status of preview generation. This value is `Null` when `encodingMode` is `Default`.
+        /// Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+        /// </summary>
+        public readonly string PreviewStatus;
         /// <summary>
         /// Public details for the video including title, share link, channel link, and logo.
         /// </summary>
@@ -119,7 +133,11 @@ namespace Pulumi.Cloudflare.Outputs
 
             string creator,
 
+            string customerCode,
+
             double duration,
+
+            string encodingMode,
 
             Outputs.GetStreamsResultInputResult input,
 
@@ -136,6 +154,8 @@ namespace Pulumi.Cloudflare.Outputs
             Outputs.GetStreamsResultPlaybackResult playback,
 
             string preview,
+
+            string previewStatus,
 
             Outputs.GetStreamsResultPublicDetailsResult publicDetails,
 
@@ -167,7 +187,9 @@ namespace Pulumi.Cloudflare.Outputs
             ClippedFrom = clippedFrom;
             Created = created;
             Creator = creator;
+            CustomerCode = customerCode;
             Duration = duration;
+            EncodingMode = encodingMode;
             Input = input;
             LiveInput = liveInput;
             MaxDurationSeconds = maxDurationSeconds;
@@ -176,6 +198,7 @@ namespace Pulumi.Cloudflare.Outputs
             Modified = modified;
             Playback = playback;
             Preview = preview;
+            PreviewStatus = previewStatus;
             PublicDetails = publicDetails;
             ReadyToStream = readyToStream;
             ReadyToStreamAt = readyToStreamAt;

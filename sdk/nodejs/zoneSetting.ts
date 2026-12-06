@@ -7,10 +7,18 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `Workers Admin`
+ * - `Workers Content Read-Only`
+ * - `Workers Editor`
+ * - `Workers Metadata Read-Only`
+ * - `Workers Routes Read`
+ * - `Workers Routes Write`
  * - `Zone Settings Read`
  * - `Zone Settings Write`
  *
  * > If using the `sslRecommender` zone setting, use the `enabled` attribute instead of `value`.
+ *
+ * > Set `proxyReadTimeout` as a string of seconds, such as `value = "300"`. The API returns it as a string, so a bare number shows a diff on every plan.
  *
  * ## Available Setting IDs
  *
@@ -21,7 +29,7 @@ import * as utilities from "./utilities";
  *
  * | Setting ID | Value Type | Description |
  * |---|---|---|
- * | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. |
+ * | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. Changing this setting does no... |
  * | `advancedDdos` | `"on"` / `"off"` | Advanced protection from Distributed Denial of Service (DDoS) attacks on your... |
  * | `aegis` | Object | Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your... |
  * | `alwaysOnline` | `"on"` / `"off"` | When enabled, Cloudflare serves limited copies of web pages available from th... |
@@ -62,7 +70,7 @@ import * as utilities from "./utilities";
  * | `preRender` | `"on"` / `"off"` | When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI c... |
  * | `prefetchPreload` | `"on"` / `"off"` | Cloudflare will prefetch any URLs that are included in the response headers. ... |
  * | `privacyPass` | `"on"` / `"off"` | Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to... |
- * | `proxyReadTimeout` | Number | Maximum time between two read operations from origin. |
+ * | `proxyReadTimeout` | String | Maximum time in seconds between two read operations from origin, from `"1"` to `"6000"`. |
  * | `pseudoIpv4` | `"off"`, `"addHeader"`, `"overwriteHeader"` | The value set for the Pseudo IPv4 setting. |
  * | `redirectsForAiTraining` | `"on"` / `"off"` | When enabled, Cloudflare will redirect verified AI training crawlers to canon... |
  * | `replaceInsecureJs` | `"on"` / `"off"` | Automatically replace insecure JavaScript libraries with safer and faster alt... |
@@ -77,7 +85,7 @@ import * as utilities from "./utilities";
  * | `ssl` | `"off"`, `"flexible"`, `"full"`, `"strict"` | SSL encrypts your visitor's connection and safeguards credit card numbers and... |
  * | `sslRecommender` | Uses `enabled` attr | Enrollment in the SSL/TLS Recommender service which tries to detect and recom... |
  * | `tls12Only` | `"on"` / `"off"` | Only allows TLS1.2. |
- * | `tls13` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. |
+ * | `tls13` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. ... |
  * | `tlsClientAuth` | `"on"` / `"off"` | TLS Client Auth requires Cloudflare to connect to your origin server using a ... |
  * | `transformations` | `"on"`, `"off"`, `"open"` | Media Transformations provides on-demand resizing, conversion and optimizatio... |
  * | `transformationsAllowedOrigins` | String | Media Transformations Allowed Origins restricts transformations for images an... |
@@ -90,6 +98,57 @@ import * as utilities from "./utilities";
  * | `websockets` | `"on"` / `"off"` | WebSockets are open connections sustained between the client and the origin s... |
  *
  * <!-- END_ZONE_SETTING_IDS -->
+ *
+ * ## TLS 1.3 and 0-RTT
+ *
+ * The `tls13` and `0rtt` settings are not independent. The zone stores two flags, TLS 1.3 and 0-RTT, and writing `tls13` sets both:
+ *
+ * | `tls13` value written | TLS 1.3 | 0-RTT |
+ * |---|---|---|
+ * | `"off"` | off | off |
+ * | `"on"` | on | off |
+ * | `"zrt"` | on | on |
+ *
+ * Writing `0rtt` changes only the 0-RTT flag. Reading `tls13` returns `"zrt"` when both flags are on, `"on"` when only TLS 1.3 is on, and `"off"` when TLS 1.3 is off.
+ *
+ * This has two effects:
+ *
+ * - `tls13 = "on"` turns 0-RTT off. A configuration with `tls13 = "on"` and `0rtt = "on"` never settles: each apply undoes the other resource, and the result depends on which one the API receives last.
+ * - If 0-RTT is turned on anywhere else (the `0rtt` setting, the dashboard or the API), a `tls13` resource set to `"on"` plans a change from `"zrt"` to `"on"`. Applying it turns 0-RTT off.
+ *
+ * > Manage TLS 1.3 and 0-RTT with a single `tls13` resource: `value = "zrt"` for TLS 1.3 with 0-RTT, `"on"` for TLS 1.3 without it, and `"off"` for neither. Don't add a `0rtt` resource. Removing a `cloudflare.ZoneSetting` resource from your configuration does not change the setting on the zone, so an existing `0rtt` resource can be dropped safely.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as cloudflare from "@pulumi/cloudflare";
+ *
+ * // TLS 1.3 with 0-RTT
+ * const tls13 = new cloudflare.ZoneSetting("tls_1_3", {
+ *     zoneId: zoneId,
+ *     settingId: "tls_1_3",
+ *     value: "zrt",
+ * });
+ * ```
+ *
+ * If you must keep both resources, use a matching pair (`"zrt"` with `"on"`, `"on"` with `"off"`, or `"off"` with `"off"`) and make `0rtt` depend on `tls13`. Without `dependsOn`, Terraform sends both writes at once, and they can race: the API then rejects one with error 83182, `TLSv1.3 is already enabled with zero rtt.` Run `pulumi up` again to recover. The zone already has the intended state.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as cloudflare from "@pulumi/cloudflare";
+ *
+ * const tls13 = new cloudflare.ZoneSetting("tls_1_3", {
+ *     zoneId: zoneId,
+ *     settingId: "tls_1_3",
+ *     value: "zrt",
+ * });
+ * const zeroRtt = new cloudflare.ZoneSetting("zero_rtt", {
+ *     zoneId: zoneId,
+ *     settingId: "0rtt",
+ *     value: "on",
+ * }, {
+ *     dependsOn: [tls13],
+ * });
+ * ```
  *
  * ## Example Usage
  *
@@ -210,10 +269,11 @@ import * as utilities from "./utilities";
  * import * as cloudflare from "@pulumi/cloudflare";
  *
  * // 0-RTT (Zero Round Trip Time)
- * const zeroRtt = new cloudflare.ZoneSetting("zero_rtt", {
+ * // Set through tls_1_3. See "TLS 1.3 and 0-RTT" above.
+ * const tls13ZeroRtt = new cloudflare.ZoneSetting("tls_1_3_zero_rtt", {
  *     zoneId: "023e105f4ecef8ad9ca31a8372d0c353",
- *     settingId: "0rtt",
- *     value: "on",
+ *     settingId: "tls_1_3",
+ *     value: "zrt",
  * });
  * // Network Error Logging (NEL)
  * const nel = new cloudflare.ZoneSetting("nel", {

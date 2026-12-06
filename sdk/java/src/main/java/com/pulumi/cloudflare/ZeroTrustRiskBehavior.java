@@ -49,9 +49,10 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var exampleZeroTrustRiskBehavior = new ZeroTrustRiskBehavior("exampleZeroTrustRiskBehavior", ZeroTrustRiskBehaviorArgs.builder()
- *             .accountId("account_id")
+ *             .accountId("0ee7ea44703746e777422a5a11d797b9")
  *             .behaviors(Map.of("foo", ZeroTrustRiskBehaviorBehaviorsArgs.builder()
  *                 .enabled(true)
+ *                 .points(50)
  *                 .riskLevel("info")
  *                 .build()))
  *             .build());
@@ -74,9 +75,17 @@ public class ZeroTrustRiskBehavior extends com.pulumi.resources.CustomResource {
     public Output<String> accountId() {
         return this.accountId;
     }
+    /**
+     * Settings for each behavior to update, keyed by behavior ID.
+     * 
+     */
     @Export(name="behaviors", refs={Map.class,String.class,ZeroTrustRiskBehaviorBehaviors.class}, tree="[0,1,2]")
     private Output<Map<String,ZeroTrustRiskBehaviorBehaviors>> behaviors;
 
+    /**
+     * @return Settings for each behavior to update, keyed by behavior ID.
+     * 
+     */
     public Output<Map<String,ZeroTrustRiskBehaviorBehaviors>> behaviors() {
         return this.behaviors;
     }

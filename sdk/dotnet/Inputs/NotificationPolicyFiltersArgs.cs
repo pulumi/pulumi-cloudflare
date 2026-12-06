@@ -84,6 +84,54 @@ namespace Pulumi.Cloudflare.Inputs
             set => _alertTriggerPreferences = value;
         }
 
+        [Input("alertTriggerPreferencesLongWindows")]
+        private InputList<string>? _alertTriggerPreferencesLongWindows;
+
+        /// <summary>
+        /// Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+        /// </summary>
+        public InputList<string> AlertTriggerPreferencesLongWindows
+        {
+            get => _alertTriggerPreferencesLongWindows ?? (_alertTriggerPreferencesLongWindows = new InputList<string>());
+            set => _alertTriggerPreferencesLongWindows = value;
+        }
+
+        [Input("alertTriggerPreferencesMinimumThresholds")]
+        private InputList<string>? _alertTriggerPreferencesMinimumThresholds;
+
+        /// <summary>
+        /// Usage depends on specific alert type. Takes at most one value, a number as a string.
+        /// </summary>
+        public InputList<string> AlertTriggerPreferencesMinimumThresholds
+        {
+            get => _alertTriggerPreferencesMinimumThresholds ?? (_alertTriggerPreferencesMinimumThresholds = new InputList<string>());
+            set => _alertTriggerPreferencesMinimumThresholds = value;
+        }
+
+        [Input("alertTriggerPreferencesOperators")]
+        private InputList<string>? _alertTriggerPreferencesOperators;
+
+        /// <summary>
+        /// Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `&lt;` unless alert*trigger*preferences is threshold.
+        /// </summary>
+        public InputList<string> AlertTriggerPreferencesOperators
+        {
+            get => _alertTriggerPreferencesOperators ?? (_alertTriggerPreferencesOperators = new InputList<string>());
+            set => _alertTriggerPreferencesOperators = value;
+        }
+
+        [Input("alertTriggerPreferencesShortWindows")]
+        private InputList<string>? _alertTriggerPreferencesShortWindows;
+
+        /// <summary>
+        /// Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+        /// </summary>
+        public InputList<string> AlertTriggerPreferencesShortWindows
+        {
+            get => _alertTriggerPreferencesShortWindows ?? (_alertTriggerPreferencesShortWindows = new InputList<string>());
+            set => _alertTriggerPreferencesShortWindows = value;
+        }
+
         [Input("alertTriggerPreferencesValues")]
         private InputList<string>? _alertTriggerPreferencesValues;
 
@@ -94,6 +142,18 @@ namespace Pulumi.Cloudflare.Inputs
         {
             get => _alertTriggerPreferencesValues ?? (_alertTriggerPreferencesValues = new InputList<string>());
             set => _alertTriggerPreferencesValues = value;
+        }
+
+        [Input("checkIds")]
+        private InputList<string>? _checkIds;
+
+        /// <summary>
+        /// Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+        /// </summary>
+        public InputList<string> CheckIds
+        {
+            get => _checkIds ?? (_checkIds = new InputList<string>());
+            set => _checkIds = value;
         }
 
         [Input("enableds")]
@@ -154,6 +214,18 @@ namespace Pulumi.Cloudflare.Inputs
         {
             get => _events ?? (_events = new InputList<string>());
             set => _events = value;
+        }
+
+        [Input("executionIntervals")]
+        private InputList<string>? _executionIntervals;
+
+        /// <summary>
+        /// Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum. Removing it from the configuration while nothing else changes keeps the stored value.
+        /// </summary>
+        public InputList<string> ExecutionIntervals
+        {
+            get => _executionIntervals ?? (_executionIntervals = new InputList<string>());
+            set => _executionIntervals = value;
         }
 
         [Input("groupBies")]
@@ -348,6 +420,18 @@ namespace Pulumi.Cloudflare.Inputs
             set => _protocols = value;
         }
 
+        [Input("queryIds")]
+        private InputList<string>? _queryIds;
+
+        /// <summary>
+        /// Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+        /// </summary>
+        public InputList<string> QueryIds
+        {
+            get => _queryIds ?? (_queryIds = new InputList<string>());
+            set => _queryIds = value;
+        }
+
         [Input("queryTags")]
         private InputList<string>? _queryTags;
 
@@ -408,6 +492,18 @@ namespace Pulumi.Cloudflare.Inputs
             set => _slos = value;
         }
 
+        [Input("sources")]
+        private InputList<string>? _sources;
+
+        /// <summary>
+        /// Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+        /// </summary>
+        public InputList<string> Sources
+        {
+            get => _sources ?? (_sources = new InputList<string>());
+            set => _sources = value;
+        }
+
         [Input("statuses")]
         private InputList<string>? _statuses;
 
@@ -466,6 +562,18 @@ namespace Pulumi.Cloudflare.Inputs
         {
             get => _tokenIds ?? (_tokenIds = new InputList<string>());
             set => _tokenIds = value;
+        }
+
+        [Input("totalSpendDollars")]
+        private InputList<string>? _totalSpendDollars;
+
+        /// <summary>
+        /// Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+        /// </summary>
+        public InputList<string> TotalSpendDollars
+        {
+            get => _totalSpendDollars ?? (_totalSpendDollars = new InputList<string>());
+            set => _totalSpendDollars = value;
         }
 
         [Input("trafficExclusions")]

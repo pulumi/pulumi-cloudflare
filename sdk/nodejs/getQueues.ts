@@ -9,8 +9,13 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `Queues Metadata Read`
  * - `Queues Read`
  * - `Queues Write`
+ * - `Workers Admin`
+ * - `Workers Content Read-Only`
+ * - `Workers Editor`
+ * - `Workers Metadata Read-Only`
  * - `Workers Scripts Read`
  * - `Workers Scripts Write`
  *
@@ -68,8 +73,13 @@ export interface GetQueuesResult {
 /**
  * Accepted Permissions
  *
+ * - `Queues Metadata Read`
  * - `Queues Read`
  * - `Queues Write`
+ * - `Workers Admin`
+ * - `Workers Content Read-Only`
+ * - `Workers Editor`
+ * - `Workers Metadata Read-Only`
  * - `Workers Scripts Read`
  * - `Workers Scripts Write`
  *

@@ -14,6 +14,10 @@ namespace Pulumi.Cloudflare.Outputs
     public sealed class GetAiSearchInstanceSourceParamsResult
     {
         /// <summary>
+        /// D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row's item key, `&lt;id&gt;.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+        /// </summary>
+        public readonly Outputs.GetAiSearchInstanceSourceParamsD1Result D1;
+        /// <summary>
         /// List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
         /// </summary>
         public readonly ImmutableArray<string> ExcludeItems;
@@ -27,6 +31,8 @@ namespace Pulumi.Cloudflare.Outputs
 
         [OutputConstructor]
         private GetAiSearchInstanceSourceParamsResult(
+            Outputs.GetAiSearchInstanceSourceParamsD1Result d1,
+
             ImmutableArray<string> excludeItems,
 
             ImmutableArray<string> includeItems,
@@ -37,6 +43,7 @@ namespace Pulumi.Cloudflare.Outputs
 
             Outputs.GetAiSearchInstanceSourceParamsWebCrawlerResult webCrawler)
         {
+            D1 = d1;
             ExcludeItems = excludeItems;
             IncludeItems = includeItems;
             Prefix = prefix;

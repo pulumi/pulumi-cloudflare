@@ -5,6 +5,8 @@ package com.pulumi.cloudflare.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Double;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
 
@@ -15,6 +17,11 @@ public final class GetD1DatabasesResult {
      * 
      */
     private String createdAt;
+    /**
+     * @return The D1 database&#39;s size, in bytes.
+     * 
+     */
+    private Double fileSize;
     /**
      * @return D1 database identifier (UUID).
      * 
@@ -32,6 +39,20 @@ public final class GetD1DatabasesResult {
      */
     private String name;
     /**
+     * @return The number of tables in the D1 database. This count is no longer accurate and should not be relied upon.
+     * 
+     * @deprecated This attribute is deprecated.
+     * 
+     */
+    @Deprecated
+    private Double numTables;
+    /**
+     * @return Number of current index recommendations for the database. To list them, use
+     * `GET /accounts/{account_id}/d1/insights/recommendations?database_id={database_id}`.
+     * 
+     */
+    private Integer recommendationCount;
+    /**
      * @return D1 database identifier (UUID).
      * 
      */
@@ -45,6 +66,13 @@ public final class GetD1DatabasesResult {
      */
     public String createdAt() {
         return this.createdAt;
+    }
+    /**
+     * @return The D1 database&#39;s size, in bytes.
+     * 
+     */
+    public Double fileSize() {
+        return this.fileSize;
     }
     /**
      * @return D1 database identifier (UUID).
@@ -69,6 +97,24 @@ public final class GetD1DatabasesResult {
         return this.name;
     }
     /**
+     * @return The number of tables in the D1 database. This count is no longer accurate and should not be relied upon.
+     * 
+     * @deprecated This attribute is deprecated.
+     * 
+     */
+    @Deprecated
+    public Double numTables() {
+        return this.numTables;
+    }
+    /**
+     * @return Number of current index recommendations for the database. To list them, use
+     * `GET /accounts/{account_id}/d1/insights/recommendations?database_id={database_id}`.
+     * 
+     */
+    public Integer recommendationCount() {
+        return this.recommendationCount;
+    }
+    /**
      * @return D1 database identifier (UUID).
      * 
      */
@@ -89,18 +135,24 @@ public final class GetD1DatabasesResult {
     @CustomType.Builder
     public static final class Builder {
         private String createdAt;
+        private Double fileSize;
         private String id;
         private String jurisdiction;
         private String name;
+        private Double numTables;
+        private Integer recommendationCount;
         private String uuid;
         private String version;
         public Builder() {}
         public Builder(GetD1DatabasesResult defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.createdAt = defaults.createdAt;
+    	      this.fileSize = defaults.fileSize;
     	      this.id = defaults.id;
     	      this.jurisdiction = defaults.jurisdiction;
     	      this.name = defaults.name;
+    	      this.numTables = defaults.numTables;
+    	      this.recommendationCount = defaults.recommendationCount;
     	      this.uuid = defaults.uuid;
     	      this.version = defaults.version;
         }
@@ -111,6 +163,14 @@ public final class GetD1DatabasesResult {
               throw new MissingRequiredPropertyException("GetD1DatabasesResult", "createdAt");
             }
             this.createdAt = createdAt;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder fileSize(Double fileSize) {
+            if (fileSize == null) {
+              throw new MissingRequiredPropertyException("GetD1DatabasesResult", "fileSize");
+            }
+            this.fileSize = fileSize;
             return this;
         }
         @CustomType.Setter
@@ -138,6 +198,22 @@ public final class GetD1DatabasesResult {
             return this;
         }
         @CustomType.Setter
+        public Builder numTables(Double numTables) {
+            if (numTables == null) {
+              throw new MissingRequiredPropertyException("GetD1DatabasesResult", "numTables");
+            }
+            this.numTables = numTables;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder recommendationCount(Integer recommendationCount) {
+            if (recommendationCount == null) {
+              throw new MissingRequiredPropertyException("GetD1DatabasesResult", "recommendationCount");
+            }
+            this.recommendationCount = recommendationCount;
+            return this;
+        }
+        @CustomType.Setter
         public Builder uuid(String uuid) {
             if (uuid == null) {
               throw new MissingRequiredPropertyException("GetD1DatabasesResult", "uuid");
@@ -156,9 +232,12 @@ public final class GetD1DatabasesResult {
         public GetD1DatabasesResult build() {
             final var _resultValue = new GetD1DatabasesResult();
             _resultValue.createdAt = createdAt;
+            _resultValue.fileSize = fileSize;
             _resultValue.id = id;
             _resultValue.jurisdiction = jurisdiction;
             _resultValue.name = name;
+            _resultValue.numTables = numTables;
+            _resultValue.recommendationCount = recommendationCount;
             _resultValue.uuid = uuid;
             _resultValue.version = version;
             return _resultValue;

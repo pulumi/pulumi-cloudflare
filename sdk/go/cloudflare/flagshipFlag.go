@@ -54,9 +54,9 @@ import (
 //						},
 //					},
 //				},
-//				Variations: pulumi.StringMap{
-//					"foo": pulumi.String("string"),
-//				},
+//				Variations: pulumi.Any(map[string]interface{}{
+//					"foo": "string",
+//				}),
 //				Description: pulumi.String("description"),
 //				Metadata: pulumi.Any(map[string]interface{}{
 //					"foo": true,
@@ -103,8 +103,8 @@ type FlagshipFlag struct {
 	Type      pulumi.StringOutput `pulumi:"type"`
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 	UpdatedBy pulumi.StringOutput `pulumi:"updatedBy"`
-	// Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
-	Variations pulumi.StringMapOutput `pulumi:"variations"`
+	// Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
+	Variations pulumi.AnyOutput `pulumi:"variations"`
 }
 
 // NewFlagshipFlag registers a new resource with the given unique name, arguments, and options.
@@ -181,8 +181,8 @@ type flagshipFlagState struct {
 	Type      *string `pulumi:"type"`
 	UpdatedAt *string `pulumi:"updatedAt"`
 	UpdatedBy *string `pulumi:"updatedBy"`
-	// Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
-	Variations map[string]string `pulumi:"variations"`
+	// Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
+	Variations interface{} `pulumi:"variations"`
 }
 
 type FlagshipFlagState struct {
@@ -209,8 +209,8 @@ type FlagshipFlagState struct {
 	Type      pulumi.StringPtrInput
 	UpdatedAt pulumi.StringPtrInput
 	UpdatedBy pulumi.StringPtrInput
-	// Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
-	Variations pulumi.StringMapInput
+	// Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
+	Variations pulumi.Input
 }
 
 func (FlagshipFlagState) ElementType() reflect.Type {
@@ -245,8 +245,8 @@ type flagshipFlagArgs struct {
 	//
 	// Deprecated: This attribute is deprecated.
 	Type *string `pulumi:"type"`
-	// Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
-	Variations map[string]string `pulumi:"variations"`
+	// Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
+	Variations interface{} `pulumi:"variations"`
 }
 
 // The set of arguments for constructing a FlagshipFlag resource.
@@ -272,8 +272,8 @@ type FlagshipFlagArgs struct {
 	//
 	// Deprecated: This attribute is deprecated.
 	Type pulumi.StringPtrInput
-	// Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
-	Variations pulumi.StringMapInput
+	// Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
+	Variations pulumi.Input
 }
 
 func (FlagshipFlagArgs) ElementType() reflect.Type {
@@ -419,9 +419,9 @@ func (o FlagshipFlagOutput) UpdatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v *FlagshipFlag) pulumi.StringOutput { return v.UpdatedBy }).(pulumi.StringOutput)
 }
 
-// Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
-func (o FlagshipFlagOutput) Variations() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *FlagshipFlag) pulumi.StringMapOutput { return v.Variations }).(pulumi.StringMapOutput)
+// Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
+func (o FlagshipFlagOutput) Variations() pulumi.AnyOutput {
+	return o.ApplyT(func(v *FlagshipFlag) pulumi.AnyOutput { return v.Variations }).(pulumi.AnyOutput)
 }
 
 type FlagshipFlagArrayOutput struct{ *pulumi.OutputState }

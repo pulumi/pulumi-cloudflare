@@ -64,6 +64,11 @@ public final class AccessApplicationPolicy {
      * 
      */
     private @Nullable List<AccessApplicationPolicyRequire> requires;
+    /**
+     * @return The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application&#39;s `sessionDuration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
+     * 
+     */
+    private @Nullable String sessionDuration;
 
     private AccessApplicationPolicy() {}
     /**
@@ -130,6 +135,13 @@ public final class AccessApplicationPolicy {
     public List<AccessApplicationPolicyRequire> requires() {
         return this.requires == null ? List.of() : this.requires;
     }
+    /**
+     * @return The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application&#39;s `sessionDuration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
+     * 
+     */
+    public Optional<String> sessionDuration() {
+        return Optional.ofNullable(this.sessionDuration);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -149,6 +161,7 @@ public final class AccessApplicationPolicy {
         private @Nullable String name;
         private @Nullable Integer precedence;
         private @Nullable List<AccessApplicationPolicyRequire> requires;
+        private @Nullable String sessionDuration;
         public Builder() {}
         public Builder(AccessApplicationPolicy defaults) {
     	      Objects.requireNonNull(defaults);
@@ -161,6 +174,7 @@ public final class AccessApplicationPolicy {
     	      this.name = defaults.name;
     	      this.precedence = defaults.precedence;
     	      this.requires = defaults.requires;
+    	      this.sessionDuration = defaults.sessionDuration;
         }
 
         @CustomType.Setter
@@ -226,6 +240,12 @@ public final class AccessApplicationPolicy {
         public Builder requires(AccessApplicationPolicyRequire... requires) {
             return requires(List.of(requires));
         }
+        @CustomType.Setter
+        public Builder sessionDuration(@Nullable String sessionDuration) {
+
+            this.sessionDuration = sessionDuration;
+            return this;
+        }
         public AccessApplicationPolicy build() {
             final var _resultValue = new AccessApplicationPolicy();
             _resultValue.connectionRules = connectionRules;
@@ -237,6 +257,7 @@ public final class AccessApplicationPolicy {
             _resultValue.name = name;
             _resultValue.precedence = precedence;
             _resultValue.requires = requires;
+            _resultValue.sessionDuration = sessionDuration;
             return _resultValue;
         }
     }

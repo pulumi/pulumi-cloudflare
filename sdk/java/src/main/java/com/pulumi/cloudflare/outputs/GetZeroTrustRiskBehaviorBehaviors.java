@@ -6,32 +6,71 @@ package com.pulumi.cloudflare.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
 
 @CustomType
 public final class GetZeroTrustRiskBehaviorBehaviors {
+    /**
+     * @return Explains what the behavior detects.
+     * 
+     */
     private String description;
+    /**
+     * @return Whether the behavior counts toward the risk score.
+     * 
+     */
     private Boolean enabled;
+    /**
+     * @return Display name of the behavior.
+     * 
+     */
     private String name;
     /**
-     * @return Available values: &#34;info&#34;, &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;.
+     * @return Risk score points of a behavior.
+     * 
+     */
+    private Integer points;
+    /**
+     * @return Risk level of a behavior or an event.
+     * Available values: &#34;info&#34;, &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;.
      * 
      */
     private String riskLevel;
 
     private GetZeroTrustRiskBehaviorBehaviors() {}
+    /**
+     * @return Explains what the behavior detects.
+     * 
+     */
     public String description() {
         return this.description;
     }
+    /**
+     * @return Whether the behavior counts toward the risk score.
+     * 
+     */
     public Boolean enabled() {
         return this.enabled;
     }
+    /**
+     * @return Display name of the behavior.
+     * 
+     */
     public String name() {
         return this.name;
     }
     /**
-     * @return Available values: &#34;info&#34;, &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;.
+     * @return Risk score points of a behavior.
+     * 
+     */
+    public Integer points() {
+        return this.points;
+    }
+    /**
+     * @return Risk level of a behavior or an event.
+     * Available values: &#34;info&#34;, &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;.
      * 
      */
     public String riskLevel() {
@@ -50,6 +89,7 @@ public final class GetZeroTrustRiskBehaviorBehaviors {
         private String description;
         private Boolean enabled;
         private String name;
+        private Integer points;
         private String riskLevel;
         public Builder() {}
         public Builder(GetZeroTrustRiskBehaviorBehaviors defaults) {
@@ -57,6 +97,7 @@ public final class GetZeroTrustRiskBehaviorBehaviors {
     	      this.description = defaults.description;
     	      this.enabled = defaults.enabled;
     	      this.name = defaults.name;
+    	      this.points = defaults.points;
     	      this.riskLevel = defaults.riskLevel;
         }
 
@@ -85,6 +126,14 @@ public final class GetZeroTrustRiskBehaviorBehaviors {
             return this;
         }
         @CustomType.Setter
+        public Builder points(Integer points) {
+            if (points == null) {
+              throw new MissingRequiredPropertyException("GetZeroTrustRiskBehaviorBehaviors", "points");
+            }
+            this.points = points;
+            return this;
+        }
+        @CustomType.Setter
         public Builder riskLevel(String riskLevel) {
             if (riskLevel == null) {
               throw new MissingRequiredPropertyException("GetZeroTrustRiskBehaviorBehaviors", "riskLevel");
@@ -97,6 +146,7 @@ public final class GetZeroTrustRiskBehaviorBehaviors {
             _resultValue.description = description;
             _resultValue.enabled = enabled;
             _resultValue.name = name;
+            _resultValue.points = points;
             _resultValue.riskLevel = riskLevel;
             return _resultValue;
         }

@@ -9,6 +9,10 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `Account Custom Error Rules Read`
+ * - `Account Custom Error Rules Write`
+ * - `Account Custom Pages Read`
+ * - `Account Custom Pages Write`
  * - `Account Rulesets Read`
  * - `Account Rulesets Write`
  * - `Account WAF Read`
@@ -21,6 +25,8 @@ import * as utilities from "./utilities";
  * - `Config Settings Write`
  * - `Custom Errors Read`
  * - `Custom Errors Write`
+ * - `Custom Pages Read`
+ * - `Custom Pages Write`
  * - `Dynamic URL Redirects Read`
  * - `Dynamic URL Redirects Write`
  * - `HTTP DDoS Managed Ruleset Read`
@@ -103,6 +109,10 @@ export interface GetManagedTransformsResult {
 /**
  * Accepted Permissions
  *
+ * - `Account Custom Error Rules Read`
+ * - `Account Custom Error Rules Write`
+ * - `Account Custom Pages Read`
+ * - `Account Custom Pages Write`
  * - `Account Rulesets Read`
  * - `Account Rulesets Write`
  * - `Account WAF Read`
@@ -115,6 +125,8 @@ export interface GetManagedTransformsResult {
  * - `Config Settings Write`
  * - `Custom Errors Read`
  * - `Custom Errors Write`
+ * - `Custom Pages Read`
+ * - `Custom Pages Write`
  * - `Dynamic URL Redirects Read`
  * - `Dynamic URL Redirects Write`
  * - `HTTP DDoS Managed Ruleset Read`

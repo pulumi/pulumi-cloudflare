@@ -159,6 +159,21 @@ public final class ZeroTrustAccessApplicationPolicyArgs extends com.pulumi.resou
         return Optional.ofNullable(this.requires);
     }
 
+    /**
+     * The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application&#39;s `sessionDuration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
+     * 
+     */
+    @Import(name="sessionDuration")
+    private @Nullable Output<String> sessionDuration;
+
+    /**
+     * @return The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application&#39;s `sessionDuration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
+     * 
+     */
+    public Optional<Output<String>> sessionDuration() {
+        return Optional.ofNullable(this.sessionDuration);
+    }
+
     private ZeroTrustAccessApplicationPolicyArgs() {}
 
     private ZeroTrustAccessApplicationPolicyArgs(ZeroTrustAccessApplicationPolicyArgs $) {
@@ -171,6 +186,7 @@ public final class ZeroTrustAccessApplicationPolicyArgs extends com.pulumi.resou
         this.name = $.name;
         this.precedence = $.precedence;
         this.requires = $.requires;
+        this.sessionDuration = $.sessionDuration;
     }
 
     public static Builder builder() {
@@ -410,6 +426,27 @@ public final class ZeroTrustAccessApplicationPolicyArgs extends com.pulumi.resou
          */
         public Builder requires(ZeroTrustAccessApplicationPolicyRequireArgs... requires) {
             return requires(List.of(requires));
+        }
+
+        /**
+         * @param sessionDuration The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application&#39;s `sessionDuration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sessionDuration(@Nullable Output<String> sessionDuration) {
+            $.sessionDuration = sessionDuration;
+            return this;
+        }
+
+        /**
+         * @param sessionDuration The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application&#39;s `sessionDuration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sessionDuration(String sessionDuration) {
+            return sessionDuration(Output.of(sessionDuration));
         }
 
         public ZeroTrustAccessApplicationPolicyArgs build() {

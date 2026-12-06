@@ -334,6 +334,10 @@ class WorkerDomain(pulumi.CustomResource):
         """
         Accepted Permissions
 
+        - `Workers Admin`
+        - `Workers Content Read-Only`
+        - `Workers Editor`
+        - `Workers Metadata Read-Only`
         - `Workers Scripts Read`
         - `Workers Scripts Write`
 
@@ -380,6 +384,10 @@ class WorkerDomain(pulumi.CustomResource):
         """
         Accepted Permissions
 
+        - `Workers Admin`
+        - `Workers Content Read-Only`
+        - `Workers Editor`
+        - `Workers Metadata Read-Only`
         - `Workers Scripts Read`
         - `Workers Scripts Write`
 

@@ -5,6 +5,7 @@ package com.pulumi.cloudflare.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -12,12 +13,24 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetD1DatabaseFilter {
     /**
+     * @return Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+     * 
+     */
+    private @Nullable List<String> fields;
+    /**
      * @return a database name to search for.
      * 
      */
     private @Nullable String name;
 
     private GetD1DatabaseFilter() {}
+    /**
+     * @return Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+     * 
+     */
+    public List<String> fields() {
+        return this.fields == null ? List.of() : this.fields;
+    }
     /**
      * @return a database name to search for.
      * 
@@ -35,13 +48,24 @@ public final class GetD1DatabaseFilter {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable List<String> fields;
         private @Nullable String name;
         public Builder() {}
         public Builder(GetD1DatabaseFilter defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.fields = defaults.fields;
     	      this.name = defaults.name;
         }
 
+        @CustomType.Setter
+        public Builder fields(@Nullable List<String> fields) {
+
+            this.fields = fields;
+            return this;
+        }
+        public Builder fields(String... fields) {
+            return fields(List.of(fields));
+        }
         @CustomType.Setter
         public Builder name(@Nullable String name) {
 
@@ -50,6 +74,7 @@ public final class GetD1DatabaseFilter {
         }
         public GetD1DatabaseFilter build() {
             final var _resultValue = new GetD1DatabaseFilter();
+            _resultValue.fields = fields;
             _resultValue.name = name;
             return _resultValue;
         }

@@ -127,7 +127,7 @@ export class BotManagement extends pulumi.CustomResource {
     /**
      * Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences.
      */
-    declare public readonly botPreferenceSyncEnabled: pulumi.Output<boolean | undefined>;
+    declare public readonly botPreferenceSyncEnabled: pulumi.Output<boolean>;
     /**
      * Specifies the Robots Access Control License variant to use.
      * Available values: "off", "policyOnly".

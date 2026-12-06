@@ -78,7 +78,7 @@ export class ZeroTrustNetworkHostnameRoute extends pulumi.CustomResource {
     /**
      * An optional description of the hostname route.
      */
-    declare public readonly comment: pulumi.Output<string | undefined>;
+    declare public readonly comment: pulumi.Output<string>;
     /**
      * Timestamp of when the resource was created.
      */

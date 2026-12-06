@@ -11,6 +11,13 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+// Accepted Permissions
+//
+// - `AI Search Metadata Read`
+// - `AI Search Read`
+// - `AI Search Write`
+// - `Auto Rag Read`
+// - `Auto Rag Write`
 func LookupAiSearchInstance(ctx *pulumi.Context, args *LookupAiSearchInstanceArgs, opts ...pulumi.InvokeOption) (*LookupAiSearchInstanceResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupAiSearchInstanceResult
@@ -78,16 +85,17 @@ type LookupAiSearchInstanceResult struct {
 	RewriteModel string `pulumi:"rewriteModel"`
 	RewriteQuery bool   `pulumi:"rewriteQuery"`
 	// Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
-	ScoreThreshold float64                         `pulumi:"scoreThreshold"`
-	Source         string                          `pulumi:"source"`
-	SourceParams   GetAiSearchInstanceSourceParams `pulumi:"sourceParams"`
-	Status         string                          `pulumi:"status"`
+	ScoreThreshold float64 `pulumi:"scoreThreshold"`
+	// The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+	Source       string                          `pulumi:"source"`
+	SourceParams GetAiSearchInstanceSourceParams `pulumi:"sourceParams"`
+	Status       string                          `pulumi:"status"`
 	// Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h).
 	// Available values: 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400.
 	SyncInterval float64 `pulumi:"syncInterval"`
 	TokenId      string  `pulumi:"tokenId"`
-	// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-	// Available values: "r2", "web-crawler".
+	// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+	// Available values: "r2", "web-crawler", "d1".
 	Type string `pulumi:"type"`
 }
 
@@ -278,6 +286,7 @@ func (o LookupAiSearchInstanceResultOutput) ScoreThreshold() pulumi.Float64Outpu
 	return o.ApplyT(func(v LookupAiSearchInstanceResult) float64 { return v.ScoreThreshold }).(pulumi.Float64Output)
 }
 
+// The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
 func (o LookupAiSearchInstanceResultOutput) Source() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAiSearchInstanceResult) string { return v.Source }).(pulumi.StringOutput)
 }
@@ -300,8 +309,8 @@ func (o LookupAiSearchInstanceResultOutput) TokenId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAiSearchInstanceResult) string { return v.TokenId }).(pulumi.StringOutput)
 }
 
-// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-// Available values: "r2", "web-crawler".
+// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+// Available values: "r2", "web-crawler", "d1".
 func (o LookupAiSearchInstanceResultOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAiSearchInstanceResult) string { return v.Type }).(pulumi.StringOutput)
 }

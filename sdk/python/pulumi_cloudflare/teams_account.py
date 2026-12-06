@@ -138,6 +138,11 @@ class TeamsAccount(pulumi.CustomResource):
                  settings: pulumi.Input[Optional[Union['TeamsAccountSettingsArgs', 'TeamsAccountSettingsArgsDict', 'outputs.TeamsAccountSettings']]] = None,
                  __props__=None):
         """
+        Accepted Permissions
+
+        - `Zero Trust Read`
+        - `Zero Trust Write`
+
         ## Example Usage
 
         ```python
@@ -204,6 +209,16 @@ class TeamsAccount(pulumi.CustomResource):
                 "max_ttl_secs": 3600,
                 "protocol_detection": {
                     "enabled": True,
+                },
+                "regions": {
+                    "wnam": {
+                        "tls_decrypt": {
+                            "enabled": True,
+                        },
+                        "certificate": {
+                            "id": "d1b364c5-1311-466e-a194-f0e943e0799f",
+                        },
+                    },
                 },
                 "sandbox": {
                     "enabled": True,
@@ -234,6 +249,11 @@ class TeamsAccount(pulumi.CustomResource):
                  args: TeamsAccountArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
+        Accepted Permissions
+
+        - `Zero Trust Read`
+        - `Zero Trust Write`
+
         ## Example Usage
 
         ```python
@@ -300,6 +320,16 @@ class TeamsAccount(pulumi.CustomResource):
                 "max_ttl_secs": 3600,
                 "protocol_detection": {
                     "enabled": True,
+                },
+                "regions": {
+                    "wnam": {
+                        "tls_decrypt": {
+                            "enabled": True,
+                        },
+                        "certificate": {
+                            "id": "d1b364c5-1311-466e-a194-f0e943e0799f",
+                        },
+                    },
                 },
                 "sandbox": {
                     "enabled": True,

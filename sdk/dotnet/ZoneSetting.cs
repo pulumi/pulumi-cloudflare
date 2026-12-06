@@ -12,10 +12,18 @@ namespace Pulumi.Cloudflare
     /// <summary>
     /// Accepted Permissions
     /// 
+    /// - `Workers Admin`
+    /// - `Workers Content Read-Only`
+    /// - `Workers Editor`
+    /// - `Workers Metadata Read-Only`
+    /// - `Workers Routes Read`
+    /// - `Workers Routes Write`
     /// - `Zone Settings Read`
     /// - `Zone Settings Write`
     /// 
     /// &gt; If using the `SslRecommender` zone setting, use the `Enabled` attribute instead of `Value`.
+    /// 
+    /// &gt; Set `ProxyReadTimeout` as a string of seconds, such as `value = "300"`. The API returns it as a string, so a bare number shows a diff on every plan.
     /// 
     /// ## Available Setting IDs
     /// 
@@ -26,7 +34,7 @@ namespace Pulumi.Cloudflare
     /// 
     /// | Setting ID | Value Type | Description |
     /// |---|---|---|
-    /// | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. |
+    /// | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. Changing this setting does no... |
     /// | `AdvancedDdos` | `"on"` / `"off"` | Advanced protection from Distributed Denial of Service (DDoS) attacks on your... |
     /// | `Aegis` | Object | Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your... |
     /// | `AlwaysOnline` | `"on"` / `"off"` | When enabled, Cloudflare serves limited copies of web pages available from th... |
@@ -67,7 +75,7 @@ namespace Pulumi.Cloudflare
     /// | `PreRender` | `"on"` / `"off"` | When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI c... |
     /// | `PrefetchPreload` | `"on"` / `"off"` | Cloudflare will prefetch any URLs that are included in the response headers. ... |
     /// | `PrivacyPass` | `"on"` / `"off"` | Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to... |
-    /// | `ProxyReadTimeout` | Number | Maximum time between two read operations from origin. |
+    /// | `ProxyReadTimeout` | String | Maximum time in seconds between two read operations from origin, from `"1"` to `"6000"`. |
     /// | `PseudoIpv4` | `"off"`, `"AddHeader"`, `"OverwriteHeader"` | The value set for the Pseudo IPv4 setting. |
     /// | `RedirectsForAiTraining` | `"on"` / `"off"` | When enabled, Cloudflare will redirect verified AI training crawlers to canon... |
     /// | `ReplaceInsecureJs` | `"on"` / `"off"` | Automatically replace insecure JavaScript libraries with safer and faster alt... |
@@ -82,7 +90,7 @@ namespace Pulumi.Cloudflare
     /// | `Ssl` | `"off"`, `"flexible"`, `"full"`, `"strict"` | SSL encrypts your visitor's connection and safeguards credit card numbers and... |
     /// | `SslRecommender` | Uses `Enabled` attr | Enrollment in the SSL/TLS Recommender service which tries to detect and recom... |
     /// | `Tls12Only` | `"on"` / `"off"` | Only allows TLS1.2. |
-    /// | `Tls13` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. |
+    /// | `Tls13` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. ... |
     /// | `TlsClientAuth` | `"on"` / `"off"` | TLS Client Auth requires Cloudflare to connect to your origin server using a ... |
     /// | `Transformations` | `"on"`, `"off"`, `"open"` | Media Transformations provides on-demand resizing, conversion and optimizatio... |
     /// | `TransformationsAllowedOrigins` | String | Media Transformations Allowed Origins restricts transformations for images an... |
@@ -95,6 +103,77 @@ namespace Pulumi.Cloudflare
     /// | `Websockets` | `"on"` / `"off"` | WebSockets are open connections sustained between the client and the origin s... |
     /// 
     /// &lt;!-- END_ZONE_SETTING_IDS --&gt;
+    /// 
+    /// ## TLS 1.3 and 0-RTT
+    /// 
+    /// The `Tls13` and `0rtt` settings are not independent. The zone stores two flags, TLS 1.3 and 0-RTT, and writing `Tls13` sets both:
+    /// 
+    /// | `Tls13` value written | TLS 1.3 | 0-RTT |
+    /// |---|---|---|
+    /// | `"off"` | off | off |
+    /// | `"on"` | on | off |
+    /// | `"zrt"` | on | on |
+    /// 
+    /// Writing `0rtt` changes only the 0-RTT flag. Reading `Tls13` returns `"zrt"` when both flags are on, `"on"` when only TLS 1.3 is on, and `"off"` when TLS 1.3 is off.
+    /// 
+    /// This has two effects:
+    /// 
+    /// - `Tls13 = "on"` turns 0-RTT off. A configuration with `Tls13 = "on"` and `0rtt = "on"` never settles: each apply undoes the other resource, and the result depends on which one the API receives last.
+    /// - If 0-RTT is turned on anywhere else (the `0rtt` setting, the dashboard or the API), a `Tls13` resource set to `"on"` plans a change from `"zrt"` to `"on"`. Applying it turns 0-RTT off.
+    /// 
+    /// &gt; Manage TLS 1.3 and 0-RTT with a single `Tls13` resource: `value = "zrt"` for TLS 1.3 with 0-RTT, `"on"` for TLS 1.3 without it, and `"off"` for neither. Don't add a `0rtt` resource. Removing a `cloudflare.ZoneSetting` resource from your configuration does not change the setting on the zone, so an existing `0rtt` resource can be dropped safely.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Cloudflare = Pulumi.Cloudflare;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     // TLS 1.3 with 0-RTT
+    ///     var tls13 = new Cloudflare.ZoneSetting("tls_1_3", new()
+    ///     {
+    ///         ZoneId = zoneId,
+    ///         SettingId = "tls_1_3",
+    ///         Value = "zrt",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// If you must keep both resources, use a matching pair (`"zrt"` with `"on"`, `"on"` with `"off"`, or `"off"` with `"off"`) and make `0rtt` depend on `Tls13`. Without `DependsOn`, Terraform sends both writes at once, and they can race: the API then rejects one with error 83182, `TLSv1.3 is already enabled with zero rtt.` Run `pulumi up` again to recover. The zone already has the intended state.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Cloudflare = Pulumi.Cloudflare;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var tls13 = new Cloudflare.ZoneSetting("tls_1_3", new()
+    ///     {
+    ///         ZoneId = zoneId,
+    ///         SettingId = "tls_1_3",
+    ///         Value = "zrt",
+    ///     });
+    /// 
+    ///     var zeroRtt = new Cloudflare.ZoneSetting("zero_rtt", new()
+    ///     {
+    ///         ZoneId = zoneId,
+    ///         SettingId = "0rtt",
+    ///         Value = "on",
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         DependsOn =
+    ///         {
+    ///             tls13,
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
     /// 
     /// ## Example Usage
     /// 
@@ -263,11 +342,12 @@ namespace Pulumi.Cloudflare
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
     ///     // 0-RTT (Zero Round Trip Time)
-    ///     var zeroRtt = new Cloudflare.ZoneSetting("zero_rtt", new()
+    ///     // Set through tls_1_3. See "TLS 1.3 and 0-RTT" above.
+    ///     var tls13ZeroRtt = new Cloudflare.ZoneSetting("tls_1_3_zero_rtt", new()
     ///     {
     ///         ZoneId = "023e105f4ecef8ad9ca31a8372d0c353",
-    ///         SettingId = "0rtt",
-    ///         Value = "on",
+    ///         SettingId = "tls_1_3",
+    ///         Value = "zrt",
     ///     });
     /// 
     ///     // Network Error Logging (NEL)

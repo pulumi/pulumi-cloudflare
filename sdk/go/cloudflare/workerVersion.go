@@ -178,7 +178,10 @@ type WorkerVersion struct {
 	AuthorEmail pulumi.StringOutput `pulumi:"authorEmail"`
 	// Identifier of the user who created the version.
 	AuthorId pulumi.StringOutput `pulumi:"authorId"`
-	// List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+	// Bindings attached to the version, as an array of objects that
+	// each name themselves. A create or patch request can send
+	// `bindings` or `env`, and a read returns both. A request that
+	// sends both fails with error 10021.
 	Bindings WorkerVersionBindingArrayOutput `pulumi:"bindings"`
 	// Global CacheW configuration for the Worker. When caching is on,
 	// the platform provisions a `cloudflare.app` zone for the Worker.
@@ -298,7 +301,10 @@ type workerVersionState struct {
 	AuthorEmail *string `pulumi:"authorEmail"`
 	// Identifier of the user who created the version.
 	AuthorId *string `pulumi:"authorId"`
-	// List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+	// Bindings attached to the version, as an array of objects that
+	// each name themselves. A create or patch request can send
+	// `bindings` or `env`, and a read returns both. A request that
+	// sends both fails with error 10021.
 	Bindings []WorkerVersionBinding `pulumi:"bindings"`
 	// Global CacheW configuration for the Worker. When caching is on,
 	// the platform provisions a `cloudflare.app` zone for the Worker.
@@ -383,7 +389,10 @@ type WorkerVersionState struct {
 	AuthorEmail pulumi.StringPtrInput
 	// Identifier of the user who created the version.
 	AuthorId pulumi.StringPtrInput
-	// List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+	// Bindings attached to the version, as an array of objects that
+	// each name themselves. A create or patch request can send
+	// `bindings` or `env`, and a read returns both. A request that
+	// sends both fails with error 10021.
 	Bindings WorkerVersionBindingArrayInput
 	// Global CacheW configuration for the Worker. When caching is on,
 	// the platform provisions a `cloudflare.app` zone for the Worker.
@@ -474,7 +483,10 @@ type workerVersionArgs struct {
 	Annotations *WorkerVersionAnnotations `pulumi:"annotations"`
 	// Configuration for assets within a Worker.
 	Assets *WorkerVersionAssets `pulumi:"assets"`
-	// List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+	// Bindings attached to the version, as an array of objects that
+	// each name themselves. A create or patch request can send
+	// `bindings` or `env`, and a read returns both. A request that
+	// sends both fails with error 10021.
 	Bindings []WorkerVersionBinding `pulumi:"bindings"`
 	// Global CacheW configuration for the Worker. When caching is on,
 	// the platform provisions a `cloudflare.app` zone for the Worker.
@@ -540,7 +552,10 @@ type WorkerVersionArgs struct {
 	Annotations WorkerVersionAnnotationsPtrInput
 	// Configuration for assets within a Worker.
 	Assets WorkerVersionAssetsPtrInput
-	// List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+	// Bindings attached to the version, as an array of objects that
+	// each name themselves. A create or patch request can send
+	// `bindings` or `env`, and a read returns both. A request that
+	// sends both fails with error 10021.
 	Bindings WorkerVersionBindingArrayInput
 	// Global CacheW configuration for the Worker. When caching is on,
 	// the platform provisions a `cloudflare.app` zone for the Worker.
@@ -710,7 +725,10 @@ func (o WorkerVersionOutput) AuthorId() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkerVersion) pulumi.StringOutput { return v.AuthorId }).(pulumi.StringOutput)
 }
 
-// List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+// Bindings attached to the version, as an array of objects that
+// each name themselves. A create or patch request can send
+// `bindings` or `env`, and a read returns both. A request that
+// sends both fails with error 10021.
 func (o WorkerVersionOutput) Bindings() WorkerVersionBindingArrayOutput {
 	return o.ApplyT(func(v *WorkerVersion) WorkerVersionBindingArrayOutput { return v.Bindings }).(WorkerVersionBindingArrayOutput)
 }

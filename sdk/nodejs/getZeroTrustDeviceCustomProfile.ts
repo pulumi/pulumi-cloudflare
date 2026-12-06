@@ -7,6 +7,11 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
+ * Accepted Permissions
+ *
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -72,7 +77,7 @@ export interface GetZeroTrustDeviceCustomProfileResult {
      */
     readonly default: boolean;
     /**
-     * A description of the policy.
+     * A description of the profile.
      */
     readonly description: string;
     /**
@@ -87,6 +92,10 @@ export interface GetZeroTrustDeviceCustomProfileResult {
      * Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
      */
     readonly enableDeviceCredentialAuthentication: boolean;
+    /**
+     * Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+     */
+    readonly enableNetbt: boolean;
     /**
      * Whether the policy will be applied to matching devices.
      */
@@ -132,7 +141,7 @@ export interface GetZeroTrustDeviceCustomProfileResult {
      */
     readonly precedence: number;
     /**
-     * The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+     * The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
      * Available values: "warp", "browserExtension".
      */
     readonly profileType: string;
@@ -171,6 +180,11 @@ export interface GetZeroTrustDeviceCustomProfileResult {
     readonly virtualNetworks: outputs.GetZeroTrustDeviceCustomProfileVirtualNetworks;
 }
 /**
+ * Accepted Permissions
+ *
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
+ *
  * ## Example Usage
  *
  * ```typescript

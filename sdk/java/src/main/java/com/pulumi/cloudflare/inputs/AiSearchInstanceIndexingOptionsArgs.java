@@ -17,7 +17,22 @@ public final class AiSearchInstanceIndexingOptionsArgs extends com.pulumi.resour
     public static final AiSearchInstanceIndexingOptionsArgs Empty = new AiSearchInstanceIndexingOptionsArgs();
 
     /**
-     * Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+     * Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item&#39;s context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance&#39;s AI Gateway. Changing this triggers a full re-index. Defaults to false.
+     * 
+     */
+    @Import(name="fileSummary")
+    private @Nullable Output<Boolean> fileSummary;
+
+    /**
+     * @return Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item&#39;s context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance&#39;s AI Gateway. Changing this triggers a full re-index. Defaults to false.
+     * 
+     */
+    public Optional<Output<Boolean>> fileSummary() {
+        return Optional.ofNullable(this.fileSummary);
+    }
+
+    /**
+     * Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
      * Available values: &#34;porter&#34;, &#34;trigram&#34;.
      * 
      */
@@ -25,7 +40,7 @@ public final class AiSearchInstanceIndexingOptionsArgs extends com.pulumi.resour
     private @Nullable Output<String> keywordTokenizer;
 
     /**
-     * @return Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+     * @return Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
      * Available values: &#34;porter&#34;, &#34;trigram&#34;.
      * 
      */
@@ -51,6 +66,7 @@ public final class AiSearchInstanceIndexingOptionsArgs extends com.pulumi.resour
     private AiSearchInstanceIndexingOptionsArgs() {}
 
     private AiSearchInstanceIndexingOptionsArgs(AiSearchInstanceIndexingOptionsArgs $) {
+        this.fileSummary = $.fileSummary;
         this.keywordTokenizer = $.keywordTokenizer;
         this.useOcr = $.useOcr;
     }
@@ -74,7 +90,28 @@ public final class AiSearchInstanceIndexingOptionsArgs extends com.pulumi.resour
         }
 
         /**
-         * @param keywordTokenizer Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+         * @param fileSummary Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item&#39;s context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance&#39;s AI Gateway. Changing this triggers a full re-index. Defaults to false.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder fileSummary(@Nullable Output<Boolean> fileSummary) {
+            $.fileSummary = fileSummary;
+            return this;
+        }
+
+        /**
+         * @param fileSummary Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item&#39;s context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance&#39;s AI Gateway. Changing this triggers a full re-index. Defaults to false.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder fileSummary(Boolean fileSummary) {
+            return fileSummary(Output.of(fileSummary));
+        }
+
+        /**
+         * @param keywordTokenizer Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
          * Available values: &#34;porter&#34;, &#34;trigram&#34;.
          * 
          * @return builder
@@ -86,7 +123,7 @@ public final class AiSearchInstanceIndexingOptionsArgs extends com.pulumi.resour
         }
 
         /**
-         * @param keywordTokenizer Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+         * @param keywordTokenizer Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
          * Available values: &#34;porter&#34;, &#34;trigram&#34;.
          * 
          * @return builder

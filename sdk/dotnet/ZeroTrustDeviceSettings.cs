@@ -43,7 +43,9 @@ namespace Pulumi.Cloudflare
     /// 
     /// ## Import
     /// 
-    /// &gt; This resource does not currently support `pulumi import`.
+    /// ```sh
+    /// $ pulumi import cloudflare:index/zeroTrustDeviceSettings:ZeroTrustDeviceSettings example '&lt;account_id&gt;'
+    /// ```
     /// </summary>
     [CloudflareResourceType("cloudflare:index/zeroTrustDeviceSettings:ZeroTrustDeviceSettings")]
     public partial class ZeroTrustDeviceSettings : global::Pulumi.CustomResource

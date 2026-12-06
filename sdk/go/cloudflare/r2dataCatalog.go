@@ -16,6 +16,7 @@ import (
 //
 // - `Workers R2 Data Catalog Read`
 // - `Workers R2 Data Catalog Write`
+// - `Workers R2 SQL Read`
 //
 // ## Example Usage
 //
@@ -61,6 +62,8 @@ type R2DataCatalog struct {
 	Bucket pulumi.StringOutput `pulumi:"bucket"`
 	// Specifies the R2 bucket name.
 	BucketName pulumi.StringOutput `pulumi:"bucketName"`
+	// Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+	CatalogUri pulumi.StringOutput `pulumi:"catalogUri"`
 	// Contains request to store catalog credentials.
 	Credential R2DataCatalogCredentialPtrOutput `pulumi:"credential"`
 	// Shows the credential configuration status.
@@ -119,6 +122,8 @@ type r2dataCatalogState struct {
 	Bucket *string `pulumi:"bucket"`
 	// Specifies the R2 bucket name.
 	BucketName *string `pulumi:"bucketName"`
+	// Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+	CatalogUri *string `pulumi:"catalogUri"`
 	// Contains request to store catalog credentials.
 	Credential *R2DataCatalogCredential `pulumi:"credential"`
 	// Shows the credential configuration status.
@@ -142,6 +147,8 @@ type R2DataCatalogState struct {
 	Bucket pulumi.StringPtrInput
 	// Specifies the R2 bucket name.
 	BucketName pulumi.StringPtrInput
+	// Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+	CatalogUri pulumi.StringPtrInput
 	// Contains request to store catalog credentials.
 	Credential R2DataCatalogCredentialPtrInput
 	// Shows the credential configuration status.
@@ -287,6 +294,11 @@ func (o R2DataCatalogOutput) Bucket() pulumi.StringOutput {
 // Specifies the R2 bucket name.
 func (o R2DataCatalogOutput) BucketName() pulumi.StringOutput {
 	return o.ApplyT(func(v *R2DataCatalog) pulumi.StringOutput { return v.BucketName }).(pulumi.StringOutput)
+}
+
+// Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+func (o R2DataCatalogOutput) CatalogUri() pulumi.StringOutput {
+	return o.ApplyT(func(v *R2DataCatalog) pulumi.StringOutput { return v.CatalogUri }).(pulumi.StringOutput)
 }
 
 // Contains request to store catalog credentials.

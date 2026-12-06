@@ -302,6 +302,7 @@ class _LogpushJobState:
                  account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  dataset: pulumi.Input[Optional[_builtins.str]] = None,
                  destination_conf: pulumi.Input[Optional[_builtins.str]] = None,
+                 destination_name: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  error_message: pulumi.Input[Optional[_builtins.str]] = None,
                  filter: pulumi.Input[Optional[_builtins.str]] = None,
@@ -325,6 +326,7 @@ class _LogpushJobState:
         :param pulumi.Input[_builtins.str] dataset: Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/).
                Available values: "access*requests", "account*abuse*protection*events", "ai*gateway*events", "audit*logs", "audit*logs*v2", "biso*user*actions", "casb*findings", "device*posture*results", "dex*application*tests", "dex*device*state*events", "dlp*forensic*copies", "dns*firewall*logs", "dns*logs", "email*security*alerts", "email*security*post*delivery*events", "firewall*events", "gateway*dns", "gateway*http", "gateway*network", "http*requests", "ipsec*logs", "magic*bgp*logs", "magic*ids*detections", "mcp*portal*logs", "mnm*flow*logs", "nel*reports", "network*analytics*logs", "page*shield*events", "sinkhole*http*logs", "spectrum*events", "ssh*logs", "turnstile*events", "warp*config*changes", "warp*toggle*changes", "websocket*analytics", "workers*trace*events", "zaraz*events", "zero*trust*network_sessions".
         :param pulumi.Input[_builtins.str] destination_conf: Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included.
+        :param pulumi.Input[_builtins.str] destination_name: Sanitized destination descriptor with credentials removed.
         :param pulumi.Input[_builtins.bool] enabled: Flag that indicates if the job is enabled.
         :param pulumi.Input[_builtins.str] error_message: If not null, the job is currently failing. Failures are usually. repetitive (example: no permissions to write to destination bucket). Only the last failure is recorded. On successful execution of a job the error*message and last*error are set to null.
         :param pulumi.Input[_builtins.str] filter: The filters to select the events to include and/or remove from your logs. For more information, refer to [Filters](https://developers.cloudflare.com/logs/reference/filters/).
@@ -350,6 +352,8 @@ class _LogpushJobState:
             pulumi.set(__self__, "dataset", dataset)
         if destination_conf is not None:
             pulumi.set(__self__, "destination_conf", destination_conf)
+        if destination_name is not None:
+            pulumi.set(__self__, "destination_name", destination_name)
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
         if error_message is not None:
@@ -425,6 +429,18 @@ class _LogpushJobState:
     @destination_conf.setter
     def destination_conf(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "destination_conf", value)
+
+    @_builtins.property
+    @pulumi.getter(name="destinationName")
+    def destination_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Sanitized destination descriptor with credentials removed.
+        """
+        return pulumi.get(self, "destination_name")
+
+    @destination_name.setter
+    def destination_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "destination_name", value)
 
     @_builtins.property
     @pulumi.getter
@@ -840,6 +856,7 @@ class LogpushJob(pulumi.CustomResource):
             __props__.__dict__["output_options"] = output_options
             __props__.__dict__["ownership_challenge"] = None if ownership_challenge is None else pulumi.Output.secret(ownership_challenge)
             __props__.__dict__["zone_id"] = zone_id
+            __props__.__dict__["destination_name"] = None
             __props__.__dict__["error_message"] = None
             __props__.__dict__["last_complete"] = None
             __props__.__dict__["last_error"] = None
@@ -858,6 +875,7 @@ class LogpushJob(pulumi.CustomResource):
             account_id: pulumi.Input[Optional[_builtins.str]] = None,
             dataset: pulumi.Input[Optional[_builtins.str]] = None,
             destination_conf: pulumi.Input[Optional[_builtins.str]] = None,
+            destination_name: pulumi.Input[Optional[_builtins.str]] = None,
             enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             error_message: pulumi.Input[Optional[_builtins.str]] = None,
             filter: pulumi.Input[Optional[_builtins.str]] = None,
@@ -885,6 +903,7 @@ class LogpushJob(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] dataset: Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/).
                Available values: "access*requests", "account*abuse*protection*events", "ai*gateway*events", "audit*logs", "audit*logs*v2", "biso*user*actions", "casb*findings", "device*posture*results", "dex*application*tests", "dex*device*state*events", "dlp*forensic*copies", "dns*firewall*logs", "dns*logs", "email*security*alerts", "email*security*post*delivery*events", "firewall*events", "gateway*dns", "gateway*http", "gateway*network", "http*requests", "ipsec*logs", "magic*bgp*logs", "magic*ids*detections", "mcp*portal*logs", "mnm*flow*logs", "nel*reports", "network*analytics*logs", "page*shield*events", "sinkhole*http*logs", "spectrum*events", "ssh*logs", "turnstile*events", "warp*config*changes", "warp*toggle*changes", "websocket*analytics", "workers*trace*events", "zaraz*events", "zero*trust*network_sessions".
         :param pulumi.Input[_builtins.str] destination_conf: Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included.
+        :param pulumi.Input[_builtins.str] destination_name: Sanitized destination descriptor with credentials removed.
         :param pulumi.Input[_builtins.bool] enabled: Flag that indicates if the job is enabled.
         :param pulumi.Input[_builtins.str] error_message: If not null, the job is currently failing. Failures are usually. repetitive (example: no permissions to write to destination bucket). Only the last failure is recorded. On successful execution of a job the error*message and last*error are set to null.
         :param pulumi.Input[_builtins.str] filter: The filters to select the events to include and/or remove from your logs. For more information, refer to [Filters](https://developers.cloudflare.com/logs/reference/filters/).
@@ -911,6 +930,7 @@ class LogpushJob(pulumi.CustomResource):
         __props__.__dict__["account_id"] = account_id
         __props__.__dict__["dataset"] = dataset
         __props__.__dict__["destination_conf"] = destination_conf
+        __props__.__dict__["destination_name"] = destination_name
         __props__.__dict__["enabled"] = enabled
         __props__.__dict__["error_message"] = error_message
         __props__.__dict__["filter"] = filter
@@ -935,6 +955,7 @@ class LogpushJob(pulumi.CustomResource):
             account_id: pulumi.Input[Optional[_builtins.str]] = None,
             dataset: pulumi.Input[Optional[_builtins.str]] = None,
             destination_conf: pulumi.Input[Optional[_builtins.str]] = None,
+            destination_name: pulumi.Input[Optional[_builtins.str]] = None,
             enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             error_message: pulumi.Input[Optional[_builtins.str]] = None,
             filter: pulumi.Input[Optional[_builtins.str]] = None,
@@ -955,6 +976,7 @@ class LogpushJob(pulumi.CustomResource):
         __props__["accountId"] = account_id
         __props__["dataset"] = dataset
         __props__["destinationConf"] = destination_conf
+        __props__["destinationName"] = destination_name
         __props__["enabled"] = enabled
         __props__["errorMessage"] = error_message
         __props__["filter"] = filter
@@ -997,6 +1019,14 @@ class LogpushJob(pulumi.CustomResource):
         Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included.
         """
         return pulumi.get(self, "destination_conf")
+
+    @_builtins.property
+    @pulumi.getter(name="destinationName")
+    def destination_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        Sanitized destination descriptor with credentials removed.
+        """
+        return pulumi.get(self, "destination_name")
 
     @_builtins.property
     @pulumi.getter

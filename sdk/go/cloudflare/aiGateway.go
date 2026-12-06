@@ -14,8 +14,11 @@ import (
 
 // Accepted Permissions
 //
+// - `AI Gateway Metadata Read`
 // - `AI Gateway Read`
 // - `AI Gateway Write`
+// - `AI Search Index Engine`
+// - `Auto Rag Write Run Engine`
 //
 // ## Example Usage
 //
@@ -89,6 +92,7 @@ import (
 //				LogManagementStrategy: pulumi.String("STOP_INSERTING"),
 //				Logpush:               pulumi.Bool(true),
 //				LogpushPublicKey:      pulumi.String("xxxxxxxxxxxxxxxx"),
+//				MultiproviderEnabled:  pulumi.Bool(true),
 //				Otels: cloudflare.AiGatewayOtelArray{
 //					&cloudflare.AiGatewayOtelArgs{
 //						Headers: pulumi.StringMap{
@@ -179,19 +183,23 @@ type AiGateway struct {
 	FedrampLevel pulumi.StringOutput `pulumi:"fedrampLevel"`
 	// FedRAMP enforcement mode. "prefer" prioritizes compliant connectors but allows fallback. "require" strictly filters.
 	// Available values: "prefer", "require".
-	FedrampMode       pulumi.StringOutput          `pulumi:"fedrampMode"`
-	Guardrails        AiGatewayGuardrailsPtrOutput `pulumi:"guardrails"`
-	IsDefault         pulumi.BoolOutput            `pulumi:"isDefault"`
-	LogClassification pulumi.BoolOutput            `pulumi:"logClassification"`
-	LogManagement     pulumi.IntOutput             `pulumi:"logManagement"`
+	FedrampMode pulumi.StringOutput          `pulumi:"fedrampMode"`
+	Guardrails  AiGatewayGuardrailsPtrOutput `pulumi:"guardrails"`
+	// Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+	InternalId        pulumi.StringOutput `pulumi:"internalId"`
+	IsDefault         pulumi.BoolOutput   `pulumi:"isDefault"`
+	LogClassification pulumi.BoolOutput   `pulumi:"logClassification"`
+	LogManagement     pulumi.IntOutput    `pulumi:"logManagement"`
 	// Available values: "STOP*INSERTING", "DELETE*OLDEST".
-	LogManagementStrategy pulumi.StringOutput      `pulumi:"logManagementStrategy"`
-	Logpush               pulumi.BoolOutput        `pulumi:"logpush"`
-	LogpushPublicKey      pulumi.StringPtrOutput   `pulumi:"logpushPublicKey"`
-	ModifiedAt            pulumi.StringOutput      `pulumi:"modifiedAt"`
-	Otels                 AiGatewayOtelArrayOutput `pulumi:"otels"`
-	RateLimitingInterval  pulumi.IntOutput         `pulumi:"rateLimitingInterval"`
-	RateLimitingLimit     pulumi.IntOutput         `pulumi:"rateLimitingLimit"`
+	LogManagementStrategy pulumi.StringOutput    `pulumi:"logManagementStrategy"`
+	Logpush               pulumi.BoolOutput      `pulumi:"logpush"`
+	LogpushPublicKey      pulumi.StringPtrOutput `pulumi:"logpushPublicKey"`
+	ModifiedAt            pulumi.StringOutput    `pulumi:"modifiedAt"`
+	// Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+	MultiproviderEnabled pulumi.BoolOutput        `pulumi:"multiproviderEnabled"`
+	Otels                AiGatewayOtelArrayOutput `pulumi:"otels"`
+	RateLimitingInterval pulumi.IntOutput         `pulumi:"rateLimitingInterval"`
+	RateLimitingLimit    pulumi.IntOutput         `pulumi:"rateLimitingLimit"`
 	// Available values: "fixed", "sliding".
 	RateLimitingTechnique pulumi.StringPtrOutput `pulumi:"rateLimitingTechnique"`
 	// Backoff strategy for retry delays
@@ -279,19 +287,23 @@ type aiGatewayState struct {
 	FedrampLevel *string `pulumi:"fedrampLevel"`
 	// FedRAMP enforcement mode. "prefer" prioritizes compliant connectors but allows fallback. "require" strictly filters.
 	// Available values: "prefer", "require".
-	FedrampMode       *string              `pulumi:"fedrampMode"`
-	Guardrails        *AiGatewayGuardrails `pulumi:"guardrails"`
-	IsDefault         *bool                `pulumi:"isDefault"`
-	LogClassification *bool                `pulumi:"logClassification"`
-	LogManagement     *int                 `pulumi:"logManagement"`
+	FedrampMode *string              `pulumi:"fedrampMode"`
+	Guardrails  *AiGatewayGuardrails `pulumi:"guardrails"`
+	// Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+	InternalId        *string `pulumi:"internalId"`
+	IsDefault         *bool   `pulumi:"isDefault"`
+	LogClassification *bool   `pulumi:"logClassification"`
+	LogManagement     *int    `pulumi:"logManagement"`
 	// Available values: "STOP*INSERTING", "DELETE*OLDEST".
-	LogManagementStrategy *string         `pulumi:"logManagementStrategy"`
-	Logpush               *bool           `pulumi:"logpush"`
-	LogpushPublicKey      *string         `pulumi:"logpushPublicKey"`
-	ModifiedAt            *string         `pulumi:"modifiedAt"`
-	Otels                 []AiGatewayOtel `pulumi:"otels"`
-	RateLimitingInterval  *int            `pulumi:"rateLimitingInterval"`
-	RateLimitingLimit     *int            `pulumi:"rateLimitingLimit"`
+	LogManagementStrategy *string `pulumi:"logManagementStrategy"`
+	Logpush               *bool   `pulumi:"logpush"`
+	LogpushPublicKey      *string `pulumi:"logpushPublicKey"`
+	ModifiedAt            *string `pulumi:"modifiedAt"`
+	// Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+	MultiproviderEnabled *bool           `pulumi:"multiproviderEnabled"`
+	Otels                []AiGatewayOtel `pulumi:"otels"`
+	RateLimitingInterval *int            `pulumi:"rateLimitingInterval"`
+	RateLimitingLimit    *int            `pulumi:"rateLimitingLimit"`
 	// Available values: "fixed", "sliding".
 	RateLimitingTechnique *string `pulumi:"rateLimitingTechnique"`
 	// Backoff strategy for retry delays
@@ -329,8 +341,10 @@ type AiGatewayState struct {
 	FedrampLevel pulumi.StringPtrInput
 	// FedRAMP enforcement mode. "prefer" prioritizes compliant connectors but allows fallback. "require" strictly filters.
 	// Available values: "prefer", "require".
-	FedrampMode       pulumi.StringPtrInput
-	Guardrails        AiGatewayGuardrailsPtrInput
+	FedrampMode pulumi.StringPtrInput
+	Guardrails  AiGatewayGuardrailsPtrInput
+	// Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+	InternalId        pulumi.StringPtrInput
 	IsDefault         pulumi.BoolPtrInput
 	LogClassification pulumi.BoolPtrInput
 	LogManagement     pulumi.IntPtrInput
@@ -339,9 +353,11 @@ type AiGatewayState struct {
 	Logpush               pulumi.BoolPtrInput
 	LogpushPublicKey      pulumi.StringPtrInput
 	ModifiedAt            pulumi.StringPtrInput
-	Otels                 AiGatewayOtelArrayInput
-	RateLimitingInterval  pulumi.IntPtrInput
-	RateLimitingLimit     pulumi.IntPtrInput
+	// Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+	MultiproviderEnabled pulumi.BoolPtrInput
+	Otels                AiGatewayOtelArrayInput
+	RateLimitingInterval pulumi.IntPtrInput
+	RateLimitingLimit    pulumi.IntPtrInput
 	// Available values: "fixed", "sliding".
 	RateLimitingTechnique pulumi.StringPtrInput
 	// Backoff strategy for retry delays
@@ -387,12 +403,14 @@ type aiGatewayArgs struct {
 	LogClassification       *bool                `pulumi:"logClassification"`
 	LogManagement           *int                 `pulumi:"logManagement"`
 	// Available values: "STOP*INSERTING", "DELETE*OLDEST".
-	LogManagementStrategy *string         `pulumi:"logManagementStrategy"`
-	Logpush               *bool           `pulumi:"logpush"`
-	LogpushPublicKey      *string         `pulumi:"logpushPublicKey"`
-	Otels                 []AiGatewayOtel `pulumi:"otels"`
-	RateLimitingInterval  int             `pulumi:"rateLimitingInterval"`
-	RateLimitingLimit     int             `pulumi:"rateLimitingLimit"`
+	LogManagementStrategy *string `pulumi:"logManagementStrategy"`
+	Logpush               *bool   `pulumi:"logpush"`
+	LogpushPublicKey      *string `pulumi:"logpushPublicKey"`
+	// Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+	MultiproviderEnabled *bool           `pulumi:"multiproviderEnabled"`
+	Otels                []AiGatewayOtel `pulumi:"otels"`
+	RateLimitingInterval int             `pulumi:"rateLimitingInterval"`
+	RateLimitingLimit    int             `pulumi:"rateLimitingLimit"`
 	// Available values: "fixed", "sliding".
 	RateLimitingTechnique *string `pulumi:"rateLimitingTechnique"`
 	// Backoff strategy for retry delays
@@ -432,9 +450,11 @@ type AiGatewayArgs struct {
 	LogManagementStrategy pulumi.StringPtrInput
 	Logpush               pulumi.BoolPtrInput
 	LogpushPublicKey      pulumi.StringPtrInput
-	Otels                 AiGatewayOtelArrayInput
-	RateLimitingInterval  pulumi.IntInput
-	RateLimitingLimit     pulumi.IntInput
+	// Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+	MultiproviderEnabled pulumi.BoolPtrInput
+	Otels                AiGatewayOtelArrayInput
+	RateLimitingInterval pulumi.IntInput
+	RateLimitingLimit    pulumi.IntInput
 	// Available values: "fixed", "sliding".
 	RateLimitingTechnique pulumi.StringPtrInput
 	// Backoff strategy for retry delays
@@ -596,6 +616,11 @@ func (o AiGatewayOutput) Guardrails() AiGatewayGuardrailsPtrOutput {
 	return o.ApplyT(func(v *AiGateway) AiGatewayGuardrailsPtrOutput { return v.Guardrails }).(AiGatewayGuardrailsPtrOutput)
 }
 
+// Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+func (o AiGatewayOutput) InternalId() pulumi.StringOutput {
+	return o.ApplyT(func(v *AiGateway) pulumi.StringOutput { return v.InternalId }).(pulumi.StringOutput)
+}
+
 func (o AiGatewayOutput) IsDefault() pulumi.BoolOutput {
 	return o.ApplyT(func(v *AiGateway) pulumi.BoolOutput { return v.IsDefault }).(pulumi.BoolOutput)
 }
@@ -623,6 +648,11 @@ func (o AiGatewayOutput) LogpushPublicKey() pulumi.StringPtrOutput {
 
 func (o AiGatewayOutput) ModifiedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *AiGateway) pulumi.StringOutput { return v.ModifiedAt }).(pulumi.StringOutput)
+}
+
+// Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+func (o AiGatewayOutput) MultiproviderEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *AiGateway) pulumi.BoolOutput { return v.MultiproviderEnabled }).(pulumi.BoolOutput)
 }
 
 func (o AiGatewayOutput) Otels() AiGatewayOtelArrayOutput {

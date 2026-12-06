@@ -10,12 +10,15 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
+import java.lang.Boolean;
 import java.lang.String;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
  * Accepted Permissions
  * 
+ * - `Auto Rag Write Run Engine`
  * - `Workers R2 Storage Write`
  * 
  * ## Example Usage
@@ -90,6 +93,20 @@ public class R2Bucket extends com.pulumi.resources.CustomResource {
      */
     public Output<String> creationDate() {
         return this.creationDate;
+    }
+    /**
+     * Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can&#39;t be emptied. Objects protected by bucket lock rules can&#39;t be deleted, and in-progress multipart uploads aren&#39;t aborted, so a bucket that has any of these still can&#39;t be deleted. This setting exists only in Terraform and isn&#39;t sent to the Cloudflare API. Defaults to `false`.
+     * 
+     */
+    @Export(name="forceDestroy", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> forceDestroy;
+
+    /**
+     * @return Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can&#39;t be emptied. Objects protected by bucket lock rules can&#39;t be deleted, and in-progress multipart uploads aren&#39;t aborted, so a bucket that has any of these still can&#39;t be deleted. This setting exists only in Terraform and isn&#39;t sent to the Cloudflare API. Defaults to `false`.
+     * 
+     */
+    public Output<Optional<Boolean>> forceDestroy() {
+        return Codegen.optional(this.forceDestroy);
     }
     /**
      * Jurisdiction where objects in this bucket are guaranteed to be stored.

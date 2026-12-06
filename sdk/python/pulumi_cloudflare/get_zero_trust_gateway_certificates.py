@@ -78,6 +78,11 @@ def get_zero_trust_gateway_certificates(account_id: Optional[_builtins.str] = No
                                         max_items: Optional[_builtins.int] = None,
                                         opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetZeroTrustGatewayCertificatesResult:
     """
+    Accepted Permissions
+
+    - `Zero Trust Read`
+    - `Zero Trust Write`
+
     ## Example Usage
 
     ```python
@@ -105,6 +110,11 @@ def get_zero_trust_gateway_certificates_output(account_id: pulumi.Input[Optional
                                                max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustGatewayCertificatesResult]:
     """
+    Accepted Permissions
+
+    - `Zero Trust Read`
+    - `Zero Trust Write`
+
     ## Example Usage
 
     ```python

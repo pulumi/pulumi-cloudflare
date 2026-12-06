@@ -31,6 +31,20 @@ namespace Pulumi.Cloudflare
     ///         AllowModeSwitch = true,
     ///         AllowUpdates = true,
     ///         AllowedToLeave = true,
+    ///         AlwaysExcludes = new[]
+    ///         {
+    ///             
+    ///             {
+    ///                 { "foo", "bar" },
+    ///             },
+    ///         },
+    ///         AlwaysIncludes = new[]
+    ///         {
+    ///             
+    ///             {
+    ///                 { "foo", "bar" },
+    ///             },
+    ///         },
     ///         AutoConnect = 0.0,
     ///         BrowserExtensionConfig = new Cloudflare.Inputs.ZeroTrustDeviceCustomProfileBrowserExtensionConfigArgs
     ///         {
@@ -50,6 +64,7 @@ namespace Pulumi.Cloudflare
     ///             },
     ///         },
     ///         EnableDeviceCredentialAuthentication = false,
+    ///         EnableNetbt = false,
     ///         Enabled = true,
     ///         Excludes = new[]
     ///         {
@@ -60,6 +75,18 @@ namespace Pulumi.Cloudflare
     ///             },
     ///         },
     ///         ExcludeOfficeIps = true,
+    ///         FallbackDomains = new[]
+    ///         {
+    ///             new Cloudflare.Inputs.ZeroTrustDeviceCustomProfileFallbackDomainArgs
+    ///             {
+    ///                 Suffix = "example.com",
+    ///                 Description = "Domain bypass for local development",
+    ///                 DnsServer = new[]
+    ///                 {
+    ///                     "1.1.1.1",
+    ///                 },
+    ///             },
+    ///         },
     ///         GlobalAcceleration = new Cloudflare.Inputs.ZeroTrustDeviceCustomProfileGlobalAccelerationArgs
     ///         {
     ///             ApiEndpoints = new[]
@@ -97,6 +124,10 @@ namespace Pulumi.Cloudflare
     ///         {
     ///             Mode = "proxy",
     ///             Port = 3000.0,
+    ///         },
+    ///         SpeedTestSettings = 
+    ///         {
+    ///             { "foo", "bar" },
     ///         },
     ///         SupportUrl = "https://1.1.1.1/help",
     ///         SwitchLocked = true,
@@ -144,6 +175,20 @@ namespace Pulumi.Cloudflare
         /// </summary>
         [Output("allowedToLeave")]
         public Output<bool> AllowedToLeave { get; private set; } = null!;
+
+        /// <summary>
+        /// Deprecated and unused. This field is ignored by the server.
+        /// </summary>
+        [Output("alwaysExcludes")]
+        [Obsolete(@"This attribute is deprecated.")]
+        public Output<ImmutableArray<ImmutableDictionary<string, string>>> AlwaysExcludes { get; private set; } = null!;
+
+        /// <summary>
+        /// Deprecated and unused. This field is ignored by the server.
+        /// </summary>
+        [Output("alwaysIncludes")]
+        [Obsolete(@"This attribute is deprecated.")]
+        public Output<ImmutableArray<ImmutableDictionary<string, string>>> AlwaysIncludes { get; private set; } = null!;
 
         /// <summary>
         /// The amount of time in seconds to reconnect after having been disabled.
@@ -194,6 +239,12 @@ namespace Pulumi.Cloudflare
         public Output<bool> EnableDeviceCredentialAuthentication { get; private set; } = null!;
 
         /// <summary>
+        /// Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+        /// </summary>
+        [Output("enableNetbt")]
+        public Output<bool> EnableNetbt { get; private set; } = null!;
+
+        /// <summary>
         /// Whether the policy will be applied to matching devices.
         /// </summary>
         [Output("enabled")]
@@ -230,13 +281,13 @@ namespace Pulumi.Cloudflare
         public Output<ImmutableArray<Outputs.ZeroTrustDeviceCustomProfileInclude>> Includes { get; private set; } = null!;
 
         /// <summary>
-        /// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+        /// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
         /// </summary>
         [Output("lanAllowMinutes")]
         public Output<double?> LanAllowMinutes { get; private set; } = null!;
 
         /// <summary>
-        /// The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+        /// The size of the subnet for the local access network. Set to null to unset.
         /// </summary>
         [Output("lanAllowSubnetSize")]
         public Output<double?> LanAllowSubnetSize { get; private set; } = null!;
@@ -263,7 +314,7 @@ namespace Pulumi.Cloudflare
         public Output<double> Precedence { get; private set; } = null!;
 
         /// <summary>
-        /// The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+        /// The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
         /// Available values: "warp", "BrowserExtension".
         /// </summary>
         [Output("profileType")]
@@ -283,6 +334,13 @@ namespace Pulumi.Cloudflare
 
         [Output("serviceModeV2")]
         public Output<Outputs.ZeroTrustDeviceCustomProfileServiceModeV2> ServiceModeV2 { get; private set; } = null!;
+
+        /// <summary>
+        /// Deprecated and unused. This field is ignored by the server.
+        /// </summary>
+        [Output("speedTestSettings")]
+        [Obsolete(@"This attribute is deprecated.")]
+        public Output<ImmutableDictionary<string, string>?> SpeedTestSettings { get; private set; } = null!;
 
         /// <summary>
         /// The URL to launch when the Send Feedback button is clicked.
@@ -390,6 +448,32 @@ namespace Pulumi.Cloudflare
         [Input("allowedToLeave")]
         public Input<bool>? AllowedToLeave { get; set; }
 
+        [Input("alwaysExcludes")]
+        private InputList<ImmutableDictionary<string, string>>? _alwaysExcludes;
+
+        /// <summary>
+        /// Deprecated and unused. This field is ignored by the server.
+        /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
+        public InputList<ImmutableDictionary<string, string>> AlwaysExcludes
+        {
+            get => _alwaysExcludes ?? (_alwaysExcludes = new InputList<ImmutableDictionary<string, string>>());
+            set => _alwaysExcludes = value;
+        }
+
+        [Input("alwaysIncludes")]
+        private InputList<ImmutableDictionary<string, string>>? _alwaysIncludes;
+
+        /// <summary>
+        /// Deprecated and unused. This field is ignored by the server.
+        /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
+        public InputList<ImmutableDictionary<string, string>> AlwaysIncludes
+        {
+            get => _alwaysIncludes ?? (_alwaysIncludes = new InputList<ImmutableDictionary<string, string>>());
+            set => _alwaysIncludes = value;
+        }
+
         /// <summary>
         /// The amount of time in seconds to reconnect after having been disabled.
         /// </summary>
@@ -439,6 +523,12 @@ namespace Pulumi.Cloudflare
         public Input<bool>? EnableDeviceCredentialAuthentication { get; set; }
 
         /// <summary>
+        /// Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+        /// </summary>
+        [Input("enableNetbt")]
+        public Input<bool>? EnableNetbt { get; set; }
+
+        /// <summary>
         /// Whether the policy will be applied to matching devices.
         /// </summary>
         [Input("enabled")]
@@ -481,13 +571,13 @@ namespace Pulumi.Cloudflare
         }
 
         /// <summary>
-        /// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+        /// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
         /// </summary>
         [Input("lanAllowMinutes")]
         public Input<double>? LanAllowMinutes { get; set; }
 
         /// <summary>
-        /// The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+        /// The size of the subnet for the local access network. Set to null to unset.
         /// </summary>
         [Input("lanAllowSubnetSize")]
         public Input<double>? LanAllowSubnetSize { get; set; }
@@ -511,7 +601,7 @@ namespace Pulumi.Cloudflare
         public Input<double>? Precedence { get; set; }
 
         /// <summary>
-        /// The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+        /// The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
         /// Available values: "warp", "BrowserExtension".
         /// </summary>
         [Input("profileType")]
@@ -531,6 +621,19 @@ namespace Pulumi.Cloudflare
 
         [Input("serviceModeV2")]
         public Input<Inputs.ZeroTrustDeviceCustomProfileServiceModeV2Args>? ServiceModeV2 { get; set; }
+
+        [Input("speedTestSettings")]
+        private InputMap<string>? _speedTestSettings;
+
+        /// <summary>
+        /// Deprecated and unused. This field is ignored by the server.
+        /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
+        public InputMap<string> SpeedTestSettings
+        {
+            get => _speedTestSettings ?? (_speedTestSettings = new InputMap<string>());
+            set => _speedTestSettings = value;
+        }
 
         /// <summary>
         /// The URL to launch when the Send Feedback button is clicked.
@@ -591,6 +694,32 @@ namespace Pulumi.Cloudflare
         [Input("allowedToLeave")]
         public Input<bool>? AllowedToLeave { get; set; }
 
+        [Input("alwaysExcludes")]
+        private InputList<ImmutableDictionary<string, string>>? _alwaysExcludes;
+
+        /// <summary>
+        /// Deprecated and unused. This field is ignored by the server.
+        /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
+        public InputList<ImmutableDictionary<string, string>> AlwaysExcludes
+        {
+            get => _alwaysExcludes ?? (_alwaysExcludes = new InputList<ImmutableDictionary<string, string>>());
+            set => _alwaysExcludes = value;
+        }
+
+        [Input("alwaysIncludes")]
+        private InputList<ImmutableDictionary<string, string>>? _alwaysIncludes;
+
+        /// <summary>
+        /// Deprecated and unused. This field is ignored by the server.
+        /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
+        public InputList<ImmutableDictionary<string, string>> AlwaysIncludes
+        {
+            get => _alwaysIncludes ?? (_alwaysIncludes = new InputList<ImmutableDictionary<string, string>>());
+            set => _alwaysIncludes = value;
+        }
+
         /// <summary>
         /// The amount of time in seconds to reconnect after having been disabled.
         /// </summary>
@@ -646,6 +775,12 @@ namespace Pulumi.Cloudflare
         public Input<bool>? EnableDeviceCredentialAuthentication { get; set; }
 
         /// <summary>
+        /// Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+        /// </summary>
+        [Input("enableNetbt")]
+        public Input<bool>? EnableNetbt { get; set; }
+
+        /// <summary>
         /// Whether the policy will be applied to matching devices.
         /// </summary>
         [Input("enabled")]
@@ -699,13 +834,13 @@ namespace Pulumi.Cloudflare
         }
 
         /// <summary>
-        /// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+        /// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
         /// </summary>
         [Input("lanAllowMinutes")]
         public Input<double>? LanAllowMinutes { get; set; }
 
         /// <summary>
-        /// The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+        /// The size of the subnet for the local access network. Set to null to unset.
         /// </summary>
         [Input("lanAllowSubnetSize")]
         public Input<double>? LanAllowSubnetSize { get; set; }
@@ -732,7 +867,7 @@ namespace Pulumi.Cloudflare
         public Input<double>? Precedence { get; set; }
 
         /// <summary>
-        /// The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+        /// The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
         /// Available values: "warp", "BrowserExtension".
         /// </summary>
         [Input("profileType")]
@@ -752,6 +887,19 @@ namespace Pulumi.Cloudflare
 
         [Input("serviceModeV2")]
         public Input<Inputs.ZeroTrustDeviceCustomProfileServiceModeV2GetArgs>? ServiceModeV2 { get; set; }
+
+        [Input("speedTestSettings")]
+        private InputMap<string>? _speedTestSettings;
+
+        /// <summary>
+        /// Deprecated and unused. This field is ignored by the server.
+        /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
+        public InputMap<string> SpeedTestSettings
+        {
+            get => _speedTestSettings ?? (_speedTestSettings = new InputMap<string>());
+            set => _speedTestSettings = value;
+        }
 
         /// <summary>
         /// The URL to launch when the Send Feedback button is clicked.

@@ -59,6 +59,10 @@ export interface AccessApplicationDestination {
      */
     mcpServerId?: string;
     /**
+     * Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+     */
+    overrides?: outputs.AccessApplicationDestinationOverride[];
+    /**
      * The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
      */
     portRange?: string;
@@ -78,6 +82,18 @@ export interface AccessApplicationDestination {
      * The ID of the Cloudflare Worker to protect with Access. Required when type is `worker` or `previewWorker`.
      */
     workerId?: string;
+}
+
+export interface AccessApplicationDestinationOverride {
+    /**
+     * The behavior to apply to matching requests.
+     * Available value: "public".
+     */
+    behavior: string;
+    /**
+     * The request path pattern to match. Wildcards (`*`) are supported, but each path segment may have at most one wildcard. Unlike the `uri` in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+     */
+    pathPattern: string;
 }
 
 export interface AccessApplicationFooterLink {
@@ -213,6 +229,10 @@ export interface AccessApplicationPolicy {
      * Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules.
      */
     requires?: outputs.AccessApplicationPolicyRequire[];
+    /**
+     * The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application's `sessionDuration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
+     */
+    sessionDuration?: string;
 }
 
 export interface AccessApplicationPolicyConnectionRules {
@@ -2234,7 +2254,7 @@ export interface AccessIdentityProviderConfig {
      */
     headerAttributes?: outputs.AccessIdentityProviderConfigHeaderAttribute[];
     /**
-     * X509 certificate to verify the signature in the SAML authentication response
+     * X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
      */
     idpPublicCerts?: string[];
     /**
@@ -2254,6 +2274,10 @@ export interface AccessIdentityProviderConfig {
      * Set this if your IdP enforces a URL length limit.
      */
     maxSsoUrlLength?: number;
+    /**
+     * HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+     */
+    metadataUrl?: string;
     /**
      * Your okta account url
      */
@@ -4061,7 +4085,11 @@ export interface AiSearchInstanceIndexMethod {
 
 export interface AiSearchInstanceIndexingOptions {
     /**
-     * Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+     * Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+     */
+    fileSummary: boolean;
+    /**
+     * Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
      * Available values: "porter", "trigram".
      */
     keywordTokenizer: string;
@@ -4159,6 +4187,10 @@ export interface AiSearchInstanceRetrievalOptionsBoostBy {
 
 export interface AiSearchInstanceSourceParams {
     /**
+     * D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row's item key, `<id>.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+     */
+    d1?: outputs.AiSearchInstanceSourceParamsD1;
+    /**
      * List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
      */
     excludeItems?: string[];
@@ -4169,6 +4201,18 @@ export interface AiSearchInstanceSourceParams {
     prefix?: string;
     r2Jurisdiction: string;
     webCrawler: outputs.AiSearchInstanceSourceParamsWebCrawler;
+}
+
+export interface AiSearchInstanceSourceParamsD1 {
+    /**
+     * Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+     */
+    query: string;
+    /**
+     * How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content*only renders the title and content (labelled fields only when there is no content); key*value renders every column as name: value; json renders every column as a JSON object.
+     * Available values: "labelled", "content*only", "key*value", "json".
+     */
+    template: string;
 }
 
 export interface AiSearchInstanceSourceParamsWebCrawler {
@@ -4213,6 +4257,11 @@ export interface AiSearchInstanceSourceParamsWebCrawlerDiscoverOptions {
 }
 
 export interface AiSearchInstanceSourceParamsWebCrawlerParseOptions {
+    /**
+     * Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `useBrowserRendering` is false.
+     * Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+     */
+    browserRenderingWaitUntil?: string;
     /**
      * List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.
      */
@@ -5164,7 +5213,7 @@ export interface DevicePostureRuleInput {
     cn?: string;
     /**
      * Compliance Status.
-     * Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+     * Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
      */
     complianceStatus?: string;
     /**
@@ -5618,7 +5667,7 @@ export interface EmailRoutingRuleAction {
 
 export interface EmailRoutingRuleMatcher {
     /**
-     * Field for type matcher.
+     * Field for type matcher. Required for `literal` matchers, and must be `to`.
      * Available values: "to".
      */
     field?: string;
@@ -7350,7 +7399,7 @@ export interface GetAccountsResult {
      */
     managedBy: outputs.GetAccountsResultManagedBy;
     /**
-     * Account name
+     * Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes.
      */
     name: string;
     /**
@@ -7795,6 +7844,10 @@ export interface GetAiGatewaysResult {
      * Unique identifier of the AI Gateway within the account.
      */
     id: string;
+    /**
+     * Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+     */
+    internalId: string;
     isDefault: boolean;
     logClassification: boolean;
     logManagement: number;
@@ -7805,6 +7858,10 @@ export interface GetAiGatewaysResult {
     logpush: boolean;
     logpushPublicKey: string;
     modifiedAt: string;
+    /**
+     * Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+     */
+    multiproviderEnabled: boolean;
     otels: outputs.GetAiGatewaysResultOtel[];
     rateLimitingInterval: number;
     rateLimitingLimit: number;
@@ -8099,7 +8156,11 @@ export interface GetAiSearchInstanceIndexMethod {
 
 export interface GetAiSearchInstanceIndexingOptions {
     /**
-     * Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+     * Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+     */
+    fileSummary: boolean;
+    /**
+     * Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
      * Available values: "porter", "trigram".
      */
     keywordTokenizer: string;
@@ -8197,6 +8258,10 @@ export interface GetAiSearchInstanceRetrievalOptionsBoostBy {
 
 export interface GetAiSearchInstanceSourceParams {
     /**
+     * D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row's item key, `<id>.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+     */
+    d1: outputs.GetAiSearchInstanceSourceParamsD1;
+    /**
      * List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
      */
     excludeItems: string[];
@@ -8207,6 +8272,18 @@ export interface GetAiSearchInstanceSourceParams {
     prefix: string;
     r2Jurisdiction: string;
     webCrawler: outputs.GetAiSearchInstanceSourceParamsWebCrawler;
+}
+
+export interface GetAiSearchInstanceSourceParamsD1 {
+    /**
+     * Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+     */
+    query: string;
+    /**
+     * How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content*only renders the title and content (labelled fields only when there is no content); key*value renders every column as name: value; json renders every column as a JSON object.
+     * Available values: "labelled", "content*only", "key*value", "json".
+     */
+    template: string;
 }
 
 export interface GetAiSearchInstanceSourceParamsWebCrawler {
@@ -8251,6 +8328,11 @@ export interface GetAiSearchInstanceSourceParamsWebCrawlerDiscoverOptions {
 }
 
 export interface GetAiSearchInstanceSourceParamsWebCrawlerParseOptions {
+    /**
+     * Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `useBrowserRendering` is false.
+     * Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+     */
+    browserRenderingWaitUntil: string;
     /**
      * List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.
      */
@@ -8325,18 +8407,33 @@ export interface GetAiSearchInstancesResult {
     source: string;
     sourceParams: outputs.GetAiSearchInstancesResultSourceParams;
     status: string;
+    /**
+     * Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+     *
+     * @deprecated This attribute is deprecated.
+     */
     summarization: boolean;
+    /**
+     * Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+     *
+     * @deprecated This attribute is deprecated.
+     */
     summarizationModel: string;
     /**
      * Available values: 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400.
      */
     syncInterval: number;
     systemPromptAisearch: string;
+    /**
+     * Deprecated and has no effect. Use indexing*options.file*summary instead.
+     *
+     * @deprecated This attribute is deprecated.
+     */
     systemPromptIndexSummarization: string;
     systemPromptRewriteQuery: string;
     tokenId: string;
     /**
-     * Available values: "r2", "web-crawler".
+     * Available values: "r2", "web-crawler", "d1".
      */
     type: string;
 }
@@ -8355,6 +8452,10 @@ export interface GetAiSearchInstancesResultIndexMethod {
 }
 
 export interface GetAiSearchInstancesResultIndexingOptions {
+    /**
+     * Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+     */
+    fileSummary: boolean;
     /**
      * Available values: "porter", "trigram".
      */
@@ -8430,11 +8531,26 @@ export interface GetAiSearchInstancesResultRetrievalOptionsBoostBy {
 }
 
 export interface GetAiSearchInstancesResultSourceParams {
+    /**
+     * D1 source configuration of a d1 instance.
+     */
+    d1: outputs.GetAiSearchInstancesResultSourceParamsD1;
     excludeItems: string[];
     includeItems: string[];
     prefix: string;
     r2Jurisdiction: string;
     webCrawler: outputs.GetAiSearchInstancesResultSourceParamsWebCrawler;
+}
+
+export interface GetAiSearchInstancesResultSourceParamsD1 {
+    /**
+     * Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+     */
+    query: string;
+    /**
+     * How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content*only renders the title and content (labelled fields only when there is no content); key*value renders every column as name: value; json renders every column as a JSON object.
+     */
+    template: string;
 }
 
 export interface GetAiSearchInstancesResultSourceParamsWebCrawler {
@@ -8462,6 +8578,10 @@ export interface GetAiSearchInstancesResultSourceParamsWebCrawlerDiscoverOptions
 }
 
 export interface GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptions {
+    /**
+     * Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+     */
+    browserRenderingWaitUntil: string;
     contentSelectors: outputs.GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsContentSelector[];
     includeHeaders: {[key: string]: string};
     includeImages: boolean;
@@ -11197,6 +11317,10 @@ export interface GetCustomSslsResultKeylessServerTunnel {
 
 export interface GetD1DatabaseFilter {
     /**
+     * Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+     */
+    fields?: string[];
+    /**
      * a database name to search for.
      */
     name?: string;
@@ -11216,6 +11340,10 @@ export interface GetD1DatabasesResult {
      */
     createdAt: string;
     /**
+     * The D1 database's size, in bytes.
+     */
+    fileSize: number;
+    /**
      * D1 database identifier (UUID).
      */
     id: string;
@@ -11228,6 +11356,17 @@ export interface GetD1DatabasesResult {
      * D1 database name.
      */
     name: string;
+    /**
+     * The number of tables in the D1 database. This count is no longer accurate and should not be relied upon.
+     *
+     * @deprecated This attribute is deprecated.
+     */
+    numTables: number;
+    /**
+     * Number of current index recommendations for the database. To list them, use
+     * `GET /accounts/{account_id}/d1/insights/recommendations?database_id={database_id}`.
+     */
+    recommendationCount: number;
     /**
      * D1 database identifier (UUID).
      */
@@ -11500,6 +11639,10 @@ export interface GetDnsRecordFilter {
     comment?: outputs.GetDnsRecordFilterComment;
     content?: outputs.GetDnsRecordFilterContent;
     /**
+     * Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prevCursor`.
+     */
+    cursor?: string;
+    /**
      * Direction to order DNS records in.
      * Available values: "asc", "desc".
      */
@@ -11512,9 +11655,13 @@ export interface GetDnsRecordFilter {
     name?: outputs.GetDnsRecordFilterName;
     /**
      * Field to order DNS records by.
-     * Available values: "type", "name", "content", "ttl", "proxied".
+     * Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
      */
     order: string;
+    /**
+     * Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+     */
+    prevCursor?: string;
     /**
      * Whether the record is receiving the performance and security benefits of Cloudflare.
      */
@@ -11533,7 +11680,7 @@ export interface GetDnsRecordFilter {
     shadowingName?: string;
     tag?: outputs.GetDnsRecordFilterTag;
     /**
-     * Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+     * Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
      * Available values: "any", "all".
      */
     tagMatch: string;
@@ -12160,7 +12307,7 @@ export interface GetEmailRoutingRuleFilter {
 
 export interface GetEmailRoutingRuleMatcher {
     /**
-     * Field for type matcher.
+     * Field for type matcher. Required for `literal` matchers, and must be `to`.
      * Available values: "to".
      */
     field: string;
@@ -12189,7 +12336,7 @@ export interface GetEmailRoutingRulesResult {
      */
     id: string;
     /**
-     * Matching patterns to forward to your actions.
+     * Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
      */
     matchers: outputs.GetEmailRoutingRulesResultMatcher[];
     /**
@@ -12222,7 +12369,7 @@ export interface GetEmailRoutingRulesResultAction {
 
 export interface GetEmailRoutingRulesResultMatcher {
     /**
-     * Field for type matcher.
+     * Field for type matcher. Required for `literal` matchers, and must be `to`.
      * Available values: "to".
      */
     field: string;
@@ -14992,6 +15139,10 @@ export interface GetLogpushJobsResult {
      */
     destinationConf: string;
     /**
+     * Sanitized destination descriptor with credentials removed.
+     */
+    destinationName: string;
+    /**
      * Flag that indicates if the job is enabled.
      */
     enabled: boolean;
@@ -16287,8 +16438,8 @@ export interface GetNotificationPoliciesResult {
      */
     alertInterval: string;
     /**
-     * Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values.
-     * Available values: "abuse*report*alert", "access*custom*certificate*expiration*type", "advanced*ddos*attack*l4*alert", "advanced*ddos*attack*l7*alert", "advanced*http*alert*error", "bgp*hijack*notification", "billing*usage*alert", "block*notification*block*removed", "block*notification*new*block", "block*notification*review*rejected", "bot*traffic*basic*alert", "brand*protection*alert", "brand*protection*digest", "clickhouse*alert*fw*anomaly", "clickhouse*alert*fw*ent*anomaly", "cloudforce*one*request*notification", "cni*maintenance*notification", "custom*analytics", "custom*bot*detection*alert", "custom*ssl*certificate*event*type", "dedicated*ssl*certificate*event*type", "device*connectivity*anomaly*alert", "dos*attack*l4", "dos*attack*l7", "expiring*service*token*alert", "failing*logpush*job*disabled*alert", "fbm*auto*advertisement", "fbm*dosd*attack", "fbm*volumetric*attack", "health*check*status*notification", "hostname*aop*custom*certificate*expiration*type", "http*alert*edge*error", "http*alert*origin*error", "image*notification", "image*resizing*notification", "incident*alert", "load*balancing*health*alert", "load*balancing*pool*enablement*alert", "logo*match*alert", "magic*tunnel*health*check*event", "magic*wan*tunnel*health", "maintenance*event*notification", "mtls*certificate*store*certificate*expiration*type", "pages*event*alert", "radar*notification", "real*origin*monitoring", "scriptmonitor*alert*new*code*change*detections", "scriptmonitor*alert*new*hosts", "scriptmonitor*alert*new*malicious*hosts", "scriptmonitor*alert*new*malicious*scripts", "scriptmonitor*alert*new*malicious*url", "scriptmonitor*alert*new*max*length*resource*url", "scriptmonitor*alert*new*resources", "secondary*dns*all*primaries*failing", "secondary*dns*primaries*failing", "secondary*dns*warning", "secondary*dns*zone*successfully*updated", "secondary*dns*zone*validation*warning", "security*insights*alert", "sentinel*alert", "stream*live*notifications", "synthetic*test*latency*alert", "synthetic*test*low*availability*alert", "traffic*anomalies*alert", "tunnel*health*event", "tunnel*update*event", "universal*ssl*event*type", "web*analytics*metrics*update", "zone*aop*custom*certificate*expiration*type".
+     * Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values. This enum lists every alert type, not the ones a given account can create, since some types depend on entitlements or account type. To get the alert types an account can create, call `GET /accounts/{account_id}/alerting/v3/available_alerts`.
+     * Available values: "abuse*report*alert", "access*custom*certificate*expiration*type", "advanced*ddos*attack*l4*alert", "advanced*ddos*attack*l7*alert", "advanced*http*alert*error", "attack*lifecycle", "bgp*advertisement*change", "bgp*hijack*notification", "billing*budget*alert", "billing*usage*alert", "block*notification*block*removed", "block*notification*new*block", "block*notification*review*rejected", "bot*traffic*basic*alert", "brand*protection*alert", "brand*protection*digest", "casb*weekly*digest", "clickhouse*alert*fw*anomaly", "clickhouse*alert*fw*ent*anomaly", "closed*port*scan*alert", "cloudforce*one*request*notification", "cmd*managed*defense*notification", "cni*maintenance*notification", "containers*security*alert", "custom*analytics", "custom*bot*detection*alert", "custom*ssl*certificate*event*type", "dedicated*ssl*certificate*event*type", "device*connectivity*anomaly*alert", "dex*device*connectivity*alert", "dex*synthetic*test*availability*alert", "dex*synthetic*test*latency*alert", "dos*attack*l4", "dos*attack*l7", "executive*communications", "expiring*service*token*alert", "failing*logpush*job*disabled*alert", "fbm*auto*advertisement", "fbm*dosd*attack", "fbm*volumetric*attack", "health*check*status*notification", "hostname*aop*custom*certificate*expiration*type", "http*alert*edge*error", "http*alert*origin*error", "image*notification", "image*resizing*notification", "incident*alert", "leaked*service*token*alert", "load*balancing*health*alert", "load*balancing*pool*enablement*alert", "log*explorer*ingest*rate*limit", "log*explorer*scheduled*query*results*alert", "logo*match*alert", "magic*endpoint*healthcheck*alert", "magic*tunnel*health*check*event", "magic*wan*tunnel*health", "maintenance*event*notification", "mtls*certificate*store*certificate*expiration*type", "open*port*scan*alert", "pages*event*alert", "radar*notification", "real*origin*monitoring", "scriptmonitor*alert*new*code*change*detections", "scriptmonitor*alert*new*hosts", "scriptmonitor*alert*new*malicious*hosts", "scriptmonitor*alert*new*malicious*scripts", "scriptmonitor*alert*new*malicious*url", "scriptmonitor*alert*new*max*length*resource*url", "scriptmonitor*alert*new*resources", "secondary*dns*all*primaries*failing", "secondary*dns*primaries*failing", "secondary*dns*warning", "secondary*dns*zone*successfully*updated", "secondary*dns*zone*validation*warning", "security*insights*alert", "sentinel*alert", "stakeout*credential*leak*alert", "stakeout*saved*query*daily*digest*alert", "stakeout*saved*query*immediate*alert", "stream*live*notifications", "synthetic*test*latency*alert", "synthetic*test*low*availability*alert", "traffic*anomalies*alert", "tunnel*health*event", "tunnel*update*event", "universal*ssl*event*type", "web*analytics*metrics*update", "workers*for*platforms*security*alert", "workers*observability*alert", "workers*observability*real*time*issue", "zone*aop*custom*certificate*expiration_type".
      */
     alertType: string;
     created: string;
@@ -16345,9 +16496,29 @@ export interface GetNotificationPoliciesResultFilters {
      */
     alertTriggerPreferences: string[];
     /**
+     * Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+     */
+    alertTriggerPreferencesLongWindows: string[];
+    /**
+     * Usage depends on specific alert type. Takes at most one value, a number as a string.
+     */
+    alertTriggerPreferencesMinimumThresholds: string[];
+    /**
+     * Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `<` unless alert*trigger*preferences is threshold.
+     */
+    alertTriggerPreferencesOperators: string[];
+    /**
+     * Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+     */
+    alertTriggerPreferencesShortWindows: string[];
+    /**
      * Usage depends on specific alert type
      */
     alertTriggerPreferencesValues: string[];
+    /**
+     * Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+     */
+    checkIds: string[];
     /**
      * Used for configuring load*balancing*pool*enablement*alert
      */
@@ -16368,6 +16539,10 @@ export interface GetNotificationPoliciesResultFilters {
      * Used for configuring pages*event*alert
      */
     events: string[];
+    /**
+     * Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum.
+     */
+    executionIntervals: string[];
     /**
      * Usage depends on specific alert type
      */
@@ -16433,6 +16608,10 @@ export interface GetNotificationPoliciesResultFilters {
      */
     protocols: string[];
     /**
+     * Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+     */
+    queryIds: string[];
+    /**
      * Usage depends on specific alert type
      */
     queryTags: string[];
@@ -16453,6 +16632,10 @@ export interface GetNotificationPoliciesResultFilters {
      */
     slos: string[];
     /**
+     * Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+     */
+    sources: string[];
+    /**
      * Used for configuring health*check*status_notification
      */
     statuses: string[];
@@ -16472,6 +16655,10 @@ export interface GetNotificationPoliciesResultFilters {
      * Access service token IDs to include for expiring*service*token_alert. Omit this property to include all current and future service tokens.
      */
     tokenIds: string[];
+    /**
+     * Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+     */
+    totalSpendDollars: string[];
     /**
      * Used for configuring traffic*anomalies*alert
      */
@@ -16551,9 +16738,29 @@ export interface GetNotificationPolicyFilters {
      */
     alertTriggerPreferences: string[];
     /**
+     * Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+     */
+    alertTriggerPreferencesLongWindows: string[];
+    /**
+     * Usage depends on specific alert type. Takes at most one value, a number as a string.
+     */
+    alertTriggerPreferencesMinimumThresholds: string[];
+    /**
+     * Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `<` unless alert*trigger*preferences is threshold.
+     */
+    alertTriggerPreferencesOperators: string[];
+    /**
+     * Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+     */
+    alertTriggerPreferencesShortWindows: string[];
+    /**
      * Usage depends on specific alert type
      */
     alertTriggerPreferencesValues: string[];
+    /**
+     * Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+     */
+    checkIds: string[];
     /**
      * Used for configuring load*balancing*pool*enablement*alert
      */
@@ -16574,6 +16781,10 @@ export interface GetNotificationPolicyFilters {
      * Used for configuring pages*event*alert
      */
     events: string[];
+    /**
+     * Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum.
+     */
+    executionIntervals: string[];
     /**
      * Usage depends on specific alert type
      */
@@ -16639,6 +16850,10 @@ export interface GetNotificationPolicyFilters {
      */
     protocols: string[];
     /**
+     * Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+     */
+    queryIds: string[];
+    /**
      * Usage depends on specific alert type
      */
     queryTags: string[];
@@ -16659,6 +16874,10 @@ export interface GetNotificationPolicyFilters {
      */
     slos: string[];
     /**
+     * Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+     */
+    sources: string[];
+    /**
      * Used for configuring health*check*status_notification
      */
     statuses: string[];
@@ -16678,6 +16897,10 @@ export interface GetNotificationPolicyFilters {
      * Access service token IDs to include for expiring*service*token_alert. Omit this property to include all current and future service tokens.
      */
     tokenIds: string[];
+    /**
+     * Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+     */
+    totalSpendDollars: string[];
     /**
      * Used for configuring traffic*anomalies*alert
      */
@@ -17072,7 +17295,7 @@ export interface GetOrganizationsParent {
      * Filter the list of organizations to the ones that are a sub-organization
      * of the specified organization.
      */
-    id: string;
+    id?: string;
 }
 
 export interface GetOrganizationsResult {
@@ -19690,6 +19913,22 @@ export interface GetPipelineSinkSchemaField {
      * Available values: "second", "millisecond", "microsecond", "nanosecond".
      */
     unit: string;
+}
+
+export interface GetPipelineSinkUsedBy {
+    /**
+     * Indicates the API URL of the pipeline.
+     */
+    href: string;
+    /**
+     * Indicates the unique identifier of the pipeline.
+     */
+    id: string;
+    /**
+     * Indicates the type of resource using this sink.
+     * Available values: "pipeline".
+     */
+    type: string;
 }
 
 export interface GetPipelineSinksResult {
@@ -22969,9 +23208,18 @@ export interface GetStreamsResult {
      */
     creator: string;
     /**
+     * The account's unique customer code.
+     */
+    customerCode: string;
+    /**
      * The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
      */
     duration: number;
+    /**
+     * Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+     * Available values: "default", "previewFirst".
+     */
+    encodingMode: string;
     input: outputs.GetStreamsResultInput;
     /**
      * The live input ID used to upload a video with Stream Live.
@@ -22998,6 +23246,11 @@ export interface GetStreamsResult {
      * The video's preview page URI. This field is omitted until encoding is complete.
      */
     preview: string;
+    /**
+     * Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+     * Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+     */
+    previewStatus: string;
     /**
      * Public details for the video including title, share link, channel link, and logo.
      */
@@ -24381,6 +24634,10 @@ export interface GetWorkerFilter {
 
 export interface GetWorkerObservability {
     /**
+     * Agents observability settings for the Worker.
+     */
+    agents: outputs.GetWorkerObservabilityAgents;
+    /**
      * Whether observability is enabled for the Worker.
      */
     enabled: boolean;
@@ -24404,6 +24661,21 @@ export interface GetWorkerObservability {
      * Trace settings for the Worker.
      */
     traces: outputs.GetWorkerObservabilityTraces;
+}
+
+export interface GetWorkerObservabilityAgents {
+    /**
+     * Whether Agents observability is enabled for the Worker.
+     */
+    enabled: boolean;
+    /**
+     * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+     */
+    headSamplingRate: number;
+    /**
+     * Whether Agents observability data is persisted for the Worker.
+     */
+    persist: boolean;
 }
 
 export interface GetWorkerObservabilityIssues {
@@ -24525,6 +24797,10 @@ export interface GetWorkerPreviewsBaseConfigLimits {
 
 export interface GetWorkerPreviewsBaseConfigObservability {
     /**
+     * Agents observability settings for the Worker.
+     */
+    agents: outputs.GetWorkerPreviewsBaseConfigObservabilityAgents;
+    /**
      * Whether observability is enabled for the Worker.
      */
     enabled: boolean;
@@ -24548,6 +24824,21 @@ export interface GetWorkerPreviewsBaseConfigObservability {
      * Trace settings for the Worker.
      */
     traces: outputs.GetWorkerPreviewsBaseConfigObservabilityTraces;
+}
+
+export interface GetWorkerPreviewsBaseConfigObservabilityAgents {
+    /**
+     * Whether Agents observability is enabled for the Worker.
+     */
+    enabled: boolean;
+    /**
+     * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+     */
+    headSamplingRate: number;
+    /**
+     * Whether Agents observability data is persisted for the Worker.
+     */
+    persist: boolean;
 }
 
 export interface GetWorkerPreviewsBaseConfigObservabilityIssues {
@@ -24998,7 +25289,7 @@ export interface GetWorkerVersionBinding {
     tunnelId: string;
     /**
      * The kind of resource that the binding provides.
-     * Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network".
+     * Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network", "workerLoader".
      */
     type: string;
     /**
@@ -25316,7 +25607,10 @@ export interface GetWorkerVersionsResult {
      */
     authorId: string;
     /**
-     * List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+     * Bindings attached to the version, as an array of objects that
+     * each name themselves. A create or patch request can send
+     * `bindings` or `env`, and a read returns both. A request that
+     * sends both fails with error 10021.
      */
     bindings: outputs.GetWorkerVersionsResultBinding[];
     /**
@@ -25631,7 +25925,7 @@ export interface GetWorkerVersionsResultBinding {
     tunnelId: string;
     /**
      * The kind of resource that the binding provides.
-     * Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network".
+     * Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network", "workerLoader".
      */
     type: string;
     /**
@@ -26229,6 +26523,10 @@ export interface GetWorkersResult {
 
 export interface GetWorkersResultObservability {
     /**
+     * Agents observability settings for the Worker.
+     */
+    agents: outputs.GetWorkersResultObservabilityAgents;
+    /**
      * Whether observability is enabled for the Worker.
      */
     enabled: boolean;
@@ -26252,6 +26550,21 @@ export interface GetWorkersResultObservability {
      * Trace settings for the Worker.
      */
     traces: outputs.GetWorkersResultObservabilityTraces;
+}
+
+export interface GetWorkersResultObservabilityAgents {
+    /**
+     * Whether Agents observability is enabled for the Worker.
+     */
+    enabled: boolean;
+    /**
+     * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+     */
+    headSamplingRate: number;
+    /**
+     * Whether Agents observability data is persisted for the Worker.
+     */
+    persist: boolean;
 }
 
 export interface GetWorkersResultObservabilityIssues {
@@ -26373,6 +26686,10 @@ export interface GetWorkersResultPreviewsBaseConfigLimits {
 
 export interface GetWorkersResultPreviewsBaseConfigObservability {
     /**
+     * Agents observability settings for the Worker.
+     */
+    agents: outputs.GetWorkersResultPreviewsBaseConfigObservabilityAgents;
+    /**
      * Whether observability is enabled for the Worker.
      */
     enabled: boolean;
@@ -26396,6 +26713,21 @@ export interface GetWorkersResultPreviewsBaseConfigObservability {
      * Trace settings for the Worker.
      */
     traces: outputs.GetWorkersResultPreviewsBaseConfigObservabilityTraces;
+}
+
+export interface GetWorkersResultPreviewsBaseConfigObservabilityAgents {
+    /**
+     * Whether Agents observability is enabled for the Worker.
+     */
+    enabled: boolean;
+    /**
+     * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+     */
+    headSamplingRate: number;
+    /**
+     * Whether Agents observability data is persisted for the Worker.
+     */
+    persist: boolean;
 }
 
 export interface GetWorkersResultPreviewsBaseConfigObservabilityIssues {
@@ -26851,6 +27183,10 @@ export interface GetWorkersScriptsResultNamedHandler {
 
 export interface GetWorkersScriptsResultObservability {
     /**
+     * Agents observability settings for the Worker.
+     */
+    agents: outputs.GetWorkersScriptsResultObservabilityAgents;
+    /**
      * Whether observability is enabled for the Worker.
      */
     enabled: boolean;
@@ -26874,6 +27210,21 @@ export interface GetWorkersScriptsResultObservability {
      * Trace settings for the Worker.
      */
     traces: outputs.GetWorkersScriptsResultObservabilityTraces;
+}
+
+export interface GetWorkersScriptsResultObservabilityAgents {
+    /**
+     * Whether Agents observability is enabled for the Worker.
+     */
+    enabled: boolean;
+    /**
+     * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head*sampling*rate.
+     */
+    headSamplingRate: number;
+    /**
+     * Whether Agents observability data is persisted for the Worker.
+     */
+    persist: boolean;
 }
 
 export interface GetWorkersScriptsResultObservabilityIssues {
@@ -27173,21 +27524,43 @@ export interface GetZeroTrustAccessAiControlsMcpPortalServerErrorDetails {
 }
 
 export interface GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt {
+    /**
+     * Effective availability of the capability: the portal-level value when set, otherwise the server-level value.
+     */
     enabled: boolean;
     name: string;
     portalAlias: string;
     portalDescription: string;
+    /**
+     * Availability set on this portal. Absent when the portal does not set it.
+     */
+    portalEnabled: boolean;
     serverAlias: string;
     serverDescription: string;
+    /**
+     * Availability set on the MCP server. Absent when the server does not set it.
+     */
+    serverEnabled: boolean;
 }
 
 export interface GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool {
+    /**
+     * Effective availability of the capability: the portal-level value when set, otherwise the server-level value.
+     */
     enabled: boolean;
     name: string;
     portalAlias: string;
     portalDescription: string;
+    /**
+     * Availability set on this portal. Absent when the portal does not set it.
+     */
+    portalEnabled: boolean;
     serverAlias: string;
     serverDescription: string;
+    /**
+     * Availability set on the MCP server. Absent when the server does not set it.
+     */
+    serverEnabled: boolean;
 }
 
 export interface GetZeroTrustAccessAiControlsMcpPortalsResult {
@@ -27350,21 +27723,43 @@ export interface GetZeroTrustAccessAiControlsMcpPortalsResultServerErrorDetails 
 }
 
 export interface GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPrompt {
+    /**
+     * Effective availability of the capability: the portal-level value when set, otherwise the server-level value.
+     */
     enabled: boolean;
     name: string;
     portalAlias: string;
     portalDescription: string;
+    /**
+     * Availability set on this portal. Absent when the portal does not set it.
+     */
+    portalEnabled: boolean;
     serverAlias: string;
     serverDescription: string;
+    /**
+     * Availability set on the MCP server. Absent when the server does not set it.
+     */
+    serverEnabled: boolean;
 }
 
 export interface GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool {
+    /**
+     * Effective availability of the capability: the portal-level value when set, otherwise the server-level value.
+     */
     enabled: boolean;
     name: string;
     portalAlias: string;
     portalDescription: string;
+    /**
+     * Availability set on this portal. Absent when the portal does not set it.
+     */
+    portalEnabled: boolean;
     serverAlias: string;
     serverDescription: string;
+    /**
+     * Availability set on the MCP server. Absent when the server does not set it.
+     */
+    serverEnabled: boolean;
 }
 
 export interface GetZeroTrustAccessAiControlsMcpServerAuthConfigSummary {
@@ -27670,6 +28065,10 @@ export interface GetZeroTrustAccessApplicationDestination {
      */
     mcpServerId?: string;
     /**
+     * Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+     */
+    overrides: outputs.GetZeroTrustAccessApplicationDestinationOverride[];
+    /**
      * The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
      */
     portRange: string;
@@ -27689,6 +28088,18 @@ export interface GetZeroTrustAccessApplicationDestination {
      * The ID of the Cloudflare Worker to protect with Access. Required when type is `worker` or `previewWorker`.
      */
     workerId: string;
+}
+
+export interface GetZeroTrustAccessApplicationDestinationOverride {
+    /**
+     * The behavior to apply to matching requests.
+     * Available value: "public".
+     */
+    behavior: string;
+    /**
+     * The request path pattern to match. Wildcards (`*`) are supported, but each path segment may have at most one wildcard. Unlike the `uri` in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+     */
+    pathPattern: string;
 }
 
 export interface GetZeroTrustAccessApplicationFilter {
@@ -29157,6 +29568,10 @@ export interface GetZeroTrustAccessApplicationsResultDestination {
      */
     mcpServerId?: string;
     /**
+     * Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+     */
+    overrides: outputs.GetZeroTrustAccessApplicationsResultDestinationOverride[];
+    /**
      * The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
      */
     portRange: string;
@@ -29176,6 +29591,18 @@ export interface GetZeroTrustAccessApplicationsResultDestination {
      * The ID of the Cloudflare Worker to protect with Access. Required when type is `worker` or `previewWorker`.
      */
     workerId: string;
+}
+
+export interface GetZeroTrustAccessApplicationsResultDestinationOverride {
+    /**
+     * The behavior to apply to matching requests.
+     * Available value: "public".
+     */
+    behavior: string;
+    /**
+     * The request path pattern to match. Wildcards (`*`) are supported, but each path segment may have at most one wildcard. Unlike the `uri` in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+     */
+    pathPattern: string;
 }
 
 export interface GetZeroTrustAccessApplicationsResultFooterLink {
@@ -32724,7 +33151,7 @@ export interface GetZeroTrustAccessIdentityProviderConfig {
      */
     headerAttributes: outputs.GetZeroTrustAccessIdentityProviderConfigHeaderAttribute[];
     /**
-     * X509 certificate to verify the signature in the SAML authentication response
+     * X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
      */
     idpPublicCerts: string[];
     /**
@@ -32744,6 +33171,10 @@ export interface GetZeroTrustAccessIdentityProviderConfig {
      * Set this if your IdP enforces a URL length limit.
      */
     maxSsoUrlLength: number;
+    /**
+     * HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+     */
+    metadataUrl: string;
     /**
      * Your okta account url
      */
@@ -33006,7 +33437,7 @@ export interface GetZeroTrustAccessIdentityProvidersResultConfig {
      */
     headerAttributes: outputs.GetZeroTrustAccessIdentityProvidersResultConfigHeaderAttribute[];
     /**
-     * X509 certificate to verify the signature in the SAML authentication response
+     * X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
      */
     idpPublicCerts: string[];
     /**
@@ -33026,6 +33457,10 @@ export interface GetZeroTrustAccessIdentityProvidersResultConfig {
      * Set this if your IdP enforces a URL length limit.
      */
     maxSsoUrlLength: number;
+    /**
+     * HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+     */
+    metadataUrl: string;
     /**
      * Your okta account url
      */
@@ -36345,7 +36780,7 @@ export interface GetZeroTrustDeviceCustomProfilesResult {
      */
     default: boolean;
     /**
-     * A description of the policy.
+     * A description of the profile.
      */
     description: string;
     /**
@@ -36360,6 +36795,10 @@ export interface GetZeroTrustDeviceCustomProfilesResult {
      * Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
      */
     enableDeviceCredentialAuthentication: boolean;
+    /**
+     * Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+     */
+    enableNetbt: boolean;
     /**
      * Whether the policy will be applied to matching devices.
      */
@@ -36401,7 +36840,7 @@ export interface GetZeroTrustDeviceCustomProfilesResult {
      */
     precedence: number;
     /**
-     * The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+     * The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
      * Available values: "warp", "browserExtension".
      */
     profileType: string;
@@ -36841,7 +37280,7 @@ export interface GetZeroTrustDevicePostureRuleInput {
     cn: string;
     /**
      * Compliance Status.
-     * Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+     * Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
      */
     complianceStatus: string;
     /**
@@ -37089,7 +37528,7 @@ export interface GetZeroTrustDevicePostureRulesResultInput {
     cn: string;
     /**
      * Compliance Status.
-     * Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+     * Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
      */
     complianceStatus: string;
     /**
@@ -38914,7 +39353,7 @@ export interface GetZeroTrustGatewayCertificatesResult {
      */
     issuerRaw: string;
     /**
-     * Indicate the read-only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
+     * Indicate the read-only Data Localization Suite region the certificate authority's key material is pinned to. This corresponds to one of the regions selected for the account via the account region setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates that were created without a region.
      */
     region: string;
     /**
@@ -39031,7 +39470,7 @@ export interface GetZeroTrustGatewayPoliciesResult {
      */
     enabled: boolean;
     /**
-     * Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+     * Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
      */
     expiration: outputs.GetZeroTrustGatewayPoliciesResultExpiration;
     /**
@@ -39099,7 +39538,7 @@ export interface GetZeroTrustGatewayPoliciesResultExpiration {
      */
     expired: boolean;
     /**
-     * Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expiresAt time.
+     * Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expiresAt time.
      */
     expiresAt: string;
 }
@@ -39499,7 +39938,7 @@ export interface GetZeroTrustGatewayPolicyExpiration {
      */
     expired: boolean;
     /**
-     * Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expiresAt time.
+     * Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expiresAt time.
      */
     expiresAt: string;
 }
@@ -40035,6 +40474,10 @@ export interface GetZeroTrustGatewaySettingsSettings {
      */
     protocolDetection: outputs.GetZeroTrustGatewaySettingsSettingsProtocolDetection;
     /**
+     * Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+     */
+    regions: {[key: string]: outputs.GetZeroTrustGatewaySettingsSettingsRegions};
+    /**
      * Specify whether to enable the sandbox.
      */
     sandbox: outputs.GetZeroTrustGatewaySettingsSettingsSandbox;
@@ -40230,7 +40673,7 @@ export interface GetZeroTrustGatewaySettingsSettingsHostSelector {
 
 export interface GetZeroTrustGatewaySettingsSettingsInspection {
     /**
-     * Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+     * Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
      * Available values: "static", "dynamic".
      */
     mode: string;
@@ -40239,6 +40682,31 @@ export interface GetZeroTrustGatewaySettingsSettingsInspection {
 export interface GetZeroTrustGatewaySettingsSettingsProtocolDetection {
     /**
      * Specify whether to detect protocols from the initial bytes of client traffic.
+     */
+    enabled: boolean;
+}
+
+export interface GetZeroTrustGatewaySettingsSettingsRegions {
+    /**
+     * Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+     */
+    certificate: outputs.GetZeroTrustGatewaySettingsSettingsRegionsCertificate;
+    /**
+     * Specify whether to inspect encrypted HTTP traffic.
+     */
+    tlsDecrypt: outputs.GetZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt;
+}
+
+export interface GetZeroTrustGatewaySettingsSettingsRegionsCertificate {
+    /**
+     * Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+     */
+    id: string;
+}
+
+export interface GetZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt {
+    /**
+     * Specify whether to inspect encrypted HTTP traffic.
      */
     enabled: boolean;
 }
@@ -40682,10 +41150,24 @@ export interface GetZeroTrustResourceLibraryCategoriesResult {
 }
 
 export interface GetZeroTrustRiskBehaviorBehaviors {
+    /**
+     * Explains what the behavior detects.
+     */
     description: string;
+    /**
+     * Whether the behavior counts toward the risk score.
+     */
     enabled: boolean;
+    /**
+     * Display name of the behavior.
+     */
     name: string;
     /**
+     * Risk score points of a behavior.
+     */
+    points: number;
+    /**
+     * Risk level of a behavior or an event.
      * Available values: "info", "low", "medium", "high".
      */
     riskLevel: string;
@@ -43323,9 +43805,29 @@ export interface NotificationPolicyFilters {
      */
     alertTriggerPreferences?: string[];
     /**
+     * Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+     */
+    alertTriggerPreferencesLongWindows?: string[];
+    /**
+     * Usage depends on specific alert type. Takes at most one value, a number as a string.
+     */
+    alertTriggerPreferencesMinimumThresholds?: string[];
+    /**
+     * Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `<` unless alert*trigger*preferences is threshold.
+     */
+    alertTriggerPreferencesOperators?: string[];
+    /**
+     * Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+     */
+    alertTriggerPreferencesShortWindows?: string[];
+    /**
      * Usage depends on specific alert type
      */
     alertTriggerPreferencesValues?: string[];
+    /**
+     * Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+     */
+    checkIds?: string[];
     /**
      * Used for configuring load*balancing*pool*enablement*alert
      */
@@ -43346,6 +43848,10 @@ export interface NotificationPolicyFilters {
      * Used for configuring pages*event*alert
      */
     events?: string[];
+    /**
+     * Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum. Removing it from the configuration while nothing else changes keeps the stored value.
+     */
+    executionIntervals: string[];
     /**
      * Usage depends on specific alert type
      */
@@ -43411,6 +43917,10 @@ export interface NotificationPolicyFilters {
      */
     protocols?: string[];
     /**
+     * Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+     */
+    queryIds?: string[];
+    /**
      * Usage depends on specific alert type
      */
     queryTags?: string[];
@@ -43431,6 +43941,10 @@ export interface NotificationPolicyFilters {
      */
     slos?: string[];
     /**
+     * Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+     */
+    sources?: string[];
+    /**
      * Used for configuring health*check*status_notification
      */
     statuses?: string[];
@@ -43450,6 +43964,10 @@ export interface NotificationPolicyFilters {
      * Access service token IDs to include for expiring*service*token_alert. Omit this property to include all current and future service tokens.
      */
     tokenIds?: string[];
+    /**
+     * Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+     */
+    totalSpendDollars?: string[];
     /**
      * Used for configuring traffic*anomalies*alert
      */
@@ -44996,6 +45514,22 @@ export interface PipelineSinkSchemaField {
     unit?: string;
 }
 
+export interface PipelineSinkUsedBy {
+    /**
+     * Indicates the API URL of the pipeline.
+     */
+    href: string;
+    /**
+     * Indicates the unique identifier of the pipeline.
+     */
+    id: string;
+    /**
+     * Indicates the type of resource using this sink.
+     * Available values: "pipeline".
+     */
+    type: string;
+}
+
 export interface PipelineStreamFormat {
     /**
      * Available values: "uncompressed", "snappy", "gzip", "zstd", "lz4".
@@ -45768,11 +46302,19 @@ export interface RecordSettings {
 }
 
 export interface RiskBehaviorBehaviors {
+    /**
+     * Whether the behavior counts toward the risk score.
+     */
     enabled: boolean;
     /**
+     * Risk score points of the behavior. A null value is the same as an omitted value.
+     */
+    points?: number;
+    /**
+     * Risk level of a behavior or an event.
      * Available values: "info", "low", "medium", "high".
      */
-    riskLevel: string;
+    riskLevel?: string;
 }
 
 export interface RulesetRule {
@@ -47015,7 +47557,7 @@ export interface SpectrumApplicationEdgeIps {
      * For `type: dynamic`: The IP versions supported for inbound connections on Spectrum anycast IPs.
      * Available values: "all", "ipv4", "ipv6".
      */
-    connectivity?: string;
+    connectivity: string;
     /**
      * For `type: static`: The array of customer owned IPs we broadcast via anycast for this hostname and application.
      */
@@ -47023,7 +47565,7 @@ export interface SpectrumApplicationEdgeIps {
     /**
      * For `type: dynamic`: The type of edge IP configuration specified. Dynamically allocated edge IPs use Spectrum anycast IPs in accordance with the connectivity you specify. Only valid with CNAME DNS names.
      */
-    type?: string;
+    type: string;
 }
 
 export interface SpectrumApplicationOriginDns {
@@ -47370,6 +47912,10 @@ export interface TeamsAccountSettings {
      */
     protocolDetection?: outputs.TeamsAccountSettingsProtocolDetection;
     /**
+     * Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+     */
+    regions?: {[key: string]: outputs.TeamsAccountSettingsRegions};
+    /**
      * Specify whether to enable the sandbox.
      */
     sandbox?: outputs.TeamsAccountSettingsSandbox;
@@ -47565,7 +48111,7 @@ export interface TeamsAccountSettingsHostSelector {
 
 export interface TeamsAccountSettingsInspection {
     /**
-     * Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+     * Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
      * Available values: "static", "dynamic".
      */
     mode?: string;
@@ -47574,6 +48120,31 @@ export interface TeamsAccountSettingsInspection {
 export interface TeamsAccountSettingsProtocolDetection {
     /**
      * Specify whether to detect protocols from the initial bytes of client traffic.
+     */
+    enabled?: boolean;
+}
+
+export interface TeamsAccountSettingsRegions {
+    /**
+     * Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+     */
+    certificate?: outputs.TeamsAccountSettingsRegionsCertificate;
+    /**
+     * Specify whether to inspect encrypted HTTP traffic.
+     */
+    tlsDecrypt?: outputs.TeamsAccountSettingsRegionsTlsDecrypt;
+}
+
+export interface TeamsAccountSettingsRegionsCertificate {
+    /**
+     * Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+     */
+    id: string;
+}
+
+export interface TeamsAccountSettingsRegionsTlsDecrypt {
+    /**
+     * Specify whether to inspect encrypted HTTP traffic.
      */
     enabled?: boolean;
 }
@@ -47623,7 +48194,7 @@ export interface TeamsLocationEndpointsDoh {
     /**
      * Specify the list of allowed source IP network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location.
      */
-    networks: outputs.TeamsLocationEndpointsDohNetwork[];
+    networks?: outputs.TeamsLocationEndpointsDohNetwork[];
     /**
      * Specify whether the DOH endpoint requires user identity authentication.
      */
@@ -47645,7 +48216,7 @@ export interface TeamsLocationEndpointsDot {
     /**
      * Specify the list of allowed source IP network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location.
      */
-    networks: outputs.TeamsLocationEndpointsDotNetwork[];
+    networks?: outputs.TeamsLocationEndpointsDotNetwork[];
 }
 
 export interface TeamsLocationEndpointsDotNetwork {
@@ -47670,7 +48241,7 @@ export interface TeamsLocationEndpointsIpv6 {
     /**
      * Specify the list of allowed source IPv6 network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location.
      */
-    networks: outputs.TeamsLocationEndpointsIpv6Network[];
+    networks?: outputs.TeamsLocationEndpointsIpv6Network[];
 }
 
 export interface TeamsLocationEndpointsIpv6Network {
@@ -47709,7 +48280,7 @@ export interface TeamsRuleExpiration {
      */
     expired: boolean;
     /**
-     * Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expiresAt time.
+     * Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expiresAt time.
      */
     expiresAt: string;
 }
@@ -47770,7 +48341,7 @@ export interface TeamsRuleRuleSettings {
     /**
      * Ignore category matches at CNAME domains in a response. When off, evaluate categories in this rule against all CNAME domain categories in the response. Settable only for `dns` and `dnsResolver` rules.
      */
-    ignoreCnameCategoryMatches: boolean;
+    ignoreCnameCategoryMatches?: boolean;
     /**
      * Specify whether to disable DNSSEC validation (for Allow actions) [INSECURE]. Settable only for `dns` rules.
      */
@@ -47884,7 +48455,7 @@ export interface TeamsRuleRuleSettingsBisoAdminControls {
      * Indicate which version of the browser isolation controls should apply.
      * Available values: "v1", "v2".
      */
-    version: string;
+    version?: string;
     /**
      * Specify the watermark ID (UUID) to apply to the isolated browser session. When present, enables watermark rendering in the isolated browser.
      */
@@ -48088,7 +48659,7 @@ export interface TeamsRuleSchedule {
     /**
      * Specify the time zone for rule evaluation. When a [valid time zone city name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List) is provided, Gateway always uses the current time for that time zone. When this parameter is omitted, Gateway uses the time zone determined from the user's IP address. Colo time zone is used when the user's IP address does not resolve to a location.
      */
-    timeZone?: string;
+    timeZone: string;
     /**
      * Specify the time intervals when the rule is active on Tuesdays, in the increasing order from 00:00-24:00. If this parameter omitted, the rule is deactivated on Tuesdays. API returns a formatted version of this string, which may cause Terraform drift if a unformatted value is used.
      */
@@ -48573,6 +49144,10 @@ export interface WorkerCronTriggerSchedule {
 
 export interface WorkerObservability {
     /**
+     * Agents observability settings for the Worker.
+     */
+    agents: outputs.WorkerObservabilityAgents;
+    /**
      * Whether observability is enabled for the Worker.
      */
     enabled: boolean;
@@ -48589,9 +49164,28 @@ export interface WorkerObservability {
      */
     logs: outputs.WorkerObservabilityLogs;
     /**
+     * Whether query strings are removed from request URLs in logs and traces.
+     */
+    redactQueryString: boolean;
+    /**
      * Trace settings for the Worker.
      */
     traces: outputs.WorkerObservabilityTraces;
+}
+
+export interface WorkerObservabilityAgents {
+    /**
+     * Whether Agents observability is enabled for the Worker.
+     */
+    enabled: boolean;
+    /**
+     * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+     */
+    headSamplingRate: number;
+    /**
+     * Whether Agents observability data is persisted for the Worker.
+     */
+    persist: boolean;
 }
 
 export interface WorkerObservabilityIssues {
@@ -48713,6 +49307,10 @@ export interface WorkerPreviewsBaseConfigLimits {
 
 export interface WorkerPreviewsBaseConfigObservability {
     /**
+     * Agents observability settings for the Worker.
+     */
+    agents: outputs.WorkerPreviewsBaseConfigObservabilityAgents;
+    /**
      * Whether observability is enabled for the Worker.
      */
     enabled: boolean;
@@ -48736,6 +49334,21 @@ export interface WorkerPreviewsBaseConfigObservability {
      * Trace settings for the Worker.
      */
     traces: outputs.WorkerPreviewsBaseConfigObservabilityTraces;
+}
+
+export interface WorkerPreviewsBaseConfigObservabilityAgents {
+    /**
+     * Whether Agents observability is enabled for the Worker.
+     */
+    enabled: boolean;
+    /**
+     * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+     */
+    headSamplingRate: number;
+    /**
+     * Whether Agents observability data is persisted for the Worker.
+     */
+    persist: boolean;
 }
 
 export interface WorkerPreviewsBaseConfigObservabilityIssues {
@@ -49181,7 +49794,7 @@ export interface WorkerScriptBinding {
     tunnelId?: string;
     /**
      * The kind of resource that the binding provides.
-     * Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network".
+     * Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network", "workerLoader".
      */
     type: string;
     /**
@@ -49202,14 +49815,25 @@ export interface WorkerScriptBindingOutbound {
     /**
      * Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
      */
-    params?: string[];
+    params?: outputs.WorkerScriptBindingOutboundParam[];
     /**
      * Outbound worker.
      */
     worker?: outputs.WorkerScriptBindingOutboundWorker;
 }
 
+export interface WorkerScriptBindingOutboundParam {
+    /**
+     * Name of the parameter.
+     */
+    name: string;
+}
+
 export interface WorkerScriptBindingOutboundWorker {
+    /**
+     * Entrypoint to invoke on the outbound worker.
+     */
+    entrypoint?: string;
     /**
      * Environment of the outbound worker.
      */
@@ -49413,6 +50037,10 @@ export interface WorkerScriptNamedHandler {
 
 export interface WorkerScriptObservability {
     /**
+     * Agents observability settings for the Worker.
+     */
+    agents?: outputs.WorkerScriptObservabilityAgents;
+    /**
      * Whether observability is enabled for the Worker.
      */
     enabled: boolean;
@@ -49429,9 +50057,28 @@ export interface WorkerScriptObservability {
      */
     logs?: outputs.WorkerScriptObservabilityLogs;
     /**
+     * Whether query strings are removed from request URLs in logs and traces.
+     */
+    redactQueryString: boolean;
+    /**
      * Trace settings for the Worker.
      */
     traces?: outputs.WorkerScriptObservabilityTraces;
+}
+
+export interface WorkerScriptObservabilityAgents {
+    /**
+     * Whether Agents observability is enabled for the Worker.
+     */
+    enabled?: boolean;
+    /**
+     * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head*sampling*rate.
+     */
+    headSamplingRate?: number;
+    /**
+     * Whether Agents observability data is persisted for the Worker.
+     */
+    persist: boolean;
 }
 
 export interface WorkerScriptObservabilityIssues {
@@ -49505,49 +50152,50 @@ export interface WorkerScriptPackageDependency {
 
 export interface WorkerScriptPlacement {
     /**
-     * TCP host and port for targeted placement.
+     * Not supported: setting it fails validation. Use mode='targeted' and target = [{ host = "db.example.com:5432" }] instead.
      */
-    host: string;
+    host?: string;
     /**
-     * HTTP hostname for targeted placement.
+     * Not supported: setting it fails validation. Use mode='targeted' and target = [{ hostname = "api.example.com" }] instead.
      */
-    hostname: string;
+    hostname?: string;
     /**
      * The last time the script was analyzed for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
      */
     lastAnalyzedAt: string;
     /**
-     * Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
+     * Placement mode. "smart" enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). "targeted" runs the Worker near the one entry in target, which is required.
+     * Available values: "smart", "targeted".
      */
     mode?: string;
     /**
-     * Cloud region for targeted placement in format 'provider:region'.
+     * Not supported: setting it fails validation. Use mode='targeted' and target = [{ region = "aws:us-east-1" }] instead.
      */
-    region: string;
+    region?: string;
     /**
      * Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-     * Available values: "SUCCESS", "UNSUPPORTED_APPLICATION", "INSUFFICIENT_INVOCATIONS".
+     * Available values: "SUCCESS", "UNSUPPORTED*APPLICATION", "INSUFFICIENT*INVOCATIONS".
      */
     status: string;
     /**
-     * Array of placement targets (currently limited to single target).
+     * Array of placement targets (currently limited to single target). Requires mode='targeted'.
      */
-    targets: outputs.WorkerScriptPlacementTarget[];
+    targets?: outputs.WorkerScriptPlacementTarget[];
 }
 
 export interface WorkerScriptPlacementTarget {
     /**
      * TCP host:port for targeted placement.
      */
-    host: string;
+    host?: string;
     /**
      * HTTP hostname for targeted placement.
      */
-    hostname: string;
+    hostname?: string;
     /**
      * Cloud region in format 'provider:region'.
      */
-    region: string;
+    region?: string;
 }
 
 export interface WorkerScriptTailConsumer {
@@ -50556,7 +51204,7 @@ export interface WorkersScriptBinding {
     tunnelId?: string;
     /**
      * The kind of resource that the binding provides.
-     * Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network".
+     * Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network", "workerLoader".
      */
     type: string;
     /**
@@ -50577,14 +51225,25 @@ export interface WorkersScriptBindingOutbound {
     /**
      * Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
      */
-    params?: string[];
+    params?: outputs.WorkersScriptBindingOutboundParam[];
     /**
      * Outbound worker.
      */
     worker?: outputs.WorkersScriptBindingOutboundWorker;
 }
 
+export interface WorkersScriptBindingOutboundParam {
+    /**
+     * Name of the parameter.
+     */
+    name: string;
+}
+
 export interface WorkersScriptBindingOutboundWorker {
+    /**
+     * Entrypoint to invoke on the outbound worker.
+     */
+    entrypoint?: string;
     /**
      * Environment of the outbound worker.
      */
@@ -50788,6 +51447,10 @@ export interface WorkersScriptNamedHandler {
 
 export interface WorkersScriptObservability {
     /**
+     * Agents observability settings for the Worker.
+     */
+    agents?: outputs.WorkersScriptObservabilityAgents;
+    /**
      * Whether observability is enabled for the Worker.
      */
     enabled: boolean;
@@ -50804,9 +51467,28 @@ export interface WorkersScriptObservability {
      */
     logs?: outputs.WorkersScriptObservabilityLogs;
     /**
+     * Whether query strings are removed from request URLs in logs and traces.
+     */
+    redactQueryString: boolean;
+    /**
      * Trace settings for the Worker.
      */
     traces?: outputs.WorkersScriptObservabilityTraces;
+}
+
+export interface WorkersScriptObservabilityAgents {
+    /**
+     * Whether Agents observability is enabled for the Worker.
+     */
+    enabled?: boolean;
+    /**
+     * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head*sampling*rate.
+     */
+    headSamplingRate?: number;
+    /**
+     * Whether Agents observability data is persisted for the Worker.
+     */
+    persist: boolean;
 }
 
 export interface WorkersScriptObservabilityIssues {
@@ -50880,49 +51562,50 @@ export interface WorkersScriptPackageDependency {
 
 export interface WorkersScriptPlacement {
     /**
-     * TCP host and port for targeted placement.
+     * Not supported: setting it fails validation. Use mode='targeted' and target = [{ host = "db.example.com:5432" }] instead.
      */
-    host: string;
+    host?: string;
     /**
-     * HTTP hostname for targeted placement.
+     * Not supported: setting it fails validation. Use mode='targeted' and target = [{ hostname = "api.example.com" }] instead.
      */
-    hostname: string;
+    hostname?: string;
     /**
      * The last time the script was analyzed for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
      */
     lastAnalyzedAt: string;
     /**
-     * Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
+     * Placement mode. "smart" enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). "targeted" runs the Worker near the one entry in target, which is required.
+     * Available values: "smart", "targeted".
      */
     mode?: string;
     /**
-     * Cloud region for targeted placement in format 'provider:region'.
+     * Not supported: setting it fails validation. Use mode='targeted' and target = [{ region = "aws:us-east-1" }] instead.
      */
-    region: string;
+    region?: string;
     /**
      * Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-     * Available values: "SUCCESS", "UNSUPPORTED_APPLICATION", "INSUFFICIENT_INVOCATIONS".
+     * Available values: "SUCCESS", "UNSUPPORTED*APPLICATION", "INSUFFICIENT*INVOCATIONS".
      */
     status: string;
     /**
-     * Array of placement targets (currently limited to single target).
+     * Array of placement targets (currently limited to single target). Requires mode='targeted'.
      */
-    targets: outputs.WorkersScriptPlacementTarget[];
+    targets?: outputs.WorkersScriptPlacementTarget[];
 }
 
 export interface WorkersScriptPlacementTarget {
     /**
      * TCP host:port for targeted placement.
      */
-    host: string;
+    host?: string;
     /**
      * HTTP hostname for targeted placement.
      */
-    hostname: string;
+    hostname?: string;
     /**
      * Cloud region in format 'provider:region'.
      */
-    region: string;
+    region?: string;
 }
 
 export interface WorkersScriptTailConsumer {
@@ -51168,6 +51851,10 @@ export interface ZeroTrustAccessApplicationDestination {
      */
     mcpServerId?: string;
     /**
+     * Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+     */
+    overrides?: outputs.ZeroTrustAccessApplicationDestinationOverride[];
+    /**
      * The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
      */
     portRange?: string;
@@ -51187,6 +51874,18 @@ export interface ZeroTrustAccessApplicationDestination {
      * The ID of the Cloudflare Worker to protect with Access. Required when type is `worker` or `previewWorker`.
      */
     workerId?: string;
+}
+
+export interface ZeroTrustAccessApplicationDestinationOverride {
+    /**
+     * The behavior to apply to matching requests.
+     * Available value: "public".
+     */
+    behavior: string;
+    /**
+     * The request path pattern to match. Wildcards (`*`) are supported, but each path segment may have at most one wildcard. Unlike the `uri` in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+     */
+    pathPattern: string;
 }
 
 export interface ZeroTrustAccessApplicationFooterLink {
@@ -51322,6 +52021,10 @@ export interface ZeroTrustAccessApplicationPolicy {
      * Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules.
      */
     requires?: outputs.ZeroTrustAccessApplicationPolicyRequire[];
+    /**
+     * The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application's `sessionDuration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
+     */
+    sessionDuration?: string;
 }
 
 export interface ZeroTrustAccessApplicationPolicyConnectionRules {
@@ -53343,7 +54046,7 @@ export interface ZeroTrustAccessIdentityProviderConfig {
      */
     headerAttributes?: outputs.ZeroTrustAccessIdentityProviderConfigHeaderAttribute[];
     /**
-     * X509 certificate to verify the signature in the SAML authentication response
+     * X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
      */
     idpPublicCerts?: string[];
     /**
@@ -53363,6 +54066,10 @@ export interface ZeroTrustAccessIdentityProviderConfig {
      * Set this if your IdP enforces a URL length limit.
      */
     maxSsoUrlLength?: number;
+    /**
+     * HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+     */
+    metadataUrl?: string;
     /**
      * Your okta account url
      */
@@ -54755,11 +55462,11 @@ export interface ZeroTrustDeviceCustomProfileInclude {
 
 export interface ZeroTrustDeviceCustomProfileLocalDomainFallbackDomain {
     /**
-     * A description of the fallback domain, displayed in the client UI.
+     * A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
      */
     description?: string;
     /**
-     * A list of IP addresses to handle domain resolution.
+     * A list of IP addresses to handle domain resolution. Null is treated as an empty list.
      */
     dnsServers?: string[];
     /**
@@ -54886,11 +55593,11 @@ export interface ZeroTrustDeviceDefaultProfileInclude {
 
 export interface ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain {
     /**
-     * A description of the fallback domain, displayed in the client UI.
+     * A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
      */
     description?: string;
     /**
-     * A list of IP addresses to handle domain resolution.
+     * A list of IP addresses to handle domain resolution. Null is treated as an empty list.
      */
     dnsServers?: string[];
     /**
@@ -54914,11 +55621,11 @@ export interface ZeroTrustDeviceDefaultProfileVirtualNetworks {
     /**
      * List of virtual network IDs the device is allowed to access. When virtualNetworks is set, at least one entry is required.
      */
-    alloweds: string[];
+    alloweds?: string[];
     /**
      * The default virtual network ID. Must be included in the `allowed` list.
      */
-    default: string;
+    default?: string;
 }
 
 export interface ZeroTrustDeviceDeploymentGroupsVersionConfig {
@@ -55039,7 +55746,7 @@ export interface ZeroTrustDevicePostureRuleInput {
     cn?: string;
     /**
      * Compliance Status.
-     * Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+     * Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
      */
     complianceStatus?: string;
     /**
@@ -55659,7 +56366,7 @@ export interface ZeroTrustDnsLocationEndpointsDoh {
     /**
      * Specify the list of allowed source IP network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location.
      */
-    networks: outputs.ZeroTrustDnsLocationEndpointsDohNetwork[];
+    networks?: outputs.ZeroTrustDnsLocationEndpointsDohNetwork[];
     /**
      * Specify whether the DOH endpoint requires user identity authentication.
      */
@@ -55681,7 +56388,7 @@ export interface ZeroTrustDnsLocationEndpointsDot {
     /**
      * Specify the list of allowed source IP network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location.
      */
-    networks: outputs.ZeroTrustDnsLocationEndpointsDotNetwork[];
+    networks?: outputs.ZeroTrustDnsLocationEndpointsDotNetwork[];
 }
 
 export interface ZeroTrustDnsLocationEndpointsDotNetwork {
@@ -55706,7 +56413,7 @@ export interface ZeroTrustDnsLocationEndpointsIpv6 {
     /**
      * Specify the list of allowed source IPv6 network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location.
      */
-    networks: outputs.ZeroTrustDnsLocationEndpointsIpv6Network[];
+    networks?: outputs.ZeroTrustDnsLocationEndpointsIpv6Network[];
 }
 
 export interface ZeroTrustDnsLocationEndpointsIpv6Network {
@@ -55793,7 +56500,7 @@ export interface ZeroTrustGatewayPolicyExpiration {
      */
     expired: boolean;
     /**
-     * Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expiresAt time.
+     * Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expiresAt time.
      */
     expiresAt: string;
 }
@@ -55854,7 +56561,7 @@ export interface ZeroTrustGatewayPolicyRuleSettings {
     /**
      * Ignore category matches at CNAME domains in a response. When off, evaluate categories in this rule against all CNAME domain categories in the response. Settable only for `dns` and `dnsResolver` rules.
      */
-    ignoreCnameCategoryMatches: boolean;
+    ignoreCnameCategoryMatches?: boolean;
     /**
      * Specify whether to disable DNSSEC validation (for Allow actions) [INSECURE]. Settable only for `dns` rules.
      */
@@ -55968,7 +56675,7 @@ export interface ZeroTrustGatewayPolicyRuleSettingsBisoAdminControls {
      * Indicate which version of the browser isolation controls should apply.
      * Available values: "v1", "v2".
      */
-    version: string;
+    version?: string;
     /**
      * Specify the watermark ID (UUID) to apply to the isolated browser session. When present, enables watermark rendering in the isolated browser.
      */
@@ -56172,7 +56879,7 @@ export interface ZeroTrustGatewayPolicySchedule {
     /**
      * Specify the time zone for rule evaluation. When a [valid time zone city name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List) is provided, Gateway always uses the current time for that time zone. When this parameter is omitted, Gateway uses the time zone determined from the user's IP address. Colo time zone is used when the user's IP address does not resolve to a location.
      */
-    timeZone?: string;
+    timeZone: string;
     /**
      * Specify the time intervals when the rule is active on Tuesdays, in the increasing order from 00:00-24:00. If this parameter omitted, the rule is deactivated on Tuesdays. API returns a formatted version of this string, which may cause Terraform drift if a unformatted value is used.
      */
@@ -56238,6 +56945,10 @@ export interface ZeroTrustGatewaySettingsSettings {
      * Specify whether to detect protocols from the initial bytes of client traffic.
      */
     protocolDetection?: outputs.ZeroTrustGatewaySettingsSettingsProtocolDetection;
+    /**
+     * Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+     */
+    regions?: {[key: string]: outputs.ZeroTrustGatewaySettingsSettingsRegions};
     /**
      * Specify whether to enable the sandbox.
      */
@@ -56434,7 +57145,7 @@ export interface ZeroTrustGatewaySettingsSettingsHostSelector {
 
 export interface ZeroTrustGatewaySettingsSettingsInspection {
     /**
-     * Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+     * Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
      * Available values: "static", "dynamic".
      */
     mode?: string;
@@ -56443,6 +57154,31 @@ export interface ZeroTrustGatewaySettingsSettingsInspection {
 export interface ZeroTrustGatewaySettingsSettingsProtocolDetection {
     /**
      * Specify whether to detect protocols from the initial bytes of client traffic.
+     */
+    enabled?: boolean;
+}
+
+export interface ZeroTrustGatewaySettingsSettingsRegions {
+    /**
+     * Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+     */
+    certificate?: outputs.ZeroTrustGatewaySettingsSettingsRegionsCertificate;
+    /**
+     * Specify whether to inspect encrypted HTTP traffic.
+     */
+    tlsDecrypt?: outputs.ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt;
+}
+
+export interface ZeroTrustGatewaySettingsSettingsRegionsCertificate {
+    /**
+     * Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+     */
+    id: string;
+}
+
+export interface ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt {
+    /**
+     * Specify whether to inspect encrypted HTTP traffic.
      */
     enabled?: boolean;
 }
@@ -56479,11 +57215,11 @@ export interface ZeroTrustListItem {
 
 export interface ZeroTrustLocalFallbackDomainDomain {
     /**
-     * A description of the fallback domain, displayed in the client UI.
+     * A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
      */
     description?: string;
     /**
-     * A list of IP addresses to handle domain resolution.
+     * A list of IP addresses to handle domain resolution. Null is treated as an empty list.
      */
     dnsServers?: string[];
     /**
@@ -56587,11 +57323,19 @@ export interface ZeroTrustOrganizationServiceTokenInactivity {
 }
 
 export interface ZeroTrustRiskBehaviorBehaviors {
+    /**
+     * Whether the behavior counts toward the risk score.
+     */
     enabled: boolean;
     /**
+     * Risk score points of the behavior. A null value is the same as an omitted value.
+     */
+    points?: number;
+    /**
+     * Risk level of a behavior or an event.
      * Available values: "info", "low", "medium", "high".
      */
-    riskLevel: string;
+    riskLevel?: string;
 }
 
 export interface ZeroTrustTunnelCloudflaredConfigConfig {

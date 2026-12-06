@@ -10,7 +10,6 @@ import java.lang.Boolean;
 import java.lang.Object;
 import java.lang.String;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -178,17 +177,17 @@ public final class FlagshipFlagState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
+     * Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
      * 
      */
     @Import(name="variations")
-    private @Nullable Output<Map<String,String>> variations;
+    private @Nullable Output<Object> variations;
 
     /**
-     * @return Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
+     * @return Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
      * 
      */
-    public Optional<Output<Map<String,String>>> variations() {
+    public Optional<Output<Object>> variations() {
         return Optional.ofNullable(this.variations);
     }
 
@@ -453,23 +452,23 @@ public final class FlagshipFlagState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param variations Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
+         * @param variations Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
          * 
          * @return builder
          * 
          */
-        public Builder variations(@Nullable Output<Map<String,String>> variations) {
+        public Builder variations(@Nullable Output<Object> variations) {
             $.variations = variations;
             return this;
         }
 
         /**
-         * @param variations Map of variation name to value. All values must be the same type (boolean, string, number, or JSON object/array). Each serialized value must be 10KB or smaller.
+         * @param variations Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
          * 
          * @return builder
          * 
          */
-        public Builder variations(Map<String,String> variations) {
+        public Builder variations(Object variations) {
             return variations(Output.of(variations));
         }
 

@@ -14,6 +14,11 @@ namespace Pulumi.Cloudflare.Outputs
     public sealed class AiSearchInstanceSourceParamsWebCrawlerParseOptions
     {
         /// <summary>
+        /// Page load event Browser Rendering waits for before capturing content. Defaults to `Networkidle2` when omitted. Use `Load` or `Domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `UseBrowserRendering` is false.
+        /// Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+        /// </summary>
+        public readonly string? BrowserRenderingWaitUntil;
+        /// <summary>
         /// List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.
         /// </summary>
         public readonly ImmutableArray<Outputs.AiSearchInstanceSourceParamsWebCrawlerParseOptionsContentSelector> ContentSelectors;
@@ -30,6 +35,8 @@ namespace Pulumi.Cloudflare.Outputs
 
         [OutputConstructor]
         private AiSearchInstanceSourceParamsWebCrawlerParseOptions(
+            string? browserRenderingWaitUntil,
+
             ImmutableArray<Outputs.AiSearchInstanceSourceParamsWebCrawlerParseOptionsContentSelector> contentSelectors,
 
             ImmutableDictionary<string, string>? includeHeaders,
@@ -40,6 +47,7 @@ namespace Pulumi.Cloudflare.Outputs
 
             bool? useBrowserRendering)
         {
+            BrowserRenderingWaitUntil = browserRenderingWaitUntil;
             ContentSelectors = contentSelectors;
             IncludeHeaders = includeHeaders;
             IncludeImages = includeImages;

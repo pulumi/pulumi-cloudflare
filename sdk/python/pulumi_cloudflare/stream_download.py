@@ -142,6 +142,8 @@ class StreamDownload(pulumi.CustomResource):
         """
         Accepted Permissions
 
+        - `AI Search Index Engine`
+        - `Stream Metadata Read`
         - `Stream Read`
         - `Stream Write`
 
@@ -175,6 +177,8 @@ class StreamDownload(pulumi.CustomResource):
         """
         Accepted Permissions
 
+        - `AI Search Index Engine`
+        - `Stream Metadata Read`
         - `Stream Read`
         - `Stream Write`
 

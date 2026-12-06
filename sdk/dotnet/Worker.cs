@@ -41,6 +41,12 @@ namespace Pulumi.Cloudflare
     ///         Logpush = true,
     ///         Observability = new Cloudflare.Inputs.WorkerObservabilityArgs
     ///         {
+    ///             Agents = new Cloudflare.Inputs.WorkerObservabilityAgentsArgs
+    ///             {
+    ///                 Enabled = true,
+    ///                 HeadSamplingRate = 1.0,
+    ///                 Persist = true,
+    ///             },
     ///             Enabled = true,
     ///             HeadSamplingRate = 1.0,
     ///             Issues = new Cloudflare.Inputs.WorkerObservabilityIssuesArgs
@@ -93,6 +99,12 @@ namespace Pulumi.Cloudflare
     ///             Logpush = true,
     ///             Observability = new Cloudflare.Inputs.WorkerPreviewsBaseConfigObservabilityArgs
     ///             {
+    ///                 Agents = new Cloudflare.Inputs.WorkerPreviewsBaseConfigObservabilityAgentsArgs
+    ///                 {
+    ///                     Enabled = true,
+    ///                     HeadSamplingRate = 1.0,
+    ///                     Persist = true,
+    ///                 },
     ///                 Enabled = true,
     ///                 HeadSamplingRate = 1.0,
     ///                 Issues = new Cloudflare.Inputs.WorkerPreviewsBaseConfigObservabilityIssuesArgs

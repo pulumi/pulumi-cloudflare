@@ -71,6 +71,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.cloudflare.inputs.WorkersScriptMigrationsRenamedClassArgs;
  * import com.pulumi.cloudflare.inputs.WorkersScriptMigrationsTransferredClassArgs;
  * import com.pulumi.cloudflare.inputs.WorkersScriptObservabilityArgs;
+ * import com.pulumi.cloudflare.inputs.WorkersScriptObservabilityAgentsArgs;
  * import com.pulumi.cloudflare.inputs.WorkersScriptObservabilityIssuesArgs;
  * import com.pulumi.cloudflare.inputs.WorkersScriptObservabilityLogsArgs;
  * import com.pulumi.cloudflare.inputs.WorkersScriptObservabilityTracesArgs;
@@ -179,6 +180,11 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .observability(WorkersScriptObservabilityArgs.builder()
  *                 .enabled(true)
+ *                 .agents(WorkersScriptObservabilityAgentsArgs.builder()
+ *                     .enabled(true)
+ *                     .headSamplingRate(0.1)
+ *                     .persist(true)
+ *                     .build())
  *                 .headSamplingRate(0.1)
  *                 .issues(WorkersScriptObservabilityIssuesArgs.builder()
  *                     .enabled(true)
@@ -721,14 +727,14 @@ public class WorkerScript extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.packageDependencies);
     }
     /**
-     * Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode=&#39;smart&#39; for Smart Placement, or one of region/hostname/host.
+     * Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode=&#39;smart&#39; for Smart Placement, or mode=&#39;targeted&#39; with one target for targeted placement. The top-level region, hostname and host are not supported.
      * 
      */
     @Export(name="placement", refs={WorkerScriptPlacement.class}, tree="[0]")
     private Output<WorkerScriptPlacement> placement;
 
     /**
-     * @return Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode=&#39;smart&#39; for Smart Placement, or one of region/hostname/host.
+     * @return Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode=&#39;smart&#39; for Smart Placement, or mode=&#39;targeted&#39; with one target for targeted placement. The top-level region, hostname and host are not supported.
      * 
      */
     public Output<WorkerScriptPlacement> placement() {

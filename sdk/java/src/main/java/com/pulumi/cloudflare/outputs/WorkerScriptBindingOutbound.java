@@ -3,9 +3,9 @@
 
 package com.pulumi.cloudflare.outputs;
 
+import com.pulumi.cloudflare.outputs.WorkerScriptBindingOutboundParam;
 import com.pulumi.cloudflare.outputs.WorkerScriptBindingOutboundWorker;
 import com.pulumi.core.annotations.CustomType;
-import java.lang.String;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -17,7 +17,7 @@ public final class WorkerScriptBindingOutbound {
      * @return Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
      * 
      */
-    private @Nullable List<String> params;
+    private @Nullable List<WorkerScriptBindingOutboundParam> params;
     /**
      * @return Outbound worker.
      * 
@@ -29,7 +29,7 @@ public final class WorkerScriptBindingOutbound {
      * @return Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
      * 
      */
-    public List<String> params() {
+    public List<WorkerScriptBindingOutboundParam> params() {
         return this.params == null ? List.of() : this.params;
     }
     /**
@@ -49,7 +49,7 @@ public final class WorkerScriptBindingOutbound {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable List<String> params;
+        private @Nullable List<WorkerScriptBindingOutboundParam> params;
         private @Nullable WorkerScriptBindingOutboundWorker worker;
         public Builder() {}
         public Builder(WorkerScriptBindingOutbound defaults) {
@@ -59,12 +59,12 @@ public final class WorkerScriptBindingOutbound {
         }
 
         @CustomType.Setter
-        public Builder params(@Nullable List<String> params) {
+        public Builder params(@Nullable List<WorkerScriptBindingOutboundParam> params) {
 
             this.params = params;
             return this;
         }
-        public Builder params(String... params) {
+        public Builder params(WorkerScriptBindingOutboundParam... params) {
             return params(List.of(params));
         }
         @CustomType.Setter

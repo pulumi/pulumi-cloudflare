@@ -10,6 +10,14 @@ using Pulumi.Serialization;
 namespace Pulumi.Cloudflare
 {
     /// <summary>
+    /// Accepted Permissions
+    /// 
+    /// - `AI Search Metadata Read`
+    /// - `AI Search Read`
+    /// - `AI Search Write`
+    /// - `Auto Rag Read`
+    /// - `Auto Rag Write`
+    /// 
     /// ## Import
     /// 
     /// &gt; This resource does not currently support `pulumi import`.

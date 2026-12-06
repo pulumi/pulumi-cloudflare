@@ -21,6 +21,10 @@ import javax.annotation.Nullable;
  * - `Billing Read`
  * - `Billing Write`
  * 
+ * &gt; Zones on the Free plan normally have no zone subscription. For these zones the API returns `404 Not Found` with error code `1207` (&#34;The zone does not have an active core subscription&#34;), so this resource cannot create, import or read a Free plan subscription. Use it to manage paid plans.
+ * 
+ * &gt; Setting `rate_plan.id` to `&#34;free&#34;` on a paid zone requests a downgrade to the Free plan. Once the downgrade takes effect the subscription no longer exists, and Terraform removes the resource from state on the next refresh. Remove the resource from your configuration at that point. Destroying this resource does not cancel or change the zone&#39;s plan.
+ * 
  * ## Example Usage
  * 
  * <pre>
@@ -50,7 +54,7 @@ import javax.annotation.Nullable;
  *             .zoneId("023e105f4ecef8ad9ca31a8372d0c353")
  *             .frequency("monthly")
  *             .ratePlan(ZoneSubscriptionRatePlanArgs.builder()
- *                 .id("free")
+ *                 .id("business")
  *                 .currency("USD")
  *                 .externallyManaged(false)
  *                 .isContract(false)

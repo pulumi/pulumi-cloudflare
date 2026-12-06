@@ -7,6 +7,11 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
+ * Accepted Permissions
+ *
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -73,6 +78,16 @@ import * as utilities from "./utilities";
  *         maxTtlSecs: 3600,
  *         protocolDetection: {
  *             enabled: true,
+ *         },
+ *         regions: {
+ *             wnam: {
+ *                 tlsDecrypt: {
+ *                     enabled: true,
+ *                 },
+ *                 certificate: {
+ *                     id: "d1b364c5-1311-466e-a194-f0e943e0799f",
+ *                 },
+ *             },
  *         },
  *         sandbox: {
  *             enabled: true,

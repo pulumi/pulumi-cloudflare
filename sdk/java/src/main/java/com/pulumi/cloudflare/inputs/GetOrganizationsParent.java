@@ -4,9 +4,10 @@
 package com.pulumi.cloudflare.inputs;
 
 import com.pulumi.core.annotations.Import;
-import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class GetOrganizationsParent extends com.pulumi.resources.InvokeArgs {
@@ -18,16 +19,16 @@ public final class GetOrganizationsParent extends com.pulumi.resources.InvokeArg
      * of the specified organization.
      * 
      */
-    @Import(name="id", required=true)
-    private String id;
+    @Import(name="id")
+    private @Nullable String id;
 
     /**
      * @return Filter the list of organizations to the ones that are a sub-organization
      * of the specified organization.
      * 
      */
-    public String id() {
-        return this.id;
+    public Optional<String> id() {
+        return Optional.ofNullable(this.id);
     }
 
     private GetOrganizationsParent() {}
@@ -61,15 +62,12 @@ public final class GetOrganizationsParent extends com.pulumi.resources.InvokeArg
          * @return builder
          * 
          */
-        public Builder id(String id) {
+        public Builder id(@Nullable String id) {
             $.id = id;
             return this;
         }
 
         public GetOrganizationsParent build() {
-            if ($.id == null) {
-                throw new MissingRequiredPropertyException("GetOrganizationsParent", "id");
-            }
             return $;
         }
     }

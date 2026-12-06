@@ -57,9 +57,9 @@ type ZeroTrustConnectivitySettings struct {
 	// Cloudflare account ID
 	AccountId pulumi.StringOutput `pulumi:"accountId"`
 	// A flag to enable the ICMP proxy for the account network.
-	IcmpProxyEnabled pulumi.BoolPtrOutput `pulumi:"icmpProxyEnabled"`
+	IcmpProxyEnabled pulumi.BoolOutput `pulumi:"icmpProxyEnabled"`
 	// A flag to enable WARP to WARP traffic.
-	OfframpWarpEnabled pulumi.BoolPtrOutput `pulumi:"offrampWarpEnabled"`
+	OfframpWarpEnabled pulumi.BoolOutput `pulumi:"offrampWarpEnabled"`
 }
 
 // NewZeroTrustConnectivitySettings registers a new resource with the given unique name, arguments, and options.
@@ -234,13 +234,13 @@ func (o ZeroTrustConnectivitySettingsOutput) AccountId() pulumi.StringOutput {
 }
 
 // A flag to enable the ICMP proxy for the account network.
-func (o ZeroTrustConnectivitySettingsOutput) IcmpProxyEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *ZeroTrustConnectivitySettings) pulumi.BoolPtrOutput { return v.IcmpProxyEnabled }).(pulumi.BoolPtrOutput)
+func (o ZeroTrustConnectivitySettingsOutput) IcmpProxyEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *ZeroTrustConnectivitySettings) pulumi.BoolOutput { return v.IcmpProxyEnabled }).(pulumi.BoolOutput)
 }
 
 // A flag to enable WARP to WARP traffic.
-func (o ZeroTrustConnectivitySettingsOutput) OfframpWarpEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *ZeroTrustConnectivitySettings) pulumi.BoolPtrOutput { return v.OfframpWarpEnabled }).(pulumi.BoolPtrOutput)
+func (o ZeroTrustConnectivitySettingsOutput) OfframpWarpEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *ZeroTrustConnectivitySettings) pulumi.BoolOutput { return v.OfframpWarpEnabled }).(pulumi.BoolOutput)
 }
 
 type ZeroTrustConnectivitySettingsArrayOutput struct{ *pulumi.OutputState }

@@ -10,6 +10,11 @@ using Pulumi.Serialization;
 namespace Pulumi.Cloudflare
 {
     /// <summary>
+    /// Accepted Permissions
+    /// 
+    /// - `Zero Trust Read`
+    /// - `Zero Trust Write`
+    /// 
     /// ## Example Usage
     /// 
     /// ```csharp
@@ -234,7 +239,7 @@ namespace Pulumi.Cloudflare
         /// Specify the rule description.
         /// </summary>
         [Output("description")]
-        public Output<string?> Description { get; private set; } = null!;
+        public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
         /// Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
@@ -249,10 +254,10 @@ namespace Pulumi.Cloudflare
         public Output<bool> Enabled { get; private set; } = null!;
 
         /// <summary>
-        /// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `Schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `Dns` rules.
+        /// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `Schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `Dns` rules.
         /// </summary>
         [Output("expiration")]
-        public Output<Outputs.ZeroTrustGatewayPolicyExpiration> Expiration { get; private set; } = null!;
+        public Output<Outputs.ZeroTrustGatewayPolicyExpiration?> Expiration { get; private set; } = null!;
 
         /// <summary>
         /// Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
@@ -288,13 +293,13 @@ namespace Pulumi.Cloudflare
         /// Defines settings for this rule. Settings apply only to specific rule types and must use compatible selectors. If Terraform detects drift, confirm the setting supports your rule type and check whether the API modifies the value. Use API-returned values in your configuration to prevent drift.
         /// </summary>
         [Output("ruleSettings")]
-        public Output<Outputs.ZeroTrustGatewayPolicyRuleSettings> RuleSettings { get; private set; } = null!;
+        public Output<Outputs.ZeroTrustGatewayPolicyRuleSettings?> RuleSettings { get; private set; } = null!;
 
         /// <summary>
         /// Defines the schedule for activating DNS policies. Settable only for `Dns` and `DnsResolver` rules.
         /// </summary>
         [Output("schedule")]
-        public Output<Outputs.ZeroTrustGatewayPolicySchedule> Schedule { get; private set; } = null!;
+        public Output<Outputs.ZeroTrustGatewayPolicySchedule?> Schedule { get; private set; } = null!;
 
         /// <summary>
         /// Indicate that this rule is sharable via the Orgs API.
@@ -411,7 +416,7 @@ namespace Pulumi.Cloudflare
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
-        /// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `Schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `Dns` rules.
+        /// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `Schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `Dns` rules.
         /// </summary>
         [Input("expiration")]
         public Input<Inputs.ZeroTrustGatewayPolicyExpirationArgs>? Expiration { get; set; }
@@ -513,7 +518,7 @@ namespace Pulumi.Cloudflare
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
-        /// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `Schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `Dns` rules.
+        /// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `Schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `Dns` rules.
         /// </summary>
         [Input("expiration")]
         public Input<Inputs.ZeroTrustGatewayPolicyExpirationGetArgs>? Expiration { get; set; }

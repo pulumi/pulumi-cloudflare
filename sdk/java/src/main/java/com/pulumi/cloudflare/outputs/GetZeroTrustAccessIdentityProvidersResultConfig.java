@@ -110,7 +110,7 @@ public final class GetZeroTrustAccessIdentityProvidersResultConfig {
      */
     private List<GetZeroTrustAccessIdentityProvidersResultConfigHeaderAttribute> headerAttributes;
     /**
-     * @return X509 certificate to verify the signature in the SAML authentication response
+     * @return X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
      * 
      */
     private List<String> idpPublicCerts;
@@ -134,6 +134,11 @@ public final class GetZeroTrustAccessIdentityProvidersResultConfig {
      * 
      */
     private Integer maxSsoUrlLength;
+    /**
+     * @return HTTPS URL of the IdP&#39;s SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+     * 
+     */
+    private String metadataUrl;
     /**
      * @return Your okta account url
      * 
@@ -330,7 +335,7 @@ public final class GetZeroTrustAccessIdentityProvidersResultConfig {
         return this.headerAttributes;
     }
     /**
-     * @return X509 certificate to verify the signature in the SAML authentication response
+     * @return X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
      * 
      */
     public List<String> idpPublicCerts() {
@@ -361,6 +366,13 @@ public final class GetZeroTrustAccessIdentityProvidersResultConfig {
      */
     public Integer maxSsoUrlLength() {
         return this.maxSsoUrlLength;
+    }
+    /**
+     * @return HTTPS URL of the IdP&#39;s SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+     * 
+     */
+    public String metadataUrl() {
+        return this.metadataUrl;
     }
     /**
      * @return Your okta account url
@@ -483,6 +495,7 @@ public final class GetZeroTrustAccessIdentityProvidersResultConfig {
         private String issuerUrl;
         private Boolean loginPageAutoPrompt;
         private Integer maxSsoUrlLength;
+        private String metadataUrl;
         private String oktaAccount;
         private String oneloginAccount;
         private String pingEnvId;
@@ -520,6 +533,7 @@ public final class GetZeroTrustAccessIdentityProvidersResultConfig {
     	      this.issuerUrl = defaults.issuerUrl;
     	      this.loginPageAutoPrompt = defaults.loginPageAutoPrompt;
     	      this.maxSsoUrlLength = defaults.maxSsoUrlLength;
+    	      this.metadataUrl = defaults.metadataUrl;
     	      this.oktaAccount = defaults.oktaAccount;
     	      this.oneloginAccount = defaults.oneloginAccount;
     	      this.pingEnvId = defaults.pingEnvId;
@@ -716,6 +730,14 @@ public final class GetZeroTrustAccessIdentityProvidersResultConfig {
             return this;
         }
         @CustomType.Setter
+        public Builder metadataUrl(String metadataUrl) {
+            if (metadataUrl == null) {
+              throw new MissingRequiredPropertyException("GetZeroTrustAccessIdentityProvidersResultConfig", "metadataUrl");
+            }
+            this.metadataUrl = metadataUrl;
+            return this;
+        }
+        @CustomType.Setter
         public Builder oktaAccount(String oktaAccount) {
             if (oktaAccount == null) {
               throw new MissingRequiredPropertyException("GetZeroTrustAccessIdentityProvidersResultConfig", "oktaAccount");
@@ -845,6 +867,7 @@ public final class GetZeroTrustAccessIdentityProvidersResultConfig {
             _resultValue.issuerUrl = issuerUrl;
             _resultValue.loginPageAutoPrompt = loginPageAutoPrompt;
             _resultValue.maxSsoUrlLength = maxSsoUrlLength;
+            _resultValue.metadataUrl = metadataUrl;
             _resultValue.oktaAccount = oktaAccount;
             _resultValue.oneloginAccount = oneloginAccount;
             _resultValue.pingEnvId = pingEnvId;

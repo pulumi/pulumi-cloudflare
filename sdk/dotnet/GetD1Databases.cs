@@ -14,6 +14,8 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `AI Search Index Engine`
+        /// - `D1 Metadata Read`
         /// - `D1 Read`
         /// - `D1 Write`
         /// 
@@ -30,6 +32,10 @@ namespace Pulumi.Cloudflare
         ///     var exampleD1Databases = Cloudflare.GetD1Databases.Invoke(new()
         ///     {
         ///         AccountId = "023e105f4ecef8ad9ca31a8372d0c353",
+        ///         Fields = new[]
+        ///         {
+        ///             "uuid",
+        ///         },
         ///         Name = "name",
         ///     });
         /// 
@@ -42,6 +48,8 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `AI Search Index Engine`
+        /// - `D1 Metadata Read`
         /// - `D1 Read`
         /// - `D1 Write`
         /// 
@@ -58,6 +66,10 @@ namespace Pulumi.Cloudflare
         ///     var exampleD1Databases = Cloudflare.GetD1Databases.Invoke(new()
         ///     {
         ///         AccountId = "023e105f4ecef8ad9ca31a8372d0c353",
+        ///         Fields = new[]
+        ///         {
+        ///             "uuid",
+        ///         },
         ///         Name = "name",
         ///     });
         /// 
@@ -70,6 +82,8 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `AI Search Index Engine`
+        /// - `D1 Metadata Read`
         /// - `D1 Read`
         /// - `D1 Write`
         /// 
@@ -86,6 +100,10 @@ namespace Pulumi.Cloudflare
         ///     var exampleD1Databases = Cloudflare.GetD1Databases.Invoke(new()
         ///     {
         ///         AccountId = "023e105f4ecef8ad9ca31a8372d0c353",
+        ///         Fields = new[]
+        ///         {
+        ///             "uuid",
+        ///         },
         ///         Name = "name",
         ///     });
         /// 
@@ -104,6 +122,18 @@ namespace Pulumi.Cloudflare
         /// </summary>
         [Input("accountId")]
         public string? AccountId { get; set; }
+
+        [Input("fields")]
+        private List<string>? _fields;
+
+        /// <summary>
+        /// Comma-separated list of fields to include for each database. When omitted, every field except `RecommendationCount` is returned.
+        /// </summary>
+        public List<string> Fields
+        {
+            get => _fields ?? (_fields = new List<string>());
+            set => _fields = value;
+        }
 
         /// <summary>
         /// Max items to fetch, default: 1000
@@ -130,6 +160,18 @@ namespace Pulumi.Cloudflare
         /// </summary>
         [Input("accountId")]
         public Input<string>? AccountId { get; set; }
+
+        [Input("fields")]
+        private InputList<string>? _fields;
+
+        /// <summary>
+        /// Comma-separated list of fields to include for each database. When omitted, every field except `RecommendationCount` is returned.
+        /// </summary>
+        public InputList<string> Fields
+        {
+            get => _fields ?? (_fields = new InputList<string>());
+            set => _fields = value;
+        }
 
         /// <summary>
         /// Max items to fetch, default: 1000
@@ -158,6 +200,10 @@ namespace Pulumi.Cloudflare
         /// </summary>
         public readonly string? AccountId;
         /// <summary>
+        /// Comma-separated list of fields to include for each database. When omitted, every field except `RecommendationCount` is returned.
+        /// </summary>
+        public readonly ImmutableArray<string> Fields;
+        /// <summary>
         /// Max items to fetch, default: 1000
         /// </summary>
         public readonly int? MaxItems;
@@ -174,6 +220,8 @@ namespace Pulumi.Cloudflare
         private GetD1DatabasesResult(
             string? accountId,
 
+            ImmutableArray<string> fields,
+
             int? maxItems,
 
             string? name,
@@ -181,6 +229,7 @@ namespace Pulumi.Cloudflare
             ImmutableArray<Outputs.GetD1DatabasesResultResult> results)
         {
             AccountId = accountId;
+            Fields = fields;
             MaxItems = maxItems;
             Name = name;
             Results = results;

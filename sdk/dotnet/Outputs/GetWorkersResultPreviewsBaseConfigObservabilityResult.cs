@@ -14,6 +14,10 @@ namespace Pulumi.Cloudflare.Outputs
     public sealed class GetWorkersResultPreviewsBaseConfigObservabilityResult
     {
         /// <summary>
+        /// Agents observability settings for the Worker.
+        /// </summary>
+        public readonly Outputs.GetWorkersResultPreviewsBaseConfigObservabilityAgentsResult Agents;
+        /// <summary>
         /// Whether observability is enabled for the Worker.
         /// </summary>
         public readonly bool Enabled;
@@ -40,6 +44,8 @@ namespace Pulumi.Cloudflare.Outputs
 
         [OutputConstructor]
         private GetWorkersResultPreviewsBaseConfigObservabilityResult(
+            Outputs.GetWorkersResultPreviewsBaseConfigObservabilityAgentsResult agents,
+
             bool enabled,
 
             double headSamplingRate,
@@ -52,6 +58,7 @@ namespace Pulumi.Cloudflare.Outputs
 
             Outputs.GetWorkersResultPreviewsBaseConfigObservabilityTracesResult traces)
         {
+            Agents = agents;
             Enabled = enabled;
             HeadSamplingRate = headSamplingRate;
             Issues = issues;

@@ -14,6 +14,10 @@ namespace Pulumi.Cloudflare.Outputs
     public sealed class WorkerScriptObservability
     {
         /// <summary>
+        /// Agents observability settings for the Worker.
+        /// </summary>
+        public readonly Outputs.WorkerScriptObservabilityAgents? Agents;
+        /// <summary>
         /// Whether observability is enabled for the Worker.
         /// </summary>
         public readonly bool Enabled;
@@ -30,12 +34,18 @@ namespace Pulumi.Cloudflare.Outputs
         /// </summary>
         public readonly Outputs.WorkerScriptObservabilityLogs? Logs;
         /// <summary>
+        /// Whether query strings are removed from request URLs in logs and traces.
+        /// </summary>
+        public readonly bool? RedactQueryString;
+        /// <summary>
         /// Trace settings for the Worker.
         /// </summary>
         public readonly Outputs.WorkerScriptObservabilityTraces? Traces;
 
         [OutputConstructor]
         private WorkerScriptObservability(
+            Outputs.WorkerScriptObservabilityAgents? agents,
+
             bool enabled,
 
             double? headSamplingRate,
@@ -44,12 +54,16 @@ namespace Pulumi.Cloudflare.Outputs
 
             Outputs.WorkerScriptObservabilityLogs? logs,
 
+            bool? redactQueryString,
+
             Outputs.WorkerScriptObservabilityTraces? traces)
         {
+            Agents = agents;
             Enabled = enabled;
             HeadSamplingRate = headSamplingRate;
             Issues = issues;
             Logs = logs;
+            RedactQueryString = redactQueryString;
             Traces = traces;
         }
     }

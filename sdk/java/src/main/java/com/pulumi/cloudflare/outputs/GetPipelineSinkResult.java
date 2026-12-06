@@ -7,9 +7,12 @@ import com.pulumi.cloudflare.outputs.GetPipelineSinkConfig;
 import com.pulumi.cloudflare.outputs.GetPipelineSinkFilter;
 import com.pulumi.cloudflare.outputs.GetPipelineSinkFormat;
 import com.pulumi.cloudflare.outputs.GetPipelineSinkSchema;
+import com.pulumi.cloudflare.outputs.GetPipelineSinkUsedBy;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -38,6 +41,11 @@ public final class GetPipelineSinkResult {
      * 
      */
     private String id;
+    /**
+     * @return Indicates the latest version of this sink.
+     * 
+     */
+    private Integer latest;
     private String modifiedAt;
     /**
      * @return Defines the name of the Sink.
@@ -60,6 +68,16 @@ public final class GetPipelineSinkResult {
      * 
      */
     private String type;
+    /**
+     * @return Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+     * 
+     */
+    private List<GetPipelineSinkUsedBy> usedBies;
+    /**
+     * @return Indicates the version of this sink.
+     * 
+     */
+    private Integer version;
 
     private GetPipelineSinkResult() {}
     /**
@@ -96,6 +114,13 @@ public final class GetPipelineSinkResult {
     public String id() {
         return this.id;
     }
+    /**
+     * @return Indicates the latest version of this sink.
+     * 
+     */
+    public Integer latest() {
+        return this.latest;
+    }
     public String modifiedAt() {
         return this.modifiedAt;
     }
@@ -128,6 +153,20 @@ public final class GetPipelineSinkResult {
     public String type() {
         return this.type;
     }
+    /**
+     * @return Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+     * 
+     */
+    public List<GetPipelineSinkUsedBy> usedBies() {
+        return this.usedBies;
+    }
+    /**
+     * @return Indicates the version of this sink.
+     * 
+     */
+    public Integer version() {
+        return this.version;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -144,11 +183,14 @@ public final class GetPipelineSinkResult {
         private @Nullable GetPipelineSinkFilter filter;
         private GetPipelineSinkFormat format;
         private String id;
+        private Integer latest;
         private String modifiedAt;
         private String name;
         private GetPipelineSinkSchema schema;
         private @Nullable String sinkId;
         private String type;
+        private List<GetPipelineSinkUsedBy> usedBies;
+        private Integer version;
         public Builder() {}
         public Builder(GetPipelineSinkResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -158,11 +200,14 @@ public final class GetPipelineSinkResult {
     	      this.filter = defaults.filter;
     	      this.format = defaults.format;
     	      this.id = defaults.id;
+    	      this.latest = defaults.latest;
     	      this.modifiedAt = defaults.modifiedAt;
     	      this.name = defaults.name;
     	      this.schema = defaults.schema;
     	      this.sinkId = defaults.sinkId;
     	      this.type = defaults.type;
+    	      this.usedBies = defaults.usedBies;
+    	      this.version = defaults.version;
         }
 
         @CustomType.Setter
@@ -210,6 +255,14 @@ public final class GetPipelineSinkResult {
             return this;
         }
         @CustomType.Setter
+        public Builder latest(Integer latest) {
+            if (latest == null) {
+              throw new MissingRequiredPropertyException("GetPipelineSinkResult", "latest");
+            }
+            this.latest = latest;
+            return this;
+        }
+        @CustomType.Setter
         public Builder modifiedAt(String modifiedAt) {
             if (modifiedAt == null) {
               throw new MissingRequiredPropertyException("GetPipelineSinkResult", "modifiedAt");
@@ -247,6 +300,25 @@ public final class GetPipelineSinkResult {
             this.type = type;
             return this;
         }
+        @CustomType.Setter
+        public Builder usedBies(List<GetPipelineSinkUsedBy> usedBies) {
+            if (usedBies == null) {
+              throw new MissingRequiredPropertyException("GetPipelineSinkResult", "usedBies");
+            }
+            this.usedBies = usedBies;
+            return this;
+        }
+        public Builder usedBies(GetPipelineSinkUsedBy... usedBies) {
+            return usedBies(List.of(usedBies));
+        }
+        @CustomType.Setter
+        public Builder version(Integer version) {
+            if (version == null) {
+              throw new MissingRequiredPropertyException("GetPipelineSinkResult", "version");
+            }
+            this.version = version;
+            return this;
+        }
         public GetPipelineSinkResult build() {
             final var _resultValue = new GetPipelineSinkResult();
             _resultValue.accountId = accountId;
@@ -255,11 +327,14 @@ public final class GetPipelineSinkResult {
             _resultValue.filter = filter;
             _resultValue.format = format;
             _resultValue.id = id;
+            _resultValue.latest = latest;
             _resultValue.modifiedAt = modifiedAt;
             _resultValue.name = name;
             _resultValue.schema = schema;
             _resultValue.sinkId = sinkId;
             _resultValue.type = type;
+            _resultValue.usedBies = usedBies;
+            _resultValue.version = version;
             return _resultValue;
         }
     }

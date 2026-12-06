@@ -59,6 +59,10 @@ export interface AccessApplicationDestination {
      */
     mcpServerId?: pulumi.Input<string | undefined>;
     /**
+     * Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+     */
+    overrides?: pulumi.Input<pulumi.Input<inputs.AccessApplicationDestinationOverride>[] | undefined>;
+    /**
      * The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
      */
     portRange?: pulumi.Input<string | undefined>;
@@ -78,6 +82,18 @@ export interface AccessApplicationDestination {
      * The ID of the Cloudflare Worker to protect with Access. Required when type is `worker` or `previewWorker`.
      */
     workerId?: pulumi.Input<string | undefined>;
+}
+
+export interface AccessApplicationDestinationOverride {
+    /**
+     * The behavior to apply to matching requests.
+     * Available value: "public".
+     */
+    behavior: pulumi.Input<string>;
+    /**
+     * The request path pattern to match. Wildcards (`*`) are supported, but each path segment may have at most one wildcard. Unlike the `uri` in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+     */
+    pathPattern: pulumi.Input<string>;
 }
 
 export interface AccessApplicationFooterLink {
@@ -213,6 +229,10 @@ export interface AccessApplicationPolicy {
      * Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules.
      */
     requires?: pulumi.Input<pulumi.Input<inputs.AccessApplicationPolicyRequire>[] | undefined>;
+    /**
+     * The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application's `sessionDuration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
+     */
+    sessionDuration?: pulumi.Input<string | undefined>;
 }
 
 export interface AccessApplicationPolicyConnectionRules {
@@ -2234,7 +2254,7 @@ export interface AccessIdentityProviderConfig {
      */
     headerAttributes?: pulumi.Input<pulumi.Input<inputs.AccessIdentityProviderConfigHeaderAttribute>[] | undefined>;
     /**
-     * X509 certificate to verify the signature in the SAML authentication response
+     * X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
      */
     idpPublicCerts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -2254,6 +2274,10 @@ export interface AccessIdentityProviderConfig {
      * Set this if your IdP enforces a URL length limit.
      */
     maxSsoUrlLength?: pulumi.Input<number | undefined>;
+    /**
+     * HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+     */
+    metadataUrl?: pulumi.Input<string | undefined>;
     /**
      * Your okta account url
      */
@@ -4061,7 +4085,11 @@ export interface AiSearchInstanceIndexMethod {
 
 export interface AiSearchInstanceIndexingOptions {
     /**
-     * Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+     * Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+     */
+    fileSummary?: pulumi.Input<boolean | undefined>;
+    /**
+     * Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
      * Available values: "porter", "trigram".
      */
     keywordTokenizer?: pulumi.Input<string | undefined>;
@@ -4159,6 +4187,10 @@ export interface AiSearchInstanceRetrievalOptionsBoostBy {
 
 export interface AiSearchInstanceSourceParams {
     /**
+     * D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row's item key, `<id>.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+     */
+    d1?: pulumi.Input<inputs.AiSearchInstanceSourceParamsD1 | undefined>;
+    /**
      * List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
      */
     excludeItems?: pulumi.Input<pulumi.Input<string>[] | undefined>;
@@ -4169,6 +4201,18 @@ export interface AiSearchInstanceSourceParams {
     prefix?: pulumi.Input<string | undefined>;
     r2Jurisdiction?: pulumi.Input<string | undefined>;
     webCrawler?: pulumi.Input<inputs.AiSearchInstanceSourceParamsWebCrawler | undefined>;
+}
+
+export interface AiSearchInstanceSourceParamsD1 {
+    /**
+     * Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+     */
+    query: pulumi.Input<string>;
+    /**
+     * How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content*only renders the title and content (labelled fields only when there is no content); key*value renders every column as name: value; json renders every column as a JSON object.
+     * Available values: "labelled", "content*only", "key*value", "json".
+     */
+    template?: pulumi.Input<string | undefined>;
 }
 
 export interface AiSearchInstanceSourceParamsWebCrawler {
@@ -4213,6 +4257,11 @@ export interface AiSearchInstanceSourceParamsWebCrawlerDiscoverOptions {
 }
 
 export interface AiSearchInstanceSourceParamsWebCrawlerParseOptions {
+    /**
+     * Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `useBrowserRendering` is false.
+     * Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+     */
+    browserRenderingWaitUntil?: pulumi.Input<string | undefined>;
     /**
      * List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.
      */
@@ -5164,7 +5213,7 @@ export interface DevicePostureRuleInput {
     cn?: pulumi.Input<string | undefined>;
     /**
      * Compliance Status.
-     * Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+     * Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
      */
     complianceStatus?: pulumi.Input<string | undefined>;
     /**
@@ -5618,7 +5667,7 @@ export interface EmailRoutingRuleAction {
 
 export interface EmailRoutingRuleMatcher {
     /**
-     * Field for type matcher.
+     * Field for type matcher. Required for `literal` matchers, and must be `to`.
      * Available values: "to".
      */
     field?: pulumi.Input<string | undefined>;
@@ -6715,12 +6764,20 @@ export interface GetCustomSslFilterArgs {
 
 export interface GetD1DatabaseFilter {
     /**
+     * Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+     */
+    fields?: string[];
+    /**
      * a database name to search for.
      */
     name?: string;
 }
 
 export interface GetD1DatabaseFilterArgs {
+    /**
+     * Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+     */
+    fields?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * a database name to search for.
      */
@@ -6730,6 +6787,10 @@ export interface GetD1DatabaseFilterArgs {
 export interface GetDnsRecordFilter {
     comment?: inputs.GetDnsRecordFilterComment;
     content?: inputs.GetDnsRecordFilterContent;
+    /**
+     * Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prevCursor`.
+     */
+    cursor?: string;
     /**
      * Direction to order DNS records in.
      * Available values: "asc", "desc".
@@ -6743,9 +6804,13 @@ export interface GetDnsRecordFilter {
     name?: inputs.GetDnsRecordFilterName;
     /**
      * Field to order DNS records by.
-     * Available values: "type", "name", "content", "ttl", "proxied".
+     * Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
      */
     order?: string;
+    /**
+     * Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+     */
+    prevCursor?: string;
     /**
      * Whether the record is receiving the performance and security benefits of Cloudflare.
      */
@@ -6764,7 +6829,7 @@ export interface GetDnsRecordFilter {
     shadowingName?: string;
     tag?: inputs.GetDnsRecordFilterTag;
     /**
-     * Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+     * Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
      * Available values: "any", "all".
      */
     tagMatch?: string;
@@ -6779,6 +6844,10 @@ export interface GetDnsRecordFilterArgs {
     comment?: pulumi.Input<inputs.GetDnsRecordFilterCommentArgs | undefined>;
     content?: pulumi.Input<inputs.GetDnsRecordFilterContentArgs | undefined>;
     /**
+     * Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prevCursor`.
+     */
+    cursor?: pulumi.Input<string | undefined>;
+    /**
      * Direction to order DNS records in.
      * Available values: "asc", "desc".
      */
@@ -6791,9 +6860,13 @@ export interface GetDnsRecordFilterArgs {
     name?: pulumi.Input<inputs.GetDnsRecordFilterNameArgs | undefined>;
     /**
      * Field to order DNS records by.
-     * Available values: "type", "name", "content", "ttl", "proxied".
+     * Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
      */
     order?: pulumi.Input<string | undefined>;
+    /**
+     * Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+     */
+    prevCursor?: pulumi.Input<string | undefined>;
     /**
      * Whether the record is receiving the performance and security benefits of Cloudflare.
      */
@@ -6812,7 +6885,7 @@ export interface GetDnsRecordFilterArgs {
     shadowingName?: pulumi.Input<string | undefined>;
     tag?: pulumi.Input<inputs.GetDnsRecordFilterTagArgs | undefined>;
     /**
-     * Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+     * Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
      * Available values: "any", "all".
      */
     tagMatch?: pulumi.Input<string | undefined>;
@@ -11880,9 +11953,29 @@ export interface NotificationPolicyFilters {
      */
     alertTriggerPreferences?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
+     * Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+     */
+    alertTriggerPreferencesLongWindows?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Usage depends on specific alert type. Takes at most one value, a number as a string.
+     */
+    alertTriggerPreferencesMinimumThresholds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `<` unless alert*trigger*preferences is threshold.
+     */
+    alertTriggerPreferencesOperators?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+     */
+    alertTriggerPreferencesShortWindows?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * Usage depends on specific alert type
      */
     alertTriggerPreferencesValues?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+     */
+    checkIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Used for configuring load*balancing*pool*enablement*alert
      */
@@ -11903,6 +11996,10 @@ export interface NotificationPolicyFilters {
      * Used for configuring pages*event*alert
      */
     events?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum. Removing it from the configuration while nothing else changes keeps the stored value.
+     */
+    executionIntervals?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Usage depends on specific alert type
      */
@@ -11968,6 +12065,10 @@ export interface NotificationPolicyFilters {
      */
     protocols?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
+     * Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+     */
+    queryIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * Usage depends on specific alert type
      */
     queryTags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
@@ -11988,6 +12089,10 @@ export interface NotificationPolicyFilters {
      */
     slos?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
+     * Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+     */
+    sources?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * Used for configuring health*check*status_notification
      */
     statuses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
@@ -12007,6 +12112,10 @@ export interface NotificationPolicyFilters {
      * Access service token IDs to include for expiring*service*token_alert. Omit this property to include all current and future service tokens.
      */
     tokenIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+     */
+    totalSpendDollars?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Used for configuring traffic*anomalies*alert
      */
@@ -13553,6 +13662,22 @@ export interface PipelineSinkSchemaField {
     unit?: pulumi.Input<string | undefined>;
 }
 
+export interface PipelineSinkUsedBy {
+    /**
+     * Indicates the API URL of the pipeline.
+     */
+    href?: pulumi.Input<string | undefined>;
+    /**
+     * Indicates the unique identifier of the pipeline.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Indicates the type of resource using this sink.
+     * Available values: "pipeline".
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
 export interface PipelineStreamFormat {
     /**
      * Available values: "uncompressed", "snappy", "gzip", "zstd", "lz4".
@@ -14325,11 +14450,19 @@ export interface RecordSettings {
 }
 
 export interface RiskBehaviorBehaviors {
+    /**
+     * Whether the behavior counts toward the risk score.
+     */
     enabled: pulumi.Input<boolean>;
     /**
+     * Risk score points of the behavior. A null value is the same as an omitted value.
+     */
+    points?: pulumi.Input<number | undefined>;
+    /**
+     * Risk level of a behavior or an event.
      * Available values: "info", "low", "medium", "high".
      */
-    riskLevel: pulumi.Input<string>;
+    riskLevel?: pulumi.Input<string | undefined>;
 }
 
 export interface RulesetRule {
@@ -15927,6 +16060,10 @@ export interface TeamsAccountSettings {
      */
     protocolDetection?: pulumi.Input<inputs.TeamsAccountSettingsProtocolDetection | undefined>;
     /**
+     * Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+     */
+    regions?: pulumi.Input<{[key: string]: pulumi.Input<inputs.TeamsAccountSettingsRegions>} | undefined>;
+    /**
      * Specify whether to enable the sandbox.
      */
     sandbox?: pulumi.Input<inputs.TeamsAccountSettingsSandbox | undefined>;
@@ -16122,7 +16259,7 @@ export interface TeamsAccountSettingsHostSelector {
 
 export interface TeamsAccountSettingsInspection {
     /**
-     * Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+     * Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
      * Available values: "static", "dynamic".
      */
     mode?: pulumi.Input<string | undefined>;
@@ -16131,6 +16268,31 @@ export interface TeamsAccountSettingsInspection {
 export interface TeamsAccountSettingsProtocolDetection {
     /**
      * Specify whether to detect protocols from the initial bytes of client traffic.
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+}
+
+export interface TeamsAccountSettingsRegions {
+    /**
+     * Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+     */
+    certificate?: pulumi.Input<inputs.TeamsAccountSettingsRegionsCertificate | undefined>;
+    /**
+     * Specify whether to inspect encrypted HTTP traffic.
+     */
+    tlsDecrypt?: pulumi.Input<inputs.TeamsAccountSettingsRegionsTlsDecrypt | undefined>;
+}
+
+export interface TeamsAccountSettingsRegionsCertificate {
+    /**
+     * Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+     */
+    id: pulumi.Input<string>;
+}
+
+export interface TeamsAccountSettingsRegionsTlsDecrypt {
+    /**
+     * Specify whether to inspect encrypted HTTP traffic.
      */
     enabled?: pulumi.Input<boolean | undefined>;
 }
@@ -16266,7 +16428,7 @@ export interface TeamsRuleExpiration {
      */
     expired?: pulumi.Input<boolean | undefined>;
     /**
-     * Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expiresAt time.
+     * Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expiresAt time.
      */
     expiresAt: pulumi.Input<string>;
 }
@@ -17130,6 +17292,10 @@ export interface WorkerCronTriggerSchedule {
 
 export interface WorkerObservability {
     /**
+     * Agents observability settings for the Worker.
+     */
+    agents?: pulumi.Input<inputs.WorkerObservabilityAgents | undefined>;
+    /**
      * Whether observability is enabled for the Worker.
      */
     enabled?: pulumi.Input<boolean | undefined>;
@@ -17146,9 +17312,28 @@ export interface WorkerObservability {
      */
     logs?: pulumi.Input<inputs.WorkerObservabilityLogs | undefined>;
     /**
+     * Whether query strings are removed from request URLs in logs and traces.
+     */
+    redactQueryString?: pulumi.Input<boolean | undefined>;
+    /**
      * Trace settings for the Worker.
      */
     traces?: pulumi.Input<inputs.WorkerObservabilityTraces | undefined>;
+}
+
+export interface WorkerObservabilityAgents {
+    /**
+     * Whether Agents observability is enabled for the Worker.
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+     */
+    headSamplingRate?: pulumi.Input<number | undefined>;
+    /**
+     * Whether Agents observability data is persisted for the Worker.
+     */
+    persist?: pulumi.Input<boolean | undefined>;
 }
 
 export interface WorkerObservabilityIssues {
@@ -17270,6 +17455,10 @@ export interface WorkerPreviewsBaseConfigLimits {
 
 export interface WorkerPreviewsBaseConfigObservability {
     /**
+     * Agents observability settings for the Worker.
+     */
+    agents?: pulumi.Input<inputs.WorkerPreviewsBaseConfigObservabilityAgents | undefined>;
+    /**
      * Whether observability is enabled for the Worker.
      */
     enabled?: pulumi.Input<boolean | undefined>;
@@ -17293,6 +17482,21 @@ export interface WorkerPreviewsBaseConfigObservability {
      * Trace settings for the Worker.
      */
     traces?: pulumi.Input<inputs.WorkerPreviewsBaseConfigObservabilityTraces | undefined>;
+}
+
+export interface WorkerPreviewsBaseConfigObservabilityAgents {
+    /**
+     * Whether Agents observability is enabled for the Worker.
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+     */
+    headSamplingRate?: pulumi.Input<number | undefined>;
+    /**
+     * Whether Agents observability data is persisted for the Worker.
+     */
+    persist?: pulumi.Input<boolean | undefined>;
 }
 
 export interface WorkerPreviewsBaseConfigObservabilityIssues {
@@ -17738,7 +17942,7 @@ export interface WorkerScriptBinding {
     tunnelId?: pulumi.Input<string | undefined>;
     /**
      * The kind of resource that the binding provides.
-     * Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network".
+     * Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network", "workerLoader".
      */
     type: pulumi.Input<string>;
     /**
@@ -17759,14 +17963,25 @@ export interface WorkerScriptBindingOutbound {
     /**
      * Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
      */
-    params?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    params?: pulumi.Input<pulumi.Input<inputs.WorkerScriptBindingOutboundParam>[] | undefined>;
     /**
      * Outbound worker.
      */
     worker?: pulumi.Input<inputs.WorkerScriptBindingOutboundWorker | undefined>;
 }
 
+export interface WorkerScriptBindingOutboundParam {
+    /**
+     * Name of the parameter.
+     */
+    name: pulumi.Input<string>;
+}
+
 export interface WorkerScriptBindingOutboundWorker {
+    /**
+     * Entrypoint to invoke on the outbound worker.
+     */
+    entrypoint?: pulumi.Input<string | undefined>;
     /**
      * Environment of the outbound worker.
      */
@@ -17970,6 +18185,10 @@ export interface WorkerScriptNamedHandler {
 
 export interface WorkerScriptObservability {
     /**
+     * Agents observability settings for the Worker.
+     */
+    agents?: pulumi.Input<inputs.WorkerScriptObservabilityAgents | undefined>;
+    /**
      * Whether observability is enabled for the Worker.
      */
     enabled: pulumi.Input<boolean>;
@@ -17986,9 +18205,28 @@ export interface WorkerScriptObservability {
      */
     logs?: pulumi.Input<inputs.WorkerScriptObservabilityLogs | undefined>;
     /**
+     * Whether query strings are removed from request URLs in logs and traces.
+     */
+    redactQueryString?: pulumi.Input<boolean | undefined>;
+    /**
      * Trace settings for the Worker.
      */
     traces?: pulumi.Input<inputs.WorkerScriptObservabilityTraces | undefined>;
+}
+
+export interface WorkerScriptObservabilityAgents {
+    /**
+     * Whether Agents observability is enabled for the Worker.
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head*sampling*rate.
+     */
+    headSamplingRate?: pulumi.Input<number | undefined>;
+    /**
+     * Whether Agents observability data is persisted for the Worker.
+     */
+    persist?: pulumi.Input<boolean | undefined>;
 }
 
 export interface WorkerScriptObservabilityIssues {
@@ -18062,11 +18300,11 @@ export interface WorkerScriptPackageDependency {
 
 export interface WorkerScriptPlacement {
     /**
-     * TCP host and port for targeted placement.
+     * Not supported: setting it fails validation. Use mode='targeted' and target = [{ host = "db.example.com:5432" }] instead.
      */
     host?: pulumi.Input<string | undefined>;
     /**
-     * HTTP hostname for targeted placement.
+     * Not supported: setting it fails validation. Use mode='targeted' and target = [{ hostname = "api.example.com" }] instead.
      */
     hostname?: pulumi.Input<string | undefined>;
     /**
@@ -18074,20 +18312,21 @@ export interface WorkerScriptPlacement {
      */
     lastAnalyzedAt?: pulumi.Input<string | undefined>;
     /**
-     * Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
+     * Placement mode. "smart" enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). "targeted" runs the Worker near the one entry in target, which is required.
+     * Available values: "smart", "targeted".
      */
     mode?: pulumi.Input<string | undefined>;
     /**
-     * Cloud region for targeted placement in format 'provider:region'.
+     * Not supported: setting it fails validation. Use mode='targeted' and target = [{ region = "aws:us-east-1" }] instead.
      */
     region?: pulumi.Input<string | undefined>;
     /**
      * Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-     * Available values: "SUCCESS", "UNSUPPORTED_APPLICATION", "INSUFFICIENT_INVOCATIONS".
+     * Available values: "SUCCESS", "UNSUPPORTED*APPLICATION", "INSUFFICIENT*INVOCATIONS".
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * Array of placement targets (currently limited to single target).
+     * Array of placement targets (currently limited to single target). Requires mode='targeted'.
      */
     targets?: pulumi.Input<pulumi.Input<inputs.WorkerScriptPlacementTarget>[] | undefined>;
 }
@@ -19113,7 +19352,7 @@ export interface WorkersScriptBinding {
     tunnelId?: pulumi.Input<string | undefined>;
     /**
      * The kind of resource that the binding provides.
-     * Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network".
+     * Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network", "workerLoader".
      */
     type: pulumi.Input<string>;
     /**
@@ -19134,14 +19373,25 @@ export interface WorkersScriptBindingOutbound {
     /**
      * Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
      */
-    params?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    params?: pulumi.Input<pulumi.Input<inputs.WorkersScriptBindingOutboundParam>[] | undefined>;
     /**
      * Outbound worker.
      */
     worker?: pulumi.Input<inputs.WorkersScriptBindingOutboundWorker | undefined>;
 }
 
+export interface WorkersScriptBindingOutboundParam {
+    /**
+     * Name of the parameter.
+     */
+    name: pulumi.Input<string>;
+}
+
 export interface WorkersScriptBindingOutboundWorker {
+    /**
+     * Entrypoint to invoke on the outbound worker.
+     */
+    entrypoint?: pulumi.Input<string | undefined>;
     /**
      * Environment of the outbound worker.
      */
@@ -19345,6 +19595,10 @@ export interface WorkersScriptNamedHandler {
 
 export interface WorkersScriptObservability {
     /**
+     * Agents observability settings for the Worker.
+     */
+    agents?: pulumi.Input<inputs.WorkersScriptObservabilityAgents | undefined>;
+    /**
      * Whether observability is enabled for the Worker.
      */
     enabled: pulumi.Input<boolean>;
@@ -19361,9 +19615,28 @@ export interface WorkersScriptObservability {
      */
     logs?: pulumi.Input<inputs.WorkersScriptObservabilityLogs | undefined>;
     /**
+     * Whether query strings are removed from request URLs in logs and traces.
+     */
+    redactQueryString?: pulumi.Input<boolean | undefined>;
+    /**
      * Trace settings for the Worker.
      */
     traces?: pulumi.Input<inputs.WorkersScriptObservabilityTraces | undefined>;
+}
+
+export interface WorkersScriptObservabilityAgents {
+    /**
+     * Whether Agents observability is enabled for the Worker.
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head*sampling*rate.
+     */
+    headSamplingRate?: pulumi.Input<number | undefined>;
+    /**
+     * Whether Agents observability data is persisted for the Worker.
+     */
+    persist?: pulumi.Input<boolean | undefined>;
 }
 
 export interface WorkersScriptObservabilityIssues {
@@ -19437,11 +19710,11 @@ export interface WorkersScriptPackageDependency {
 
 export interface WorkersScriptPlacement {
     /**
-     * TCP host and port for targeted placement.
+     * Not supported: setting it fails validation. Use mode='targeted' and target = [{ host = "db.example.com:5432" }] instead.
      */
     host?: pulumi.Input<string | undefined>;
     /**
-     * HTTP hostname for targeted placement.
+     * Not supported: setting it fails validation. Use mode='targeted' and target = [{ hostname = "api.example.com" }] instead.
      */
     hostname?: pulumi.Input<string | undefined>;
     /**
@@ -19449,20 +19722,21 @@ export interface WorkersScriptPlacement {
      */
     lastAnalyzedAt?: pulumi.Input<string | undefined>;
     /**
-     * Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
+     * Placement mode. "smart" enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). "targeted" runs the Worker near the one entry in target, which is required.
+     * Available values: "smart", "targeted".
      */
     mode?: pulumi.Input<string | undefined>;
     /**
-     * Cloud region for targeted placement in format 'provider:region'.
+     * Not supported: setting it fails validation. Use mode='targeted' and target = [{ region = "aws:us-east-1" }] instead.
      */
     region?: pulumi.Input<string | undefined>;
     /**
      * Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-     * Available values: "SUCCESS", "UNSUPPORTED_APPLICATION", "INSUFFICIENT_INVOCATIONS".
+     * Available values: "SUCCESS", "UNSUPPORTED*APPLICATION", "INSUFFICIENT*INVOCATIONS".
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * Array of placement targets (currently limited to single target).
+     * Array of placement targets (currently limited to single target). Requires mode='targeted'.
      */
     targets?: pulumi.Input<pulumi.Input<inputs.WorkersScriptPlacementTarget>[] | undefined>;
 }
@@ -19725,6 +19999,10 @@ export interface ZeroTrustAccessApplicationDestination {
      */
     mcpServerId?: pulumi.Input<string | undefined>;
     /**
+     * Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+     */
+    overrides?: pulumi.Input<pulumi.Input<inputs.ZeroTrustAccessApplicationDestinationOverride>[] | undefined>;
+    /**
      * The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
      */
     portRange?: pulumi.Input<string | undefined>;
@@ -19744,6 +20022,18 @@ export interface ZeroTrustAccessApplicationDestination {
      * The ID of the Cloudflare Worker to protect with Access. Required when type is `worker` or `previewWorker`.
      */
     workerId?: pulumi.Input<string | undefined>;
+}
+
+export interface ZeroTrustAccessApplicationDestinationOverride {
+    /**
+     * The behavior to apply to matching requests.
+     * Available value: "public".
+     */
+    behavior: pulumi.Input<string>;
+    /**
+     * The request path pattern to match. Wildcards (`*`) are supported, but each path segment may have at most one wildcard. Unlike the `uri` in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+     */
+    pathPattern: pulumi.Input<string>;
 }
 
 export interface ZeroTrustAccessApplicationFooterLink {
@@ -19879,6 +20169,10 @@ export interface ZeroTrustAccessApplicationPolicy {
      * Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules.
      */
     requires?: pulumi.Input<pulumi.Input<inputs.ZeroTrustAccessApplicationPolicyRequire>[] | undefined>;
+    /**
+     * The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application's `sessionDuration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
+     */
+    sessionDuration?: pulumi.Input<string | undefined>;
 }
 
 export interface ZeroTrustAccessApplicationPolicyConnectionRules {
@@ -21900,7 +22194,7 @@ export interface ZeroTrustAccessIdentityProviderConfig {
      */
     headerAttributes?: pulumi.Input<pulumi.Input<inputs.ZeroTrustAccessIdentityProviderConfigHeaderAttribute>[] | undefined>;
     /**
-     * X509 certificate to verify the signature in the SAML authentication response
+     * X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
      */
     idpPublicCerts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -21920,6 +22214,10 @@ export interface ZeroTrustAccessIdentityProviderConfig {
      * Set this if your IdP enforces a URL length limit.
      */
     maxSsoUrlLength?: pulumi.Input<number | undefined>;
+    /**
+     * HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+     */
+    metadataUrl?: pulumi.Input<string | undefined>;
     /**
      * Your okta account url
      */
@@ -23312,11 +23610,11 @@ export interface ZeroTrustDeviceCustomProfileInclude {
 
 export interface ZeroTrustDeviceCustomProfileLocalDomainFallbackDomain {
     /**
-     * A description of the fallback domain, displayed in the client UI.
+     * A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * A list of IP addresses to handle domain resolution.
+     * A list of IP addresses to handle domain resolution. Null is treated as an empty list.
      */
     dnsServers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -23443,11 +23741,11 @@ export interface ZeroTrustDeviceDefaultProfileInclude {
 
 export interface ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain {
     /**
-     * A description of the fallback domain, displayed in the client UI.
+     * A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * A list of IP addresses to handle domain resolution.
+     * A list of IP addresses to handle domain resolution. Null is treated as an empty list.
      */
     dnsServers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -23471,11 +23769,11 @@ export interface ZeroTrustDeviceDefaultProfileVirtualNetworks {
     /**
      * List of virtual network IDs the device is allowed to access. When virtualNetworks is set, at least one entry is required.
      */
-    alloweds: pulumi.Input<pulumi.Input<string>[]>;
+    alloweds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The default virtual network ID. Must be included in the `allowed` list.
      */
-    default: pulumi.Input<string>;
+    default?: pulumi.Input<string | undefined>;
 }
 
 export interface ZeroTrustDeviceDeploymentGroupsVersionConfig {
@@ -23596,7 +23894,7 @@ export interface ZeroTrustDevicePostureRuleInput {
     cn?: pulumi.Input<string | undefined>;
     /**
      * Compliance Status.
-     * Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+     * Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
      */
     complianceStatus?: pulumi.Input<string | undefined>;
     /**
@@ -24350,7 +24648,7 @@ export interface ZeroTrustGatewayPolicyExpiration {
      */
     expired?: pulumi.Input<boolean | undefined>;
     /**
-     * Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expiresAt time.
+     * Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expiresAt time.
      */
     expiresAt: pulumi.Input<string>;
 }
@@ -24796,6 +25094,10 @@ export interface ZeroTrustGatewaySettingsSettings {
      */
     protocolDetection?: pulumi.Input<inputs.ZeroTrustGatewaySettingsSettingsProtocolDetection | undefined>;
     /**
+     * Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+     */
+    regions?: pulumi.Input<{[key: string]: pulumi.Input<inputs.ZeroTrustGatewaySettingsSettingsRegions>} | undefined>;
+    /**
      * Specify whether to enable the sandbox.
      */
     sandbox?: pulumi.Input<inputs.ZeroTrustGatewaySettingsSettingsSandbox | undefined>;
@@ -24991,7 +25293,7 @@ export interface ZeroTrustGatewaySettingsSettingsHostSelector {
 
 export interface ZeroTrustGatewaySettingsSettingsInspection {
     /**
-     * Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+     * Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
      * Available values: "static", "dynamic".
      */
     mode?: pulumi.Input<string | undefined>;
@@ -25000,6 +25302,31 @@ export interface ZeroTrustGatewaySettingsSettingsInspection {
 export interface ZeroTrustGatewaySettingsSettingsProtocolDetection {
     /**
      * Specify whether to detect protocols from the initial bytes of client traffic.
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+}
+
+export interface ZeroTrustGatewaySettingsSettingsRegions {
+    /**
+     * Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+     */
+    certificate?: pulumi.Input<inputs.ZeroTrustGatewaySettingsSettingsRegionsCertificate | undefined>;
+    /**
+     * Specify whether to inspect encrypted HTTP traffic.
+     */
+    tlsDecrypt?: pulumi.Input<inputs.ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt | undefined>;
+}
+
+export interface ZeroTrustGatewaySettingsSettingsRegionsCertificate {
+    /**
+     * Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+     */
+    id: pulumi.Input<string>;
+}
+
+export interface ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt {
+    /**
+     * Specify whether to inspect encrypted HTTP traffic.
      */
     enabled?: pulumi.Input<boolean | undefined>;
 }
@@ -25036,11 +25363,11 @@ export interface ZeroTrustListItem {
 
 export interface ZeroTrustLocalFallbackDomainDomain {
     /**
-     * A description of the fallback domain, displayed in the client UI.
+     * A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * A list of IP addresses to handle domain resolution.
+     * A list of IP addresses to handle domain resolution. Null is treated as an empty list.
      */
     dnsServers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -25144,11 +25471,19 @@ export interface ZeroTrustOrganizationServiceTokenInactivity {
 }
 
 export interface ZeroTrustRiskBehaviorBehaviors {
+    /**
+     * Whether the behavior counts toward the risk score.
+     */
     enabled: pulumi.Input<boolean>;
     /**
+     * Risk score points of the behavior. A null value is the same as an omitted value.
+     */
+    points?: pulumi.Input<number | undefined>;
+    /**
+     * Risk level of a behavior or an event.
      * Available values: "info", "low", "medium", "high".
      */
-    riskLevel: pulumi.Input<string>;
+    riskLevel?: pulumi.Input<string | undefined>;
 }
 
 export interface ZeroTrustTunnelCloudflaredConfigConfig {

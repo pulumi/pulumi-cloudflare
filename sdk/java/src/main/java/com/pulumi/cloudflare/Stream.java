@@ -26,6 +26,8 @@ import javax.annotation.Nullable;
 /**
  * Accepted Permissions
  * 
+ * - `AI Search Index Engine`
+ * - `Stream Metadata Read`
  * - `Stream Read`
  * - `Stream Write`
  * 
@@ -140,6 +142,20 @@ public class Stream extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.creator);
     }
     /**
+     * The account&#39;s unique customer code.
+     * 
+     */
+    @Export(name="customerCode", refs={String.class}, tree="[0]")
+    private Output<String> customerCode;
+
+    /**
+     * @return The account&#39;s unique customer code.
+     * 
+     */
+    public Output<String> customerCode() {
+        return this.customerCode;
+    }
+    /**
      * Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients.
      * 
      */
@@ -166,6 +182,22 @@ public class Stream extends com.pulumi.resources.CustomResource {
      */
     public Output<Double> duration() {
         return this.duration;
+    }
+    /**
+     * Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+     * Available values: &#34;default&#34;, &#34;previewFirst&#34;.
+     * 
+     */
+    @Export(name="encodingMode", refs={String.class}, tree="[0]")
+    private Output<String> encodingMode;
+
+    /**
+     * @return Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+     * Available values: &#34;default&#34;, &#34;previewFirst&#34;.
+     * 
+     */
+    public Output<String> encodingMode() {
+        return this.encodingMode;
     }
     /**
      * A Cloudflare-generated unique identifier for a media item.
@@ -276,6 +308,22 @@ public class Stream extends com.pulumi.resources.CustomResource {
      */
     public Output<String> preview() {
         return this.preview;
+    }
+    /**
+     * Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+     * Available values: &#34;pending&#34;, &#34;ready&#34;, &#34;error&#34;, &#34;not-eligible-container&#34;, &#34;not-eligible-video-codec&#34;, &#34;not-eligible-audio-codec&#34;, &#34;not-eligible-resolution&#34;, &#34;not-eligible-bitrate&#34;, &#34;not-eligible-gop&#34;, &#34;not-eligible-pixel-format&#34;, &#34;not-eligible-edit-list&#34;.
+     * 
+     */
+    @Export(name="previewStatus", refs={String.class}, tree="[0]")
+    private Output<String> previewStatus;
+
+    /**
+     * @return Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+     * Available values: &#34;pending&#34;, &#34;ready&#34;, &#34;error&#34;, &#34;not-eligible-container&#34;, &#34;not-eligible-video-codec&#34;, &#34;not-eligible-audio-codec&#34;, &#34;not-eligible-resolution&#34;, &#34;not-eligible-bitrate&#34;, &#34;not-eligible-gop&#34;, &#34;not-eligible-pixel-format&#34;, &#34;not-eligible-edit-list&#34;.
+     * 
+     */
+    public Output<String> previewStatus() {
+        return this.previewStatus;
     }
     /**
      * Public details for the video including title, share link, channel link, and logo.

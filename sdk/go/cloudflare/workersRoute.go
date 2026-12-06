@@ -14,6 +14,7 @@ import (
 
 // Accepted Permissions
 //
+// - `Workers Metadata Read-Only`
 // - `Workers Routes Read`
 // - `Workers Routes Write`
 //

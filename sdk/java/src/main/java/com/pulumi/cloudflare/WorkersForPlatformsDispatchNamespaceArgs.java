@@ -6,6 +6,7 @@ package com.pulumi.cloudflare;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -46,11 +47,27 @@ public final class WorkersForPlatformsDispatchNamespaceArgs extends com.pulumi.r
         return Optional.ofNullable(this.name);
     }
 
+    /**
+     * Whether the Workers in the namespace are executed in a &#34;trusted&#34; manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are &#34;untrusted&#34;.
+     * 
+     */
+    @Import(name="trustedWorkers")
+    private @Nullable Output<Boolean> trustedWorkers;
+
+    /**
+     * @return Whether the Workers in the namespace are executed in a &#34;trusted&#34; manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are &#34;untrusted&#34;.
+     * 
+     */
+    public Optional<Output<Boolean>> trustedWorkers() {
+        return Optional.ofNullable(this.trustedWorkers);
+    }
+
     private WorkersForPlatformsDispatchNamespaceArgs() {}
 
     private WorkersForPlatformsDispatchNamespaceArgs(WorkersForPlatformsDispatchNamespaceArgs $) {
         this.accountId = $.accountId;
         this.name = $.name;
+        this.trustedWorkers = $.trustedWorkers;
     }
 
     public static Builder builder() {
@@ -111,6 +128,27 @@ public final class WorkersForPlatformsDispatchNamespaceArgs extends com.pulumi.r
          */
         public Builder name(String name) {
             return name(Output.of(name));
+        }
+
+        /**
+         * @param trustedWorkers Whether the Workers in the namespace are executed in a &#34;trusted&#34; manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are &#34;untrusted&#34;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder trustedWorkers(@Nullable Output<Boolean> trustedWorkers) {
+            $.trustedWorkers = trustedWorkers;
+            return this;
+        }
+
+        /**
+         * @param trustedWorkers Whether the Workers in the namespace are executed in a &#34;trusted&#34; manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are &#34;untrusted&#34;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder trustedWorkers(Boolean trustedWorkers) {
+            return trustedWorkers(Output.of(trustedWorkers));
         }
 
         public WorkersForPlatformsDispatchNamespaceArgs build() {

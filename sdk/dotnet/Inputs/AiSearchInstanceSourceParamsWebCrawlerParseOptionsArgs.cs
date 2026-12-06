@@ -12,6 +12,13 @@ namespace Pulumi.Cloudflare.Inputs
 
     public sealed class AiSearchInstanceSourceParamsWebCrawlerParseOptionsArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Page load event Browser Rendering waits for before capturing content. Defaults to `Networkidle2` when omitted. Use `Load` or `Domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `UseBrowserRendering` is false.
+        /// Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+        /// </summary>
+        [Input("browserRenderingWaitUntil")]
+        public Input<string>? BrowserRenderingWaitUntil { get; set; }
+
         [Input("contentSelectors")]
         private InputList<Inputs.AiSearchInstanceSourceParamsWebCrawlerParseOptionsContentSelectorArgs>? _contentSelectors;
 

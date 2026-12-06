@@ -7,6 +7,7 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `Images Metadata Read`
  * - `Images Read`
  * - `Images Write`
  *
@@ -88,6 +89,7 @@ export interface GetImageResult {
 /**
  * Accepted Permissions
  *
+ * - `Images Metadata Read`
  * - `Images Read`
  * - `Images Write`
  *

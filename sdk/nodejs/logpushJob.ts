@@ -113,6 +113,10 @@ export class LogpushJob extends pulumi.CustomResource {
      */
     declare public readonly destinationConf: pulumi.Output<string>;
     /**
+     * Sanitized destination descriptor with credentials removed.
+     */
+    declare public /*out*/ readonly destinationName: pulumi.Output<string>;
+    /**
      * Flag that indicates if the job is enabled.
      */
     declare public readonly enabled: pulumi.Output<boolean>;
@@ -199,6 +203,7 @@ export class LogpushJob extends pulumi.CustomResource {
             resourceInputs["accountId"] = state?.accountId;
             resourceInputs["dataset"] = state?.dataset;
             resourceInputs["destinationConf"] = state?.destinationConf;
+            resourceInputs["destinationName"] = state?.destinationName;
             resourceInputs["enabled"] = state?.enabled;
             resourceInputs["errorMessage"] = state?.errorMessage;
             resourceInputs["filter"] = state?.filter;
@@ -236,6 +241,7 @@ export class LogpushJob extends pulumi.CustomResource {
             resourceInputs["outputOptions"] = args?.outputOptions;
             resourceInputs["ownershipChallenge"] = args?.ownershipChallenge ? pulumi.secret(args.ownershipChallenge) : undefined;
             resourceInputs["zoneId"] = args?.zoneId;
+            resourceInputs["destinationName"] = undefined /*out*/;
             resourceInputs["errorMessage"] = undefined /*out*/;
             resourceInputs["lastComplete"] = undefined /*out*/;
             resourceInputs["lastError"] = undefined /*out*/;
@@ -264,6 +270,10 @@ export interface LogpushJobState {
      * Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included.
      */
     destinationConf?: pulumi.Input<string | undefined>;
+    /**
+     * Sanitized destination descriptor with credentials removed.
+     */
+    destinationName?: pulumi.Input<string | undefined>;
     /**
      * Flag that indicates if the job is enabled.
      */

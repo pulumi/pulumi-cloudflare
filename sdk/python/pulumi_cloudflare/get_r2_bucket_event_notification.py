@@ -102,6 +102,9 @@ def get_r2_bucket_event_notification(account_id: Optional[_builtins.str] = None,
     """
     Accepted Permissions
 
+    - `AI Search Index Engine`
+    - `Auto Rag Write Run Engine`
+    - `Workers R2 Storage Metadata Read`
     - `Workers R2 Storage Read`
     - `Workers R2 Storage Write`
 
@@ -141,6 +144,9 @@ def get_r2_bucket_event_notification_output(account_id: pulumi.Input[Optional[_b
     """
     Accepted Permissions
 
+    - `AI Search Index Engine`
+    - `Auto Rag Write Run Engine`
+    - `Workers R2 Storage Metadata Read`
     - `Workers R2 Storage Read`
     - `Workers R2 Storage Write`
 

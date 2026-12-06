@@ -82,6 +82,9 @@ def get_calls_sfu_apps(account_id: Optional[_builtins.str] = None,
 
     - `Calls Read`
     - `Calls Write`
+    - `Realtime`
+    - `Realtime Admin`
+    - `Realtime Read`
 
     ## Example Usage
 
@@ -114,6 +117,9 @@ def get_calls_sfu_apps_output(account_id: pulumi.Input[Optional[Optional[_builti
 
     - `Calls Read`
     - `Calls Write`
+    - `Realtime`
+    - `Realtime Admin`
+    - `Realtime Read`
 
     ## Example Usage
 

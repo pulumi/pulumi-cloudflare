@@ -30,10 +30,26 @@ public final class GetStreamKeyArgs extends com.pulumi.resources.InvokeArgs {
         return Optional.ofNullable(this.accountId);
     }
 
+    /**
+     * The unique identifier for the signing key. Set it to select a key of the account. When it is not set, the account&#39;s only key is used. It is required when the account has several keys, since none is preferred.
+     * 
+     */
+    @Import(name="keyId")
+    private @Nullable Output<String> keyId;
+
+    /**
+     * @return The unique identifier for the signing key. Set it to select a key of the account. When it is not set, the account&#39;s only key is used. It is required when the account has several keys, since none is preferred.
+     * 
+     */
+    public Optional<Output<String>> keyId() {
+        return Optional.ofNullable(this.keyId);
+    }
+
     private GetStreamKeyArgs() {}
 
     private GetStreamKeyArgs(GetStreamKeyArgs $) {
         this.accountId = $.accountId;
+        this.keyId = $.keyId;
     }
 
     public static Builder builder() {
@@ -73,6 +89,27 @@ public final class GetStreamKeyArgs extends com.pulumi.resources.InvokeArgs {
          */
         public Builder accountId(String accountId) {
             return accountId(Output.of(accountId));
+        }
+
+        /**
+         * @param keyId The unique identifier for the signing key. Set it to select a key of the account. When it is not set, the account&#39;s only key is used. It is required when the account has several keys, since none is preferred.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder keyId(@Nullable Output<String> keyId) {
+            $.keyId = keyId;
+            return this;
+        }
+
+        /**
+         * @param keyId The unique identifier for the signing key. Set it to select a key of the account. When it is not set, the account&#39;s only key is used. It is required when the account has several keys, since none is preferred.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder keyId(String keyId) {
+            return keyId(Output.of(keyId));
         }
 
         public GetStreamKeyArgs build() {

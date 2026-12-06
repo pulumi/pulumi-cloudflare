@@ -12,6 +12,7 @@ namespace Pulumi.Cloudflare
     /// <summary>
     /// Accepted Permissions
     /// 
+    /// - `Images Metadata Read`
     /// - `Images Read`
     /// - `Images Write`
     /// 

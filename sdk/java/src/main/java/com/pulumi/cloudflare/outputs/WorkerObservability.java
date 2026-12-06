@@ -3,6 +3,7 @@
 
 package com.pulumi.cloudflare.outputs;
 
+import com.pulumi.cloudflare.outputs.WorkerObservabilityAgents;
 import com.pulumi.cloudflare.outputs.WorkerObservabilityIssues;
 import com.pulumi.cloudflare.outputs.WorkerObservabilityLogs;
 import com.pulumi.cloudflare.outputs.WorkerObservabilityTraces;
@@ -15,6 +16,11 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class WorkerObservability {
+    /**
+     * @return Agents observability settings for the Worker.
+     * 
+     */
+    private @Nullable WorkerObservabilityAgents agents;
     /**
      * @return Whether observability is enabled for the Worker.
      * 
@@ -36,12 +42,24 @@ public final class WorkerObservability {
      */
     private @Nullable WorkerObservabilityLogs logs;
     /**
+     * @return Whether query strings are removed from request URLs in logs and traces.
+     * 
+     */
+    private @Nullable Boolean redactQueryString;
+    /**
      * @return Trace settings for the Worker.
      * 
      */
     private @Nullable WorkerObservabilityTraces traces;
 
     private WorkerObservability() {}
+    /**
+     * @return Agents observability settings for the Worker.
+     * 
+     */
+    public Optional<WorkerObservabilityAgents> agents() {
+        return Optional.ofNullable(this.agents);
+    }
     /**
      * @return Whether observability is enabled for the Worker.
      * 
@@ -71,6 +89,13 @@ public final class WorkerObservability {
         return Optional.ofNullable(this.logs);
     }
     /**
+     * @return Whether query strings are removed from request URLs in logs and traces.
+     * 
+     */
+    public Optional<Boolean> redactQueryString() {
+        return Optional.ofNullable(this.redactQueryString);
+    }
+    /**
      * @return Trace settings for the Worker.
      * 
      */
@@ -87,21 +112,31 @@ public final class WorkerObservability {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable WorkerObservabilityAgents agents;
         private @Nullable Boolean enabled;
         private @Nullable Double headSamplingRate;
         private @Nullable WorkerObservabilityIssues issues;
         private @Nullable WorkerObservabilityLogs logs;
+        private @Nullable Boolean redactQueryString;
         private @Nullable WorkerObservabilityTraces traces;
         public Builder() {}
         public Builder(WorkerObservability defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.agents = defaults.agents;
     	      this.enabled = defaults.enabled;
     	      this.headSamplingRate = defaults.headSamplingRate;
     	      this.issues = defaults.issues;
     	      this.logs = defaults.logs;
+    	      this.redactQueryString = defaults.redactQueryString;
     	      this.traces = defaults.traces;
         }
 
+        @CustomType.Setter
+        public Builder agents(@Nullable WorkerObservabilityAgents agents) {
+
+            this.agents = agents;
+            return this;
+        }
         @CustomType.Setter
         public Builder enabled(@Nullable Boolean enabled) {
 
@@ -127,6 +162,12 @@ public final class WorkerObservability {
             return this;
         }
         @CustomType.Setter
+        public Builder redactQueryString(@Nullable Boolean redactQueryString) {
+
+            this.redactQueryString = redactQueryString;
+            return this;
+        }
+        @CustomType.Setter
         public Builder traces(@Nullable WorkerObservabilityTraces traces) {
 
             this.traces = traces;
@@ -134,10 +175,12 @@ public final class WorkerObservability {
         }
         public WorkerObservability build() {
             final var _resultValue = new WorkerObservability();
+            _resultValue.agents = agents;
             _resultValue.enabled = enabled;
             _resultValue.headSamplingRate = headSamplingRate;
             _resultValue.issues = issues;
             _resultValue.logs = logs;
+            _resultValue.redactQueryString = redactQueryString;
             _resultValue.traces = traces;
             return _resultValue;
         }

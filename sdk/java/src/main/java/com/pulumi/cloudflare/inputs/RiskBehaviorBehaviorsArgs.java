@@ -7,40 +7,69 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class RiskBehaviorBehaviorsArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final RiskBehaviorBehaviorsArgs Empty = new RiskBehaviorBehaviorsArgs();
 
+    /**
+     * Whether the behavior counts toward the risk score.
+     * 
+     */
     @Import(name="enabled", required=true)
     private Output<Boolean> enabled;
 
+    /**
+     * @return Whether the behavior counts toward the risk score.
+     * 
+     */
     public Output<Boolean> enabled() {
         return this.enabled;
     }
 
     /**
+     * Risk score points of the behavior. A null value is the same as an omitted value.
+     * 
+     */
+    @Import(name="points")
+    private @Nullable Output<Integer> points;
+
+    /**
+     * @return Risk score points of the behavior. A null value is the same as an omitted value.
+     * 
+     */
+    public Optional<Output<Integer>> points() {
+        return Optional.ofNullable(this.points);
+    }
+
+    /**
+     * Risk level of a behavior or an event.
      * Available values: &#34;info&#34;, &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;.
      * 
      */
-    @Import(name="riskLevel", required=true)
-    private Output<String> riskLevel;
+    @Import(name="riskLevel")
+    private @Nullable Output<String> riskLevel;
 
     /**
-     * @return Available values: &#34;info&#34;, &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;.
+     * @return Risk level of a behavior or an event.
+     * Available values: &#34;info&#34;, &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;.
      * 
      */
-    public Output<String> riskLevel() {
-        return this.riskLevel;
+    public Optional<Output<String>> riskLevel() {
+        return Optional.ofNullable(this.riskLevel);
     }
 
     private RiskBehaviorBehaviorsArgs() {}
 
     private RiskBehaviorBehaviorsArgs(RiskBehaviorBehaviorsArgs $) {
         this.enabled = $.enabled;
+        this.points = $.points;
         this.riskLevel = $.riskLevel;
     }
 
@@ -62,28 +91,63 @@ public final class RiskBehaviorBehaviorsArgs extends com.pulumi.resources.Resour
             $ = new RiskBehaviorBehaviorsArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param enabled Whether the behavior counts toward the risk score.
+         * 
+         * @return builder
+         * 
+         */
         public Builder enabled(Output<Boolean> enabled) {
             $.enabled = enabled;
             return this;
         }
 
+        /**
+         * @param enabled Whether the behavior counts toward the risk score.
+         * 
+         * @return builder
+         * 
+         */
         public Builder enabled(Boolean enabled) {
             return enabled(Output.of(enabled));
         }
 
         /**
-         * @param riskLevel Available values: &#34;info&#34;, &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;.
+         * @param points Risk score points of the behavior. A null value is the same as an omitted value.
          * 
          * @return builder
          * 
          */
-        public Builder riskLevel(Output<String> riskLevel) {
+        public Builder points(@Nullable Output<Integer> points) {
+            $.points = points;
+            return this;
+        }
+
+        /**
+         * @param points Risk score points of the behavior. A null value is the same as an omitted value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder points(Integer points) {
+            return points(Output.of(points));
+        }
+
+        /**
+         * @param riskLevel Risk level of a behavior or an event.
+         * Available values: &#34;info&#34;, &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder riskLevel(@Nullable Output<String> riskLevel) {
             $.riskLevel = riskLevel;
             return this;
         }
 
         /**
-         * @param riskLevel Available values: &#34;info&#34;, &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;.
+         * @param riskLevel Risk level of a behavior or an event.
+         * Available values: &#34;info&#34;, &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;.
          * 
          * @return builder
          * 
@@ -95,9 +159,6 @@ public final class RiskBehaviorBehaviorsArgs extends com.pulumi.resources.Resour
         public RiskBehaviorBehaviorsArgs build() {
             if ($.enabled == null) {
                 throw new MissingRequiredPropertyException("RiskBehaviorBehaviorsArgs", "enabled");
-            }
-            if ($.riskLevel == null) {
-                throw new MissingRequiredPropertyException("RiskBehaviorBehaviorsArgs", "riskLevel");
             }
             return $;
         }

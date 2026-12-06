@@ -11,14 +11,32 @@ import java.util.Objects;
 
 @CustomType
 public final class GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool {
+    /**
+     * @return Effective availability of the capability: the portal-level value when set, otherwise the server-level value.
+     * 
+     */
     private Boolean enabled;
     private String name;
     private String portalAlias;
     private String portalDescription;
+    /**
+     * @return Availability set on this portal. Absent when the portal does not set it.
+     * 
+     */
+    private Boolean portalEnabled;
     private String serverAlias;
     private String serverDescription;
+    /**
+     * @return Availability set on the MCP server. Absent when the server does not set it.
+     * 
+     */
+    private Boolean serverEnabled;
 
     private GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool() {}
+    /**
+     * @return Effective availability of the capability: the portal-level value when set, otherwise the server-level value.
+     * 
+     */
     public Boolean enabled() {
         return this.enabled;
     }
@@ -31,11 +49,25 @@ public final class GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool
     public String portalDescription() {
         return this.portalDescription;
     }
+    /**
+     * @return Availability set on this portal. Absent when the portal does not set it.
+     * 
+     */
+    public Boolean portalEnabled() {
+        return this.portalEnabled;
+    }
     public String serverAlias() {
         return this.serverAlias;
     }
     public String serverDescription() {
         return this.serverDescription;
+    }
+    /**
+     * @return Availability set on the MCP server. Absent when the server does not set it.
+     * 
+     */
+    public Boolean serverEnabled() {
+        return this.serverEnabled;
     }
 
     public static Builder builder() {
@@ -51,8 +83,10 @@ public final class GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool
         private String name;
         private String portalAlias;
         private String portalDescription;
+        private Boolean portalEnabled;
         private String serverAlias;
         private String serverDescription;
+        private Boolean serverEnabled;
         public Builder() {}
         public Builder(GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool defaults) {
     	      Objects.requireNonNull(defaults);
@@ -60,8 +94,10 @@ public final class GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool
     	      this.name = defaults.name;
     	      this.portalAlias = defaults.portalAlias;
     	      this.portalDescription = defaults.portalDescription;
+    	      this.portalEnabled = defaults.portalEnabled;
     	      this.serverAlias = defaults.serverAlias;
     	      this.serverDescription = defaults.serverDescription;
+    	      this.serverEnabled = defaults.serverEnabled;
         }
 
         @CustomType.Setter
@@ -97,6 +133,14 @@ public final class GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool
             return this;
         }
         @CustomType.Setter
+        public Builder portalEnabled(Boolean portalEnabled) {
+            if (portalEnabled == null) {
+              throw new MissingRequiredPropertyException("GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool", "portalEnabled");
+            }
+            this.portalEnabled = portalEnabled;
+            return this;
+        }
+        @CustomType.Setter
         public Builder serverAlias(String serverAlias) {
             if (serverAlias == null) {
               throw new MissingRequiredPropertyException("GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool", "serverAlias");
@@ -112,14 +156,24 @@ public final class GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool
             this.serverDescription = serverDescription;
             return this;
         }
+        @CustomType.Setter
+        public Builder serverEnabled(Boolean serverEnabled) {
+            if (serverEnabled == null) {
+              throw new MissingRequiredPropertyException("GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool", "serverEnabled");
+            }
+            this.serverEnabled = serverEnabled;
+            return this;
+        }
         public GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool build() {
             final var _resultValue = new GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedTool();
             _resultValue.enabled = enabled;
             _resultValue.name = name;
             _resultValue.portalAlias = portalAlias;
             _resultValue.portalDescription = portalDescription;
+            _resultValue.portalEnabled = portalEnabled;
             _resultValue.serverAlias = serverAlias;
             _resultValue.serverDescription = serverDescription;
+            _resultValue.serverEnabled = serverEnabled;
             return _resultValue;
         }
     }

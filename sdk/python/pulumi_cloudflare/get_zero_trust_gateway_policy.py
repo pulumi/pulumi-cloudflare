@@ -160,7 +160,7 @@ class GetZeroTrustGatewayPolicyResult:
     @pulumi.getter
     def expiration(self) -> 'outputs.GetZeroTrustGatewayPolicyExpirationResult':
         """
-        Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+        Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
         """
         return pulumi.get(self, "expiration")
 
@@ -324,6 +324,11 @@ def get_zero_trust_gateway_policy(account_id: Optional[_builtins.str] = None,
                                   rule_id: Optional[_builtins.str] = None,
                                   opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetZeroTrustGatewayPolicyResult:
     """
+    Accepted Permissions
+
+    - `Zero Trust Read`
+    - `Zero Trust Write`
+
     ## Example Usage
 
     ```python
@@ -375,6 +380,11 @@ def get_zero_trust_gateway_policy_output(account_id: pulumi.Input[Optional[Optio
                                          rule_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustGatewayPolicyResult]:
     """
+    Accepted Permissions
+
+    - `Zero Trust Read`
+    - `Zero Trust Write`
+
     ## Example Usage
 
     ```python

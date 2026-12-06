@@ -12,6 +12,7 @@ namespace Pulumi.Cloudflare
     /// <summary>
     /// Accepted Permissions
     /// 
+    /// - `Auto Rag Write Run Engine`
     /// - `Workers R2 Storage Write`
     /// 
     /// ## Example Usage

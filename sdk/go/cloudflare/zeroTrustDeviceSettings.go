@@ -53,7 +53,9 @@ import (
 //
 // ## Import
 //
-// > This resource does not currently support `pulumi import`.
+// ```sh
+// $ pulumi import cloudflare:index/zeroTrustDeviceSettings:ZeroTrustDeviceSettings example '<account_id>'
+// ```
 type ZeroTrustDeviceSettings struct {
 	pulumi.CustomResourceState
 

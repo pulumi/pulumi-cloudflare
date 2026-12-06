@@ -18,6 +18,9 @@ namespace Pulumi.Cloudflare
     /// - `Cloudflare One Connectors Write`
     /// - `Cloudflare Tunnel Read`
     /// - `Cloudflare Tunnel Write`
+    /// - `Connectivity Directory Admin`
+    /// - `Connectivity Directory Bind`
+    /// - `Connectivity Directory Read`
     /// 
     /// ## Example Usage
     /// 
@@ -122,7 +125,7 @@ namespace Pulumi.Cloudflare
         /// The tunnel configuration and ingress rules.
         /// </summary>
         [Output("config")]
-        public Output<Outputs.TunnelConfigConfig> Config { get; private set; } = null!;
+        public Output<Outputs.TunnelConfigConfig?> Config { get; private set; } = null!;
 
         [Output("createdAt")]
         public Output<string> CreatedAt { get; private set; } = null!;

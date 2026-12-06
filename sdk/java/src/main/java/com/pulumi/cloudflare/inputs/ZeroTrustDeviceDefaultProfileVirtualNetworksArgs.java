@@ -5,10 +5,11 @@ package com.pulumi.cloudflare.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class ZeroTrustDeviceDefaultProfileVirtualNetworksArgs extends com.pulumi.resources.ResourceArgs {
@@ -19,30 +20,30 @@ public final class ZeroTrustDeviceDefaultProfileVirtualNetworksArgs extends com.
      * List of virtual network IDs the device is allowed to access. When virtualNetworks is set, at least one entry is required.
      * 
      */
-    @Import(name="alloweds", required=true)
-    private Output<List<String>> alloweds;
+    @Import(name="alloweds")
+    private @Nullable Output<List<String>> alloweds;
 
     /**
      * @return List of virtual network IDs the device is allowed to access. When virtualNetworks is set, at least one entry is required.
      * 
      */
-    public Output<List<String>> alloweds() {
-        return this.alloweds;
+    public Optional<Output<List<String>>> alloweds() {
+        return Optional.ofNullable(this.alloweds);
     }
 
     /**
      * The default virtual network ID. Must be included in the `allowed` list.
      * 
      */
-    @Import(name="default", required=true)
-    private Output<String> default_;
+    @Import(name="default")
+    private @Nullable Output<String> default_;
 
     /**
      * @return The default virtual network ID. Must be included in the `allowed` list.
      * 
      */
-    public Output<String> default_() {
-        return this.default_;
+    public Optional<Output<String>> default_() {
+        return Optional.ofNullable(this.default_);
     }
 
     private ZeroTrustDeviceDefaultProfileVirtualNetworksArgs() {}
@@ -76,7 +77,7 @@ public final class ZeroTrustDeviceDefaultProfileVirtualNetworksArgs extends com.
          * @return builder
          * 
          */
-        public Builder alloweds(Output<List<String>> alloweds) {
+        public Builder alloweds(@Nullable Output<List<String>> alloweds) {
             $.alloweds = alloweds;
             return this;
         }
@@ -107,7 +108,7 @@ public final class ZeroTrustDeviceDefaultProfileVirtualNetworksArgs extends com.
          * @return builder
          * 
          */
-        public Builder default_(Output<String> default_) {
+        public Builder default_(@Nullable Output<String> default_) {
             $.default_ = default_;
             return this;
         }
@@ -123,12 +124,6 @@ public final class ZeroTrustDeviceDefaultProfileVirtualNetworksArgs extends com.
         }
 
         public ZeroTrustDeviceDefaultProfileVirtualNetworksArgs build() {
-            if ($.alloweds == null) {
-                throw new MissingRequiredPropertyException("ZeroTrustDeviceDefaultProfileVirtualNetworksArgs", "alloweds");
-            }
-            if ($.default_ == null) {
-                throw new MissingRequiredPropertyException("ZeroTrustDeviceDefaultProfileVirtualNetworksArgs", "default_");
-            }
             return $;
         }
     }

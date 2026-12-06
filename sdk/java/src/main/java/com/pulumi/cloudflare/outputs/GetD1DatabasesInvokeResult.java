@@ -21,6 +21,11 @@ public final class GetD1DatabasesInvokeResult {
      */
     private @Nullable String accountId;
     /**
+     * @return Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+     * 
+     */
+    private @Nullable List<String> fields;
+    /**
      * @return Max items to fetch, default: 1000
      * 
      */
@@ -43,6 +48,13 @@ public final class GetD1DatabasesInvokeResult {
      */
     public Optional<String> accountId() {
         return Optional.ofNullable(this.accountId);
+    }
+    /**
+     * @return Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+     * 
+     */
+    public List<String> fields() {
+        return this.fields == null ? List.of() : this.fields;
     }
     /**
      * @return Max items to fetch, default: 1000
@@ -76,6 +88,7 @@ public final class GetD1DatabasesInvokeResult {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String accountId;
+        private @Nullable List<String> fields;
         private @Nullable Integer maxItems;
         private @Nullable String name;
         private List<GetD1DatabasesResult> results;
@@ -83,6 +96,7 @@ public final class GetD1DatabasesInvokeResult {
         public Builder(GetD1DatabasesInvokeResult defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.accountId = defaults.accountId;
+    	      this.fields = defaults.fields;
     	      this.maxItems = defaults.maxItems;
     	      this.name = defaults.name;
     	      this.results = defaults.results;
@@ -93,6 +107,15 @@ public final class GetD1DatabasesInvokeResult {
 
             this.accountId = accountId;
             return this;
+        }
+        @CustomType.Setter
+        public Builder fields(@Nullable List<String> fields) {
+
+            this.fields = fields;
+            return this;
+        }
+        public Builder fields(String... fields) {
+            return fields(List.of(fields));
         }
         @CustomType.Setter
         public Builder maxItems(@Nullable Integer maxItems) {
@@ -120,6 +143,7 @@ public final class GetD1DatabasesInvokeResult {
         public GetD1DatabasesInvokeResult build() {
             final var _resultValue = new GetD1DatabasesInvokeResult();
             _resultValue.accountId = accountId;
+            _resultValue.fields = fields;
             _resultValue.maxItems = maxItems;
             _resultValue.name = name;
             _resultValue.results = results;

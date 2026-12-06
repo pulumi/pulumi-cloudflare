@@ -11,6 +11,13 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+// Accepted Permissions
+//
+// - `AI Search Metadata Read`
+// - `AI Search Read`
+// - `AI Search Write`
+// - `Auto Rag Read`
+// - `Auto Rag Write`
 func LookupAiSearchInstances(ctx *pulumi.Context, args *LookupAiSearchInstancesArgs, opts ...pulumi.InvokeOption) (*LookupAiSearchInstancesResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupAiSearchInstancesResult

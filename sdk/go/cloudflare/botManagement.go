@@ -92,7 +92,7 @@ type BotManagement struct {
 	// Indicates that the bot management cookie can be placed on end user devices accessing the site. Defaults to true
 	BmCookieEnabled pulumi.BoolOutput `pulumi:"bmCookieEnabled"`
 	// Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences.
-	BotPreferenceSyncEnabled pulumi.BoolPtrOutput `pulumi:"botPreferenceSyncEnabled"`
+	BotPreferenceSyncEnabled pulumi.BoolOutput `pulumi:"botPreferenceSyncEnabled"`
 	// Specifies the Robots Access Control License variant to use.
 	// Available values: "off", "policyOnly".
 	CfRobotsVariant pulumi.StringOutput `pulumi:"cfRobotsVariant"`
@@ -562,8 +562,8 @@ func (o BotManagementOutput) BmCookieEnabled() pulumi.BoolOutput {
 }
 
 // Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences.
-func (o BotManagementOutput) BotPreferenceSyncEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *BotManagement) pulumi.BoolPtrOutput { return v.BotPreferenceSyncEnabled }).(pulumi.BoolPtrOutput)
+func (o BotManagementOutput) BotPreferenceSyncEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *BotManagement) pulumi.BoolOutput { return v.BotPreferenceSyncEnabled }).(pulumi.BoolOutput)
 }
 
 // Specifies the Robots Access Control License variant to use.

@@ -13,8 +13,13 @@ import (
 
 // Accepted Permissions
 //
+// - `Queues Metadata Read`
 // - `Queues Read`
 // - `Queues Write`
+// - `Workers Admin`
+// - `Workers Content Read-Only`
+// - `Workers Editor`
+// - `Workers Metadata Read-Only`
 // - `Workers Scripts Read`
 // - `Workers Scripts Write`
 //
@@ -60,6 +65,8 @@ type LookupQueueConsumerArgs struct {
 	// A Resource identifier.
 	AccountId string `pulumi:"accountId"`
 	// A Resource identifier.
+	ConsumerId string `pulumi:"consumerId"`
+	// A Resource identifier.
 	QueueId string `pulumi:"queueId"`
 }
 
@@ -72,6 +79,8 @@ type LookupQueueConsumerResult struct {
 	CreatedOn  string `pulumi:"createdOn"`
 	// Name of the dead letter queue, or empty string if not configured
 	DeadLetterQueue string `pulumi:"deadLetterQueue"`
+	// A Resource identifier.
+	Id string `pulumi:"id"`
 	// A Resource identifier.
 	QueueId   string `pulumi:"queueId"`
 	QueueName string `pulumi:"queueName"`
@@ -91,6 +100,8 @@ func LookupQueueConsumerOutput(ctx *pulumi.Context, args LookupQueueConsumerOutp
 type LookupQueueConsumerOutputArgs struct {
 	// A Resource identifier.
 	AccountId pulumi.StringInput `pulumi:"accountId"`
+	// A Resource identifier.
+	ConsumerId pulumi.StringInput `pulumi:"consumerId"`
 	// A Resource identifier.
 	QueueId pulumi.StringInput `pulumi:"queueId"`
 }
@@ -131,6 +142,11 @@ func (o LookupQueueConsumerResultOutput) CreatedOn() pulumi.StringOutput {
 // Name of the dead letter queue, or empty string if not configured
 func (o LookupQueueConsumerResultOutput) DeadLetterQueue() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupQueueConsumerResult) string { return v.DeadLetterQueue }).(pulumi.StringOutput)
+}
+
+// A Resource identifier.
+func (o LookupQueueConsumerResultOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupQueueConsumerResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
 // A Resource identifier.

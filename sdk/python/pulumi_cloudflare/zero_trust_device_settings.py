@@ -388,7 +388,9 @@ class ZeroTrustDeviceSettings(pulumi.CustomResource):
 
         ## Import
 
-        > This resource does not currently support `pulumi import`.
+        ```sh
+        $ pulumi import cloudflare:index/zeroTrustDeviceSettings:ZeroTrustDeviceSettings example '<account_id>'
+        ```
 
 
         :param str resource_name: The name of the resource.
@@ -435,7 +437,9 @@ class ZeroTrustDeviceSettings(pulumi.CustomResource):
 
         ## Import
 
-        > This resource does not currently support `pulumi import`.
+        ```sh
+        $ pulumi import cloudflare:index/zeroTrustDeviceSettings:ZeroTrustDeviceSettings example '<account_id>'
+        ```
 
 
         :param str resource_name: The name of the resource.

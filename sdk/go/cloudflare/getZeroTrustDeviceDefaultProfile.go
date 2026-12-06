@@ -66,12 +66,16 @@ type LookupZeroTrustDeviceDefaultProfileResult struct {
 	CaptivePortal float64 `pulumi:"captivePortal"`
 	// Whether the policy will be applied to matching devices.
 	Default bool `pulumi:"default"`
+	// A description of the profile.
+	Description string `pulumi:"description"`
 	// If the `dnsServer` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
 	DisableAutoFallback bool `pulumi:"disableAutoFallback"`
 	// List of DNS search suffixes to apply to clients. Suffixes are evaluated in order. Use an empty array to clear.
 	DnsSearchSuffixes []GetZeroTrustDeviceDefaultProfileDnsSearchSuffix `pulumi:"dnsSearchSuffixes"`
 	// Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
 	EnableDeviceCredentialAuthentication bool `pulumi:"enableDeviceCredentialAuthentication"`
+	// Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+	EnableNetbt bool `pulumi:"enableNetbt"`
 	// Whether the policy will be applied to matching devices.
 	Enabled bool `pulumi:"enabled"`
 	// Whether to add Microsoft IPs to Split Tunnel exclusions.
@@ -84,8 +88,12 @@ type LookupZeroTrustDeviceDefaultProfileResult struct {
 	Id string `pulumi:"id"`
 	// List of routes included in the WARP client's tunnel.
 	Includes []GetZeroTrustDeviceDefaultProfileInclude `pulumi:"includes"`
-	PolicyId string                                    `pulumi:"policyId"`
-	// The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+	// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+	LanAllowMinutes float64 `pulumi:"lanAllowMinutes"`
+	// The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+	LanAllowSubnetSize float64 `pulumi:"lanAllowSubnetSize"`
+	PolicyId           string  `pulumi:"policyId"`
+	// The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 	// Available values: "warp", "browserExtension".
 	ProfileType string `pulumi:"profileType"`
 	// Determines if the operating system will register WARP's local interface IP with your on-premises DNS server.
@@ -168,6 +176,11 @@ func (o LookupZeroTrustDeviceDefaultProfileResultOutput) Default() pulumi.BoolOu
 	return o.ApplyT(func(v LookupZeroTrustDeviceDefaultProfileResult) bool { return v.Default }).(pulumi.BoolOutput)
 }
 
+// A description of the profile.
+func (o LookupZeroTrustDeviceDefaultProfileResultOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupZeroTrustDeviceDefaultProfileResult) string { return v.Description }).(pulumi.StringOutput)
+}
+
 // If the `dnsServer` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
 func (o LookupZeroTrustDeviceDefaultProfileResultOutput) DisableAutoFallback() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupZeroTrustDeviceDefaultProfileResult) bool { return v.DisableAutoFallback }).(pulumi.BoolOutput)
@@ -183,6 +196,11 @@ func (o LookupZeroTrustDeviceDefaultProfileResultOutput) DnsSearchSuffixes() Get
 // Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
 func (o LookupZeroTrustDeviceDefaultProfileResultOutput) EnableDeviceCredentialAuthentication() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupZeroTrustDeviceDefaultProfileResult) bool { return v.EnableDeviceCredentialAuthentication }).(pulumi.BoolOutput)
+}
+
+// Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+func (o LookupZeroTrustDeviceDefaultProfileResultOutput) EnableNetbt() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupZeroTrustDeviceDefaultProfileResult) bool { return v.EnableNetbt }).(pulumi.BoolOutput)
 }
 
 // Whether the policy will be applied to matching devices.
@@ -224,11 +242,21 @@ func (o LookupZeroTrustDeviceDefaultProfileResultOutput) Includes() GetZeroTrust
 	}).(GetZeroTrustDeviceDefaultProfileIncludeArrayOutput)
 }
 
+// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+func (o LookupZeroTrustDeviceDefaultProfileResultOutput) LanAllowMinutes() pulumi.Float64Output {
+	return o.ApplyT(func(v LookupZeroTrustDeviceDefaultProfileResult) float64 { return v.LanAllowMinutes }).(pulumi.Float64Output)
+}
+
+// The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+func (o LookupZeroTrustDeviceDefaultProfileResultOutput) LanAllowSubnetSize() pulumi.Float64Output {
+	return o.ApplyT(func(v LookupZeroTrustDeviceDefaultProfileResult) float64 { return v.LanAllowSubnetSize }).(pulumi.Float64Output)
+}
+
 func (o LookupZeroTrustDeviceDefaultProfileResultOutput) PolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupZeroTrustDeviceDefaultProfileResult) string { return v.PolicyId }).(pulumi.StringOutput)
 }
 
-// The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+// The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 // Available values: "warp", "browserExtension".
 func (o LookupZeroTrustDeviceDefaultProfileResultOutput) ProfileType() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupZeroTrustDeviceDefaultProfileResult) string { return v.ProfileType }).(pulumi.StringOutput)

@@ -243,6 +243,8 @@ class NotificationPolicyWebhooks(pulumi.CustomResource):
         - `Account Settings Write`
         - `Notifications Read`
         - `Notifications Write`
+        - `Observability Read`
+        - `Observability Write`
         - `Zero Trust: PII Read`
 
         ## Example Usage
@@ -285,6 +287,8 @@ class NotificationPolicyWebhooks(pulumi.CustomResource):
         - `Account Settings Write`
         - `Notifications Read`
         - `Notifications Write`
+        - `Observability Read`
+        - `Observability Write`
         - `Zero Trust: PII Read`
 
         ## Example Usage

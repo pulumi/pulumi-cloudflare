@@ -100,14 +100,14 @@ public final class ZeroTrustGatewayPolicyArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+     * Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
      * 
      */
     @Import(name="expiration")
     private @Nullable Output<ZeroTrustGatewayPolicyExpirationArgs> expiration;
 
     /**
-     * @return Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+     * @return Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
      * 
      */
     public Optional<Output<ZeroTrustGatewayPolicyExpirationArgs>> expiration() {
@@ -363,7 +363,7 @@ public final class ZeroTrustGatewayPolicyArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param expiration Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+         * @param expiration Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
          * 
          * @return builder
          * 
@@ -374,7 +374,7 @@ public final class ZeroTrustGatewayPolicyArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param expiration Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+         * @param expiration Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy&#39;s `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
          * 
          * @return builder
          * 

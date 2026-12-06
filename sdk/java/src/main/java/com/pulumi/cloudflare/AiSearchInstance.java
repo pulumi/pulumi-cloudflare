@@ -26,6 +26,14 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
+ * Accepted Permissions
+ * 
+ * - `AI Search Metadata Read`
+ * - `AI Search Read`
+ * - `AI Search Write`
+ * - `Auto Rag Read`
+ * - `Auto Rag Write`
+ * 
  * ## Import
  * 
  * ```sh
@@ -322,9 +330,17 @@ public class AiSearchInstance extends com.pulumi.resources.CustomResource {
     public Output<Double> scoreThreshold() {
         return this.scoreThreshold;
     }
+    /**
+     * The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+     * 
+     */
     @Export(name="source", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> source;
 
+    /**
+     * @return The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+     * 
+     */
     public Output<Optional<String>> source() {
         return Codegen.optional(this.source);
     }
@@ -340,15 +356,37 @@ public class AiSearchInstance extends com.pulumi.resources.CustomResource {
     public Output<String> status() {
         return this.status;
     }
+    /**
+     * Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+     * 
+     * @deprecated This attribute is deprecated.
+     * 
+     */
+    @Deprecated
     @Export(name="summarization", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> summarization;
 
+    /**
+     * @return Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+     * 
+     */
     public Output<Boolean> summarization() {
         return this.summarization;
     }
+    /**
+     * Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+     * 
+     * @deprecated This attribute is deprecated.
+     * 
+     */
+    @Deprecated
     @Export(name="summarizationModel", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> summarizationModel;
 
+    /**
+     * @return Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+     * 
+     */
     public Output<Optional<String>> summarizationModel() {
         return Codegen.optional(this.summarizationModel);
     }
@@ -374,9 +412,20 @@ public class AiSearchInstance extends com.pulumi.resources.CustomResource {
     public Output<Optional<String>> systemPromptAisearch() {
         return Codegen.optional(this.systemPromptAisearch);
     }
+    /**
+     * Deprecated and has no effect. Use indexing*options.file*summary instead.
+     * 
+     * @deprecated This attribute is deprecated.
+     * 
+     */
+    @Deprecated
     @Export(name="systemPromptIndexSummarization", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> systemPromptIndexSummarization;
 
+    /**
+     * @return Deprecated and has no effect. Use indexing*options.file*summary instead.
+     * 
+     */
     public Output<Optional<String>> systemPromptIndexSummarization() {
         return Codegen.optional(this.systemPromptIndexSummarization);
     }
@@ -393,16 +442,16 @@ public class AiSearchInstance extends com.pulumi.resources.CustomResource {
         return this.tokenId;
     }
     /**
-     * Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-     * Available values: &#34;r2&#34;, &#34;web-crawler&#34;.
+     * Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+     * Available values: &#34;r2&#34;, &#34;web-crawler&#34;, &#34;d1&#34;.
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-     * Available values: &#34;r2&#34;, &#34;web-crawler&#34;.
+     * @return Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+     * Available values: &#34;r2&#34;, &#34;web-crawler&#34;, &#34;d1&#34;.
      * 
      */
     public Output<String> type() {

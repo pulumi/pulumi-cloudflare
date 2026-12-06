@@ -141,7 +141,12 @@ import (
 //					},
 //				},
 //				Observability: &cloudflare.WorkersScriptObservabilityArgs{
-//					Enabled:          pulumi.Bool(true),
+//					Enabled: pulumi.Bool(true),
+//					Agents: &cloudflare.WorkersScriptObservabilityAgentsArgs{
+//						Enabled:          pulumi.Bool(true),
+//						HeadSamplingRate: pulumi.Float64(0.1),
+//						Persist:          pulumi.Bool(true),
+//					},
 //					HeadSamplingRate: pulumi.Float64(0.1),
 //					Issues: &cloudflare.WorkersScriptObservabilityIssuesArgs{
 //						Enabled: pulumi.Bool(true),
@@ -155,7 +160,7 @@ import (
 //						HeadSamplingRate: pulumi.Float64(0.1),
 //						Persist:          pulumi.Bool(true),
 //					},
-//					RedactQueryString: false,
+//					RedactQueryString: pulumi.Bool(false),
 //					Traces: &cloudflare.WorkersScriptObservabilityTracesArgs{
 //						Destinations: pulumi.StringArray{
 //							pulumi.String("cloudflare"),
@@ -282,7 +287,7 @@ type WorkersScript struct {
 	Observability WorkersScriptObservabilityPtrOutput `pulumi:"observability"`
 	// The list of npm packages that were installed and used when this Worker was built.
 	PackageDependencies WorkersScriptPackageDependencyArrayOutput `pulumi:"packageDependencies"`
-	// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+	// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
 	Placement WorkersScriptPlacementOutput `pulumi:"placement"`
 	// Available values: "smart", "targeted".
 	//
@@ -416,7 +421,7 @@ type workersScriptState struct {
 	Observability *WorkersScriptObservability `pulumi:"observability"`
 	// The list of npm packages that were installed and used when this Worker was built.
 	PackageDependencies []WorkersScriptPackageDependency `pulumi:"packageDependencies"`
-	// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+	// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
 	Placement *WorkersScriptPlacement `pulumi:"placement"`
 	// Available values: "smart", "targeted".
 	//
@@ -509,7 +514,7 @@ type WorkersScriptState struct {
 	Observability WorkersScriptObservabilityPtrInput
 	// The list of npm packages that were installed and used when this Worker was built.
 	PackageDependencies WorkersScriptPackageDependencyArrayInput
-	// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+	// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
 	Placement WorkersScriptPlacementPtrInput
 	// Available values: "smart", "targeted".
 	//
@@ -594,7 +599,7 @@ type workersScriptArgs struct {
 	Observability *WorkersScriptObservability `pulumi:"observability"`
 	// The list of npm packages that were installed and used when this Worker was built.
 	PackageDependencies []WorkersScriptPackageDependency `pulumi:"packageDependencies"`
-	// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+	// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
 	Placement *WorkersScriptPlacement `pulumi:"placement"`
 	// Name of the script, used in URLs and route configuration.
 	ScriptName string `pulumi:"scriptName"`
@@ -661,7 +666,7 @@ type WorkersScriptArgs struct {
 	Observability WorkersScriptObservabilityPtrInput
 	// The list of npm packages that were installed and used when this Worker was built.
 	PackageDependencies WorkersScriptPackageDependencyArrayInput
-	// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+	// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
 	Placement WorkersScriptPlacementPtrInput
 	// Name of the script, used in URLs and route configuration.
 	ScriptName pulumi.StringInput
@@ -933,7 +938,7 @@ func (o WorkersScriptOutput) PackageDependencies() WorkersScriptPackageDependenc
 	return o.ApplyT(func(v *WorkersScript) WorkersScriptPackageDependencyArrayOutput { return v.PackageDependencies }).(WorkersScriptPackageDependencyArrayOutput)
 }
 
-// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
 func (o WorkersScriptOutput) Placement() WorkersScriptPlacementOutput {
 	return o.ApplyT(func(v *WorkersScript) WorkersScriptPlacementOutput { return v.Placement }).(WorkersScriptPlacementOutput)
 }

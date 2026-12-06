@@ -13,6 +13,7 @@ import (
 
 // Accepted Permissions
 //
+// - `Stream Metadata Read`
 // - `Stream Read`
 // - `Stream Write`
 //
@@ -32,6 +33,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := cloudflare.GetStreamKey(ctx, &cloudflare.LookupStreamKeyArgs{
 //				AccountId: pulumi.StringRef("023e105f4ecef8ad9ca31a8372d0c353"),
+//				KeyId:     pulumi.StringRef("023e105f4ecef8ad9ca31a8372d0c353"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -55,6 +57,8 @@ func LookupStreamKey(ctx *pulumi.Context, args *LookupStreamKeyArgs, opts ...pul
 type LookupStreamKeyArgs struct {
 	// Identifier.
 	AccountId *string `pulumi:"accountId"`
+	// The unique identifier for the signing key. Set it to select a key of the account. When it is not set, the account's only key is used. It is required when the account has several keys, since none is preferred.
+	KeyId *string `pulumi:"keyId"`
 }
 
 // A collection of values returned by getStreamKey.
@@ -65,7 +69,7 @@ type LookupStreamKeyResult struct {
 	Created string `pulumi:"created"`
 	// Identifier.
 	Id string `pulumi:"id"`
-	// The unique identifier for the signing key.
+	// The unique identifier for the signing key. Set it to select a key of the account. When it is not set, the account's only key is used. It is required when the account has several keys, since none is preferred.
 	KeyId string `pulumi:"keyId"`
 }
 
@@ -78,6 +82,8 @@ func LookupStreamKeyOutput(ctx *pulumi.Context, args LookupStreamKeyOutputArgs, 
 type LookupStreamKeyOutputArgs struct {
 	// Identifier.
 	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
+	// The unique identifier for the signing key. Set it to select a key of the account. When it is not set, the account's only key is used. It is required when the account has several keys, since none is preferred.
+	KeyId pulumi.StringPtrInput `pulumi:"keyId"`
 }
 
 func (LookupStreamKeyOutputArgs) ElementType() reflect.Type {
@@ -114,7 +120,7 @@ func (o LookupStreamKeyResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStreamKeyResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The unique identifier for the signing key.
+// The unique identifier for the signing key. Set it to select a key of the account. When it is not set, the account's only key is used. It is required when the account has several keys, since none is preferred.
 func (o LookupStreamKeyResultOutput) KeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStreamKeyResult) string { return v.KeyId }).(pulumi.StringOutput)
 }

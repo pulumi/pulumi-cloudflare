@@ -31,6 +31,8 @@ namespace Pulumi.Cloudflare
         ///     {
         ///         ZoneId = "023e105f4ecef8ad9ca31a8372d0c353",
         ///         SettingId = "ciphers",
+        ///         Limit = 0,
+        ///         Offset = 0,
         ///     });
         /// 
         /// });
@@ -59,6 +61,8 @@ namespace Pulumi.Cloudflare
         ///     {
         ///         ZoneId = "023e105f4ecef8ad9ca31a8372d0c353",
         ///         SettingId = "ciphers",
+        ///         Limit = 0,
+        ///         Offset = 0,
         ///     });
         /// 
         /// });
@@ -87,6 +91,8 @@ namespace Pulumi.Cloudflare
         ///     {
         ///         ZoneId = "023e105f4ecef8ad9ca31a8372d0c353",
         ///         SettingId = "ciphers",
+        ///         Limit = 0,
+        ///         Offset = 0,
         ///     });
         /// 
         /// });
@@ -100,10 +106,22 @@ namespace Pulumi.Cloudflare
     public sealed class GetHostnameTlsSettingsArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
+        /// Alias for per*page. Defaults to 50 when neither per*page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000.
+        /// </summary>
+        [Input("limit")]
+        public int? Limit { get; set; }
+
+        /// <summary>
         /// Max items to fetch, default: 1000
         /// </summary>
         [Input("maxItems")]
         public int? MaxItems { get; set; }
+
+        /// <summary>
+        /// Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0.
+        /// </summary>
+        [Input("offset")]
+        public int? Offset { get; set; }
 
         /// <summary>
         /// The TLS Setting name.
@@ -127,10 +145,22 @@ namespace Pulumi.Cloudflare
     public sealed class GetHostnameTlsSettingsInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
+        /// Alias for per*page. Defaults to 50 when neither per*page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000.
+        /// </summary>
+        [Input("limit")]
+        public Input<int>? Limit { get; set; }
+
+        /// <summary>
         /// Max items to fetch, default: 1000
         /// </summary>
         [Input("maxItems")]
         public Input<int>? MaxItems { get; set; }
+
+        /// <summary>
+        /// Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0.
+        /// </summary>
+        [Input("offset")]
+        public Input<int>? Offset { get; set; }
 
         /// <summary>
         /// The TLS Setting name.
@@ -156,9 +186,17 @@ namespace Pulumi.Cloudflare
     public sealed class GetHostnameTlsSettingsResult
     {
         /// <summary>
+        /// Alias for per*page. Defaults to 50 when neither per*page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000.
+        /// </summary>
+        public readonly int? Limit;
+        /// <summary>
         /// Max items to fetch, default: 1000
         /// </summary>
         public readonly int? MaxItems;
+        /// <summary>
+        /// Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0.
+        /// </summary>
+        public readonly int? Offset;
         /// <summary>
         /// The items returned by the data source
         /// </summary>
@@ -175,7 +213,11 @@ namespace Pulumi.Cloudflare
 
         [OutputConstructor]
         private GetHostnameTlsSettingsResult(
+            int? limit,
+
             int? maxItems,
+
+            int? offset,
 
             ImmutableArray<Outputs.GetHostnameTlsSettingsResultResult> results,
 
@@ -183,7 +225,9 @@ namespace Pulumi.Cloudflare
 
             string zoneId)
         {
+            Limit = limit;
             MaxItems = maxItems;
+            Offset = offset;
             Results = results;
             SettingId = settingId;
             ZoneId = zoneId;

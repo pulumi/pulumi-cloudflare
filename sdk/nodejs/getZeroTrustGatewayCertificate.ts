@@ -5,6 +5,11 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
+ * Accepted Permissions
+ *
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -83,7 +88,7 @@ export interface GetZeroTrustGatewayCertificateResult {
      */
     readonly issuerRaw: string;
     /**
-     * Indicate the read-only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
+     * Indicate the read-only Data Localization Suite region the certificate authority's key material is pinned to. This corresponds to one of the regions selected for the account via the account region setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates that were created without a region.
      */
     readonly region: string;
     /**
@@ -95,6 +100,11 @@ export interface GetZeroTrustGatewayCertificateResult {
     readonly uploadedOn: string;
 }
 /**
+ * Accepted Permissions
+ *
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
+ *
  * ## Example Usage
  *
  * ```typescript

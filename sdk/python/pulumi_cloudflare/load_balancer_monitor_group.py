@@ -172,6 +172,11 @@ class LoadBalancerMonitorGroup(pulumi.CustomResource):
                  members: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LoadBalancerMonitorGroupMemberArgs', 'LoadBalancerMonitorGroupMemberArgsDict', 'outputs.LoadBalancerMonitorGroupMember']]]]] = None,
                  __props__=None):
         """
+        Accepted Permissions
+
+        - `Load Balancing: Monitors and Pools Read`
+        - `Load Balancing: Monitors and Pools Write`
+
         ## Example Usage
 
         ```python
@@ -209,6 +214,11 @@ class LoadBalancerMonitorGroup(pulumi.CustomResource):
                  args: LoadBalancerMonitorGroupArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
+        Accepted Permissions
+
+        - `Load Balancing: Monitors and Pools Read`
+        - `Load Balancing: Monitors and Pools Write`
+
         ## Example Usage
 
         ```python

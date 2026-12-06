@@ -77,6 +77,8 @@ def get_zero_trust_casb_webhooks(account_id: Optional[_builtins.str] = None,
     """
     Accepted Permissions
 
+    - `CASB Read`
+    - `CASB Write`
     - `Zero Trust Read`
     - `Zero Trust Write`
 
@@ -108,6 +110,8 @@ def get_zero_trust_casb_webhooks_output(account_id: pulumi.Input[Optional[_built
     """
     Accepted Permissions
 
+    - `CASB Read`
+    - `CASB Write`
     - `Zero Trust Read`
     - `Zero Trust Write`
 

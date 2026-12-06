@@ -20,6 +20,8 @@ import javax.annotation.Nullable;
 /**
  * Accepted Permissions
  * 
+ * - `CASB Read`
+ * - `CASB Write`
  * - `Zero Trust Read`
  * - `Zero Trust Write`
  * 

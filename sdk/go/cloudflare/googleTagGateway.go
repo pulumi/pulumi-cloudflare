@@ -36,8 +36,8 @@ import (
 //				ZoneId:         pulumi.String("023e105f4ecef8ad9ca31a8372d0c353"),
 //				Enabled:        pulumi.Bool(true),
 //				Endpoint:       pulumi.String("/metrics"),
-//				HideOriginalIp: pulumi.Bool(true),
 //				MeasurementId:  pulumi.String("GTM-P2F3N47Q"),
+//				HideOriginalIp: pulumi.Bool(true),
 //				SetUpTag:       pulumi.Bool(true),
 //			})
 //			if err != nil {
@@ -61,7 +61,9 @@ type GoogleTagGateway struct {
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
 	// Specifies the endpoint path for proxying Google Tag Manager requests. Use an absolute path starting with '/', with no nested paths and alphanumeric characters only (e.g. /metrics).
 	Endpoint pulumi.StringOutput `pulumi:"endpoint"`
-	// Hides the original client IP address from Google when enabled.
+	// Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+	//
+	// Deprecated: This attribute is deprecated.
 	HideOriginalIp pulumi.BoolOutput `pulumi:"hideOriginalIp"`
 	// Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX).
 	MeasurementId pulumi.StringOutput `pulumi:"measurementId"`
@@ -83,9 +85,6 @@ func NewGoogleTagGateway(ctx *pulumi.Context,
 	}
 	if args.Endpoint == nil {
 		return nil, errors.New("invalid value for required argument 'Endpoint'")
-	}
-	if args.HideOriginalIp == nil {
-		return nil, errors.New("invalid value for required argument 'HideOriginalIp'")
 	}
 	if args.MeasurementId == nil {
 		return nil, errors.New("invalid value for required argument 'MeasurementId'")
@@ -120,7 +119,9 @@ type googleTagGatewayState struct {
 	Enabled *bool `pulumi:"enabled"`
 	// Specifies the endpoint path for proxying Google Tag Manager requests. Use an absolute path starting with '/', with no nested paths and alphanumeric characters only (e.g. /metrics).
 	Endpoint *string `pulumi:"endpoint"`
-	// Hides the original client IP address from Google when enabled.
+	// Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+	//
+	// Deprecated: This attribute is deprecated.
 	HideOriginalIp *bool `pulumi:"hideOriginalIp"`
 	// Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX).
 	MeasurementId *string `pulumi:"measurementId"`
@@ -135,7 +136,9 @@ type GoogleTagGatewayState struct {
 	Enabled pulumi.BoolPtrInput
 	// Specifies the endpoint path for proxying Google Tag Manager requests. Use an absolute path starting with '/', with no nested paths and alphanumeric characters only (e.g. /metrics).
 	Endpoint pulumi.StringPtrInput
-	// Hides the original client IP address from Google when enabled.
+	// Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+	//
+	// Deprecated: This attribute is deprecated.
 	HideOriginalIp pulumi.BoolPtrInput
 	// Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX).
 	MeasurementId pulumi.StringPtrInput
@@ -160,8 +163,10 @@ type googleTagGatewayArgs struct {
 	Enabled bool `pulumi:"enabled"`
 	// Specifies the endpoint path for proxying Google Tag Manager requests. Use an absolute path starting with '/', with no nested paths and alphanumeric characters only (e.g. /metrics).
 	Endpoint string `pulumi:"endpoint"`
-	// Hides the original client IP address from Google when enabled.
-	HideOriginalIp bool `pulumi:"hideOriginalIp"`
+	// Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+	//
+	// Deprecated: This attribute is deprecated.
+	HideOriginalIp *bool `pulumi:"hideOriginalIp"`
 	// Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX).
 	MeasurementId string `pulumi:"measurementId"`
 	// Set up the associated Google Tag on the zone automatically when enabled.
@@ -176,8 +181,10 @@ type GoogleTagGatewayArgs struct {
 	Enabled pulumi.BoolInput
 	// Specifies the endpoint path for proxying Google Tag Manager requests. Use an absolute path starting with '/', with no nested paths and alphanumeric characters only (e.g. /metrics).
 	Endpoint pulumi.StringInput
-	// Hides the original client IP address from Google when enabled.
-	HideOriginalIp pulumi.BoolInput
+	// Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+	//
+	// Deprecated: This attribute is deprecated.
+	HideOriginalIp pulumi.BoolPtrInput
 	// Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX).
 	MeasurementId pulumi.StringInput
 	// Set up the associated Google Tag on the zone automatically when enabled.
@@ -283,7 +290,9 @@ func (o GoogleTagGatewayOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v *GoogleTagGateway) pulumi.StringOutput { return v.Endpoint }).(pulumi.StringOutput)
 }
 
-// Hides the original client IP address from Google when enabled.
+// Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+//
+// Deprecated: This attribute is deprecated.
 func (o GoogleTagGatewayOutput) HideOriginalIp() pulumi.BoolOutput {
 	return o.ApplyT(func(v *GoogleTagGateway) pulumi.BoolOutput { return v.HideOriginalIp }).(pulumi.BoolOutput)
 }

@@ -27,6 +27,7 @@ import * as utilities from "./utilities";
  *     protocol: "tcp/22",
  *     trafficType: "direct",
  *     argoSmartRouting: true,
+ *     edgeAlpnProtocols: ["h2"],
  *     edgeIps: {
  *         connectivity: "all",
  *         type: "dynamic",
@@ -105,6 +106,11 @@ export class SpectrumApplication extends pulumi.CustomResource {
      */
     declare public readonly dns: pulumi.Output<outputs.SpectrumApplicationDns>;
     /**
+     * ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+     * Notes: Requires tls "flexible", "full" or "strict", and is not available with trafficType "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
+     */
+    declare public readonly edgeAlpnProtocols: pulumi.Output<string[] | undefined>;
+    /**
      * The anycast edge IP configuration for the hostname of this application.
      */
     declare public readonly edgeIps: pulumi.Output<outputs.SpectrumApplicationEdgeIps>;
@@ -131,7 +137,7 @@ export class SpectrumApplication extends pulumi.CustomResource {
      */
     declare public readonly originPort: pulumi.Output<any | undefined>;
     /**
-     * Optional Worker script tag (worker ID) to use as the application's origin. Only supported for TCP applications with traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. tls may only be "off" or "flexible".
+     * Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off".
      */
     declare public readonly originWorkerId: pulumi.Output<string | undefined>;
     /**
@@ -159,7 +165,6 @@ export class SpectrumApplication extends pulumi.CustomResource {
     declare public readonly tls: pulumi.Output<string>;
     /**
      * Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `originWorkerId`.
-     * Available values: "direct", "http", "https", "worker".
      */
     declare public readonly trafficType: pulumi.Output<string>;
     /**
@@ -187,6 +192,7 @@ export class SpectrumApplication extends pulumi.CustomResource {
             resourceInputs["argoSmartRouting"] = state?.argoSmartRouting;
             resourceInputs["createdOn"] = state?.createdOn;
             resourceInputs["dns"] = state?.dns;
+            resourceInputs["edgeAlpnProtocols"] = state?.edgeAlpnProtocols;
             resourceInputs["edgeIps"] = state?.edgeIps;
             resourceInputs["ipFirewall"] = state?.ipFirewall;
             resourceInputs["modifiedOn"] = state?.modifiedOn;
@@ -215,6 +221,7 @@ export class SpectrumApplication extends pulumi.CustomResource {
             }
             resourceInputs["argoSmartRouting"] = args?.argoSmartRouting;
             resourceInputs["dns"] = args?.dns;
+            resourceInputs["edgeAlpnProtocols"] = args?.edgeAlpnProtocols;
             resourceInputs["edgeIps"] = args?.edgeIps;
             resourceInputs["ipFirewall"] = args?.ipFirewall;
             resourceInputs["originDirects"] = args?.originDirects;
@@ -255,6 +262,11 @@ export interface SpectrumApplicationState {
      */
     dns?: pulumi.Input<inputs.SpectrumApplicationDns | undefined>;
     /**
+     * ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+     * Notes: Requires tls "flexible", "full" or "strict", and is not available with trafficType "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
+     */
+    edgeAlpnProtocols?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * The anycast edge IP configuration for the hostname of this application.
      */
     edgeIps?: pulumi.Input<inputs.SpectrumApplicationEdgeIps | undefined>;
@@ -281,7 +293,7 @@ export interface SpectrumApplicationState {
      */
     originPort?: any | undefined;
     /**
-     * Optional Worker script tag (worker ID) to use as the application's origin. Only supported for TCP applications with traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. tls may only be "off" or "flexible".
+     * Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off".
      */
     originWorkerId?: pulumi.Input<string | undefined>;
     /**
@@ -309,7 +321,6 @@ export interface SpectrumApplicationState {
     tls?: pulumi.Input<string | undefined>;
     /**
      * Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `originWorkerId`.
-     * Available values: "direct", "http", "https", "worker".
      */
     trafficType?: pulumi.Input<string | undefined>;
     /**
@@ -336,6 +347,11 @@ export interface SpectrumApplicationArgs {
      */
     dns: pulumi.Input<inputs.SpectrumApplicationDns>;
     /**
+     * ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+     * Notes: Requires tls "flexible", "full" or "strict", and is not available with trafficType "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
+     */
+    edgeAlpnProtocols?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * The anycast edge IP configuration for the hostname of this application.
      */
     edgeIps?: pulumi.Input<inputs.SpectrumApplicationEdgeIps | undefined>;
@@ -358,7 +374,7 @@ export interface SpectrumApplicationArgs {
      */
     originPort?: any | undefined;
     /**
-     * Optional Worker script tag (worker ID) to use as the application's origin. Only supported for TCP applications with traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. tls may only be "off" or "flexible".
+     * Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off".
      */
     originWorkerId?: pulumi.Input<string | undefined>;
     /**
@@ -377,7 +393,6 @@ export interface SpectrumApplicationArgs {
     tls?: pulumi.Input<string | undefined>;
     /**
      * Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `originWorkerId`.
-     * Available values: "direct", "http", "https", "worker".
      */
     trafficType?: pulumi.Input<string | undefined>;
     /**

@@ -76,7 +76,8 @@ type LookupWorkersScriptResult struct {
 	AccountId *string                 `pulumi:"accountId"`
 	Filter    *GetWorkersScriptFilter `pulumi:"filter"`
 	// Name of the script.
-	Id     string `pulumi:"id"`
+	Id string `pulumi:"id"`
+	// The script of a Worker in service worker syntax.
 	Script string `pulumi:"script"`
 	// Name of the script.
 	ScriptName *string `pulumi:"scriptName"`
@@ -129,6 +130,7 @@ func (o LookupWorkersScriptResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupWorkersScriptResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// The script of a Worker in service worker syntax.
 func (o LookupWorkersScriptResultOutput) Script() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupWorkersScriptResult) string { return v.Script }).(pulumi.StringOutput)
 }

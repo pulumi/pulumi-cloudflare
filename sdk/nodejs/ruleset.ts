@@ -28,6 +28,31 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
+ * ## Rules passed through a module variable
+ *
+ * When `rules` reach this resource through a module variable with an object type,
+ * Terraform silently drops every attribute the type doesn't declare. Those fields
+ * arrive as `null`, and the plan shows them being removed, even right after
+ * `pulumi import`. Fields often missed this way include
+ * `action_parameters.phases`, `products`, `ruleset`, `rulesets` and `rules`, and
+ * `ratelimit.counting_expression`.
+ *
+ * > Don't apply a plan that shows these removals. The apply removes the fields
+ *    from the live rules.
+ *
+ * Declare every attribute your rules use in the variable's type:
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ *
+ * const config = new pulumi.Config();
+ * const rules = config.requireObject<Array<{action?: string, actionParameters?: {id?: string, phases?: Array<string>, products?: Array<string>, rules?: Record<string, Array<string>>, ruleset?: string, rulesets?: Array<string>}, description?: string, enabled?: boolean, expression?: string, ratelimit?: {characteristics?: Array<string>, countingExpression?: string, mitigationTimeout?: number, period?: number, requestsPerPeriod?: number}, ref?: string}>>("rules");
+ * ```
+ *
+ * Or use `type = any` for the variable. To check, evaluate the rules value the
+ * module passes to this resource in `terraform console`. Dropped fields are
+ * missing from it.
+ *
  * ## Import
  *
  * ```sh

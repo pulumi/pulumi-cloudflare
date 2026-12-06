@@ -313,9 +313,19 @@ public class ZeroTrustAccessAiControlsMcpServer extends com.pulumi.resources.Cus
     public Output<Boolean> secureWebGateway() {
         return this.secureWebGateway;
     }
+    /**
+     * Current sync state of the server
+     * Available values: &#34;waiting&#34;, &#34;ready&#34;, &#34;stale&#34;, &#34;error&#34;.
+     * 
+     */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
+    /**
+     * @return Current sync state of the server
+     * Available values: &#34;waiting&#34;, &#34;ready&#34;, &#34;stale&#34;, &#34;error&#34;.
+     * 
+     */
     public Output<String> status() {
         return this.status;
     }

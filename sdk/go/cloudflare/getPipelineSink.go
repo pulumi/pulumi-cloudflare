@@ -72,7 +72,9 @@ type LookupPipelineSinkResult struct {
 	// Defines the output data format of a sink.
 	Format GetPipelineSinkFormat `pulumi:"format"`
 	// Specifies the publid ID of the sink.
-	Id         string `pulumi:"id"`
+	Id string `pulumi:"id"`
+	// Indicates the latest version of this sink.
+	Latest     int    `pulumi:"latest"`
 	ModifiedAt string `pulumi:"modifiedAt"`
 	// Defines the name of the Sink.
 	Name string `pulumi:"name"`
@@ -83,6 +85,10 @@ type LookupPipelineSinkResult struct {
 	// Specifies the type of sink.
 	// Available values: "r2", "r2*data*catalog", "basinCatalog".
 	Type string `pulumi:"type"`
+	// Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+	UsedBies []GetPipelineSinkUsedBy `pulumi:"usedBies"`
+	// Indicates the version of this sink.
+	Version int `pulumi:"version"`
 }
 
 func LookupPipelineSinkOutput(ctx *pulumi.Context, args LookupPipelineSinkOutputArgs, opts ...pulumi.InvokeOption) LookupPipelineSinkResultOutput {
@@ -146,6 +152,11 @@ func (o LookupPipelineSinkResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPipelineSinkResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// Indicates the latest version of this sink.
+func (o LookupPipelineSinkResultOutput) Latest() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupPipelineSinkResult) int { return v.Latest }).(pulumi.IntOutput)
+}
+
 func (o LookupPipelineSinkResultOutput) ModifiedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPipelineSinkResult) string { return v.ModifiedAt }).(pulumi.StringOutput)
 }
@@ -169,6 +180,16 @@ func (o LookupPipelineSinkResultOutput) SinkId() pulumi.StringPtrOutput {
 // Available values: "r2", "r2*data*catalog", "basinCatalog".
 func (o LookupPipelineSinkResultOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPipelineSinkResult) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+func (o LookupPipelineSinkResultOutput) UsedBies() GetPipelineSinkUsedByArrayOutput {
+	return o.ApplyT(func(v LookupPipelineSinkResult) []GetPipelineSinkUsedBy { return v.UsedBies }).(GetPipelineSinkUsedByArrayOutput)
+}
+
+// Indicates the version of this sink.
+func (o LookupPipelineSinkResultOutput) Version() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupPipelineSinkResult) int { return v.Version }).(pulumi.IntOutput)
 }
 
 func init() {

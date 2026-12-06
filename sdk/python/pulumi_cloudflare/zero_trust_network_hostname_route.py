@@ -426,7 +426,7 @@ class ZeroTrustNetworkHostnameRoute(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def comment(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def comment(self) -> pulumi.Output[_builtins.str]:
         """
         An optional description of the hostname route.
         """

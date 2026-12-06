@@ -28,7 +28,7 @@ class GetPipelineSinkResult:
     """
     A collection of values returned by getPipelineSink.
     """
-    def __init__(__self__, account_id=None, config=None, created_at=None, filter=None, format=None, id=None, modified_at=None, name=None, schema=None, sink_id=None, type=None):
+    def __init__(__self__, account_id=None, config=None, created_at=None, filter=None, format=None, id=None, latest=None, modified_at=None, name=None, schema=None, sink_id=None, type=None, used_bies=None, version=None):
         if account_id and not isinstance(account_id, str):
             raise TypeError("Expected argument 'account_id' to be a str")
         pulumi.set(__self__, "account_id", account_id)
@@ -47,6 +47,9 @@ class GetPipelineSinkResult:
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
+        if latest and not isinstance(latest, int):
+            raise TypeError("Expected argument 'latest' to be a int")
+        pulumi.set(__self__, "latest", latest)
         if modified_at and not isinstance(modified_at, str):
             raise TypeError("Expected argument 'modified_at' to be a str")
         pulumi.set(__self__, "modified_at", modified_at)
@@ -62,6 +65,12 @@ class GetPipelineSinkResult:
         if type and not isinstance(type, str):
             raise TypeError("Expected argument 'type' to be a str")
         pulumi.set(__self__, "type", type)
+        if used_bies and not isinstance(used_bies, list):
+            raise TypeError("Expected argument 'used_bies' to be a list")
+        pulumi.set(__self__, "used_bies", used_bies)
+        if version and not isinstance(version, int):
+            raise TypeError("Expected argument 'version' to be a int")
+        pulumi.set(__self__, "version", version)
 
     @_builtins.property
     @pulumi.getter(name="accountId")
@@ -106,6 +115,14 @@ class GetPipelineSinkResult:
         return pulumi.get(self, "id")
 
     @_builtins.property
+    @pulumi.getter
+    def latest(self) -> _builtins.int:
+        """
+        Indicates the latest version of this sink.
+        """
+        return pulumi.get(self, "latest")
+
+    @_builtins.property
     @pulumi.getter(name="modifiedAt")
     def modified_at(self) -> _builtins.str:
         return pulumi.get(self, "modified_at")
@@ -143,6 +160,22 @@ class GetPipelineSinkResult:
         """
         return pulumi.get(self, "type")
 
+    @_builtins.property
+    @pulumi.getter(name="usedBies")
+    def used_bies(self) -> Sequence['outputs.GetPipelineSinkUsedByResult']:
+        """
+        Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+        """
+        return pulumi.get(self, "used_bies")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> _builtins.int:
+        """
+        Indicates the version of this sink.
+        """
+        return pulumi.get(self, "version")
+
 
 class AwaitableGetPipelineSinkResult(GetPipelineSinkResult):
     # pylint: disable=using-constant-test
@@ -156,11 +189,14 @@ class AwaitableGetPipelineSinkResult(GetPipelineSinkResult):
             filter=self.filter,
             format=self.format,
             id=self.id,
+            latest=self.latest,
             modified_at=self.modified_at,
             name=self.name,
             schema=self.schema,
             sink_id=self.sink_id,
-            type=self.type)
+            type=self.type,
+            used_bies=self.used_bies,
+            version=self.version)
 
 
 def get_pipeline_sink(account_id: Optional[_builtins.str] = None,
@@ -201,11 +237,14 @@ def get_pipeline_sink(account_id: Optional[_builtins.str] = None,
         filter=pulumi.get(__ret__, 'filter'),
         format=pulumi.get(__ret__, 'format'),
         id=pulumi.get(__ret__, 'id'),
+        latest=pulumi.get(__ret__, 'latest'),
         modified_at=pulumi.get(__ret__, 'modified_at'),
         name=pulumi.get(__ret__, 'name'),
         schema=pulumi.get(__ret__, 'schema'),
         sink_id=pulumi.get(__ret__, 'sink_id'),
-        type=pulumi.get(__ret__, 'type'))
+        type=pulumi.get(__ret__, 'type'),
+        used_bies=pulumi.get(__ret__, 'used_bies'),
+        version=pulumi.get(__ret__, 'version'))
 def get_pipeline_sink_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                              filter: pulumi.Input[Optional[Optional[Union['GetPipelineSinkFilterArgs', 'GetPipelineSinkFilterArgsDict', 'outputs.GetPipelineSinkFilterResult']]]] = None,
                              sink_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -243,8 +282,11 @@ def get_pipeline_sink_output(account_id: pulumi.Input[Optional[Optional[_builtin
         filter=pulumi.get(__response__, 'filter'),
         format=pulumi.get(__response__, 'format'),
         id=pulumi.get(__response__, 'id'),
+        latest=pulumi.get(__response__, 'latest'),
         modified_at=pulumi.get(__response__, 'modified_at'),
         name=pulumi.get(__response__, 'name'),
         schema=pulumi.get(__response__, 'schema'),
         sink_id=pulumi.get(__response__, 'sink_id'),
-        type=pulumi.get(__response__, 'type')))
+        type=pulumi.get(__response__, 'type'),
+        used_bies=pulumi.get(__response__, 'used_bies'),
+        version=pulumi.get(__response__, 'version')))

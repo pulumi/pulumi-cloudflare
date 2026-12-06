@@ -111,6 +111,8 @@ class LogpullRetention(pulumi.CustomResource):
 
         - `Logs Read`
         - `Logs Write`
+        - `Observability Read`
+        - `Observability Write`
 
         ## Example Usage
 
@@ -146,6 +148,8 @@ class LogpullRetention(pulumi.CustomResource):
 
         - `Logs Read`
         - `Logs Write`
+        - `Observability Read`
+        - `Observability Write`
 
         ## Example Usage
 

@@ -9,8 +9,14 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `Access: Identity Providers Read`
+ * - `Access: Identity Providers Write`
  * - `Access: Organizations, Identity Providers, and Groups Read`
  * - `Access: Organizations, Identity Providers, and Groups Write`
+ * - `Individual Access Identity Provider Admin`
+ * - `Individual Access Identity Provider Read`
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
  *
  * ## Example Usage
  *
@@ -86,8 +92,14 @@ export interface GetZeroTrustAccessIdentityProvidersResult {
 /**
  * Accepted Permissions
  *
+ * - `Access: Identity Providers Read`
+ * - `Access: Identity Providers Write`
  * - `Access: Organizations, Identity Providers, and Groups Read`
  * - `Access: Organizations, Identity Providers, and Groups Write`
+ * - `Individual Access Identity Provider Admin`
+ * - `Individual Access Identity Provider Read`
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
  *
  * ## Example Usage
  *

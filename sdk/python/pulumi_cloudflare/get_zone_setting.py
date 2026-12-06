@@ -45,8 +45,8 @@ class GetZoneSettingResult:
         if time_remaining and not isinstance(time_remaining, float):
             raise TypeError("Expected argument 'time_remaining' to be a float")
         pulumi.set(__self__, "time_remaining", time_remaining)
-        if value and not isinstance(value, str):
-            raise TypeError("Expected argument 'value' to be a str")
+        if value and not isinstance(value, dict):
+            raise TypeError("Expected argument 'value' to be a dict")
         pulumi.set(__self__, "value", value)
         if zone_id and not isinstance(zone_id, str):
             raise TypeError("Expected argument 'zone_id' to be a str")
@@ -99,7 +99,7 @@ class GetZoneSettingResult:
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> Any:
         return pulumi.get(self, "value")
 
     @_builtins.property
@@ -133,6 +133,12 @@ def get_zone_setting(setting_id: Optional[_builtins.str] = None,
     """
     Accepted Permissions
 
+    - `Workers Admin`
+    - `Workers Content Read-Only`
+    - `Workers Editor`
+    - `Workers Metadata Read-Only`
+    - `Workers Routes Read`
+    - `Workers Routes Write`
     - `Zone Settings Read`
     - `Zone Settings Write`
 
@@ -145,7 +151,7 @@ def get_zone_setting(setting_id: Optional[_builtins.str] = None,
 
     | Setting ID | Value Type | Description |
     |---|---|---|
-    | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. |
+    | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. Changing this setting does no... |
     | `advanced_ddos` | `"on"` / `"off"` | Advanced protection from Distributed Denial of Service (DDoS) attacks on your... |
     | `aegis` | Object | Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your... |
     | `always_online` | `"on"` / `"off"` | When enabled, Cloudflare serves limited copies of web pages available from th... |
@@ -186,7 +192,7 @@ def get_zone_setting(setting_id: Optional[_builtins.str] = None,
     | `pre_render` | `"on"` / `"off"` | When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI c... |
     | `prefetch_preload` | `"on"` / `"off"` | Cloudflare will prefetch any URLs that are included in the response headers. ... |
     | `privacy_pass` | `"on"` / `"off"` | Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to... |
-    | `proxy_read_timeout` | Number | Maximum time between two read operations from origin. |
+    | `proxy_read_timeout` | String | Maximum time in seconds between two read operations from origin, from `"1"` to `"6000"`. |
     | `pseudo_ipv4` | `"off"`, `"add_header"`, `"overwrite_header"` | The value set for the Pseudo IPv4 setting. |
     | `redirects_for_ai_training` | `"on"` / `"off"` | When enabled, Cloudflare will redirect verified AI training crawlers to canon... |
     | `replace_insecure_js` | `"on"` / `"off"` | Automatically replace insecure JavaScript libraries with safer and faster alt... |
@@ -201,7 +207,7 @@ def get_zone_setting(setting_id: Optional[_builtins.str] = None,
     | `ssl` | `"off"`, `"flexible"`, `"full"`, `"strict"` | SSL encrypts your visitor's connection and safeguards credit card numbers and... |
     | `ssl_recommender` | Uses `enabled` attr | Enrollment in the SSL/TLS Recommender service which tries to detect and recom... |
     | `tls_1_2_only` | `"on"` / `"off"` | Only allows TLS1.2. |
-    | `tls_1_3` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. |
+    | `tls_1_3` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. ... |
     | `tls_client_auth` | `"on"` / `"off"` | TLS Client Auth requires Cloudflare to connect to your origin server using a ... |
     | `transformations` | `"on"`, `"off"`, `"open"` | Media Transformations provides on-demand resizing, conversion and optimizatio... |
     | `transformations_allowed_origins` | String | Media Transformations Allowed Origins restricts transformations for images an... |
@@ -250,6 +256,12 @@ def get_zone_setting_output(setting_id: pulumi.Input[Optional[_builtins.str]] = 
     """
     Accepted Permissions
 
+    - `Workers Admin`
+    - `Workers Content Read-Only`
+    - `Workers Editor`
+    - `Workers Metadata Read-Only`
+    - `Workers Routes Read`
+    - `Workers Routes Write`
     - `Zone Settings Read`
     - `Zone Settings Write`
 
@@ -262,7 +274,7 @@ def get_zone_setting_output(setting_id: pulumi.Input[Optional[_builtins.str]] = 
 
     | Setting ID | Value Type | Description |
     |---|---|---|
-    | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. |
+    | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. Changing this setting does no... |
     | `advanced_ddos` | `"on"` / `"off"` | Advanced protection from Distributed Denial of Service (DDoS) attacks on your... |
     | `aegis` | Object | Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your... |
     | `always_online` | `"on"` / `"off"` | When enabled, Cloudflare serves limited copies of web pages available from th... |
@@ -303,7 +315,7 @@ def get_zone_setting_output(setting_id: pulumi.Input[Optional[_builtins.str]] = 
     | `pre_render` | `"on"` / `"off"` | When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI c... |
     | `prefetch_preload` | `"on"` / `"off"` | Cloudflare will prefetch any URLs that are included in the response headers. ... |
     | `privacy_pass` | `"on"` / `"off"` | Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to... |
-    | `proxy_read_timeout` | Number | Maximum time between two read operations from origin. |
+    | `proxy_read_timeout` | String | Maximum time in seconds between two read operations from origin, from `"1"` to `"6000"`. |
     | `pseudo_ipv4` | `"off"`, `"add_header"`, `"overwrite_header"` | The value set for the Pseudo IPv4 setting. |
     | `redirects_for_ai_training` | `"on"` / `"off"` | When enabled, Cloudflare will redirect verified AI training crawlers to canon... |
     | `replace_insecure_js` | `"on"` / `"off"` | Automatically replace insecure JavaScript libraries with safer and faster alt... |
@@ -318,7 +330,7 @@ def get_zone_setting_output(setting_id: pulumi.Input[Optional[_builtins.str]] = 
     | `ssl` | `"off"`, `"flexible"`, `"full"`, `"strict"` | SSL encrypts your visitor's connection and safeguards credit card numbers and... |
     | `ssl_recommender` | Uses `enabled` attr | Enrollment in the SSL/TLS Recommender service which tries to detect and recom... |
     | `tls_1_2_only` | `"on"` / `"off"` | Only allows TLS1.2. |
-    | `tls_1_3` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. |
+    | `tls_1_3` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. ... |
     | `tls_client_auth` | `"on"` / `"off"` | TLS Client Auth requires Cloudflare to connect to your origin server using a ... |
     | `transformations` | `"on"`, `"off"`, `"open"` | Media Transformations provides on-demand resizing, conversion and optimizatio... |
     | `transformations_allowed_origins` | String | Media Transformations Allowed Origins restricts transformations for images an... |

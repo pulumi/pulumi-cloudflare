@@ -52,7 +52,9 @@ export interface GetGoogleTagGatewayResult {
      */
     readonly endpoint: string;
     /**
-     * Hides the original client IP address from Google when enabled.
+     * Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+     *
+     * @deprecated This attribute is deprecated.
      */
     readonly hideOriginalIp: boolean;
     /**

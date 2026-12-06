@@ -80,6 +80,7 @@ def get_stream_watermarks(account_id: Optional[_builtins.str] = None,
     """
     Accepted Permissions
 
+    - `Stream Metadata Read`
     - `Stream Read`
     - `Stream Write`
 
@@ -112,6 +113,7 @@ def get_stream_watermarks_output(account_id: pulumi.Input[Optional[Optional[_bui
     """
     Accepted Permissions
 
+    - `Stream Metadata Read`
     - `Stream Read`
     - `Stream Write`
 

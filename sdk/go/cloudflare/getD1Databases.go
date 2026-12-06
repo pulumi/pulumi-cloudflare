@@ -13,6 +13,8 @@ import (
 
 // Accepted Permissions
 //
+// - `AI Search Index Engine`
+// - `D1 Metadata Read`
 // - `D1 Read`
 // - `D1 Write`
 //
@@ -32,7 +34,10 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := cloudflare.GetD1Databases(ctx, &cloudflare.LookupD1DatabasesArgs{
 //				AccountId: pulumi.StringRef("023e105f4ecef8ad9ca31a8372d0c353"),
-//				Name:      pulumi.StringRef("name"),
+//				Fields: []string{
+//					"uuid",
+//				},
+//				Name: pulumi.StringRef("name"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -56,6 +61,8 @@ func LookupD1Databases(ctx *pulumi.Context, args *LookupD1DatabasesArgs, opts ..
 type LookupD1DatabasesArgs struct {
 	// Account identifier tag.
 	AccountId *string `pulumi:"accountId"`
+	// Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+	Fields []string `pulumi:"fields"`
 	// Max items to fetch, default: 1000
 	MaxItems *int `pulumi:"maxItems"`
 	// a database name to search for.
@@ -66,6 +73,8 @@ type LookupD1DatabasesArgs struct {
 type LookupD1DatabasesResult struct {
 	// Account identifier tag.
 	AccountId *string `pulumi:"accountId"`
+	// Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+	Fields []string `pulumi:"fields"`
 	// Max items to fetch, default: 1000
 	MaxItems *int `pulumi:"maxItems"`
 	// a database name to search for.
@@ -83,6 +92,8 @@ func LookupD1DatabasesOutput(ctx *pulumi.Context, args LookupD1DatabasesOutputAr
 type LookupD1DatabasesOutputArgs struct {
 	// Account identifier tag.
 	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
+	// Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+	Fields pulumi.StringArrayInput `pulumi:"fields"`
 	// Max items to fetch, default: 1000
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 	// a database name to search for.
@@ -111,6 +122,11 @@ func (o LookupD1DatabasesResultOutput) ToLookupD1DatabasesResultOutputWithContex
 // Account identifier tag.
 func (o LookupD1DatabasesResultOutput) AccountId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupD1DatabasesResult) *string { return v.AccountId }).(pulumi.StringPtrOutput)
+}
+
+// Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+func (o LookupD1DatabasesResultOutput) Fields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v LookupD1DatabasesResult) []string { return v.Fields }).(pulumi.StringArrayOutput)
 }
 
 // Max items to fetch, default: 1000

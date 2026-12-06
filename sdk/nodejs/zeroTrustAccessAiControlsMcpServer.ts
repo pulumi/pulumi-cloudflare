@@ -148,6 +148,10 @@ export class ZeroTrustAccessAiControlsMcpServer extends pulumi.CustomResource {
      * Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
      */
     declare public readonly secureWebGateway: pulumi.Output<boolean>;
+    /**
+     * Current sync state of the server
+     * Available values: "waiting", "ready", "stale", "error".
+     */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     declare public /*out*/ readonly tools: pulumi.Output<{[key: string]: string}[]>;
     /**
@@ -313,6 +317,10 @@ export interface ZeroTrustAccessAiControlsMcpServerState {
      * Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
      */
     secureWebGateway?: pulumi.Input<boolean | undefined>;
+    /**
+     * Current sync state of the server
+     * Available values: "waiting", "ready", "stale", "error".
+     */
     status?: pulumi.Input<string | undefined>;
     tools?: pulumi.Input<pulumi.Input<{[key: string]: pulumi.Input<string>}>[] | undefined>;
     /**

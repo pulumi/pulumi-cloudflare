@@ -79,8 +79,10 @@ type LookupWorkerResult struct {
 	// When the Worker's most recent deployment was created. `null` if the Worker has never been deployed.
 	DeployedOn string           `pulumi:"deployedOn"`
 	Filter     *GetWorkerFilter `pulumi:"filter"`
-	// Identifier for the Worker, which can be ID or name.
+	// Lookup identifier for the Worker, which can be ID or name. Use immutableId for the immutable Worker ID returned by the API.
 	Id string `pulumi:"id"`
+	// Immutable ID of the Worker returned by the API, independent of whether workerId is an ID or name. Use this ID when scoping account API tokens to the Worker.
+	ImmutableId string `pulumi:"immutableId"`
 	// Whether logpush is enabled for the Worker.
 	Logpush bool `pulumi:"logpush"`
 	// Name of the Worker.
@@ -155,9 +157,14 @@ func (o LookupWorkerResultOutput) Filter() GetWorkerFilterPtrOutput {
 	return o.ApplyT(func(v LookupWorkerResult) *GetWorkerFilter { return v.Filter }).(GetWorkerFilterPtrOutput)
 }
 
-// Identifier for the Worker, which can be ID or name.
+// Lookup identifier for the Worker, which can be ID or name. Use immutableId for the immutable Worker ID returned by the API.
 func (o LookupWorkerResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupWorkerResult) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Immutable ID of the Worker returned by the API, independent of whether workerId is an ID or name. Use this ID when scoping account API tokens to the Worker.
+func (o LookupWorkerResultOutput) ImmutableId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupWorkerResult) string { return v.ImmutableId }).(pulumi.StringOutput)
 }
 
 // Whether logpush is enabled for the Worker.

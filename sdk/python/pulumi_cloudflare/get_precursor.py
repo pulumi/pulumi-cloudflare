@@ -105,6 +105,11 @@ class AwaitableGetPrecursorResult(GetPrecursorResult):
 def get_precursor(zone_id: Optional[_builtins.str] = None,
                   opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetPrecursorResult:
     """
+    Accepted Permissions
+
+    - `Precursor Read`
+    - `Precursor Write`
+
     ## Example Usage
 
     ```python
@@ -131,6 +136,11 @@ def get_precursor(zone_id: Optional[_builtins.str] = None,
 def get_precursor_output(zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPrecursorResult]:
     """
+    Accepted Permissions
+
+    - `Precursor Read`
+    - `Precursor Write`
+
     ## Example Usage
 
     ```python

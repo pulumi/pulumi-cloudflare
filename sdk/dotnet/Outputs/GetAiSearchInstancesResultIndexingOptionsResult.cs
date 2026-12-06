@@ -14,6 +14,10 @@ namespace Pulumi.Cloudflare.Outputs
     public sealed class GetAiSearchInstancesResultIndexingOptionsResult
     {
         /// <summary>
+        /// Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+        /// </summary>
+        public readonly bool FileSummary;
+        /// <summary>
         /// Available values: "porter", "trigram".
         /// </summary>
         public readonly string KeywordTokenizer;
@@ -21,10 +25,13 @@ namespace Pulumi.Cloudflare.Outputs
 
         [OutputConstructor]
         private GetAiSearchInstancesResultIndexingOptionsResult(
+            bool fileSummary,
+
             string keywordTokenizer,
 
             bool useOcr)
         {
+            FileSummary = fileSummary;
             KeywordTokenizer = keywordTokenizer;
             UseOcr = useOcr;
         }

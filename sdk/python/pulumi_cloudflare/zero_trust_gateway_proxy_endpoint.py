@@ -216,6 +216,11 @@ class ZeroTrustGatewayProxyEndpoint(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
+        Accepted Permissions
+
+        - `Zero Trust Read`
+        - `Zero Trust Write`
+
         ## Example Usage
 
         ```python
@@ -250,6 +255,11 @@ class ZeroTrustGatewayProxyEndpoint(pulumi.CustomResource):
                  args: ZeroTrustGatewayProxyEndpointArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
+        Accepted Permissions
+
+        - `Zero Trust Read`
+        - `Zero Trust Write`
+
         ## Example Usage
 
         ```python

@@ -7,6 +7,7 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `Stream Metadata Read`
  * - `Stream Read`
  * - `Stream Write`
  *

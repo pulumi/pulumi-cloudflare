@@ -9,8 +9,13 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `Queues Metadata Read`
  * - `Queues Read`
  * - `Queues Write`
+ * - `Workers Admin`
+ * - `Workers Content Read-Only`
+ * - `Workers Editor`
+ * - `Workers Metadata Read-Only`
  * - `Workers Scripts Read`
  * - `Workers Scripts Write`
  *
@@ -31,6 +36,7 @@ export function getQueueConsumer(args: GetQueueConsumerArgs, opts?: pulumi.Invok
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("cloudflare:index/getQueueConsumer:getQueueConsumer", {
         "accountId": args.accountId,
+        "consumerId": args.consumerId,
         "queueId": args.queueId,
     }, opts);
 }
@@ -43,6 +49,10 @@ export interface GetQueueConsumerArgs {
      * A Resource identifier.
      */
     accountId: string;
+    /**
+     * A Resource identifier.
+     */
+    consumerId: string;
     /**
      * A Resource identifier.
      */
@@ -69,6 +79,10 @@ export interface GetQueueConsumerResult {
     /**
      * A Resource identifier.
      */
+    readonly id: string;
+    /**
+     * A Resource identifier.
+     */
     readonly queueId: string;
     readonly queueName: string;
     /**
@@ -84,8 +98,13 @@ export interface GetQueueConsumerResult {
 /**
  * Accepted Permissions
  *
+ * - `Queues Metadata Read`
  * - `Queues Read`
  * - `Queues Write`
+ * - `Workers Admin`
+ * - `Workers Content Read-Only`
+ * - `Workers Editor`
+ * - `Workers Metadata Read-Only`
  * - `Workers Scripts Read`
  * - `Workers Scripts Write`
  *
@@ -106,6 +125,7 @@ export function getQueueConsumerOutput(args: GetQueueConsumerOutputArgs, opts?: 
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("cloudflare:index/getQueueConsumer:getQueueConsumer", {
         "accountId": args.accountId,
+        "consumerId": args.consumerId,
         "queueId": args.queueId,
     }, opts);
 }
@@ -118,6 +138,10 @@ export interface GetQueueConsumerOutputArgs {
      * A Resource identifier.
      */
     accountId: pulumi.Input<string>;
+    /**
+     * A Resource identifier.
+     */
+    consumerId: pulumi.Input<string>;
     /**
      * A Resource identifier.
      */

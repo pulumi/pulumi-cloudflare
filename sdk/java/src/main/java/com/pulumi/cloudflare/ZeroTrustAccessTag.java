@@ -16,6 +16,15 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 /**
+ * Accepted Permissions
+ * 
+ * - `Access: Apps and Policies Read`
+ * - `Access: Apps and Policies Write`
+ * - `Access: Tags Read`
+ * - `Access: Tags Write`
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
+ * 
  * ## Example Usage
  * 
  * <pre>

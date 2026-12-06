@@ -61,6 +61,51 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ## Rules passed through a module variable
+ * 
+ * When `rules` reach this resource through a module variable with an object type,
+ * Terraform silently drops every attribute the type doesn&#39;t declare. Those fields
+ * arrive as `null`, and the plan shows them being removed, even right after
+ * `pulumi import`. Fields often missed this way include
+ * `action_parameters.phases`, `products`, `ruleset`, `rulesets` and `rules`, and
+ * `ratelimit.counting_expression`.
+ * 
+ * &gt; Don&#39;t apply a plan that shows these removals. The apply removes the fields
+ *    from the live rules.
+ * 
+ * Declare every attribute your rules use in the variable&#39;s type:
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         final var config = ctx.config();
+ *         final var rules = config.requireObject("rules", com.pulumi.core.TypeShape.list(Object.class));
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * Or use `type = any` for the variable. To check, evaluate the rules value the
+ * module passes to this resource in `terraform console`. Dropped fields are
+ * missing from it.
+ * 
  * ## Import
  * 
  * ```sh

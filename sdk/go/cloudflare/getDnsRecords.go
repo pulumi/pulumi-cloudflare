@@ -46,12 +46,14 @@ import (
 //					Exact:      pulumi.StringRef("127.0.0.1"),
 //					Startswith: pulumi.StringRef("127.0."),
 //				},
+//				Cursor: pulumi.StringRef("cursor"),
 //				Name: cloudflare.GetDnsRecordsName{
 //					Contains:   pulumi.StringRef("w.example."),
 //					Endswith:   pulumi.StringRef(".example.com"),
 //					Exact:      pulumi.StringRef("www.example.com"),
 //					Startswith: pulumi.StringRef("www.example"),
 //				},
+//				PrevCursor:     pulumi.StringRef("x"),
 //				Search:         pulumi.StringRef("www.cloudflare.com"),
 //				ShadowedByName: pulumi.StringRef("sub.example.com"),
 //				ShadowingName:  pulumi.StringRef("www.sub.example.com"),
@@ -87,6 +89,8 @@ func LookupDnsRecords(ctx *pulumi.Context, args *LookupDnsRecordsArgs, opts ...p
 type LookupDnsRecordsArgs struct {
 	Comment *GetDnsRecordsComment `pulumi:"comment"`
 	Content *GetDnsRecordsContent `pulumi:"content"`
+	// Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prevCursor`.
+	Cursor *string `pulumi:"cursor"`
 	// Direction to order DNS records in.
 	// Available values: "asc", "desc".
 	Direction *string `pulumi:"direction"`
@@ -99,8 +103,10 @@ type LookupDnsRecordsArgs struct {
 	MaxItems *int               `pulumi:"maxItems"`
 	Name     *GetDnsRecordsName `pulumi:"name"`
 	// Field to order DNS records by.
-	// Available values: "type", "name", "content", "ttl", "proxied".
+	// Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
 	Order *string `pulumi:"order"`
+	// Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+	PrevCursor *string `pulumi:"prevCursor"`
 	// Whether the record is receiving the performance and security benefits of Cloudflare.
 	Proxied *bool `pulumi:"proxied"`
 	// Allows searching in multiple properties of a DNS record simultaneously. This parameter is intended for human users, not automation. Its exact behavior is intentionally left unspecified and is subject to change in the future. This parameter works independently of the `match` setting. For automated searches, please use the other available parameters.
@@ -110,7 +116,7 @@ type LookupDnsRecordsArgs struct {
 	// Returns NS records that shadow the given name, searching at the name itself and each of its ancestor names within the zone, excluding the zone apex. The value must be a subdomain of the zone; the zone apex is not accepted. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
 	ShadowingName *string           `pulumi:"shadowingName"`
 	Tag           *GetDnsRecordsTag `pulumi:"tag"`
-	// Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+	// Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
 	// Available values: "any", "all".
 	TagMatch *string `pulumi:"tagMatch"`
 	// Record type.
@@ -124,6 +130,8 @@ type LookupDnsRecordsArgs struct {
 type LookupDnsRecordsResult struct {
 	Comment *GetDnsRecordsComment `pulumi:"comment"`
 	Content *GetDnsRecordsContent `pulumi:"content"`
+	// Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prevCursor`.
+	Cursor *string `pulumi:"cursor"`
 	// Direction to order DNS records in.
 	// Available values: "asc", "desc".
 	Direction string `pulumi:"direction"`
@@ -136,8 +144,10 @@ type LookupDnsRecordsResult struct {
 	MaxItems *int               `pulumi:"maxItems"`
 	Name     *GetDnsRecordsName `pulumi:"name"`
 	// Field to order DNS records by.
-	// Available values: "type", "name", "content", "ttl", "proxied".
+	// Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
 	Order string `pulumi:"order"`
+	// Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+	PrevCursor *string `pulumi:"prevCursor"`
 	// Whether the record is receiving the performance and security benefits of Cloudflare.
 	Proxied bool `pulumi:"proxied"`
 	// The items returned by the data source
@@ -149,7 +159,7 @@ type LookupDnsRecordsResult struct {
 	// Returns NS records that shadow the given name, searching at the name itself and each of its ancestor names within the zone, excluding the zone apex. The value must be a subdomain of the zone; the zone apex is not accepted. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
 	ShadowingName *string           `pulumi:"shadowingName"`
 	Tag           *GetDnsRecordsTag `pulumi:"tag"`
-	// Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+	// Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
 	// Available values: "any", "all".
 	TagMatch string `pulumi:"tagMatch"`
 	// Record type.
@@ -168,6 +178,8 @@ func LookupDnsRecordsOutput(ctx *pulumi.Context, args LookupDnsRecordsOutputArgs
 type LookupDnsRecordsOutputArgs struct {
 	Comment GetDnsRecordsCommentPtrInput `pulumi:"comment"`
 	Content GetDnsRecordsContentPtrInput `pulumi:"content"`
+	// Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prevCursor`.
+	Cursor pulumi.StringPtrInput `pulumi:"cursor"`
 	// Direction to order DNS records in.
 	// Available values: "asc", "desc".
 	Direction pulumi.StringPtrInput `pulumi:"direction"`
@@ -180,8 +192,10 @@ type LookupDnsRecordsOutputArgs struct {
 	MaxItems pulumi.IntPtrInput        `pulumi:"maxItems"`
 	Name     GetDnsRecordsNamePtrInput `pulumi:"name"`
 	// Field to order DNS records by.
-	// Available values: "type", "name", "content", "ttl", "proxied".
+	// Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
 	Order pulumi.StringPtrInput `pulumi:"order"`
+	// Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+	PrevCursor pulumi.StringPtrInput `pulumi:"prevCursor"`
 	// Whether the record is receiving the performance and security benefits of Cloudflare.
 	Proxied pulumi.BoolPtrInput `pulumi:"proxied"`
 	// Allows searching in multiple properties of a DNS record simultaneously. This parameter is intended for human users, not automation. Its exact behavior is intentionally left unspecified and is subject to change in the future. This parameter works independently of the `match` setting. For automated searches, please use the other available parameters.
@@ -191,7 +205,7 @@ type LookupDnsRecordsOutputArgs struct {
 	// Returns NS records that shadow the given name, searching at the name itself and each of its ancestor names within the zone, excluding the zone apex. The value must be a subdomain of the zone; the zone apex is not accepted. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
 	ShadowingName pulumi.StringPtrInput    `pulumi:"shadowingName"`
 	Tag           GetDnsRecordsTagPtrInput `pulumi:"tag"`
-	// Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+	// Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
 	// Available values: "any", "all".
 	TagMatch pulumi.StringPtrInput `pulumi:"tagMatch"`
 	// Record type.
@@ -228,6 +242,11 @@ func (o LookupDnsRecordsResultOutput) Content() GetDnsRecordsContentPtrOutput {
 	return o.ApplyT(func(v LookupDnsRecordsResult) *GetDnsRecordsContent { return v.Content }).(GetDnsRecordsContentPtrOutput)
 }
 
+// Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prevCursor`.
+func (o LookupDnsRecordsResultOutput) Cursor() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LookupDnsRecordsResult) *string { return v.Cursor }).(pulumi.StringPtrOutput)
+}
+
 // Direction to order DNS records in.
 // Available values: "asc", "desc".
 func (o LookupDnsRecordsResultOutput) Direction() pulumi.StringOutput {
@@ -255,9 +274,14 @@ func (o LookupDnsRecordsResultOutput) Name() GetDnsRecordsNamePtrOutput {
 }
 
 // Field to order DNS records by.
-// Available values: "type", "name", "content", "ttl", "proxied".
+// Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
 func (o LookupDnsRecordsResultOutput) Order() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDnsRecordsResult) string { return v.Order }).(pulumi.StringOutput)
+}
+
+// Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+func (o LookupDnsRecordsResultOutput) PrevCursor() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LookupDnsRecordsResult) *string { return v.PrevCursor }).(pulumi.StringPtrOutput)
 }
 
 // Whether the record is receiving the performance and security benefits of Cloudflare.
@@ -289,7 +313,7 @@ func (o LookupDnsRecordsResultOutput) Tag() GetDnsRecordsTagPtrOutput {
 	return o.ApplyT(func(v LookupDnsRecordsResult) *GetDnsRecordsTag { return v.Tag }).(GetDnsRecordsTagPtrOutput)
 }
 
-// Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+// Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
 // Available values: "any", "all".
 func (o LookupDnsRecordsResultOutput) TagMatch() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDnsRecordsResult) string { return v.TagMatch }).(pulumi.StringOutput)

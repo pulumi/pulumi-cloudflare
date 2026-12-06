@@ -24,6 +24,8 @@ import javax.annotation.Nullable;
  * 
  * - `Zero Trust Write`
  * 
+ * &gt; For rules of type `gateway`, `warp` and `tanium`, the API ignores `description`, `expiration`, `input`, `match` and `schedule`. Terraform keeps the configured values in state so they don&#39;t show as drift, but they have no effect, and the provider warns about them at plan time.
+ * 
  * ## Example Usage
  * 
  * <pre>

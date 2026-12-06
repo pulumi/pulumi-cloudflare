@@ -6,6 +6,7 @@ package com.pulumi.cloudflare.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -14,6 +15,21 @@ import javax.annotation.Nullable;
 public final class GetD1DatabaseFilterArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final GetD1DatabaseFilterArgs Empty = new GetD1DatabaseFilterArgs();
+
+    /**
+     * Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+     * 
+     */
+    @Import(name="fields")
+    private @Nullable Output<List<String>> fields;
+
+    /**
+     * @return Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+     * 
+     */
+    public Optional<Output<List<String>>> fields() {
+        return Optional.ofNullable(this.fields);
+    }
 
     /**
      * a database name to search for.
@@ -33,6 +49,7 @@ public final class GetD1DatabaseFilterArgs extends com.pulumi.resources.Resource
     private GetD1DatabaseFilterArgs() {}
 
     private GetD1DatabaseFilterArgs(GetD1DatabaseFilterArgs $) {
+        this.fields = $.fields;
         this.name = $.name;
     }
 
@@ -52,6 +69,37 @@ public final class GetD1DatabaseFilterArgs extends com.pulumi.resources.Resource
 
         public Builder(GetD1DatabaseFilterArgs defaults) {
             $ = new GetD1DatabaseFilterArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param fields Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder fields(@Nullable Output<List<String>> fields) {
+            $.fields = fields;
+            return this;
+        }
+
+        /**
+         * @param fields Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder fields(List<String> fields) {
+            return fields(Output.of(fields));
+        }
+
+        /**
+         * @param fields Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder fields(String... fields) {
+            return fields(List.of(fields));
         }
 
         /**

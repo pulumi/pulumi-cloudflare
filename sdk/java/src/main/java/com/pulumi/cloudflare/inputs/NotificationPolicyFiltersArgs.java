@@ -107,6 +107,66 @@ public final class NotificationPolicyFiltersArgs extends com.pulumi.resources.Re
     }
 
     /**
+     * Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+     * 
+     */
+    @Import(name="alertTriggerPreferencesLongWindows")
+    private @Nullable Output<List<String>> alertTriggerPreferencesLongWindows;
+
+    /**
+     * @return Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+     * 
+     */
+    public Optional<Output<List<String>>> alertTriggerPreferencesLongWindows() {
+        return Optional.ofNullable(this.alertTriggerPreferencesLongWindows);
+    }
+
+    /**
+     * Usage depends on specific alert type. Takes at most one value, a number as a string.
+     * 
+     */
+    @Import(name="alertTriggerPreferencesMinimumThresholds")
+    private @Nullable Output<List<String>> alertTriggerPreferencesMinimumThresholds;
+
+    /**
+     * @return Usage depends on specific alert type. Takes at most one value, a number as a string.
+     * 
+     */
+    public Optional<Output<List<String>>> alertTriggerPreferencesMinimumThresholds() {
+        return Optional.ofNullable(this.alertTriggerPreferencesMinimumThresholds);
+    }
+
+    /**
+     * Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `&lt;` unless alert*trigger*preferences is threshold.
+     * 
+     */
+    @Import(name="alertTriggerPreferencesOperators")
+    private @Nullable Output<List<String>> alertTriggerPreferencesOperators;
+
+    /**
+     * @return Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `&lt;` unless alert*trigger*preferences is threshold.
+     * 
+     */
+    public Optional<Output<List<String>>> alertTriggerPreferencesOperators() {
+        return Optional.ofNullable(this.alertTriggerPreferencesOperators);
+    }
+
+    /**
+     * Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+     * 
+     */
+    @Import(name="alertTriggerPreferencesShortWindows")
+    private @Nullable Output<List<String>> alertTriggerPreferencesShortWindows;
+
+    /**
+     * @return Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+     * 
+     */
+    public Optional<Output<List<String>>> alertTriggerPreferencesShortWindows() {
+        return Optional.ofNullable(this.alertTriggerPreferencesShortWindows);
+    }
+
+    /**
      * Usage depends on specific alert type
      * 
      */
@@ -119,6 +179,21 @@ public final class NotificationPolicyFiltersArgs extends com.pulumi.resources.Re
      */
     public Optional<Output<List<String>>> alertTriggerPreferencesValues() {
         return Optional.ofNullable(this.alertTriggerPreferencesValues);
+    }
+
+    /**
+     * Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+     * 
+     */
+    @Import(name="checkIds")
+    private @Nullable Output<List<String>> checkIds;
+
+    /**
+     * @return Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+     * 
+     */
+    public Optional<Output<List<String>>> checkIds() {
+        return Optional.ofNullable(this.checkIds);
     }
 
     /**
@@ -194,6 +269,21 @@ public final class NotificationPolicyFiltersArgs extends com.pulumi.resources.Re
      */
     public Optional<Output<List<String>>> events() {
         return Optional.ofNullable(this.events);
+    }
+
+    /**
+     * Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can&#39;t be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it&#39;s omitted, the API sets it to that minimum. Removing it from the configuration while nothing else changes keeps the stored value.
+     * 
+     */
+    @Import(name="executionIntervals")
+    private @Nullable Output<List<String>> executionIntervals;
+
+    /**
+     * @return Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can&#39;t be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it&#39;s omitted, the API sets it to that minimum. Removing it from the configuration while nothing else changes keeps the stored value.
+     * 
+     */
+    public Optional<Output<List<String>>> executionIntervals() {
+        return Optional.ofNullable(this.executionIntervals);
     }
 
     /**
@@ -437,6 +527,21 @@ public final class NotificationPolicyFiltersArgs extends com.pulumi.resources.Re
     }
 
     /**
+     * Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+     * 
+     */
+    @Import(name="queryIds")
+    private @Nullable Output<List<String>> queryIds;
+
+    /**
+     * @return Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+     * 
+     */
+    public Optional<Output<List<String>>> queryIds() {
+        return Optional.ofNullable(this.queryIds);
+    }
+
+    /**
      * Usage depends on specific alert type
      * 
      */
@@ -512,6 +617,21 @@ public final class NotificationPolicyFiltersArgs extends com.pulumi.resources.Re
     }
 
     /**
+     * Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+     * 
+     */
+    @Import(name="sources")
+    private @Nullable Output<List<String>> sources;
+
+    /**
+     * @return Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+     * 
+     */
+    public Optional<Output<List<String>>> sources() {
+        return Optional.ofNullable(this.sources);
+    }
+
+    /**
      * Used for configuring health*check*status_notification
      * 
      */
@@ -584,6 +704,21 @@ public final class NotificationPolicyFiltersArgs extends com.pulumi.resources.Re
      */
     public Optional<Output<List<String>>> tokenIds() {
         return Optional.ofNullable(this.tokenIds);
+    }
+
+    /**
+     * Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+     * 
+     */
+    @Import(name="totalSpendDollars")
+    private @Nullable Output<List<String>> totalSpendDollars;
+
+    /**
+     * @return Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+     * 
+     */
+    public Optional<Output<List<String>>> totalSpendDollars() {
+        return Optional.ofNullable(this.totalSpendDollars);
     }
 
     /**
@@ -685,12 +820,18 @@ public final class NotificationPolicyFiltersArgs extends com.pulumi.resources.Re
         this.affectedLocations = $.affectedLocations;
         this.airportCodes = $.airportCodes;
         this.alertTriggerPreferences = $.alertTriggerPreferences;
+        this.alertTriggerPreferencesLongWindows = $.alertTriggerPreferencesLongWindows;
+        this.alertTriggerPreferencesMinimumThresholds = $.alertTriggerPreferencesMinimumThresholds;
+        this.alertTriggerPreferencesOperators = $.alertTriggerPreferencesOperators;
+        this.alertTriggerPreferencesShortWindows = $.alertTriggerPreferencesShortWindows;
         this.alertTriggerPreferencesValues = $.alertTriggerPreferencesValues;
+        this.checkIds = $.checkIds;
         this.enableds = $.enableds;
         this.environments = $.environments;
         this.eventSources = $.eventSources;
         this.eventTypes = $.eventTypes;
         this.events = $.events;
+        this.executionIntervals = $.executionIntervals;
         this.groupBies = $.groupBies;
         this.healthCheckIds = $.healthCheckIds;
         this.incidentImpacts = $.incidentImpacts;
@@ -707,16 +848,19 @@ public final class NotificationPolicyFiltersArgs extends com.pulumi.resources.Re
         this.products = $.products;
         this.projectIds = $.projectIds;
         this.protocols = $.protocols;
+        this.queryIds = $.queryIds;
         this.queryTags = $.queryTags;
         this.requestsPerSeconds = $.requestsPerSeconds;
         this.selectors = $.selectors;
         this.services = $.services;
         this.slos = $.slos;
+        this.sources = $.sources;
         this.statuses = $.statuses;
         this.targetHostnames = $.targetHostnames;
         this.targetIps = $.targetIps;
         this.targetZoneNames = $.targetZoneNames;
         this.tokenIds = $.tokenIds;
+        this.totalSpendDollars = $.totalSpendDollars;
         this.trafficExclusions = $.trafficExclusions;
         this.tunnelIds = $.tunnelIds;
         this.tunnelNames = $.tunnelNames;
@@ -930,6 +1074,130 @@ public final class NotificationPolicyFiltersArgs extends com.pulumi.resources.Re
         }
 
         /**
+         * @param alertTriggerPreferencesLongWindows Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder alertTriggerPreferencesLongWindows(@Nullable Output<List<String>> alertTriggerPreferencesLongWindows) {
+            $.alertTriggerPreferencesLongWindows = alertTriggerPreferencesLongWindows;
+            return this;
+        }
+
+        /**
+         * @param alertTriggerPreferencesLongWindows Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder alertTriggerPreferencesLongWindows(List<String> alertTriggerPreferencesLongWindows) {
+            return alertTriggerPreferencesLongWindows(Output.of(alertTriggerPreferencesLongWindows));
+        }
+
+        /**
+         * @param alertTriggerPreferencesLongWindows Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder alertTriggerPreferencesLongWindows(String... alertTriggerPreferencesLongWindows) {
+            return alertTriggerPreferencesLongWindows(List.of(alertTriggerPreferencesLongWindows));
+        }
+
+        /**
+         * @param alertTriggerPreferencesMinimumThresholds Usage depends on specific alert type. Takes at most one value, a number as a string.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder alertTriggerPreferencesMinimumThresholds(@Nullable Output<List<String>> alertTriggerPreferencesMinimumThresholds) {
+            $.alertTriggerPreferencesMinimumThresholds = alertTriggerPreferencesMinimumThresholds;
+            return this;
+        }
+
+        /**
+         * @param alertTriggerPreferencesMinimumThresholds Usage depends on specific alert type. Takes at most one value, a number as a string.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder alertTriggerPreferencesMinimumThresholds(List<String> alertTriggerPreferencesMinimumThresholds) {
+            return alertTriggerPreferencesMinimumThresholds(Output.of(alertTriggerPreferencesMinimumThresholds));
+        }
+
+        /**
+         * @param alertTriggerPreferencesMinimumThresholds Usage depends on specific alert type. Takes at most one value, a number as a string.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder alertTriggerPreferencesMinimumThresholds(String... alertTriggerPreferencesMinimumThresholds) {
+            return alertTriggerPreferencesMinimumThresholds(List.of(alertTriggerPreferencesMinimumThresholds));
+        }
+
+        /**
+         * @param alertTriggerPreferencesOperators Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `&lt;` unless alert*trigger*preferences is threshold.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder alertTriggerPreferencesOperators(@Nullable Output<List<String>> alertTriggerPreferencesOperators) {
+            $.alertTriggerPreferencesOperators = alertTriggerPreferencesOperators;
+            return this;
+        }
+
+        /**
+         * @param alertTriggerPreferencesOperators Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `&lt;` unless alert*trigger*preferences is threshold.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder alertTriggerPreferencesOperators(List<String> alertTriggerPreferencesOperators) {
+            return alertTriggerPreferencesOperators(Output.of(alertTriggerPreferencesOperators));
+        }
+
+        /**
+         * @param alertTriggerPreferencesOperators Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `&lt;` unless alert*trigger*preferences is threshold.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder alertTriggerPreferencesOperators(String... alertTriggerPreferencesOperators) {
+            return alertTriggerPreferencesOperators(List.of(alertTriggerPreferencesOperators));
+        }
+
+        /**
+         * @param alertTriggerPreferencesShortWindows Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder alertTriggerPreferencesShortWindows(@Nullable Output<List<String>> alertTriggerPreferencesShortWindows) {
+            $.alertTriggerPreferencesShortWindows = alertTriggerPreferencesShortWindows;
+            return this;
+        }
+
+        /**
+         * @param alertTriggerPreferencesShortWindows Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder alertTriggerPreferencesShortWindows(List<String> alertTriggerPreferencesShortWindows) {
+            return alertTriggerPreferencesShortWindows(Output.of(alertTriggerPreferencesShortWindows));
+        }
+
+        /**
+         * @param alertTriggerPreferencesShortWindows Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder alertTriggerPreferencesShortWindows(String... alertTriggerPreferencesShortWindows) {
+            return alertTriggerPreferencesShortWindows(List.of(alertTriggerPreferencesShortWindows));
+        }
+
+        /**
          * @param alertTriggerPreferencesValues Usage depends on specific alert type
          * 
          * @return builder
@@ -958,6 +1226,37 @@ public final class NotificationPolicyFiltersArgs extends com.pulumi.resources.Re
          */
         public Builder alertTriggerPreferencesValues(String... alertTriggerPreferencesValues) {
             return alertTriggerPreferencesValues(List.of(alertTriggerPreferencesValues));
+        }
+
+        /**
+         * @param checkIds Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder checkIds(@Nullable Output<List<String>> checkIds) {
+            $.checkIds = checkIds;
+            return this;
+        }
+
+        /**
+         * @param checkIds Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder checkIds(List<String> checkIds) {
+            return checkIds(Output.of(checkIds));
+        }
+
+        /**
+         * @param checkIds Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder checkIds(String... checkIds) {
+            return checkIds(List.of(checkIds));
         }
 
         /**
@@ -1113,6 +1412,37 @@ public final class NotificationPolicyFiltersArgs extends com.pulumi.resources.Re
          */
         public Builder events(String... events) {
             return events(List.of(events));
+        }
+
+        /**
+         * @param executionIntervals Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can&#39;t be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it&#39;s omitted, the API sets it to that minimum. Removing it from the configuration while nothing else changes keeps the stored value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder executionIntervals(@Nullable Output<List<String>> executionIntervals) {
+            $.executionIntervals = executionIntervals;
+            return this;
+        }
+
+        /**
+         * @param executionIntervals Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can&#39;t be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it&#39;s omitted, the API sets it to that minimum. Removing it from the configuration while nothing else changes keeps the stored value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder executionIntervals(List<String> executionIntervals) {
+            return executionIntervals(Output.of(executionIntervals));
+        }
+
+        /**
+         * @param executionIntervals Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can&#39;t be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it&#39;s omitted, the API sets it to that minimum. Removing it from the configuration while nothing else changes keeps the stored value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder executionIntervals(String... executionIntervals) {
+            return executionIntervals(List.of(executionIntervals));
         }
 
         /**
@@ -1612,6 +1942,37 @@ public final class NotificationPolicyFiltersArgs extends com.pulumi.resources.Re
         }
 
         /**
+         * @param queryIds Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder queryIds(@Nullable Output<List<String>> queryIds) {
+            $.queryIds = queryIds;
+            return this;
+        }
+
+        /**
+         * @param queryIds Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder queryIds(List<String> queryIds) {
+            return queryIds(Output.of(queryIds));
+        }
+
+        /**
+         * @param queryIds Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder queryIds(String... queryIds) {
+            return queryIds(List.of(queryIds));
+        }
+
+        /**
          * @param queryTags Usage depends on specific alert type
          * 
          * @return builder
@@ -1767,6 +2128,37 @@ public final class NotificationPolicyFiltersArgs extends com.pulumi.resources.Re
         }
 
         /**
+         * @param sources Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sources(@Nullable Output<List<String>> sources) {
+            $.sources = sources;
+            return this;
+        }
+
+        /**
+         * @param sources Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sources(List<String> sources) {
+            return sources(Output.of(sources));
+        }
+
+        /**
+         * @param sources Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sources(String... sources) {
+            return sources(List.of(sources));
+        }
+
+        /**
          * @param statuses Used for configuring health*check*status_notification
          * 
          * @return builder
@@ -1919,6 +2311,37 @@ public final class NotificationPolicyFiltersArgs extends com.pulumi.resources.Re
          */
         public Builder tokenIds(String... tokenIds) {
             return tokenIds(List.of(tokenIds));
+        }
+
+        /**
+         * @param totalSpendDollars Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder totalSpendDollars(@Nullable Output<List<String>> totalSpendDollars) {
+            $.totalSpendDollars = totalSpendDollars;
+            return this;
+        }
+
+        /**
+         * @param totalSpendDollars Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder totalSpendDollars(List<String> totalSpendDollars) {
+            return totalSpendDollars(Output.of(totalSpendDollars));
+        }
+
+        /**
+         * @param totalSpendDollars Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder totalSpendDollars(String... totalSpendDollars) {
+            return totalSpendDollars(List.of(totalSpendDollars));
         }
 
         /**

@@ -19,10 +19,18 @@ import javax.annotation.Nullable;
 /**
  * Accepted Permissions
  * 
+ * - `Workers Admin`
+ * - `Workers Content Read-Only`
+ * - `Workers Editor`
+ * - `Workers Metadata Read-Only`
+ * - `Workers Routes Read`
+ * - `Workers Routes Write`
  * - `Zone Settings Read`
  * - `Zone Settings Write`
  * 
  * &gt; If using the `sslRecommender` zone setting, use the `enabled` attribute instead of `value`.
+ * 
+ * &gt; Set `proxyReadTimeout` as a string of seconds, such as `value = &#34;300&#34;`. The API returns it as a string, so a bare number shows a diff on every plan.
  * 
  * ## Available Setting IDs
  * 
@@ -33,7 +41,7 @@ import javax.annotation.Nullable;
  * 
  * | Setting ID | Value Type | Description |
  * |---|---|---|
- * | `0rtt` | `&#34;on&#34;` / `&#34;off&#34;` | 0-RTT session resumption enabled for this zone. |
+ * | `0rtt` | `&#34;on&#34;` / `&#34;off&#34;` | 0-RTT session resumption enabled for this zone. Changing this setting does no... |
  * | `advancedDdos` | `&#34;on&#34;` / `&#34;off&#34;` | Advanced protection from Distributed Denial of Service (DDoS) attacks on your... |
  * | `aegis` | Object | Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your... |
  * | `alwaysOnline` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare serves limited copies of web pages available from th... |
@@ -74,7 +82,7 @@ import javax.annotation.Nullable;
  * | `preRender` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI c... |
  * | `prefetchPreload` | `&#34;on&#34;` / `&#34;off&#34;` | Cloudflare will prefetch any URLs that are included in the response headers. ... |
  * | `privacyPass` | `&#34;on&#34;` / `&#34;off&#34;` | Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to... |
- * | `proxyReadTimeout` | Number | Maximum time between two read operations from origin. |
+ * | `proxyReadTimeout` | String | Maximum time in seconds between two read operations from origin, from `&#34;1&#34;` to `&#34;6000&#34;`. |
  * | `pseudoIpv4` | `&#34;off&#34;`, `&#34;addHeader&#34;`, `&#34;overwriteHeader&#34;` | The value set for the Pseudo IPv4 setting. |
  * | `redirectsForAiTraining` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare will redirect verified AI training crawlers to canon... |
  * | `replaceInsecureJs` | `&#34;on&#34;` / `&#34;off&#34;` | Automatically replace insecure JavaScript libraries with safer and faster alt... |
@@ -89,7 +97,7 @@ import javax.annotation.Nullable;
  * | `ssl` | `&#34;off&#34;`, `&#34;flexible&#34;`, `&#34;full&#34;`, `&#34;strict&#34;` | SSL encrypts your visitor&#39;s connection and safeguards credit card numbers and... |
  * | `sslRecommender` | Uses `enabled` attr | Enrollment in the SSL/TLS Recommender service which tries to detect and recom... |
  * | `tls12Only` | `&#34;on&#34;` / `&#34;off&#34;` | Only allows TLS1.2. |
- * | `tls13` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;zrt&#34;` | Enables Crypto TLS 1.3 feature for a zone. |
+ * | `tls13` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;zrt&#34;` | Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. ... |
  * | `tlsClientAuth` | `&#34;on&#34;` / `&#34;off&#34;` | TLS Client Auth requires Cloudflare to connect to your origin server using a ... |
  * | `transformations` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;open&#34;` | Media Transformations provides on-demand resizing, conversion and optimizatio... |
  * | `transformationsAllowedOrigins` | String | Media Transformations Allowed Origins restricts transformations for images an... |
@@ -102,6 +110,103 @@ import javax.annotation.Nullable;
  * | `websockets` | `&#34;on&#34;` / `&#34;off&#34;` | WebSockets are open connections sustained between the client and the origin s... |
  * 
  * &lt;!-- END_ZONE_SETTING_IDS --&gt;
+ * 
+ * ## TLS 1.3 and 0-RTT
+ * 
+ * The `tls13` and `0rtt` settings are not independent. The zone stores two flags, TLS 1.3 and 0-RTT, and writing `tls13` sets both:
+ * 
+ * | `tls13` value written | TLS 1.3 | 0-RTT |
+ * |---|---|---|
+ * | `&#34;off&#34;` | off | off |
+ * | `&#34;on&#34;` | on | off |
+ * | `&#34;zrt&#34;` | on | on |
+ * 
+ * Writing `0rtt` changes only the 0-RTT flag. Reading `tls13` returns `&#34;zrt&#34;` when both flags are on, `&#34;on&#34;` when only TLS 1.3 is on, and `&#34;off&#34;` when TLS 1.3 is off.
+ * 
+ * This has two effects:
+ * 
+ * - `tls13 = &#34;on&#34;` turns 0-RTT off. A configuration with `tls13 = &#34;on&#34;` and `0rtt = &#34;on&#34;` never settles: each apply undoes the other resource, and the result depends on which one the API receives last.
+ * - If 0-RTT is turned on anywhere else (the `0rtt` setting, the dashboard or the API), a `tls13` resource set to `&#34;on&#34;` plans a change from `&#34;zrt&#34;` to `&#34;on&#34;`. Applying it turns 0-RTT off.
+ * 
+ * &gt; Manage TLS 1.3 and 0-RTT with a single `tls13` resource: `value = &#34;zrt&#34;` for TLS 1.3 with 0-RTT, `&#34;on&#34;` for TLS 1.3 without it, and `&#34;off&#34;` for neither. Don&#39;t add a `0rtt` resource. Removing a `cloudflare.ZoneSetting` resource from your configuration does not change the setting on the zone, so an existing `0rtt` resource can be dropped safely.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.cloudflare.ZoneSetting;
+ * import com.pulumi.cloudflare.ZoneSettingArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         // TLS 1.3 with 0-RTT
+ *         var tls13 = new ZoneSetting("tls13", ZoneSettingArgs.builder()
+ *             .zoneId(zoneId)
+ *             .settingId("tls_1_3")
+ *             .value("zrt")
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * If you must keep both resources, use a matching pair (`&#34;zrt&#34;` with `&#34;on&#34;`, `&#34;on&#34;` with `&#34;off&#34;`, or `&#34;off&#34;` with `&#34;off&#34;`) and make `0rtt` depend on `tls13`. Without `dependsOn`, Terraform sends both writes at once, and they can race: the API then rejects one with error 83182, `TLSv1.3 is already enabled with zero rtt.` Run `pulumi up` again to recover. The zone already has the intended state.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.cloudflare.ZoneSetting;
+ * import com.pulumi.cloudflare.ZoneSettingArgs;
+ * import com.pulumi.resources.CustomResourceOptions;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var tls13 = new ZoneSetting("tls13", ZoneSettingArgs.builder()
+ *             .zoneId(zoneId)
+ *             .settingId("tls_1_3")
+ *             .value("zrt")
+ *             .build());
+ * 
+ *         var zeroRtt = new ZoneSetting("zeroRtt", ZoneSettingArgs.builder()
+ *             .zoneId(zoneId)
+ *             .settingId("0rtt")
+ *             .value("on")
+ *             .build(), CustomResourceOptions.builder()
+ *                 .dependsOn(tls13)
+ *                 .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
  * 
  * ## Example Usage
  * 
@@ -313,10 +418,11 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         // 0-RTT (Zero Round Trip Time)
- *         var zeroRtt = new ZoneSetting("zeroRtt", ZoneSettingArgs.builder()
+ *         // Set through tls_1_3. See "TLS 1.3 and 0-RTT" above.
+ *         var tls13ZeroRtt = new ZoneSetting("tls13ZeroRtt", ZoneSettingArgs.builder()
  *             .zoneId("023e105f4ecef8ad9ca31a8372d0c353")
- *             .settingId("0rtt")
- *             .value("on")
+ *             .settingId("tls_1_3")
+ *             .value("zrt")
  *             .build());
  * 
  *         // Network Error Logging (NEL)

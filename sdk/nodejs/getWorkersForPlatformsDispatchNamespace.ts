@@ -7,6 +7,11 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `Workers Admin`
+ * - `Workers Content Read-Only`
+ * - `Workers Editor`
+ * - `Workers Metadata Read-Only`
+ * - `Workers Namespace Admin`
  * - `Workers Scripts Read`
  * - `Workers Scripts Write`
  * - `Workers Tail Read`
@@ -97,6 +102,11 @@ export interface GetWorkersForPlatformsDispatchNamespaceResult {
 /**
  * Accepted Permissions
  *
+ * - `Workers Admin`
+ * - `Workers Content Read-Only`
+ * - `Workers Editor`
+ * - `Workers Metadata Read-Only`
+ * - `Workers Namespace Admin`
  * - `Workers Scripts Read`
  * - `Workers Scripts Write`
  * - `Workers Tail Read`

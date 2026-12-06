@@ -27,7 +27,7 @@ class GetLogpushDatasetJobResult:
     """
     A collection of values returned by getLogpushDatasetJob.
     """
-    def __init__(__self__, account_id=None, dataset=None, dataset_id=None, destination_conf=None, enabled=None, error_message=None, filter_attack_traffic=None, frequency=None, id=None, kind=None, last_complete=None, last_error=None, logpull_options=None, max_upload_bytes=None, max_upload_interval_seconds=None, max_upload_records=None, name=None, output_options=None, zone_id=None):
+    def __init__(__self__, account_id=None, dataset=None, dataset_id=None, destination_conf=None, destination_name=None, enabled=None, error_message=None, filter_attack_traffic=None, frequency=None, id=None, kind=None, last_complete=None, last_error=None, logpull_options=None, max_upload_bytes=None, max_upload_interval_seconds=None, max_upload_records=None, name=None, output_options=None, zone_id=None):
         if account_id and not isinstance(account_id, str):
             raise TypeError("Expected argument 'account_id' to be a str")
         pulumi.set(__self__, "account_id", account_id)
@@ -40,6 +40,9 @@ class GetLogpushDatasetJobResult:
         if destination_conf and not isinstance(destination_conf, str):
             raise TypeError("Expected argument 'destination_conf' to be a str")
         pulumi.set(__self__, "destination_conf", destination_conf)
+        if destination_name and not isinstance(destination_name, str):
+            raise TypeError("Expected argument 'destination_name' to be a str")
+        pulumi.set(__self__, "destination_name", destination_name)
         if enabled and not isinstance(enabled, bool):
             raise TypeError("Expected argument 'enabled' to be a bool")
         pulumi.set(__self__, "enabled", enabled)
@@ -119,6 +122,14 @@ class GetLogpushDatasetJobResult:
         Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included.
         """
         return pulumi.get(self, "destination_conf")
+
+    @_builtins.property
+    @pulumi.getter(name="destinationName")
+    def destination_name(self) -> _builtins.str:
+        """
+        Sanitized destination descriptor with credentials removed.
+        """
+        return pulumi.get(self, "destination_name")
 
     @_builtins.property
     @pulumi.getter
@@ -255,6 +266,7 @@ class AwaitableGetLogpushDatasetJobResult(GetLogpushDatasetJobResult):
             dataset=self.dataset,
             dataset_id=self.dataset_id,
             destination_conf=self.destination_conf,
+            destination_name=self.destination_name,
             enabled=self.enabled,
             error_message=self.error_message,
             filter_attack_traffic=self.filter_attack_traffic,
@@ -310,6 +322,7 @@ def get_logpush_dataset_job(account_id: Optional[_builtins.str] = None,
         dataset=pulumi.get(__ret__, 'dataset'),
         dataset_id=pulumi.get(__ret__, 'dataset_id'),
         destination_conf=pulumi.get(__ret__, 'destination_conf'),
+        destination_name=pulumi.get(__ret__, 'destination_name'),
         enabled=pulumi.get(__ret__, 'enabled'),
         error_message=pulumi.get(__ret__, 'error_message'),
         filter_attack_traffic=pulumi.get(__ret__, 'filter_attack_traffic'),
@@ -362,6 +375,7 @@ def get_logpush_dataset_job_output(account_id: pulumi.Input[Optional[Optional[_b
         dataset=pulumi.get(__response__, 'dataset'),
         dataset_id=pulumi.get(__response__, 'dataset_id'),
         destination_conf=pulumi.get(__response__, 'destination_conf'),
+        destination_name=pulumi.get(__response__, 'destination_name'),
         enabled=pulumi.get(__response__, 'enabled'),
         error_message=pulumi.get(__response__, 'error_message'),
         filter_attack_traffic=pulumi.get(__response__, 'filter_attack_traffic'),

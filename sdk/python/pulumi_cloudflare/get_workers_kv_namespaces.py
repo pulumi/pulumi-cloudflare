@@ -108,6 +108,7 @@ def get_workers_kv_namespaces(account_id: Optional[_builtins.str] = None,
     """
     Accepted Permissions
 
+    - `Workers KV Storage Metadata Read`
     - `Workers KV Storage Read`
     - `Workers KV Storage Write`
 
@@ -152,6 +153,7 @@ def get_workers_kv_namespaces_output(account_id: pulumi.Input[Optional[Optional[
     """
     Accepted Permissions
 
+    - `Workers KV Storage Metadata Read`
     - `Workers KV Storage Read`
     - `Workers KV Storage Write`
 

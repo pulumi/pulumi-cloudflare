@@ -3,6 +3,7 @@
 
 package com.pulumi.cloudflare.inputs;
 
+import com.pulumi.cloudflare.inputs.WorkerScriptObservabilityAgentsArgs;
 import com.pulumi.cloudflare.inputs.WorkerScriptObservabilityIssuesArgs;
 import com.pulumi.cloudflare.inputs.WorkerScriptObservabilityLogsArgs;
 import com.pulumi.cloudflare.inputs.WorkerScriptObservabilityTracesArgs;
@@ -19,6 +20,21 @@ import javax.annotation.Nullable;
 public final class WorkerScriptObservabilityArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final WorkerScriptObservabilityArgs Empty = new WorkerScriptObservabilityArgs();
+
+    /**
+     * Agents observability settings for the Worker.
+     * 
+     */
+    @Import(name="agents")
+    private @Nullable Output<WorkerScriptObservabilityAgentsArgs> agents;
+
+    /**
+     * @return Agents observability settings for the Worker.
+     * 
+     */
+    public Optional<Output<WorkerScriptObservabilityAgentsArgs>> agents() {
+        return Optional.ofNullable(this.agents);
+    }
 
     /**
      * Whether observability is enabled for the Worker.
@@ -81,6 +97,21 @@ public final class WorkerScriptObservabilityArgs extends com.pulumi.resources.Re
     }
 
     /**
+     * Whether query strings are removed from request URLs in logs and traces.
+     * 
+     */
+    @Import(name="redactQueryString")
+    private @Nullable Output<Boolean> redactQueryString;
+
+    /**
+     * @return Whether query strings are removed from request URLs in logs and traces.
+     * 
+     */
+    public Optional<Output<Boolean>> redactQueryString() {
+        return Optional.ofNullable(this.redactQueryString);
+    }
+
+    /**
      * Trace settings for the Worker.
      * 
      */
@@ -98,10 +129,12 @@ public final class WorkerScriptObservabilityArgs extends com.pulumi.resources.Re
     private WorkerScriptObservabilityArgs() {}
 
     private WorkerScriptObservabilityArgs(WorkerScriptObservabilityArgs $) {
+        this.agents = $.agents;
         this.enabled = $.enabled;
         this.headSamplingRate = $.headSamplingRate;
         this.issues = $.issues;
         this.logs = $.logs;
+        this.redactQueryString = $.redactQueryString;
         this.traces = $.traces;
     }
 
@@ -121,6 +154,27 @@ public final class WorkerScriptObservabilityArgs extends com.pulumi.resources.Re
 
         public Builder(WorkerScriptObservabilityArgs defaults) {
             $ = new WorkerScriptObservabilityArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param agents Agents observability settings for the Worker.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder agents(@Nullable Output<WorkerScriptObservabilityAgentsArgs> agents) {
+            $.agents = agents;
+            return this;
+        }
+
+        /**
+         * @param agents Agents observability settings for the Worker.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder agents(WorkerScriptObservabilityAgentsArgs agents) {
+            return agents(Output.of(agents));
         }
 
         /**
@@ -205,6 +259,27 @@ public final class WorkerScriptObservabilityArgs extends com.pulumi.resources.Re
          */
         public Builder logs(WorkerScriptObservabilityLogsArgs logs) {
             return logs(Output.of(logs));
+        }
+
+        /**
+         * @param redactQueryString Whether query strings are removed from request URLs in logs and traces.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder redactQueryString(@Nullable Output<Boolean> redactQueryString) {
+            $.redactQueryString = redactQueryString;
+            return this;
+        }
+
+        /**
+         * @param redactQueryString Whether query strings are removed from request URLs in logs and traces.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder redactQueryString(Boolean redactQueryString) {
+            return redactQueryString(Output.of(redactQueryString));
         }
 
         /**

@@ -11,6 +11,8 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+// > By default, this data source stores every rule of the ruleset in `rules`. A managed ruleset can have thousands of rules, which makes the state large and plans slow. Set `includeRules = false` when you only need the ruleset's other attributes, such as its ID to deploy a managed ruleset. To look up the IDs of all the rulesets in an account or zone, use the `getRulesets` data source instead, which never includes rules.
+//
 // ## Example Usage
 //
 // ```go
@@ -37,6 +39,34 @@ import (
 //	}
 //
 // ```
+//
+// ### Without rules
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-cloudflare/sdk/v6/go/cloudflare"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := cloudflare.GetRuleset(ctx, &cloudflare.LookupRulesetArgs{
+//				ZoneId:       pulumi.StringRef("9f1839b6152d298aca64c4e906b6d074"),
+//				Id:           pulumi.StringRef("efb7b8c949ac4650a09736fc376e9aee"),
+//				IncludeRules: pulumi.BoolRef(false),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 func LookupRuleset(ctx *pulumi.Context, args *LookupRulesetArgs, opts ...pulumi.InvokeOption) (*LookupRulesetResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupRulesetResult
@@ -53,6 +83,8 @@ type LookupRulesetArgs struct {
 	AccountId *string `pulumi:"accountId"`
 	// The unique ID of the ruleset.
 	Id *string `pulumi:"id"`
+	// Whether to store the ruleset's rules in `rules`. Defaults to `true`. Set to `false` when you only need the ruleset's other attributes, such as its ID. A managed ruleset can have thousands of rules, which makes the state large and plans slow.
+	IncludeRules *bool `pulumi:"includeRules"`
 	// The unique ID of the ruleset.
 	//
 	// Deprecated: Configure id instead. This attribute will be removed in the next major version of the provider.
@@ -69,6 +101,8 @@ type LookupRulesetResult struct {
 	Description string `pulumi:"description"`
 	// The unique ID of the ruleset.
 	Id *string `pulumi:"id"`
+	// Whether to store the ruleset's rules in `rules`. Defaults to `true`. Set to `false` when you only need the ruleset's other attributes, such as its ID. A managed ruleset can have thousands of rules, which makes the state large and plans slow.
+	IncludeRules *bool `pulumi:"includeRules"`
 	// The kind of the ruleset.
 	// Available values: "managed", "custom", "root", "zone".
 	Kind string `pulumi:"kind"`
@@ -102,6 +136,8 @@ type LookupRulesetOutputArgs struct {
 	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
 	// The unique ID of the ruleset.
 	Id pulumi.StringPtrInput `pulumi:"id"`
+	// Whether to store the ruleset's rules in `rules`. Defaults to `true`. Set to `false` when you only need the ruleset's other attributes, such as its ID. A managed ruleset can have thousands of rules, which makes the state large and plans slow.
+	IncludeRules pulumi.BoolPtrInput `pulumi:"includeRules"`
 	// The unique ID of the ruleset.
 	//
 	// Deprecated: Configure id instead. This attribute will be removed in the next major version of the provider.
@@ -142,6 +178,11 @@ func (o LookupRulesetResultOutput) Description() pulumi.StringOutput {
 // The unique ID of the ruleset.
 func (o LookupRulesetResultOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupRulesetResult) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// Whether to store the ruleset's rules in `rules`. Defaults to `true`. Set to `false` when you only need the ruleset's other attributes, such as its ID. A managed ruleset can have thousands of rules, which makes the state large and plans slow.
+func (o LookupRulesetResultOutput) IncludeRules() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v LookupRulesetResult) *bool { return v.IncludeRules }).(pulumi.BoolPtrOutput)
 }
 
 // The kind of the ruleset.

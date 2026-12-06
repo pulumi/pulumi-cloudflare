@@ -21,8 +21,8 @@ import * as utilities from "./utilities";
  *     zoneId: "023e105f4ecef8ad9ca31a8372d0c353",
  *     enabled: true,
  *     endpoint: "/metrics",
- *     hideOriginalIp: true,
  *     measurementId: "GTM-P2F3N47Q",
+ *     hideOriginalIp: true,
  *     setUpTag: true,
  * });
  * ```
@@ -81,7 +81,9 @@ export class GoogleTagGateway extends pulumi.CustomResource {
      */
     declare public readonly endpoint: pulumi.Output<string>;
     /**
-     * Hides the original client IP address from Google when enabled.
+     * Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+     *
+     * @deprecated This attribute is deprecated.
      */
     declare public readonly hideOriginalIp: pulumi.Output<boolean>;
     /**
@@ -124,9 +126,6 @@ export class GoogleTagGateway extends pulumi.CustomResource {
             if (args?.endpoint === undefined && !opts.urn) {
                 throw new Error("Missing required property 'endpoint'");
             }
-            if (args?.hideOriginalIp === undefined && !opts.urn) {
-                throw new Error("Missing required property 'hideOriginalIp'");
-            }
             if (args?.measurementId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'measurementId'");
             }
@@ -158,7 +157,9 @@ export interface GoogleTagGatewayState {
      */
     endpoint?: pulumi.Input<string | undefined>;
     /**
-     * Hides the original client IP address from Google when enabled.
+     * Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+     *
+     * @deprecated This attribute is deprecated.
      */
     hideOriginalIp?: pulumi.Input<boolean | undefined>;
     /**
@@ -188,9 +189,11 @@ export interface GoogleTagGatewayArgs {
      */
     endpoint: pulumi.Input<string>;
     /**
-     * Hides the original client IP address from Google when enabled.
+     * Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+     *
+     * @deprecated This attribute is deprecated.
      */
-    hideOriginalIp: pulumi.Input<boolean>;
+    hideOriginalIp?: pulumi.Input<boolean | undefined>;
     /**
      * Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX).
      */

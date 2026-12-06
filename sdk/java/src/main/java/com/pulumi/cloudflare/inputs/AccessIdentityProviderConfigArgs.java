@@ -295,14 +295,14 @@ public final class AccessIdentityProviderConfigArgs extends com.pulumi.resources
     }
 
     /**
-     * X509 certificate to verify the signature in the SAML authentication response
+     * X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
      * 
      */
     @Import(name="idpPublicCerts")
     private @Nullable Output<List<String>> idpPublicCerts;
 
     /**
-     * @return X509 certificate to verify the signature in the SAML authentication response
+     * @return X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
      * 
      */
     public Optional<Output<List<String>>> idpPublicCerts() {
@@ -362,6 +362,21 @@ public final class AccessIdentityProviderConfigArgs extends com.pulumi.resources
      */
     public Optional<Output<Integer>> maxSsoUrlLength() {
         return Optional.ofNullable(this.maxSsoUrlLength);
+    }
+
+    /**
+     * HTTPS URL of the IdP&#39;s SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+     * 
+     */
+    @Import(name="metadataUrl")
+    private @Nullable Output<String> metadataUrl;
+
+    /**
+     * @return HTTPS URL of the IdP&#39;s SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+     * 
+     */
+    public Optional<Output<String>> metadataUrl() {
+        return Optional.ofNullable(this.metadataUrl);
     }
 
     /**
@@ -581,6 +596,7 @@ public final class AccessIdentityProviderConfigArgs extends com.pulumi.resources
         this.issuerUrl = $.issuerUrl;
         this.loginPageAutoPrompt = $.loginPageAutoPrompt;
         this.maxSsoUrlLength = $.maxSsoUrlLength;
+        this.metadataUrl = $.metadataUrl;
         this.oktaAccount = $.oktaAccount;
         this.oneloginAccount = $.oneloginAccount;
         this.pingEnvId = $.pingEnvId;
@@ -1022,7 +1038,7 @@ public final class AccessIdentityProviderConfigArgs extends com.pulumi.resources
         }
 
         /**
-         * @param idpPublicCerts X509 certificate to verify the signature in the SAML authentication response
+         * @param idpPublicCerts X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
          * 
          * @return builder
          * 
@@ -1033,7 +1049,7 @@ public final class AccessIdentityProviderConfigArgs extends com.pulumi.resources
         }
 
         /**
-         * @param idpPublicCerts X509 certificate to verify the signature in the SAML authentication response
+         * @param idpPublicCerts X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
          * 
          * @return builder
          * 
@@ -1043,7 +1059,7 @@ public final class AccessIdentityProviderConfigArgs extends com.pulumi.resources
         }
 
         /**
-         * @param idpPublicCerts X509 certificate to verify the signature in the SAML authentication response
+         * @param idpPublicCerts X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
          * 
          * @return builder
          * 
@@ -1123,6 +1139,27 @@ public final class AccessIdentityProviderConfigArgs extends com.pulumi.resources
          */
         public Builder maxSsoUrlLength(Integer maxSsoUrlLength) {
             return maxSsoUrlLength(Output.of(maxSsoUrlLength));
+        }
+
+        /**
+         * @param metadataUrl HTTPS URL of the IdP&#39;s SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder metadataUrl(@Nullable Output<String> metadataUrl) {
+            $.metadataUrl = metadataUrl;
+            return this;
+        }
+
+        /**
+         * @param metadataUrl HTTPS URL of the IdP&#39;s SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder metadataUrl(String metadataUrl) {
+            return metadataUrl(Output.of(metadataUrl));
         }
 
         /**

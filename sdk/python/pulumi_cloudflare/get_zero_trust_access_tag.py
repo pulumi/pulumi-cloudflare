@@ -89,6 +89,15 @@ def get_zero_trust_access_tag(account_id: Optional[_builtins.str] = None,
                               tag_name: Optional[_builtins.str] = None,
                               opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetZeroTrustAccessTagResult:
     """
+    Accepted Permissions
+
+    - `Access: Apps and Policies Read`
+    - `Access: Apps and Policies Write`
+    - `Access: Tags Read`
+    - `Access: Tags Write`
+    - `Zero Trust Read`
+    - `Zero Trust Write`
+
     ## Example Usage
 
     ```python
@@ -118,6 +127,15 @@ def get_zero_trust_access_tag_output(account_id: pulumi.Input[Optional[Optional[
                                      tag_name: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustAccessTagResult]:
     """
+    Accepted Permissions
+
+    - `Access: Apps and Policies Read`
+    - `Access: Apps and Policies Write`
+    - `Access: Tags Read`
+    - `Access: Tags Write`
+    - `Zero Trust Read`
+    - `Zero Trust Write`
+
     ## Example Usage
 
     ```python

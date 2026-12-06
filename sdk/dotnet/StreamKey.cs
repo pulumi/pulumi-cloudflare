@@ -12,6 +12,7 @@ namespace Pulumi.Cloudflare
     /// <summary>
     /// Accepted Permissions
     /// 
+    /// - `Stream Metadata Read`
     /// - `Stream Read`
     /// - `Stream Write`
     /// 
@@ -36,7 +37,7 @@ namespace Pulumi.Cloudflare
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import cloudflare:index/streamKey:StreamKey example '&lt;account_id&gt;'
+    /// $ pulumi import cloudflare:index/streamKey:StreamKey example '&lt;account_id&gt;/&lt;key_id&gt;'
     /// ```
     /// </summary>
     [CloudflareResourceType("cloudflare:index/streamKey:StreamKey")]

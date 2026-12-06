@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetEmailRoutingRulesResultMatcher {
     /**
-     * @return Field for type matcher.
+     * @return Field for type matcher. Required for `literal` matchers, and must be `to`.
      * Available values: &#34;to&#34;.
      * 
      */
@@ -30,7 +30,7 @@ public final class GetEmailRoutingRulesResultMatcher {
 
     private GetEmailRoutingRulesResultMatcher() {}
     /**
-     * @return Field for type matcher.
+     * @return Field for type matcher. Required for `literal` matchers, and must be `to`.
      * Available values: &#34;to&#34;.
      * 
      */

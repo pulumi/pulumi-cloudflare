@@ -63,6 +63,21 @@ public final class R2DataCatalogState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
+     * Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+     * 
+     */
+    @Import(name="catalogUri")
+    private @Nullable Output<String> catalogUri;
+
+    /**
+     * @return Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+     * 
+     */
+    public Optional<Output<String>> catalogUri() {
+        return Optional.ofNullable(this.catalogUri);
+    }
+
+    /**
      * Contains request to store catalog credentials.
      * 
      */
@@ -162,6 +177,7 @@ public final class R2DataCatalogState extends com.pulumi.resources.ResourceArgs 
         this.accountId = $.accountId;
         this.bucket = $.bucket;
         this.bucketName = $.bucketName;
+        this.catalogUri = $.catalogUri;
         this.credential = $.credential;
         this.credentialStatus = $.credentialStatus;
         this.jurisdiction = $.jurisdiction;
@@ -249,6 +265,27 @@ public final class R2DataCatalogState extends com.pulumi.resources.ResourceArgs 
          */
         public Builder bucketName(String bucketName) {
             return bucketName(Output.of(bucketName));
+        }
+
+        /**
+         * @param catalogUri Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder catalogUri(@Nullable Output<String> catalogUri) {
+            $.catalogUri = catalogUri;
+            return this;
+        }
+
+        /**
+         * @param catalogUri Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder catalogUri(String catalogUri) {
+            return catalogUri(Output.of(catalogUri));
         }
 
         /**

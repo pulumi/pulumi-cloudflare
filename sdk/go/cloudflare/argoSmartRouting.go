@@ -14,6 +14,12 @@ import (
 
 // Accepted Permissions
 //
+// - `Workers Admin`
+// - `Workers Content Read-Only`
+// - `Workers Editor`
+// - `Workers Metadata Read-Only`
+// - `Workers Routes Read`
+// - `Workers Routes Write`
 // - `Zone Settings Read`
 // - `Zone Settings Write`
 //

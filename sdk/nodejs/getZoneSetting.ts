@@ -7,6 +7,12 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `Workers Admin`
+ * - `Workers Content Read-Only`
+ * - `Workers Editor`
+ * - `Workers Metadata Read-Only`
+ * - `Workers Routes Read`
+ * - `Workers Routes Write`
  * - `Zone Settings Read`
  * - `Zone Settings Write`
  *
@@ -19,7 +25,7 @@ import * as utilities from "./utilities";
  *
  * | Setting ID | Value Type | Description |
  * |---|---|---|
- * | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. |
+ * | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. Changing this setting does no... |
  * | `advancedDdos` | `"on"` / `"off"` | Advanced protection from Distributed Denial of Service (DDoS) attacks on your... |
  * | `aegis` | Object | Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your... |
  * | `alwaysOnline` | `"on"` / `"off"` | When enabled, Cloudflare serves limited copies of web pages available from th... |
@@ -60,7 +66,7 @@ import * as utilities from "./utilities";
  * | `preRender` | `"on"` / `"off"` | When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI c... |
  * | `prefetchPreload` | `"on"` / `"off"` | Cloudflare will prefetch any URLs that are included in the response headers. ... |
  * | `privacyPass` | `"on"` / `"off"` | Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to... |
- * | `proxyReadTimeout` | Number | Maximum time between two read operations from origin. |
+ * | `proxyReadTimeout` | String | Maximum time in seconds between two read operations from origin, from `"1"` to `"6000"`. |
  * | `pseudoIpv4` | `"off"`, `"addHeader"`, `"overwriteHeader"` | The value set for the Pseudo IPv4 setting. |
  * | `redirectsForAiTraining` | `"on"` / `"off"` | When enabled, Cloudflare will redirect verified AI training crawlers to canon... |
  * | `replaceInsecureJs` | `"on"` / `"off"` | Automatically replace insecure JavaScript libraries with safer and faster alt... |
@@ -75,7 +81,7 @@ import * as utilities from "./utilities";
  * | `ssl` | `"off"`, `"flexible"`, `"full"`, `"strict"` | SSL encrypts your visitor's connection and safeguards credit card numbers and... |
  * | `sslRecommender` | Uses `enabled` attr | Enrollment in the SSL/TLS Recommender service which tries to detect and recom... |
  * | `tls12Only` | `"on"` / `"off"` | Only allows TLS1.2. |
- * | `tls13` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. |
+ * | `tls13` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. ... |
  * | `tlsClientAuth` | `"on"` / `"off"` | TLS Client Auth requires Cloudflare to connect to your origin server using a ... |
  * | `transformations` | `"on"`, `"off"`, `"open"` | Media Transformations provides on-demand resizing, conversion and optimizatio... |
  * | `transformationsAllowedOrigins` | String | Media Transformations Allowed Origins restricts transformations for images an... |
@@ -148,7 +154,7 @@ export interface GetZoneSettingResult {
      */
     readonly settingId: string;
     readonly timeRemaining: number;
-    readonly value: string;
+    readonly value: any;
     /**
      * Identifier
      */
@@ -157,6 +163,12 @@ export interface GetZoneSettingResult {
 /**
  * Accepted Permissions
  *
+ * - `Workers Admin`
+ * - `Workers Content Read-Only`
+ * - `Workers Editor`
+ * - `Workers Metadata Read-Only`
+ * - `Workers Routes Read`
+ * - `Workers Routes Write`
  * - `Zone Settings Read`
  * - `Zone Settings Write`
  *
@@ -169,7 +181,7 @@ export interface GetZoneSettingResult {
  *
  * | Setting ID | Value Type | Description |
  * |---|---|---|
- * | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. |
+ * | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. Changing this setting does no... |
  * | `advancedDdos` | `"on"` / `"off"` | Advanced protection from Distributed Denial of Service (DDoS) attacks on your... |
  * | `aegis` | Object | Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your... |
  * | `alwaysOnline` | `"on"` / `"off"` | When enabled, Cloudflare serves limited copies of web pages available from th... |
@@ -210,7 +222,7 @@ export interface GetZoneSettingResult {
  * | `preRender` | `"on"` / `"off"` | When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI c... |
  * | `prefetchPreload` | `"on"` / `"off"` | Cloudflare will prefetch any URLs that are included in the response headers. ... |
  * | `privacyPass` | `"on"` / `"off"` | Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to... |
- * | `proxyReadTimeout` | Number | Maximum time between two read operations from origin. |
+ * | `proxyReadTimeout` | String | Maximum time in seconds between two read operations from origin, from `"1"` to `"6000"`. |
  * | `pseudoIpv4` | `"off"`, `"addHeader"`, `"overwriteHeader"` | The value set for the Pseudo IPv4 setting. |
  * | `redirectsForAiTraining` | `"on"` / `"off"` | When enabled, Cloudflare will redirect verified AI training crawlers to canon... |
  * | `replaceInsecureJs` | `"on"` / `"off"` | Automatically replace insecure JavaScript libraries with safer and faster alt... |
@@ -225,7 +237,7 @@ export interface GetZoneSettingResult {
  * | `ssl` | `"off"`, `"flexible"`, `"full"`, `"strict"` | SSL encrypts your visitor's connection and safeguards credit card numbers and... |
  * | `sslRecommender` | Uses `enabled` attr | Enrollment in the SSL/TLS Recommender service which tries to detect and recom... |
  * | `tls12Only` | `"on"` / `"off"` | Only allows TLS1.2. |
- * | `tls13` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. |
+ * | `tls13` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. ... |
  * | `tlsClientAuth` | `"on"` / `"off"` | TLS Client Auth requires Cloudflare to connect to your origin server using a ... |
  * | `transformations` | `"on"`, `"off"`, `"open"` | Media Transformations provides on-demand resizing, conversion and optimizatio... |
  * | `transformationsAllowedOrigins` | String | Media Transformations Allowed Origins restricts transformations for images an... |

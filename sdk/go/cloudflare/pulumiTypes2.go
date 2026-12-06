@@ -13,6 +13,1825 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type ZeroTrustAccessApplicationPolicyIncludeAuthMethod struct {
+	// The type of authentication method https://datatracker.ietf.org/doc/html/rfc8176#section-2.
+	AuthMethod string `pulumi:"authMethod"`
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeAuthMethodInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeAuthMethodArgs and ZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeAuthMethodInput` via:
+//
+//	ZeroTrustAccessApplicationPolicyIncludeAuthMethodArgs{...}
+type ZeroTrustAccessApplicationPolicyIncludeAuthMethodInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput() ZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput
+	ToZeroTrustAccessApplicationPolicyIncludeAuthMethodOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeAuthMethodArgs struct {
+	// The type of authentication method https://datatracker.ietf.org/doc/html/rfc8176#section-2.
+	AuthMethod pulumi.StringInput `pulumi:"authMethod"`
+}
+
+func (ZeroTrustAccessApplicationPolicyIncludeAuthMethodArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeAuthMethod)(nil)).Elem()
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeAuthMethodArgs) ToZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput() ZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeAuthMethodOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeAuthMethodArgs) ToZeroTrustAccessApplicationPolicyIncludeAuthMethodOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput)
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeAuthMethodArgs) ToZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput() ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeAuthMethodArgs) ToZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput).ToZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutputWithContext(ctx)
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeAuthMethodArgs, ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtr and ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrInput` via:
+//
+//	        ZeroTrustAccessApplicationPolicyIncludeAuthMethodArgs{...}
+//
+//	or:
+//
+//	        nil
+type ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput() ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput
+	ToZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput
+}
+
+type zeroTrustAccessApplicationPolicyIncludeAuthMethodPtrType ZeroTrustAccessApplicationPolicyIncludeAuthMethodArgs
+
+func ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtr(v *ZeroTrustAccessApplicationPolicyIncludeAuthMethodArgs) ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrInput {
+	return (*zeroTrustAccessApplicationPolicyIncludeAuthMethodPtrType)(v)
+}
+
+func (*zeroTrustAccessApplicationPolicyIncludeAuthMethodPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeAuthMethod)(nil)).Elem()
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeAuthMethodPtrType) ToZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput() ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutputWithContext(context.Background())
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeAuthMethodPtrType) ToZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeAuthMethod)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput) ToZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput() ZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput) ToZeroTrustAccessApplicationPolicyIncludeAuthMethodOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput) ToZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput() ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput {
+	return o.ToZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutputWithContext(context.Background())
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput) ToZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ZeroTrustAccessApplicationPolicyIncludeAuthMethod) *ZeroTrustAccessApplicationPolicyIncludeAuthMethod {
+		return &v
+	}).(ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput)
+}
+
+// The type of authentication method https://datatracker.ietf.org/doc/html/rfc8176#section-2.
+func (o ZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput) AuthMethod() pulumi.StringOutput {
+	return o.ApplyT(func(v ZeroTrustAccessApplicationPolicyIncludeAuthMethod) string { return v.AuthMethod }).(pulumi.StringOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeAuthMethod)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput) ToZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput() ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput) ToZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput) Elem() ZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeAuthMethod) ZeroTrustAccessApplicationPolicyIncludeAuthMethod {
+		if v != nil {
+			return *v
+		}
+		var ret ZeroTrustAccessApplicationPolicyIncludeAuthMethod
+		return ret
+	}).(ZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput)
+}
+
+// The type of authentication method https://datatracker.ietf.org/doc/html/rfc8176#section-2.
+func (o ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput) AuthMethod() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeAuthMethod) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.AuthMethod
+	}).(pulumi.StringPtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeAzureAd struct {
+	// The ID of an Azure group.
+	Id string `pulumi:"id"`
+	// The ID of your Azure identity provider.
+	IdentityProviderId string `pulumi:"identityProviderId"`
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeAzureAdInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeAzureAdArgs and ZeroTrustAccessApplicationPolicyIncludeAzureAdOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeAzureAdInput` via:
+//
+//	ZeroTrustAccessApplicationPolicyIncludeAzureAdArgs{...}
+type ZeroTrustAccessApplicationPolicyIncludeAzureAdInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeAzureAdOutput() ZeroTrustAccessApplicationPolicyIncludeAzureAdOutput
+	ToZeroTrustAccessApplicationPolicyIncludeAzureAdOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeAzureAdOutput
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeAzureAdArgs struct {
+	// The ID of an Azure group.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The ID of your Azure identity provider.
+	IdentityProviderId pulumi.StringInput `pulumi:"identityProviderId"`
+}
+
+func (ZeroTrustAccessApplicationPolicyIncludeAzureAdArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeAzureAd)(nil)).Elem()
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeAzureAdArgs) ToZeroTrustAccessApplicationPolicyIncludeAzureAdOutput() ZeroTrustAccessApplicationPolicyIncludeAzureAdOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeAzureAdOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeAzureAdArgs) ToZeroTrustAccessApplicationPolicyIncludeAzureAdOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeAzureAdOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeAzureAdOutput)
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeAzureAdArgs) ToZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput() ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeAzureAdArgs) ToZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeAzureAdOutput).ToZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutputWithContext(ctx)
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeAzureAdArgs, ZeroTrustAccessApplicationPolicyIncludeAzureAdPtr and ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrInput` via:
+//
+//	        ZeroTrustAccessApplicationPolicyIncludeAzureAdArgs{...}
+//
+//	or:
+//
+//	        nil
+type ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput() ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput
+	ToZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput
+}
+
+type zeroTrustAccessApplicationPolicyIncludeAzureAdPtrType ZeroTrustAccessApplicationPolicyIncludeAzureAdArgs
+
+func ZeroTrustAccessApplicationPolicyIncludeAzureAdPtr(v *ZeroTrustAccessApplicationPolicyIncludeAzureAdArgs) ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrInput {
+	return (*zeroTrustAccessApplicationPolicyIncludeAzureAdPtrType)(v)
+}
+
+func (*zeroTrustAccessApplicationPolicyIncludeAzureAdPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeAzureAd)(nil)).Elem()
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeAzureAdPtrType) ToZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput() ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutputWithContext(context.Background())
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeAzureAdPtrType) ToZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeAzureAdOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeAzureAdOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeAzureAd)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeAzureAdOutput) ToZeroTrustAccessApplicationPolicyIncludeAzureAdOutput() ZeroTrustAccessApplicationPolicyIncludeAzureAdOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeAzureAdOutput) ToZeroTrustAccessApplicationPolicyIncludeAzureAdOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeAzureAdOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeAzureAdOutput) ToZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput() ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput {
+	return o.ToZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutputWithContext(context.Background())
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeAzureAdOutput) ToZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ZeroTrustAccessApplicationPolicyIncludeAzureAd) *ZeroTrustAccessApplicationPolicyIncludeAzureAd {
+		return &v
+	}).(ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput)
+}
+
+// The ID of an Azure group.
+func (o ZeroTrustAccessApplicationPolicyIncludeAzureAdOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v ZeroTrustAccessApplicationPolicyIncludeAzureAd) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The ID of your Azure identity provider.
+func (o ZeroTrustAccessApplicationPolicyIncludeAzureAdOutput) IdentityProviderId() pulumi.StringOutput {
+	return o.ApplyT(func(v ZeroTrustAccessApplicationPolicyIncludeAzureAd) string { return v.IdentityProviderId }).(pulumi.StringOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeAzureAd)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput) ToZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput() ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput) ToZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput) Elem() ZeroTrustAccessApplicationPolicyIncludeAzureAdOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeAzureAd) ZeroTrustAccessApplicationPolicyIncludeAzureAd {
+		if v != nil {
+			return *v
+		}
+		var ret ZeroTrustAccessApplicationPolicyIncludeAzureAd
+		return ret
+	}).(ZeroTrustAccessApplicationPolicyIncludeAzureAdOutput)
+}
+
+// The ID of an Azure group.
+func (o ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeAzureAd) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// The ID of your Azure identity provider.
+func (o ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput) IdentityProviderId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeAzureAd) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.IdentityProviderId
+	}).(pulumi.StringPtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeCertificate struct {
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeCertificateInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeCertificateArgs and ZeroTrustAccessApplicationPolicyIncludeCertificateOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeCertificateInput` via:
+//
+//	ZeroTrustAccessApplicationPolicyIncludeCertificateArgs{...}
+type ZeroTrustAccessApplicationPolicyIncludeCertificateInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeCertificateOutput() ZeroTrustAccessApplicationPolicyIncludeCertificateOutput
+	ToZeroTrustAccessApplicationPolicyIncludeCertificateOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeCertificateOutput
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeCertificateArgs struct {
+}
+
+func (ZeroTrustAccessApplicationPolicyIncludeCertificateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeCertificate)(nil)).Elem()
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeCertificateArgs) ToZeroTrustAccessApplicationPolicyIncludeCertificateOutput() ZeroTrustAccessApplicationPolicyIncludeCertificateOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeCertificateOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeCertificateArgs) ToZeroTrustAccessApplicationPolicyIncludeCertificateOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeCertificateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeCertificateOutput)
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeCertificateArgs) ToZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput() ZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeCertificateArgs) ToZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeCertificateOutput).ToZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutputWithContext(ctx)
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeCertificatePtrInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeCertificateArgs, ZeroTrustAccessApplicationPolicyIncludeCertificatePtr and ZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeCertificatePtrInput` via:
+//
+//	        ZeroTrustAccessApplicationPolicyIncludeCertificateArgs{...}
+//
+//	or:
+//
+//	        nil
+type ZeroTrustAccessApplicationPolicyIncludeCertificatePtrInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput() ZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput
+	ToZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput
+}
+
+type zeroTrustAccessApplicationPolicyIncludeCertificatePtrType ZeroTrustAccessApplicationPolicyIncludeCertificateArgs
+
+func ZeroTrustAccessApplicationPolicyIncludeCertificatePtr(v *ZeroTrustAccessApplicationPolicyIncludeCertificateArgs) ZeroTrustAccessApplicationPolicyIncludeCertificatePtrInput {
+	return (*zeroTrustAccessApplicationPolicyIncludeCertificatePtrType)(v)
+}
+
+func (*zeroTrustAccessApplicationPolicyIncludeCertificatePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeCertificate)(nil)).Elem()
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeCertificatePtrType) ToZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput() ZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutputWithContext(context.Background())
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeCertificatePtrType) ToZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeCertificateOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeCertificateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeCertificate)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeCertificateOutput) ToZeroTrustAccessApplicationPolicyIncludeCertificateOutput() ZeroTrustAccessApplicationPolicyIncludeCertificateOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeCertificateOutput) ToZeroTrustAccessApplicationPolicyIncludeCertificateOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeCertificateOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeCertificateOutput) ToZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput() ZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput {
+	return o.ToZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutputWithContext(context.Background())
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeCertificateOutput) ToZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ZeroTrustAccessApplicationPolicyIncludeCertificate) *ZeroTrustAccessApplicationPolicyIncludeCertificate {
+		return &v
+	}).(ZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeCertificate)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput) ToZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput() ZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput) ToZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput) Elem() ZeroTrustAccessApplicationPolicyIncludeCertificateOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeCertificate) ZeroTrustAccessApplicationPolicyIncludeCertificate {
+		if v != nil {
+			return *v
+		}
+		var ret ZeroTrustAccessApplicationPolicyIncludeCertificate
+		return ret
+	}).(ZeroTrustAccessApplicationPolicyIncludeCertificateOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeCommonName struct {
+	// The common name to match.
+	CommonName string `pulumi:"commonName"`
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeCommonNameInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeCommonNameArgs and ZeroTrustAccessApplicationPolicyIncludeCommonNameOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeCommonNameInput` via:
+//
+//	ZeroTrustAccessApplicationPolicyIncludeCommonNameArgs{...}
+type ZeroTrustAccessApplicationPolicyIncludeCommonNameInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeCommonNameOutput() ZeroTrustAccessApplicationPolicyIncludeCommonNameOutput
+	ToZeroTrustAccessApplicationPolicyIncludeCommonNameOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeCommonNameOutput
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeCommonNameArgs struct {
+	// The common name to match.
+	CommonName pulumi.StringInput `pulumi:"commonName"`
+}
+
+func (ZeroTrustAccessApplicationPolicyIncludeCommonNameArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeCommonName)(nil)).Elem()
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeCommonNameArgs) ToZeroTrustAccessApplicationPolicyIncludeCommonNameOutput() ZeroTrustAccessApplicationPolicyIncludeCommonNameOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeCommonNameOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeCommonNameArgs) ToZeroTrustAccessApplicationPolicyIncludeCommonNameOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeCommonNameOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeCommonNameOutput)
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeCommonNameArgs) ToZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput() ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeCommonNameArgs) ToZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeCommonNameOutput).ToZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutputWithContext(ctx)
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeCommonNameArgs, ZeroTrustAccessApplicationPolicyIncludeCommonNamePtr and ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrInput` via:
+//
+//	        ZeroTrustAccessApplicationPolicyIncludeCommonNameArgs{...}
+//
+//	or:
+//
+//	        nil
+type ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput() ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput
+	ToZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput
+}
+
+type zeroTrustAccessApplicationPolicyIncludeCommonNamePtrType ZeroTrustAccessApplicationPolicyIncludeCommonNameArgs
+
+func ZeroTrustAccessApplicationPolicyIncludeCommonNamePtr(v *ZeroTrustAccessApplicationPolicyIncludeCommonNameArgs) ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrInput {
+	return (*zeroTrustAccessApplicationPolicyIncludeCommonNamePtrType)(v)
+}
+
+func (*zeroTrustAccessApplicationPolicyIncludeCommonNamePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeCommonName)(nil)).Elem()
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeCommonNamePtrType) ToZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput() ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutputWithContext(context.Background())
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeCommonNamePtrType) ToZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeCommonNameOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeCommonNameOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeCommonName)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeCommonNameOutput) ToZeroTrustAccessApplicationPolicyIncludeCommonNameOutput() ZeroTrustAccessApplicationPolicyIncludeCommonNameOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeCommonNameOutput) ToZeroTrustAccessApplicationPolicyIncludeCommonNameOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeCommonNameOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeCommonNameOutput) ToZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput() ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput {
+	return o.ToZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutputWithContext(context.Background())
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeCommonNameOutput) ToZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ZeroTrustAccessApplicationPolicyIncludeCommonName) *ZeroTrustAccessApplicationPolicyIncludeCommonName {
+		return &v
+	}).(ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput)
+}
+
+// The common name to match.
+func (o ZeroTrustAccessApplicationPolicyIncludeCommonNameOutput) CommonName() pulumi.StringOutput {
+	return o.ApplyT(func(v ZeroTrustAccessApplicationPolicyIncludeCommonName) string { return v.CommonName }).(pulumi.StringOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeCommonName)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput) ToZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput() ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput) ToZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput) Elem() ZeroTrustAccessApplicationPolicyIncludeCommonNameOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeCommonName) ZeroTrustAccessApplicationPolicyIncludeCommonName {
+		if v != nil {
+			return *v
+		}
+		var ret ZeroTrustAccessApplicationPolicyIncludeCommonName
+		return ret
+	}).(ZeroTrustAccessApplicationPolicyIncludeCommonNameOutput)
+}
+
+// The common name to match.
+func (o ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput) CommonName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeCommonName) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.CommonName
+	}).(pulumi.StringPtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeDevicePosture struct {
+	// The ID of a device posture integration.
+	IntegrationUid string `pulumi:"integrationUid"`
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeDevicePostureInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeDevicePostureArgs and ZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeDevicePostureInput` via:
+//
+//	ZeroTrustAccessApplicationPolicyIncludeDevicePostureArgs{...}
+type ZeroTrustAccessApplicationPolicyIncludeDevicePostureInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput() ZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput
+	ToZeroTrustAccessApplicationPolicyIncludeDevicePostureOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeDevicePostureArgs struct {
+	// The ID of a device posture integration.
+	IntegrationUid pulumi.StringInput `pulumi:"integrationUid"`
+}
+
+func (ZeroTrustAccessApplicationPolicyIncludeDevicePostureArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeDevicePosture)(nil)).Elem()
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeDevicePostureArgs) ToZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput() ZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeDevicePostureOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeDevicePostureArgs) ToZeroTrustAccessApplicationPolicyIncludeDevicePostureOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput)
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeDevicePostureArgs) ToZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput() ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeDevicePostureArgs) ToZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput).ToZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutputWithContext(ctx)
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeDevicePostureArgs, ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtr and ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrInput` via:
+//
+//	        ZeroTrustAccessApplicationPolicyIncludeDevicePostureArgs{...}
+//
+//	or:
+//
+//	        nil
+type ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput() ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput
+	ToZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput
+}
+
+type zeroTrustAccessApplicationPolicyIncludeDevicePosturePtrType ZeroTrustAccessApplicationPolicyIncludeDevicePostureArgs
+
+func ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtr(v *ZeroTrustAccessApplicationPolicyIncludeDevicePostureArgs) ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrInput {
+	return (*zeroTrustAccessApplicationPolicyIncludeDevicePosturePtrType)(v)
+}
+
+func (*zeroTrustAccessApplicationPolicyIncludeDevicePosturePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeDevicePosture)(nil)).Elem()
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeDevicePosturePtrType) ToZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput() ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutputWithContext(context.Background())
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeDevicePosturePtrType) ToZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeDevicePosture)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput) ToZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput() ZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput) ToZeroTrustAccessApplicationPolicyIncludeDevicePostureOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput) ToZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput() ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput {
+	return o.ToZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutputWithContext(context.Background())
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput) ToZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ZeroTrustAccessApplicationPolicyIncludeDevicePosture) *ZeroTrustAccessApplicationPolicyIncludeDevicePosture {
+		return &v
+	}).(ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput)
+}
+
+// The ID of a device posture integration.
+func (o ZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput) IntegrationUid() pulumi.StringOutput {
+	return o.ApplyT(func(v ZeroTrustAccessApplicationPolicyIncludeDevicePosture) string { return v.IntegrationUid }).(pulumi.StringOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeDevicePosture)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput) ToZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput() ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput) ToZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput) Elem() ZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeDevicePosture) ZeroTrustAccessApplicationPolicyIncludeDevicePosture {
+		if v != nil {
+			return *v
+		}
+		var ret ZeroTrustAccessApplicationPolicyIncludeDevicePosture
+		return ret
+	}).(ZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput)
+}
+
+// The ID of a device posture integration.
+func (o ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput) IntegrationUid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeDevicePosture) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.IntegrationUid
+	}).(pulumi.StringPtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeEmail struct {
+	// The email of the user.
+	Email string `pulumi:"email"`
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeEmailInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeEmailArgs and ZeroTrustAccessApplicationPolicyIncludeEmailOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeEmailInput` via:
+//
+//	ZeroTrustAccessApplicationPolicyIncludeEmailArgs{...}
+type ZeroTrustAccessApplicationPolicyIncludeEmailInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeEmailOutput() ZeroTrustAccessApplicationPolicyIncludeEmailOutput
+	ToZeroTrustAccessApplicationPolicyIncludeEmailOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailOutput
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeEmailArgs struct {
+	// The email of the user.
+	Email pulumi.StringInput `pulumi:"email"`
+}
+
+func (ZeroTrustAccessApplicationPolicyIncludeEmailArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeEmail)(nil)).Elem()
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeEmailArgs) ToZeroTrustAccessApplicationPolicyIncludeEmailOutput() ZeroTrustAccessApplicationPolicyIncludeEmailOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeEmailOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeEmailArgs) ToZeroTrustAccessApplicationPolicyIncludeEmailOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeEmailOutput)
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeEmailArgs) ToZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput() ZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeEmailPtrOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeEmailArgs) ToZeroTrustAccessApplicationPolicyIncludeEmailPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeEmailOutput).ToZeroTrustAccessApplicationPolicyIncludeEmailPtrOutputWithContext(ctx)
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeEmailPtrInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeEmailArgs, ZeroTrustAccessApplicationPolicyIncludeEmailPtr and ZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeEmailPtrInput` via:
+//
+//	        ZeroTrustAccessApplicationPolicyIncludeEmailArgs{...}
+//
+//	or:
+//
+//	        nil
+type ZeroTrustAccessApplicationPolicyIncludeEmailPtrInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput() ZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput
+	ToZeroTrustAccessApplicationPolicyIncludeEmailPtrOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput
+}
+
+type zeroTrustAccessApplicationPolicyIncludeEmailPtrType ZeroTrustAccessApplicationPolicyIncludeEmailArgs
+
+func ZeroTrustAccessApplicationPolicyIncludeEmailPtr(v *ZeroTrustAccessApplicationPolicyIncludeEmailArgs) ZeroTrustAccessApplicationPolicyIncludeEmailPtrInput {
+	return (*zeroTrustAccessApplicationPolicyIncludeEmailPtrType)(v)
+}
+
+func (*zeroTrustAccessApplicationPolicyIncludeEmailPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeEmail)(nil)).Elem()
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeEmailPtrType) ToZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput() ZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeEmailPtrOutputWithContext(context.Background())
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeEmailPtrType) ToZeroTrustAccessApplicationPolicyIncludeEmailPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeEmailOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeEmailOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeEmail)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailOutput) ToZeroTrustAccessApplicationPolicyIncludeEmailOutput() ZeroTrustAccessApplicationPolicyIncludeEmailOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailOutput) ToZeroTrustAccessApplicationPolicyIncludeEmailOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailOutput) ToZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput() ZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput {
+	return o.ToZeroTrustAccessApplicationPolicyIncludeEmailPtrOutputWithContext(context.Background())
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailOutput) ToZeroTrustAccessApplicationPolicyIncludeEmailPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ZeroTrustAccessApplicationPolicyIncludeEmail) *ZeroTrustAccessApplicationPolicyIncludeEmail {
+		return &v
+	}).(ZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput)
+}
+
+// The email of the user.
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailOutput) Email() pulumi.StringOutput {
+	return o.ApplyT(func(v ZeroTrustAccessApplicationPolicyIncludeEmail) string { return v.Email }).(pulumi.StringOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeEmail)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput) ToZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput() ZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput) ToZeroTrustAccessApplicationPolicyIncludeEmailPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput) Elem() ZeroTrustAccessApplicationPolicyIncludeEmailOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeEmail) ZeroTrustAccessApplicationPolicyIncludeEmail {
+		if v != nil {
+			return *v
+		}
+		var ret ZeroTrustAccessApplicationPolicyIncludeEmail
+		return ret
+	}).(ZeroTrustAccessApplicationPolicyIncludeEmailOutput)
+}
+
+// The email of the user.
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput) Email() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeEmail) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Email
+	}).(pulumi.StringPtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeEmailDomain struct {
+	// The email domain to match.
+	Domain string `pulumi:"domain"`
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeEmailDomainInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeEmailDomainArgs and ZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeEmailDomainInput` via:
+//
+//	ZeroTrustAccessApplicationPolicyIncludeEmailDomainArgs{...}
+type ZeroTrustAccessApplicationPolicyIncludeEmailDomainInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput() ZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput
+	ToZeroTrustAccessApplicationPolicyIncludeEmailDomainOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeEmailDomainArgs struct {
+	// The email domain to match.
+	Domain pulumi.StringInput `pulumi:"domain"`
+}
+
+func (ZeroTrustAccessApplicationPolicyIncludeEmailDomainArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeEmailDomain)(nil)).Elem()
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeEmailDomainArgs) ToZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput() ZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeEmailDomainOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeEmailDomainArgs) ToZeroTrustAccessApplicationPolicyIncludeEmailDomainOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput)
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeEmailDomainArgs) ToZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput() ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeEmailDomainArgs) ToZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput).ToZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutputWithContext(ctx)
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeEmailDomainArgs, ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtr and ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrInput` via:
+//
+//	        ZeroTrustAccessApplicationPolicyIncludeEmailDomainArgs{...}
+//
+//	or:
+//
+//	        nil
+type ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput() ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput
+	ToZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput
+}
+
+type zeroTrustAccessApplicationPolicyIncludeEmailDomainPtrType ZeroTrustAccessApplicationPolicyIncludeEmailDomainArgs
+
+func ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtr(v *ZeroTrustAccessApplicationPolicyIncludeEmailDomainArgs) ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrInput {
+	return (*zeroTrustAccessApplicationPolicyIncludeEmailDomainPtrType)(v)
+}
+
+func (*zeroTrustAccessApplicationPolicyIncludeEmailDomainPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeEmailDomain)(nil)).Elem()
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeEmailDomainPtrType) ToZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput() ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutputWithContext(context.Background())
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeEmailDomainPtrType) ToZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeEmailDomain)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput) ToZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput() ZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput) ToZeroTrustAccessApplicationPolicyIncludeEmailDomainOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput) ToZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput() ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput {
+	return o.ToZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutputWithContext(context.Background())
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput) ToZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ZeroTrustAccessApplicationPolicyIncludeEmailDomain) *ZeroTrustAccessApplicationPolicyIncludeEmailDomain {
+		return &v
+	}).(ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput)
+}
+
+// The email domain to match.
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput) Domain() pulumi.StringOutput {
+	return o.ApplyT(func(v ZeroTrustAccessApplicationPolicyIncludeEmailDomain) string { return v.Domain }).(pulumi.StringOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeEmailDomain)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput) ToZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput() ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput) ToZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput) Elem() ZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeEmailDomain) ZeroTrustAccessApplicationPolicyIncludeEmailDomain {
+		if v != nil {
+			return *v
+		}
+		var ret ZeroTrustAccessApplicationPolicyIncludeEmailDomain
+		return ret
+	}).(ZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput)
+}
+
+// The email domain to match.
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput) Domain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeEmailDomain) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Domain
+	}).(pulumi.StringPtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeEmailList struct {
+	// The ID of a previously created email list.
+	Id string `pulumi:"id"`
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeEmailListInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeEmailListArgs and ZeroTrustAccessApplicationPolicyIncludeEmailListOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeEmailListInput` via:
+//
+//	ZeroTrustAccessApplicationPolicyIncludeEmailListArgs{...}
+type ZeroTrustAccessApplicationPolicyIncludeEmailListInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeEmailListOutput() ZeroTrustAccessApplicationPolicyIncludeEmailListOutput
+	ToZeroTrustAccessApplicationPolicyIncludeEmailListOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailListOutput
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeEmailListArgs struct {
+	// The ID of a previously created email list.
+	Id pulumi.StringInput `pulumi:"id"`
+}
+
+func (ZeroTrustAccessApplicationPolicyIncludeEmailListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeEmailList)(nil)).Elem()
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeEmailListArgs) ToZeroTrustAccessApplicationPolicyIncludeEmailListOutput() ZeroTrustAccessApplicationPolicyIncludeEmailListOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeEmailListOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeEmailListArgs) ToZeroTrustAccessApplicationPolicyIncludeEmailListOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeEmailListOutput)
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeEmailListArgs) ToZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput() ZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeEmailListArgs) ToZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeEmailListOutput).ToZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutputWithContext(ctx)
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeEmailListPtrInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeEmailListArgs, ZeroTrustAccessApplicationPolicyIncludeEmailListPtr and ZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeEmailListPtrInput` via:
+//
+//	        ZeroTrustAccessApplicationPolicyIncludeEmailListArgs{...}
+//
+//	or:
+//
+//	        nil
+type ZeroTrustAccessApplicationPolicyIncludeEmailListPtrInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput() ZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput
+	ToZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput
+}
+
+type zeroTrustAccessApplicationPolicyIncludeEmailListPtrType ZeroTrustAccessApplicationPolicyIncludeEmailListArgs
+
+func ZeroTrustAccessApplicationPolicyIncludeEmailListPtr(v *ZeroTrustAccessApplicationPolicyIncludeEmailListArgs) ZeroTrustAccessApplicationPolicyIncludeEmailListPtrInput {
+	return (*zeroTrustAccessApplicationPolicyIncludeEmailListPtrType)(v)
+}
+
+func (*zeroTrustAccessApplicationPolicyIncludeEmailListPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeEmailList)(nil)).Elem()
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeEmailListPtrType) ToZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput() ZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutputWithContext(context.Background())
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeEmailListPtrType) ToZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeEmailListOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeEmailListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeEmailList)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailListOutput) ToZeroTrustAccessApplicationPolicyIncludeEmailListOutput() ZeroTrustAccessApplicationPolicyIncludeEmailListOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailListOutput) ToZeroTrustAccessApplicationPolicyIncludeEmailListOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailListOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailListOutput) ToZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput() ZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput {
+	return o.ToZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutputWithContext(context.Background())
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailListOutput) ToZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ZeroTrustAccessApplicationPolicyIncludeEmailList) *ZeroTrustAccessApplicationPolicyIncludeEmailList {
+		return &v
+	}).(ZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput)
+}
+
+// The ID of a previously created email list.
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailListOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v ZeroTrustAccessApplicationPolicyIncludeEmailList) string { return v.Id }).(pulumi.StringOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeEmailList)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput) ToZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput() ZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput) ToZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput) Elem() ZeroTrustAccessApplicationPolicyIncludeEmailListOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeEmailList) ZeroTrustAccessApplicationPolicyIncludeEmailList {
+		if v != nil {
+			return *v
+		}
+		var ret ZeroTrustAccessApplicationPolicyIncludeEmailList
+		return ret
+	}).(ZeroTrustAccessApplicationPolicyIncludeEmailListOutput)
+}
+
+// The ID of a previously created email list.
+func (o ZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeEmailList) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeEveryone struct {
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeEveryoneInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeEveryoneArgs and ZeroTrustAccessApplicationPolicyIncludeEveryoneOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeEveryoneInput` via:
+//
+//	ZeroTrustAccessApplicationPolicyIncludeEveryoneArgs{...}
+type ZeroTrustAccessApplicationPolicyIncludeEveryoneInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeEveryoneOutput() ZeroTrustAccessApplicationPolicyIncludeEveryoneOutput
+	ToZeroTrustAccessApplicationPolicyIncludeEveryoneOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeEveryoneOutput
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeEveryoneArgs struct {
+}
+
+func (ZeroTrustAccessApplicationPolicyIncludeEveryoneArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeEveryone)(nil)).Elem()
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeEveryoneArgs) ToZeroTrustAccessApplicationPolicyIncludeEveryoneOutput() ZeroTrustAccessApplicationPolicyIncludeEveryoneOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeEveryoneOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeEveryoneArgs) ToZeroTrustAccessApplicationPolicyIncludeEveryoneOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEveryoneOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeEveryoneOutput)
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeEveryoneArgs) ToZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput() ZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeEveryoneArgs) ToZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeEveryoneOutput).ToZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutputWithContext(ctx)
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeEveryonePtrInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeEveryoneArgs, ZeroTrustAccessApplicationPolicyIncludeEveryonePtr and ZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeEveryonePtrInput` via:
+//
+//	        ZeroTrustAccessApplicationPolicyIncludeEveryoneArgs{...}
+//
+//	or:
+//
+//	        nil
+type ZeroTrustAccessApplicationPolicyIncludeEveryonePtrInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput() ZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput
+	ToZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput
+}
+
+type zeroTrustAccessApplicationPolicyIncludeEveryonePtrType ZeroTrustAccessApplicationPolicyIncludeEveryoneArgs
+
+func ZeroTrustAccessApplicationPolicyIncludeEveryonePtr(v *ZeroTrustAccessApplicationPolicyIncludeEveryoneArgs) ZeroTrustAccessApplicationPolicyIncludeEveryonePtrInput {
+	return (*zeroTrustAccessApplicationPolicyIncludeEveryonePtrType)(v)
+}
+
+func (*zeroTrustAccessApplicationPolicyIncludeEveryonePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeEveryone)(nil)).Elem()
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeEveryonePtrType) ToZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput() ZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutputWithContext(context.Background())
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeEveryonePtrType) ToZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeEveryoneOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeEveryoneOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeEveryone)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEveryoneOutput) ToZeroTrustAccessApplicationPolicyIncludeEveryoneOutput() ZeroTrustAccessApplicationPolicyIncludeEveryoneOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEveryoneOutput) ToZeroTrustAccessApplicationPolicyIncludeEveryoneOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEveryoneOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEveryoneOutput) ToZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput() ZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput {
+	return o.ToZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutputWithContext(context.Background())
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEveryoneOutput) ToZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ZeroTrustAccessApplicationPolicyIncludeEveryone) *ZeroTrustAccessApplicationPolicyIncludeEveryone {
+		return &v
+	}).(ZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeEveryone)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput) ToZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput() ZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput) ToZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput) Elem() ZeroTrustAccessApplicationPolicyIncludeEveryoneOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeEveryone) ZeroTrustAccessApplicationPolicyIncludeEveryone {
+		if v != nil {
+			return *v
+		}
+		var ret ZeroTrustAccessApplicationPolicyIncludeEveryone
+		return ret
+	}).(ZeroTrustAccessApplicationPolicyIncludeEveryoneOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeExternalEvaluation struct {
+	// The API endpoint containing your business logic.
+	EvaluateUrl string `pulumi:"evaluateUrl"`
+	// The API endpoint containing the key that Access uses to verify that the response came from your API.
+	KeysUrl string `pulumi:"keysUrl"`
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationArgs and ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationInput` via:
+//
+//	ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationArgs{...}
+type ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput() ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput
+	ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationArgs struct {
+	// The API endpoint containing your business logic.
+	EvaluateUrl pulumi.StringInput `pulumi:"evaluateUrl"`
+	// The API endpoint containing the key that Access uses to verify that the response came from your API.
+	KeysUrl pulumi.StringInput `pulumi:"keysUrl"`
+}
+
+func (ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeExternalEvaluation)(nil)).Elem()
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationArgs) ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput() ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationArgs) ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput)
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationArgs) ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput() ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationArgs) ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput).ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutputWithContext(ctx)
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationArgs, ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtr and ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrInput` via:
+//
+//	        ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationArgs{...}
+//
+//	or:
+//
+//	        nil
+type ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput() ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput
+	ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput
+}
+
+type zeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrType ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationArgs
+
+func ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtr(v *ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationArgs) ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrInput {
+	return (*zeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrType)(v)
+}
+
+func (*zeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeExternalEvaluation)(nil)).Elem()
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrType) ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput() ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutputWithContext(context.Background())
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrType) ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeExternalEvaluation)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput) ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput() ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput) ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput) ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput() ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput {
+	return o.ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutputWithContext(context.Background())
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput) ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ZeroTrustAccessApplicationPolicyIncludeExternalEvaluation) *ZeroTrustAccessApplicationPolicyIncludeExternalEvaluation {
+		return &v
+	}).(ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput)
+}
+
+// The API endpoint containing your business logic.
+func (o ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput) EvaluateUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v ZeroTrustAccessApplicationPolicyIncludeExternalEvaluation) string { return v.EvaluateUrl }).(pulumi.StringOutput)
+}
+
+// The API endpoint containing the key that Access uses to verify that the response came from your API.
+func (o ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput) KeysUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v ZeroTrustAccessApplicationPolicyIncludeExternalEvaluation) string { return v.KeysUrl }).(pulumi.StringOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeExternalEvaluation)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput) ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput() ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput) ToZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput) Elem() ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeExternalEvaluation) ZeroTrustAccessApplicationPolicyIncludeExternalEvaluation {
+		if v != nil {
+			return *v
+		}
+		var ret ZeroTrustAccessApplicationPolicyIncludeExternalEvaluation
+		return ret
+	}).(ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput)
+}
+
+// The API endpoint containing your business logic.
+func (o ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput) EvaluateUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeExternalEvaluation) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.EvaluateUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// The API endpoint containing the key that Access uses to verify that the response came from your API.
+func (o ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput) KeysUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeExternalEvaluation) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.KeysUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeGeo struct {
+	// The country code that should be matched.
+	CountryCode string `pulumi:"countryCode"`
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeGeoInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeGeoArgs and ZeroTrustAccessApplicationPolicyIncludeGeoOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeGeoInput` via:
+//
+//	ZeroTrustAccessApplicationPolicyIncludeGeoArgs{...}
+type ZeroTrustAccessApplicationPolicyIncludeGeoInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeGeoOutput() ZeroTrustAccessApplicationPolicyIncludeGeoOutput
+	ToZeroTrustAccessApplicationPolicyIncludeGeoOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeGeoOutput
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeGeoArgs struct {
+	// The country code that should be matched.
+	CountryCode pulumi.StringInput `pulumi:"countryCode"`
+}
+
+func (ZeroTrustAccessApplicationPolicyIncludeGeoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeGeo)(nil)).Elem()
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeGeoArgs) ToZeroTrustAccessApplicationPolicyIncludeGeoOutput() ZeroTrustAccessApplicationPolicyIncludeGeoOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeGeoOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeGeoArgs) ToZeroTrustAccessApplicationPolicyIncludeGeoOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeGeoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeGeoOutput)
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeGeoArgs) ToZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput() ZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeGeoPtrOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeGeoArgs) ToZeroTrustAccessApplicationPolicyIncludeGeoPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeGeoOutput).ToZeroTrustAccessApplicationPolicyIncludeGeoPtrOutputWithContext(ctx)
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeGeoPtrInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeGeoArgs, ZeroTrustAccessApplicationPolicyIncludeGeoPtr and ZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeGeoPtrInput` via:
+//
+//	        ZeroTrustAccessApplicationPolicyIncludeGeoArgs{...}
+//
+//	or:
+//
+//	        nil
+type ZeroTrustAccessApplicationPolicyIncludeGeoPtrInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput() ZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput
+	ToZeroTrustAccessApplicationPolicyIncludeGeoPtrOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput
+}
+
+type zeroTrustAccessApplicationPolicyIncludeGeoPtrType ZeroTrustAccessApplicationPolicyIncludeGeoArgs
+
+func ZeroTrustAccessApplicationPolicyIncludeGeoPtr(v *ZeroTrustAccessApplicationPolicyIncludeGeoArgs) ZeroTrustAccessApplicationPolicyIncludeGeoPtrInput {
+	return (*zeroTrustAccessApplicationPolicyIncludeGeoPtrType)(v)
+}
+
+func (*zeroTrustAccessApplicationPolicyIncludeGeoPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeGeo)(nil)).Elem()
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeGeoPtrType) ToZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput() ZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeGeoPtrOutputWithContext(context.Background())
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeGeoPtrType) ToZeroTrustAccessApplicationPolicyIncludeGeoPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeGeoOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeGeoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeGeo)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGeoOutput) ToZeroTrustAccessApplicationPolicyIncludeGeoOutput() ZeroTrustAccessApplicationPolicyIncludeGeoOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGeoOutput) ToZeroTrustAccessApplicationPolicyIncludeGeoOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeGeoOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGeoOutput) ToZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput() ZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput {
+	return o.ToZeroTrustAccessApplicationPolicyIncludeGeoPtrOutputWithContext(context.Background())
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGeoOutput) ToZeroTrustAccessApplicationPolicyIncludeGeoPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ZeroTrustAccessApplicationPolicyIncludeGeo) *ZeroTrustAccessApplicationPolicyIncludeGeo {
+		return &v
+	}).(ZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput)
+}
+
+// The country code that should be matched.
+func (o ZeroTrustAccessApplicationPolicyIncludeGeoOutput) CountryCode() pulumi.StringOutput {
+	return o.ApplyT(func(v ZeroTrustAccessApplicationPolicyIncludeGeo) string { return v.CountryCode }).(pulumi.StringOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeGeo)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput) ToZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput() ZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput) ToZeroTrustAccessApplicationPolicyIncludeGeoPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput) Elem() ZeroTrustAccessApplicationPolicyIncludeGeoOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeGeo) ZeroTrustAccessApplicationPolicyIncludeGeo {
+		if v != nil {
+			return *v
+		}
+		var ret ZeroTrustAccessApplicationPolicyIncludeGeo
+		return ret
+	}).(ZeroTrustAccessApplicationPolicyIncludeGeoOutput)
+}
+
+// The country code that should be matched.
+func (o ZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput) CountryCode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeGeo) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.CountryCode
+	}).(pulumi.StringPtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeGithubOrganization struct {
+	// The ID of your Github identity provider.
+	IdentityProviderId string `pulumi:"identityProviderId"`
+	// The name of the organization.
+	Name string `pulumi:"name"`
+	// The name of the team
+	Team *string `pulumi:"team"`
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationArgs and ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationInput` via:
+//
+//	ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationArgs{...}
+type ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput() ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput
+	ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationArgs struct {
+	// The ID of your Github identity provider.
+	IdentityProviderId pulumi.StringInput `pulumi:"identityProviderId"`
+	// The name of the organization.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The name of the team
+	Team pulumi.StringPtrInput `pulumi:"team"`
+}
+
+func (ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeGithubOrganization)(nil)).Elem()
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationArgs) ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput() ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationArgs) ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput)
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationArgs) ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput() ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationArgs) ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput).ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutputWithContext(ctx)
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationArgs, ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtr and ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrInput` via:
+//
+//	        ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationArgs{...}
+//
+//	or:
+//
+//	        nil
+type ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput() ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput
+	ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput
+}
+
+type zeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrType ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationArgs
+
+func ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtr(v *ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationArgs) ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrInput {
+	return (*zeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrType)(v)
+}
+
+func (*zeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeGithubOrganization)(nil)).Elem()
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrType) ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput() ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutputWithContext(context.Background())
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrType) ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeGithubOrganization)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput) ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput() ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput) ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput) ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput() ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput {
+	return o.ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutputWithContext(context.Background())
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput) ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ZeroTrustAccessApplicationPolicyIncludeGithubOrganization) *ZeroTrustAccessApplicationPolicyIncludeGithubOrganization {
+		return &v
+	}).(ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput)
+}
+
+// The ID of your Github identity provider.
+func (o ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput) IdentityProviderId() pulumi.StringOutput {
+	return o.ApplyT(func(v ZeroTrustAccessApplicationPolicyIncludeGithubOrganization) string { return v.IdentityProviderId }).(pulumi.StringOutput)
+}
+
+// The name of the organization.
+func (o ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v ZeroTrustAccessApplicationPolicyIncludeGithubOrganization) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The name of the team
+func (o ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput) Team() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ZeroTrustAccessApplicationPolicyIncludeGithubOrganization) *string { return v.Team }).(pulumi.StringPtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeGithubOrganization)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput) ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput() ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput) ToZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput) Elem() ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeGithubOrganization) ZeroTrustAccessApplicationPolicyIncludeGithubOrganization {
+		if v != nil {
+			return *v
+		}
+		var ret ZeroTrustAccessApplicationPolicyIncludeGithubOrganization
+		return ret
+	}).(ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput)
+}
+
+// The ID of your Github identity provider.
+func (o ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput) IdentityProviderId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeGithubOrganization) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.IdentityProviderId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The name of the organization.
+func (o ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeGithubOrganization) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// The name of the team
+func (o ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput) Team() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeGithubOrganization) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Team
+	}).(pulumi.StringPtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeGroup struct {
+	// The ID of a previously created Access group.
+	Id string `pulumi:"id"`
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeGroupInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeGroupArgs and ZeroTrustAccessApplicationPolicyIncludeGroupOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeGroupInput` via:
+//
+//	ZeroTrustAccessApplicationPolicyIncludeGroupArgs{...}
+type ZeroTrustAccessApplicationPolicyIncludeGroupInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeGroupOutput() ZeroTrustAccessApplicationPolicyIncludeGroupOutput
+	ToZeroTrustAccessApplicationPolicyIncludeGroupOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeGroupOutput
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeGroupArgs struct {
+	// The ID of a previously created Access group.
+	Id pulumi.StringInput `pulumi:"id"`
+}
+
+func (ZeroTrustAccessApplicationPolicyIncludeGroupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeGroup)(nil)).Elem()
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeGroupArgs) ToZeroTrustAccessApplicationPolicyIncludeGroupOutput() ZeroTrustAccessApplicationPolicyIncludeGroupOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeGroupOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeGroupArgs) ToZeroTrustAccessApplicationPolicyIncludeGroupOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeGroupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeGroupOutput)
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeGroupArgs) ToZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput() ZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeGroupPtrOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustAccessApplicationPolicyIncludeGroupArgs) ToZeroTrustAccessApplicationPolicyIncludeGroupPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeGroupOutput).ToZeroTrustAccessApplicationPolicyIncludeGroupPtrOutputWithContext(ctx)
+}
+
+// ZeroTrustAccessApplicationPolicyIncludeGroupPtrInput is an input type that accepts ZeroTrustAccessApplicationPolicyIncludeGroupArgs, ZeroTrustAccessApplicationPolicyIncludeGroupPtr and ZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput values.
+// You can construct a concrete instance of `ZeroTrustAccessApplicationPolicyIncludeGroupPtrInput` via:
+//
+//	        ZeroTrustAccessApplicationPolicyIncludeGroupArgs{...}
+//
+//	or:
+//
+//	        nil
+type ZeroTrustAccessApplicationPolicyIncludeGroupPtrInput interface {
+	pulumi.Input
+
+	ToZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput() ZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput
+	ToZeroTrustAccessApplicationPolicyIncludeGroupPtrOutputWithContext(context.Context) ZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput
+}
+
+type zeroTrustAccessApplicationPolicyIncludeGroupPtrType ZeroTrustAccessApplicationPolicyIncludeGroupArgs
+
+func ZeroTrustAccessApplicationPolicyIncludeGroupPtr(v *ZeroTrustAccessApplicationPolicyIncludeGroupArgs) ZeroTrustAccessApplicationPolicyIncludeGroupPtrInput {
+	return (*zeroTrustAccessApplicationPolicyIncludeGroupPtrType)(v)
+}
+
+func (*zeroTrustAccessApplicationPolicyIncludeGroupPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeGroup)(nil)).Elem()
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeGroupPtrType) ToZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput() ZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput {
+	return i.ToZeroTrustAccessApplicationPolicyIncludeGroupPtrOutputWithContext(context.Background())
+}
+
+func (i *zeroTrustAccessApplicationPolicyIncludeGroupPtrType) ToZeroTrustAccessApplicationPolicyIncludeGroupPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeGroupOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeGroupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeGroup)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGroupOutput) ToZeroTrustAccessApplicationPolicyIncludeGroupOutput() ZeroTrustAccessApplicationPolicyIncludeGroupOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGroupOutput) ToZeroTrustAccessApplicationPolicyIncludeGroupOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeGroupOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGroupOutput) ToZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput() ZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput {
+	return o.ToZeroTrustAccessApplicationPolicyIncludeGroupPtrOutputWithContext(context.Background())
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGroupOutput) ToZeroTrustAccessApplicationPolicyIncludeGroupPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ZeroTrustAccessApplicationPolicyIncludeGroup) *ZeroTrustAccessApplicationPolicyIncludeGroup {
+		return &v
+	}).(ZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput)
+}
+
+// The ID of a previously created Access group.
+func (o ZeroTrustAccessApplicationPolicyIncludeGroupOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v ZeroTrustAccessApplicationPolicyIncludeGroup) string { return v.Id }).(pulumi.StringOutput)
+}
+
+type ZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustAccessApplicationPolicyIncludeGroup)(nil)).Elem()
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput) ToZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput() ZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput) ToZeroTrustAccessApplicationPolicyIncludeGroupPtrOutputWithContext(ctx context.Context) ZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput {
+	return o
+}
+
+func (o ZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput) Elem() ZeroTrustAccessApplicationPolicyIncludeGroupOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeGroup) ZeroTrustAccessApplicationPolicyIncludeGroup {
+		if v != nil {
+			return *v
+		}
+		var ret ZeroTrustAccessApplicationPolicyIncludeGroup
+		return ret
+	}).(ZeroTrustAccessApplicationPolicyIncludeGroupOutput)
+}
+
+// The ID of a previously created Access group.
+func (o ZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessApplicationPolicyIncludeGroup) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
 type ZeroTrustAccessApplicationPolicyIncludeGsuite struct {
 	// The email of the Google Workspace group.
 	Email string `pulumi:"email"`
@@ -21380,7 +23199,7 @@ type ZeroTrustAccessIdentityProviderConfig struct {
 	ForceAuthn *bool `pulumi:"forceAuthn"`
 	// Add a list of attribute names that will be returned in the response header from the Access callback.
 	HeaderAttributes []ZeroTrustAccessIdentityProviderConfigHeaderAttribute `pulumi:"headerAttributes"`
-	// X509 certificate to verify the signature in the SAML authentication response
+	// X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
 	IdpPublicCerts []string `pulumi:"idpPublicCerts"`
 	// The issuer URL from the Duo Generic OIDC Relying Party metadata.
 	//
@@ -21393,6 +23212,8 @@ type ZeroTrustAccessIdentityProviderConfig struct {
 	// is stored server-side and a short nonce is passed to the IdP instead.
 	// Set this if your IdP enforces a URL length limit.
 	MaxSsoUrlLength *int `pulumi:"maxSsoUrlLength"`
+	// HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+	MetadataUrl *string `pulumi:"metadataUrl"`
 	// Your okta account url
 	OktaAccount *string `pulumi:"oktaAccount"`
 	// Your OneLogin account url
@@ -21479,7 +23300,7 @@ type ZeroTrustAccessIdentityProviderConfigArgs struct {
 	ForceAuthn pulumi.BoolPtrInput `pulumi:"forceAuthn"`
 	// Add a list of attribute names that will be returned in the response header from the Access callback.
 	HeaderAttributes ZeroTrustAccessIdentityProviderConfigHeaderAttributeArrayInput `pulumi:"headerAttributes"`
-	// X509 certificate to verify the signature in the SAML authentication response
+	// X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
 	IdpPublicCerts pulumi.StringArrayInput `pulumi:"idpPublicCerts"`
 	// The issuer URL from the Duo Generic OIDC Relying Party metadata.
 	//
@@ -21492,6 +23313,8 @@ type ZeroTrustAccessIdentityProviderConfigArgs struct {
 	// is stored server-side and a short nonce is passed to the IdP instead.
 	// Set this if your IdP enforces a URL length limit.
 	MaxSsoUrlLength pulumi.IntPtrInput `pulumi:"maxSsoUrlLength"`
+	// HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+	MetadataUrl pulumi.StringPtrInput `pulumi:"metadataUrl"`
 	// Your okta account url
 	OktaAccount pulumi.StringPtrInput `pulumi:"oktaAccount"`
 	// Your OneLogin account url
@@ -21696,7 +23519,7 @@ func (o ZeroTrustAccessIdentityProviderConfigOutput) HeaderAttributes() ZeroTrus
 	}).(ZeroTrustAccessIdentityProviderConfigHeaderAttributeArrayOutput)
 }
 
-// X509 certificate to verify the signature in the SAML authentication response
+// X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
 func (o ZeroTrustAccessIdentityProviderConfigOutput) IdpPublicCerts() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ZeroTrustAccessIdentityProviderConfig) []string { return v.IdpPublicCerts }).(pulumi.StringArrayOutput)
 }
@@ -21719,6 +23542,11 @@ func (o ZeroTrustAccessIdentityProviderConfigOutput) LoginPageAutoPrompt() pulum
 // Set this if your IdP enforces a URL length limit.
 func (o ZeroTrustAccessIdentityProviderConfigOutput) MaxSsoUrlLength() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ZeroTrustAccessIdentityProviderConfig) *int { return v.MaxSsoUrlLength }).(pulumi.IntPtrOutput)
+}
+
+// HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+func (o ZeroTrustAccessIdentityProviderConfigOutput) MetadataUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ZeroTrustAccessIdentityProviderConfig) *string { return v.MetadataUrl }).(pulumi.StringPtrOutput)
 }
 
 // Your okta account url
@@ -21992,7 +23820,7 @@ func (o ZeroTrustAccessIdentityProviderConfigPtrOutput) HeaderAttributes() ZeroT
 	}).(ZeroTrustAccessIdentityProviderConfigHeaderAttributeArrayOutput)
 }
 
-// X509 certificate to verify the signature in the SAML authentication response
+// X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
 func (o ZeroTrustAccessIdentityProviderConfigPtrOutput) IdpPublicCerts() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ZeroTrustAccessIdentityProviderConfig) []string {
 		if v == nil {
@@ -22035,6 +23863,16 @@ func (o ZeroTrustAccessIdentityProviderConfigPtrOutput) MaxSsoUrlLength() pulumi
 		}
 		return v.MaxSsoUrlLength
 	}).(pulumi.IntPtrOutput)
+}
+
+// HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+func (o ZeroTrustAccessIdentityProviderConfigPtrOutput) MetadataUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ZeroTrustAccessIdentityProviderConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MetadataUrl
+	}).(pulumi.StringPtrOutput)
 }
 
 // Your okta account url
@@ -40765,9 +42603,9 @@ func (o ZeroTrustDeviceCustomProfileIncludeArrayOutput) Index(i pulumi.IntInput)
 }
 
 type ZeroTrustDeviceCustomProfileLocalDomainFallbackDomain struct {
-	// A description of the fallback domain, displayed in the client UI.
+	// A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
 	Description *string `pulumi:"description"`
-	// A list of IP addresses to handle domain resolution.
+	// A list of IP addresses to handle domain resolution. Null is treated as an empty list.
 	DnsServers []string `pulumi:"dnsServers"`
 	// The domain suffix to match when resolving locally.
 	Suffix string `pulumi:"suffix"`
@@ -40785,9 +42623,9 @@ type ZeroTrustDeviceCustomProfileLocalDomainFallbackDomainInput interface {
 }
 
 type ZeroTrustDeviceCustomProfileLocalDomainFallbackDomainArgs struct {
-	// A description of the fallback domain, displayed in the client UI.
+	// A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// A list of IP addresses to handle domain resolution.
+	// A list of IP addresses to handle domain resolution. Null is treated as an empty list.
 	DnsServers pulumi.StringArrayInput `pulumi:"dnsServers"`
 	// The domain suffix to match when resolving locally.
 	Suffix pulumi.StringInput `pulumi:"suffix"`
@@ -40844,12 +42682,12 @@ func (o ZeroTrustDeviceCustomProfileLocalDomainFallbackDomainOutput) ToZeroTrust
 	return o
 }
 
-// A description of the fallback domain, displayed in the client UI.
+// A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
 func (o ZeroTrustDeviceCustomProfileLocalDomainFallbackDomainOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ZeroTrustDeviceCustomProfileLocalDomainFallbackDomain) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// A list of IP addresses to handle domain resolution.
+// A list of IP addresses to handle domain resolution. Null is treated as an empty list.
 func (o ZeroTrustDeviceCustomProfileLocalDomainFallbackDomainOutput) DnsServers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ZeroTrustDeviceCustomProfileLocalDomainFallbackDomain) []string { return v.DnsServers }).(pulumi.StringArrayOutput)
 }
@@ -41981,9 +43819,9 @@ func (o ZeroTrustDeviceDefaultProfileIncludeArrayOutput) Index(i pulumi.IntInput
 }
 
 type ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain struct {
-	// A description of the fallback domain, displayed in the client UI.
+	// A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
 	Description *string `pulumi:"description"`
-	// A list of IP addresses to handle domain resolution.
+	// A list of IP addresses to handle domain resolution. Null is treated as an empty list.
 	DnsServers []string `pulumi:"dnsServers"`
 	// The domain suffix to match when resolving locally.
 	Suffix string `pulumi:"suffix"`
@@ -42001,9 +43839,9 @@ type ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomainInput interface {
 }
 
 type ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomainArgs struct {
-	// A description of the fallback domain, displayed in the client UI.
+	// A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// A list of IP addresses to handle domain resolution.
+	// A list of IP addresses to handle domain resolution. Null is treated as an empty list.
 	DnsServers pulumi.StringArrayInput `pulumi:"dnsServers"`
 	// The domain suffix to match when resolving locally.
 	Suffix pulumi.StringInput `pulumi:"suffix"`
@@ -42060,12 +43898,12 @@ func (o ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomainOutput) ToZeroTrus
 	return o
 }
 
-// A description of the fallback domain, displayed in the client UI.
+// A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
 func (o ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomainOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// A list of IP addresses to handle domain resolution.
+// A list of IP addresses to handle domain resolution. Null is treated as an empty list.
 func (o ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomainOutput) DnsServers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain) []string { return v.DnsServers }).(pulumi.StringArrayOutput)
 }
@@ -42255,7 +44093,7 @@ type ZeroTrustDeviceDefaultProfileVirtualNetworks struct {
 	// List of virtual network IDs the device is allowed to access. When virtualNetworks is set, at least one entry is required.
 	Alloweds []string `pulumi:"alloweds"`
 	// The default virtual network ID. Must be included in the `allowed` list.
-	Default string `pulumi:"default"`
+	Default *string `pulumi:"default"`
 }
 
 // ZeroTrustDeviceDefaultProfileVirtualNetworksInput is an input type that accepts ZeroTrustDeviceDefaultProfileVirtualNetworksArgs and ZeroTrustDeviceDefaultProfileVirtualNetworksOutput values.
@@ -42273,7 +44111,7 @@ type ZeroTrustDeviceDefaultProfileVirtualNetworksArgs struct {
 	// List of virtual network IDs the device is allowed to access. When virtualNetworks is set, at least one entry is required.
 	Alloweds pulumi.StringArrayInput `pulumi:"alloweds"`
 	// The default virtual network ID. Must be included in the `allowed` list.
-	Default pulumi.StringInput `pulumi:"default"`
+	Default pulumi.StringPtrInput `pulumi:"default"`
 }
 
 func (ZeroTrustDeviceDefaultProfileVirtualNetworksArgs) ElementType() reflect.Type {
@@ -42359,8 +44197,8 @@ func (o ZeroTrustDeviceDefaultProfileVirtualNetworksOutput) Alloweds() pulumi.St
 }
 
 // The default virtual network ID. Must be included in the `allowed` list.
-func (o ZeroTrustDeviceDefaultProfileVirtualNetworksOutput) Default() pulumi.StringOutput {
-	return o.ApplyT(func(v ZeroTrustDeviceDefaultProfileVirtualNetworks) string { return v.Default }).(pulumi.StringOutput)
+func (o ZeroTrustDeviceDefaultProfileVirtualNetworksOutput) Default() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ZeroTrustDeviceDefaultProfileVirtualNetworks) *string { return v.Default }).(pulumi.StringPtrOutput)
 }
 
 type ZeroTrustDeviceDefaultProfileVirtualNetworksPtrOutput struct{ *pulumi.OutputState }
@@ -42403,7 +44241,7 @@ func (o ZeroTrustDeviceDefaultProfileVirtualNetworksPtrOutput) Default() pulumi.
 		if v == nil {
 			return nil
 		}
-		return &v.Default
+		return v.Default
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -43089,7 +44927,7 @@ type ZeroTrustDevicePostureRuleInputType struct {
 	// Common Name that is protected by the certificate.
 	Cn *string `pulumi:"cn"`
 	// Compliance Status.
-	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
 	ComplianceStatus *string `pulumi:"complianceStatus"`
 	// Posture Integration ID.
 	ConnectionId *string `pulumi:"connectionId"`
@@ -43206,7 +45044,7 @@ type ZeroTrustDevicePostureRuleInputTypeArgs struct {
 	// Common Name that is protected by the certificate.
 	Cn pulumi.StringPtrInput `pulumi:"cn"`
 	// Compliance Status.
-	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
 	ComplianceStatus pulumi.StringPtrInput `pulumi:"complianceStatus"`
 	// Posture Integration ID.
 	ConnectionId pulumi.StringPtrInput `pulumi:"connectionId"`
@@ -43406,7 +45244,7 @@ func (o ZeroTrustDevicePostureRuleInputTypeOutput) Cn() pulumi.StringPtrOutput {
 }
 
 // Compliance Status.
-// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
 func (o ZeroTrustDevicePostureRuleInputTypeOutput) ComplianceStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ZeroTrustDevicePostureRuleInputType) *string { return v.ComplianceStatus }).(pulumi.StringPtrOutput)
 }
@@ -43694,7 +45532,7 @@ func (o ZeroTrustDevicePostureRuleInputTypePtrOutput) Cn() pulumi.StringPtrOutpu
 }
 
 // Compliance Status.
-// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
 func (o ZeroTrustDevicePostureRuleInputTypePtrOutput) ComplianceStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ZeroTrustDevicePostureRuleInputType) *string {
 		if v == nil {
@@ -51902,7 +53740,7 @@ type ZeroTrustGatewayPolicyExpiration struct {
 	Duration *int `pulumi:"duration"`
 	// Indicates whether the policy is expired.
 	Expired *bool `pulumi:"expired"`
-	// Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expiresAt time.
+	// Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expiresAt time.
 	ExpiresAt string `pulumi:"expiresAt"`
 }
 
@@ -51922,7 +53760,7 @@ type ZeroTrustGatewayPolicyExpirationArgs struct {
 	Duration pulumi.IntPtrInput `pulumi:"duration"`
 	// Indicates whether the policy is expired.
 	Expired pulumi.BoolPtrInput `pulumi:"expired"`
-	// Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expiresAt time.
+	// Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expiresAt time.
 	ExpiresAt pulumi.StringInput `pulumi:"expiresAt"`
 }
 
@@ -52013,7 +53851,7 @@ func (o ZeroTrustGatewayPolicyExpirationOutput) Expired() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ZeroTrustGatewayPolicyExpiration) *bool { return v.Expired }).(pulumi.BoolPtrOutput)
 }
 
-// Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expiresAt time.
+// Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expiresAt time.
 func (o ZeroTrustGatewayPolicyExpirationOutput) ExpiresAt() pulumi.StringOutput {
 	return o.ApplyT(func(v ZeroTrustGatewayPolicyExpiration) string { return v.ExpiresAt }).(pulumi.StringOutput)
 }
@@ -52062,7 +53900,7 @@ func (o ZeroTrustGatewayPolicyExpirationPtrOutput) Expired() pulumi.BoolPtrOutpu
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expiresAt time.
+// Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expiresAt time.
 func (o ZeroTrustGatewayPolicyExpirationPtrOutput) ExpiresAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ZeroTrustGatewayPolicyExpiration) *string {
 		if v == nil {
@@ -55701,6 +57539,8 @@ type ZeroTrustGatewaySettingsSettings struct {
 	MaxTtlSecs *int `pulumi:"maxTtlSecs"`
 	// Specify whether to detect protocols from the initial bytes of client traffic.
 	ProtocolDetection *ZeroTrustGatewaySettingsSettingsProtocolDetection `pulumi:"protocolDetection"`
+	// Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+	Regions map[string]ZeroTrustGatewaySettingsSettingsRegions `pulumi:"regions"`
 	// Specify whether to enable the sandbox.
 	Sandbox *ZeroTrustGatewaySettingsSettingsSandbox `pulumi:"sandbox"`
 	// Specify whether to inspect encrypted HTTP traffic.
@@ -55747,6 +57587,8 @@ type ZeroTrustGatewaySettingsSettingsArgs struct {
 	MaxTtlSecs pulumi.IntPtrInput `pulumi:"maxTtlSecs"`
 	// Specify whether to detect protocols from the initial bytes of client traffic.
 	ProtocolDetection ZeroTrustGatewaySettingsSettingsProtocolDetectionPtrInput `pulumi:"protocolDetection"`
+	// Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+	Regions ZeroTrustGatewaySettingsSettingsRegionsMapInput `pulumi:"regions"`
 	// Specify whether to enable the sandbox.
 	Sandbox ZeroTrustGatewaySettingsSettingsSandboxPtrInput `pulumi:"sandbox"`
 	// Specify whether to inspect encrypted HTTP traffic.
@@ -55919,6 +57761,13 @@ func (o ZeroTrustGatewaySettingsSettingsOutput) ProtocolDetection() ZeroTrustGat
 	}).(ZeroTrustGatewaySettingsSettingsProtocolDetectionPtrOutput)
 }
 
+// Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+func (o ZeroTrustGatewaySettingsSettingsOutput) Regions() ZeroTrustGatewaySettingsSettingsRegionsMapOutput {
+	return o.ApplyT(func(v ZeroTrustGatewaySettingsSettings) map[string]ZeroTrustGatewaySettingsSettingsRegions {
+		return v.Regions
+	}).(ZeroTrustGatewaySettingsSettingsRegionsMapOutput)
+}
+
 // Specify whether to enable the sandbox.
 func (o ZeroTrustGatewaySettingsSettingsOutput) Sandbox() ZeroTrustGatewaySettingsSettingsSandboxPtrOutput {
 	return o.ApplyT(func(v ZeroTrustGatewaySettingsSettings) *ZeroTrustGatewaySettingsSettingsSandbox { return v.Sandbox }).(ZeroTrustGatewaySettingsSettingsSandboxPtrOutput)
@@ -56085,6 +57934,16 @@ func (o ZeroTrustGatewaySettingsSettingsPtrOutput) ProtocolDetection() ZeroTrust
 		}
 		return v.ProtocolDetection
 	}).(ZeroTrustGatewaySettingsSettingsProtocolDetectionPtrOutput)
+}
+
+// Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+func (o ZeroTrustGatewaySettingsSettingsPtrOutput) Regions() ZeroTrustGatewaySettingsSettingsRegionsMapOutput {
+	return o.ApplyT(func(v *ZeroTrustGatewaySettingsSettings) map[string]ZeroTrustGatewaySettingsSettingsRegions {
+		if v == nil {
+			return nil
+		}
+		return v.Regions
+	}).(ZeroTrustGatewaySettingsSettingsRegionsMapOutput)
 }
 
 // Specify whether to enable the sandbox.
@@ -58134,7 +59993,7 @@ func (o ZeroTrustGatewaySettingsSettingsHostSelectorPtrOutput) Enabled() pulumi.
 }
 
 type ZeroTrustGatewaySettingsSettingsInspection struct {
-	// Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+	// Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
 	// Available values: "static", "dynamic".
 	Mode *string `pulumi:"mode"`
 }
@@ -58151,7 +60010,7 @@ type ZeroTrustGatewaySettingsSettingsInspectionInput interface {
 }
 
 type ZeroTrustGatewaySettingsSettingsInspectionArgs struct {
-	// Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+	// Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
 	// Available values: "static", "dynamic".
 	Mode pulumi.StringPtrInput `pulumi:"mode"`
 }
@@ -58233,7 +60092,7 @@ func (o ZeroTrustGatewaySettingsSettingsInspectionOutput) ToZeroTrustGatewaySett
 	}).(ZeroTrustGatewaySettingsSettingsInspectionPtrOutput)
 }
 
-// Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+// Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
 // Available values: "static", "dynamic".
 func (o ZeroTrustGatewaySettingsSettingsInspectionOutput) Mode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ZeroTrustGatewaySettingsSettingsInspection) *string { return v.Mode }).(pulumi.StringPtrOutput)
@@ -58263,7 +60122,7 @@ func (o ZeroTrustGatewaySettingsSettingsInspectionPtrOutput) Elem() ZeroTrustGat
 	}).(ZeroTrustGatewaySettingsSettingsInspectionOutput)
 }
 
-// Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+// Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
 // Available values: "static", "dynamic".
 func (o ZeroTrustGatewaySettingsSettingsInspectionPtrOutput) Mode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ZeroTrustGatewaySettingsSettingsInspection) *string {
@@ -58404,6 +60263,390 @@ func (o ZeroTrustGatewaySettingsSettingsProtocolDetectionPtrOutput) Elem() ZeroT
 // Specify whether to detect protocols from the initial bytes of client traffic.
 func (o ZeroTrustGatewaySettingsSettingsProtocolDetectionPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ZeroTrustGatewaySettingsSettingsProtocolDetection) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+type ZeroTrustGatewaySettingsSettingsRegions struct {
+	// Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+	Certificate *ZeroTrustGatewaySettingsSettingsRegionsCertificate `pulumi:"certificate"`
+	// Specify whether to inspect encrypted HTTP traffic.
+	TlsDecrypt *ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt `pulumi:"tlsDecrypt"`
+}
+
+// ZeroTrustGatewaySettingsSettingsRegionsInput is an input type that accepts ZeroTrustGatewaySettingsSettingsRegionsArgs and ZeroTrustGatewaySettingsSettingsRegionsOutput values.
+// You can construct a concrete instance of `ZeroTrustGatewaySettingsSettingsRegionsInput` via:
+//
+//	ZeroTrustGatewaySettingsSettingsRegionsArgs{...}
+type ZeroTrustGatewaySettingsSettingsRegionsInput interface {
+	pulumi.Input
+
+	ToZeroTrustGatewaySettingsSettingsRegionsOutput() ZeroTrustGatewaySettingsSettingsRegionsOutput
+	ToZeroTrustGatewaySettingsSettingsRegionsOutputWithContext(context.Context) ZeroTrustGatewaySettingsSettingsRegionsOutput
+}
+
+type ZeroTrustGatewaySettingsSettingsRegionsArgs struct {
+	// Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+	Certificate ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrInput `pulumi:"certificate"`
+	// Specify whether to inspect encrypted HTTP traffic.
+	TlsDecrypt ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrInput `pulumi:"tlsDecrypt"`
+}
+
+func (ZeroTrustGatewaySettingsSettingsRegionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustGatewaySettingsSettingsRegions)(nil)).Elem()
+}
+
+func (i ZeroTrustGatewaySettingsSettingsRegionsArgs) ToZeroTrustGatewaySettingsSettingsRegionsOutput() ZeroTrustGatewaySettingsSettingsRegionsOutput {
+	return i.ToZeroTrustGatewaySettingsSettingsRegionsOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustGatewaySettingsSettingsRegionsArgs) ToZeroTrustGatewaySettingsSettingsRegionsOutputWithContext(ctx context.Context) ZeroTrustGatewaySettingsSettingsRegionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustGatewaySettingsSettingsRegionsOutput)
+}
+
+// ZeroTrustGatewaySettingsSettingsRegionsMapInput is an input type that accepts ZeroTrustGatewaySettingsSettingsRegionsMap and ZeroTrustGatewaySettingsSettingsRegionsMapOutput values.
+// You can construct a concrete instance of `ZeroTrustGatewaySettingsSettingsRegionsMapInput` via:
+//
+//	ZeroTrustGatewaySettingsSettingsRegionsMap{ "key": ZeroTrustGatewaySettingsSettingsRegionsArgs{...} }
+type ZeroTrustGatewaySettingsSettingsRegionsMapInput interface {
+	pulumi.Input
+
+	ToZeroTrustGatewaySettingsSettingsRegionsMapOutput() ZeroTrustGatewaySettingsSettingsRegionsMapOutput
+	ToZeroTrustGatewaySettingsSettingsRegionsMapOutputWithContext(context.Context) ZeroTrustGatewaySettingsSettingsRegionsMapOutput
+}
+
+type ZeroTrustGatewaySettingsSettingsRegionsMap map[string]ZeroTrustGatewaySettingsSettingsRegionsInput
+
+func (ZeroTrustGatewaySettingsSettingsRegionsMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]ZeroTrustGatewaySettingsSettingsRegions)(nil)).Elem()
+}
+
+func (i ZeroTrustGatewaySettingsSettingsRegionsMap) ToZeroTrustGatewaySettingsSettingsRegionsMapOutput() ZeroTrustGatewaySettingsSettingsRegionsMapOutput {
+	return i.ToZeroTrustGatewaySettingsSettingsRegionsMapOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustGatewaySettingsSettingsRegionsMap) ToZeroTrustGatewaySettingsSettingsRegionsMapOutputWithContext(ctx context.Context) ZeroTrustGatewaySettingsSettingsRegionsMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustGatewaySettingsSettingsRegionsMapOutput)
+}
+
+type ZeroTrustGatewaySettingsSettingsRegionsOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustGatewaySettingsSettingsRegionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustGatewaySettingsSettingsRegions)(nil)).Elem()
+}
+
+func (o ZeroTrustGatewaySettingsSettingsRegionsOutput) ToZeroTrustGatewaySettingsSettingsRegionsOutput() ZeroTrustGatewaySettingsSettingsRegionsOutput {
+	return o
+}
+
+func (o ZeroTrustGatewaySettingsSettingsRegionsOutput) ToZeroTrustGatewaySettingsSettingsRegionsOutputWithContext(ctx context.Context) ZeroTrustGatewaySettingsSettingsRegionsOutput {
+	return o
+}
+
+// Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+func (o ZeroTrustGatewaySettingsSettingsRegionsOutput) Certificate() ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput {
+	return o.ApplyT(func(v ZeroTrustGatewaySettingsSettingsRegions) *ZeroTrustGatewaySettingsSettingsRegionsCertificate {
+		return v.Certificate
+	}).(ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput)
+}
+
+// Specify whether to inspect encrypted HTTP traffic.
+func (o ZeroTrustGatewaySettingsSettingsRegionsOutput) TlsDecrypt() ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput {
+	return o.ApplyT(func(v ZeroTrustGatewaySettingsSettingsRegions) *ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt {
+		return v.TlsDecrypt
+	}).(ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput)
+}
+
+type ZeroTrustGatewaySettingsSettingsRegionsMapOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustGatewaySettingsSettingsRegionsMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]ZeroTrustGatewaySettingsSettingsRegions)(nil)).Elem()
+}
+
+func (o ZeroTrustGatewaySettingsSettingsRegionsMapOutput) ToZeroTrustGatewaySettingsSettingsRegionsMapOutput() ZeroTrustGatewaySettingsSettingsRegionsMapOutput {
+	return o
+}
+
+func (o ZeroTrustGatewaySettingsSettingsRegionsMapOutput) ToZeroTrustGatewaySettingsSettingsRegionsMapOutputWithContext(ctx context.Context) ZeroTrustGatewaySettingsSettingsRegionsMapOutput {
+	return o
+}
+
+func (o ZeroTrustGatewaySettingsSettingsRegionsMapOutput) MapIndex(k pulumi.StringInput) ZeroTrustGatewaySettingsSettingsRegionsOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) ZeroTrustGatewaySettingsSettingsRegions {
+		return vs[0].(map[string]ZeroTrustGatewaySettingsSettingsRegions)[vs[1].(string)]
+	}).(ZeroTrustGatewaySettingsSettingsRegionsOutput)
+}
+
+type ZeroTrustGatewaySettingsSettingsRegionsCertificate struct {
+	// Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+	Id string `pulumi:"id"`
+}
+
+// ZeroTrustGatewaySettingsSettingsRegionsCertificateInput is an input type that accepts ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs and ZeroTrustGatewaySettingsSettingsRegionsCertificateOutput values.
+// You can construct a concrete instance of `ZeroTrustGatewaySettingsSettingsRegionsCertificateInput` via:
+//
+//	ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs{...}
+type ZeroTrustGatewaySettingsSettingsRegionsCertificateInput interface {
+	pulumi.Input
+
+	ToZeroTrustGatewaySettingsSettingsRegionsCertificateOutput() ZeroTrustGatewaySettingsSettingsRegionsCertificateOutput
+	ToZeroTrustGatewaySettingsSettingsRegionsCertificateOutputWithContext(context.Context) ZeroTrustGatewaySettingsSettingsRegionsCertificateOutput
+}
+
+type ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs struct {
+	// Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+	Id pulumi.StringInput `pulumi:"id"`
+}
+
+func (ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustGatewaySettingsSettingsRegionsCertificate)(nil)).Elem()
+}
+
+func (i ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs) ToZeroTrustGatewaySettingsSettingsRegionsCertificateOutput() ZeroTrustGatewaySettingsSettingsRegionsCertificateOutput {
+	return i.ToZeroTrustGatewaySettingsSettingsRegionsCertificateOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs) ToZeroTrustGatewaySettingsSettingsRegionsCertificateOutputWithContext(ctx context.Context) ZeroTrustGatewaySettingsSettingsRegionsCertificateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustGatewaySettingsSettingsRegionsCertificateOutput)
+}
+
+func (i ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs) ToZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput() ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput {
+	return i.ToZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs) ToZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutputWithContext(ctx context.Context) ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustGatewaySettingsSettingsRegionsCertificateOutput).ToZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutputWithContext(ctx)
+}
+
+// ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrInput is an input type that accepts ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs, ZeroTrustGatewaySettingsSettingsRegionsCertificatePtr and ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput values.
+// You can construct a concrete instance of `ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrInput` via:
+//
+//	        ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs{...}
+//
+//	or:
+//
+//	        nil
+type ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrInput interface {
+	pulumi.Input
+
+	ToZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput() ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput
+	ToZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutputWithContext(context.Context) ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput
+}
+
+type zeroTrustGatewaySettingsSettingsRegionsCertificatePtrType ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs
+
+func ZeroTrustGatewaySettingsSettingsRegionsCertificatePtr(v *ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs) ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrInput {
+	return (*zeroTrustGatewaySettingsSettingsRegionsCertificatePtrType)(v)
+}
+
+func (*zeroTrustGatewaySettingsSettingsRegionsCertificatePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustGatewaySettingsSettingsRegionsCertificate)(nil)).Elem()
+}
+
+func (i *zeroTrustGatewaySettingsSettingsRegionsCertificatePtrType) ToZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput() ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput {
+	return i.ToZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutputWithContext(context.Background())
+}
+
+func (i *zeroTrustGatewaySettingsSettingsRegionsCertificatePtrType) ToZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutputWithContext(ctx context.Context) ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput)
+}
+
+type ZeroTrustGatewaySettingsSettingsRegionsCertificateOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustGatewaySettingsSettingsRegionsCertificateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustGatewaySettingsSettingsRegionsCertificate)(nil)).Elem()
+}
+
+func (o ZeroTrustGatewaySettingsSettingsRegionsCertificateOutput) ToZeroTrustGatewaySettingsSettingsRegionsCertificateOutput() ZeroTrustGatewaySettingsSettingsRegionsCertificateOutput {
+	return o
+}
+
+func (o ZeroTrustGatewaySettingsSettingsRegionsCertificateOutput) ToZeroTrustGatewaySettingsSettingsRegionsCertificateOutputWithContext(ctx context.Context) ZeroTrustGatewaySettingsSettingsRegionsCertificateOutput {
+	return o
+}
+
+func (o ZeroTrustGatewaySettingsSettingsRegionsCertificateOutput) ToZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput() ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput {
+	return o.ToZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutputWithContext(context.Background())
+}
+
+func (o ZeroTrustGatewaySettingsSettingsRegionsCertificateOutput) ToZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutputWithContext(ctx context.Context) ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ZeroTrustGatewaySettingsSettingsRegionsCertificate) *ZeroTrustGatewaySettingsSettingsRegionsCertificate {
+		return &v
+	}).(ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput)
+}
+
+// Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+func (o ZeroTrustGatewaySettingsSettingsRegionsCertificateOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v ZeroTrustGatewaySettingsSettingsRegionsCertificate) string { return v.Id }).(pulumi.StringOutput)
+}
+
+type ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustGatewaySettingsSettingsRegionsCertificate)(nil)).Elem()
+}
+
+func (o ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput) ToZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput() ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput {
+	return o
+}
+
+func (o ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput) ToZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutputWithContext(ctx context.Context) ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput {
+	return o
+}
+
+func (o ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput) Elem() ZeroTrustGatewaySettingsSettingsRegionsCertificateOutput {
+	return o.ApplyT(func(v *ZeroTrustGatewaySettingsSettingsRegionsCertificate) ZeroTrustGatewaySettingsSettingsRegionsCertificate {
+		if v != nil {
+			return *v
+		}
+		var ret ZeroTrustGatewaySettingsSettingsRegionsCertificate
+		return ret
+	}).(ZeroTrustGatewaySettingsSettingsRegionsCertificateOutput)
+}
+
+// Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+func (o ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ZeroTrustGatewaySettingsSettingsRegionsCertificate) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+type ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt struct {
+	// Specify whether to inspect encrypted HTTP traffic.
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptInput is an input type that accepts ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs and ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput values.
+// You can construct a concrete instance of `ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptInput` via:
+//
+//	ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs{...}
+type ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptInput interface {
+	pulumi.Input
+
+	ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput() ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput
+	ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutputWithContext(context.Context) ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput
+}
+
+type ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs struct {
+	// Specify whether to inspect encrypted HTTP traffic.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt)(nil)).Elem()
+}
+
+func (i ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs) ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput() ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput {
+	return i.ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs) ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutputWithContext(ctx context.Context) ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput)
+}
+
+func (i ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs) ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput() ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput {
+	return i.ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutputWithContext(context.Background())
+}
+
+func (i ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs) ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutputWithContext(ctx context.Context) ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput).ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutputWithContext(ctx)
+}
+
+// ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrInput is an input type that accepts ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs, ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtr and ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput values.
+// You can construct a concrete instance of `ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrInput` via:
+//
+//	        ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs{...}
+//
+//	or:
+//
+//	        nil
+type ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrInput interface {
+	pulumi.Input
+
+	ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput() ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput
+	ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutputWithContext(context.Context) ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput
+}
+
+type zeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrType ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs
+
+func ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtr(v *ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs) ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrInput {
+	return (*zeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrType)(v)
+}
+
+func (*zeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt)(nil)).Elem()
+}
+
+func (i *zeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrType) ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput() ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput {
+	return i.ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutputWithContext(context.Background())
+}
+
+func (i *zeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrType) ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutputWithContext(ctx context.Context) ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput)
+}
+
+type ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt)(nil)).Elem()
+}
+
+func (o ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput) ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput() ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput {
+	return o
+}
+
+func (o ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput) ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutputWithContext(ctx context.Context) ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput {
+	return o
+}
+
+func (o ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput) ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput() ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput {
+	return o.ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutputWithContext(context.Background())
+}
+
+func (o ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput) ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutputWithContext(ctx context.Context) ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt) *ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt {
+		return &v
+	}).(ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput)
+}
+
+// Specify whether to inspect encrypted HTTP traffic.
+func (o ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput struct{ *pulumi.OutputState }
+
+func (ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt)(nil)).Elem()
+}
+
+func (o ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput) ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput() ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput {
+	return o
+}
+
+func (o ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput) ToZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutputWithContext(ctx context.Context) ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput {
+	return o
+}
+
+func (o ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput) Elem() ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput {
+	return o.ApplyT(func(v *ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt) ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt {
+		if v != nil {
+			return *v
+		}
+		var ret ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt
+		return ret
+	}).(ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput)
+}
+
+// Specify whether to inspect encrypted HTTP traffic.
+func (o ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt) *bool {
 		if v == nil {
 			return nil
 		}
@@ -58815,9 +61058,9 @@ func (o ZeroTrustListItemArrayOutput) Index(i pulumi.IntInput) ZeroTrustListItem
 }
 
 type ZeroTrustLocalFallbackDomainDomain struct {
-	// A description of the fallback domain, displayed in the client UI.
+	// A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
 	Description *string `pulumi:"description"`
-	// A list of IP addresses to handle domain resolution.
+	// A list of IP addresses to handle domain resolution. Null is treated as an empty list.
 	DnsServers []string `pulumi:"dnsServers"`
 	// The domain suffix to match when resolving locally.
 	Suffix string `pulumi:"suffix"`
@@ -58835,9 +61078,9 @@ type ZeroTrustLocalFallbackDomainDomainInput interface {
 }
 
 type ZeroTrustLocalFallbackDomainDomainArgs struct {
-	// A description of the fallback domain, displayed in the client UI.
+	// A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// A list of IP addresses to handle domain resolution.
+	// A list of IP addresses to handle domain resolution. Null is treated as an empty list.
 	DnsServers pulumi.StringArrayInput `pulumi:"dnsServers"`
 	// The domain suffix to match when resolving locally.
 	Suffix pulumi.StringInput `pulumi:"suffix"`
@@ -58894,12 +61137,12 @@ func (o ZeroTrustLocalFallbackDomainDomainOutput) ToZeroTrustLocalFallbackDomain
 	return o
 }
 
-// A description of the fallback domain, displayed in the client UI.
+// A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
 func (o ZeroTrustLocalFallbackDomainDomainOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ZeroTrustLocalFallbackDomainDomain) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// A list of IP addresses to handle domain resolution.
+// A list of IP addresses to handle domain resolution. Null is treated as an empty list.
 func (o ZeroTrustLocalFallbackDomainDomainOutput) DnsServers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ZeroTrustLocalFallbackDomainDomain) []string { return v.DnsServers }).(pulumi.StringArrayOutput)
 }
@@ -59893,9 +62136,13 @@ func (o ZeroTrustOrganizationServiceTokenInactivityPtrOutput) InactivityThreshol
 }
 
 type ZeroTrustRiskBehaviorBehaviors struct {
+	// Whether the behavior counts toward the risk score.
 	Enabled bool `pulumi:"enabled"`
+	// Risk score points of the behavior. A null value is the same as an omitted value.
+	Points *int `pulumi:"points"`
+	// Risk level of a behavior or an event.
 	// Available values: "info", "low", "medium", "high".
-	RiskLevel string `pulumi:"riskLevel"`
+	RiskLevel *string `pulumi:"riskLevel"`
 }
 
 // ZeroTrustRiskBehaviorBehaviorsInput is an input type that accepts ZeroTrustRiskBehaviorBehaviorsArgs and ZeroTrustRiskBehaviorBehaviorsOutput values.
@@ -59910,9 +62157,13 @@ type ZeroTrustRiskBehaviorBehaviorsInput interface {
 }
 
 type ZeroTrustRiskBehaviorBehaviorsArgs struct {
+	// Whether the behavior counts toward the risk score.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Risk score points of the behavior. A null value is the same as an omitted value.
+	Points pulumi.IntPtrInput `pulumi:"points"`
+	// Risk level of a behavior or an event.
 	// Available values: "info", "low", "medium", "high".
-	RiskLevel pulumi.StringInput `pulumi:"riskLevel"`
+	RiskLevel pulumi.StringPtrInput `pulumi:"riskLevel"`
 }
 
 func (ZeroTrustRiskBehaviorBehaviorsArgs) ElementType() reflect.Type {
@@ -59966,13 +62217,20 @@ func (o ZeroTrustRiskBehaviorBehaviorsOutput) ToZeroTrustRiskBehaviorBehaviorsOu
 	return o
 }
 
+// Whether the behavior counts toward the risk score.
 func (o ZeroTrustRiskBehaviorBehaviorsOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v ZeroTrustRiskBehaviorBehaviors) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
+// Risk score points of the behavior. A null value is the same as an omitted value.
+func (o ZeroTrustRiskBehaviorBehaviorsOutput) Points() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ZeroTrustRiskBehaviorBehaviors) *int { return v.Points }).(pulumi.IntPtrOutput)
+}
+
+// Risk level of a behavior or an event.
 // Available values: "info", "low", "medium", "high".
-func (o ZeroTrustRiskBehaviorBehaviorsOutput) RiskLevel() pulumi.StringOutput {
-	return o.ApplyT(func(v ZeroTrustRiskBehaviorBehaviors) string { return v.RiskLevel }).(pulumi.StringOutput)
+func (o ZeroTrustRiskBehaviorBehaviorsOutput) RiskLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ZeroTrustRiskBehaviorBehaviors) *string { return v.RiskLevel }).(pulumi.StringPtrOutput)
 }
 
 type ZeroTrustRiskBehaviorBehaviorsMapOutput struct{ *pulumi.OutputState }
@@ -72201,1021 +74459,33 @@ func (o GetAccountRolePermissionsOrganizationOutput) Write() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAccountRolePermissionsOrganization) bool { return v.Write }).(pulumi.BoolOutput)
 }
 
-type GetAccountRolePermissionsSsl struct {
-	Read  bool `pulumi:"read"`
-	Write bool `pulumi:"write"`
-}
-
-// GetAccountRolePermissionsSslInput is an input type that accepts GetAccountRolePermissionsSslArgs and GetAccountRolePermissionsSslOutput values.
-// You can construct a concrete instance of `GetAccountRolePermissionsSslInput` via:
-//
-//	GetAccountRolePermissionsSslArgs{...}
-type GetAccountRolePermissionsSslInput interface {
-	pulumi.Input
-
-	ToGetAccountRolePermissionsSslOutput() GetAccountRolePermissionsSslOutput
-	ToGetAccountRolePermissionsSslOutputWithContext(context.Context) GetAccountRolePermissionsSslOutput
-}
-
-type GetAccountRolePermissionsSslArgs struct {
-	Read  pulumi.BoolInput `pulumi:"read"`
-	Write pulumi.BoolInput `pulumi:"write"`
-}
-
-func (GetAccountRolePermissionsSslArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolePermissionsSsl)(nil)).Elem()
-}
-
-func (i GetAccountRolePermissionsSslArgs) ToGetAccountRolePermissionsSslOutput() GetAccountRolePermissionsSslOutput {
-	return i.ToGetAccountRolePermissionsSslOutputWithContext(context.Background())
-}
-
-func (i GetAccountRolePermissionsSslArgs) ToGetAccountRolePermissionsSslOutputWithContext(ctx context.Context) GetAccountRolePermissionsSslOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolePermissionsSslOutput)
-}
-
-type GetAccountRolePermissionsSslOutput struct{ *pulumi.OutputState }
-
-func (GetAccountRolePermissionsSslOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolePermissionsSsl)(nil)).Elem()
-}
-
-func (o GetAccountRolePermissionsSslOutput) ToGetAccountRolePermissionsSslOutput() GetAccountRolePermissionsSslOutput {
-	return o
-}
-
-func (o GetAccountRolePermissionsSslOutput) ToGetAccountRolePermissionsSslOutputWithContext(ctx context.Context) GetAccountRolePermissionsSslOutput {
-	return o
-}
-
-func (o GetAccountRolePermissionsSslOutput) Read() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolePermissionsSsl) bool { return v.Read }).(pulumi.BoolOutput)
-}
-
-func (o GetAccountRolePermissionsSslOutput) Write() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolePermissionsSsl) bool { return v.Write }).(pulumi.BoolOutput)
-}
-
-type GetAccountRolePermissionsWaf struct {
-	Read  bool `pulumi:"read"`
-	Write bool `pulumi:"write"`
-}
-
-// GetAccountRolePermissionsWafInput is an input type that accepts GetAccountRolePermissionsWafArgs and GetAccountRolePermissionsWafOutput values.
-// You can construct a concrete instance of `GetAccountRolePermissionsWafInput` via:
-//
-//	GetAccountRolePermissionsWafArgs{...}
-type GetAccountRolePermissionsWafInput interface {
-	pulumi.Input
-
-	ToGetAccountRolePermissionsWafOutput() GetAccountRolePermissionsWafOutput
-	ToGetAccountRolePermissionsWafOutputWithContext(context.Context) GetAccountRolePermissionsWafOutput
-}
-
-type GetAccountRolePermissionsWafArgs struct {
-	Read  pulumi.BoolInput `pulumi:"read"`
-	Write pulumi.BoolInput `pulumi:"write"`
-}
-
-func (GetAccountRolePermissionsWafArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolePermissionsWaf)(nil)).Elem()
-}
-
-func (i GetAccountRolePermissionsWafArgs) ToGetAccountRolePermissionsWafOutput() GetAccountRolePermissionsWafOutput {
-	return i.ToGetAccountRolePermissionsWafOutputWithContext(context.Background())
-}
-
-func (i GetAccountRolePermissionsWafArgs) ToGetAccountRolePermissionsWafOutputWithContext(ctx context.Context) GetAccountRolePermissionsWafOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolePermissionsWafOutput)
-}
-
-type GetAccountRolePermissionsWafOutput struct{ *pulumi.OutputState }
-
-func (GetAccountRolePermissionsWafOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolePermissionsWaf)(nil)).Elem()
-}
-
-func (o GetAccountRolePermissionsWafOutput) ToGetAccountRolePermissionsWafOutput() GetAccountRolePermissionsWafOutput {
-	return o
-}
-
-func (o GetAccountRolePermissionsWafOutput) ToGetAccountRolePermissionsWafOutputWithContext(ctx context.Context) GetAccountRolePermissionsWafOutput {
-	return o
-}
-
-func (o GetAccountRolePermissionsWafOutput) Read() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolePermissionsWaf) bool { return v.Read }).(pulumi.BoolOutput)
-}
-
-func (o GetAccountRolePermissionsWafOutput) Write() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolePermissionsWaf) bool { return v.Write }).(pulumi.BoolOutput)
-}
-
-type GetAccountRolePermissionsZoneSettings struct {
-	Read  bool `pulumi:"read"`
-	Write bool `pulumi:"write"`
-}
-
-// GetAccountRolePermissionsZoneSettingsInput is an input type that accepts GetAccountRolePermissionsZoneSettingsArgs and GetAccountRolePermissionsZoneSettingsOutput values.
-// You can construct a concrete instance of `GetAccountRolePermissionsZoneSettingsInput` via:
-//
-//	GetAccountRolePermissionsZoneSettingsArgs{...}
-type GetAccountRolePermissionsZoneSettingsInput interface {
-	pulumi.Input
-
-	ToGetAccountRolePermissionsZoneSettingsOutput() GetAccountRolePermissionsZoneSettingsOutput
-	ToGetAccountRolePermissionsZoneSettingsOutputWithContext(context.Context) GetAccountRolePermissionsZoneSettingsOutput
-}
-
-type GetAccountRolePermissionsZoneSettingsArgs struct {
-	Read  pulumi.BoolInput `pulumi:"read"`
-	Write pulumi.BoolInput `pulumi:"write"`
-}
-
-func (GetAccountRolePermissionsZoneSettingsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolePermissionsZoneSettings)(nil)).Elem()
-}
-
-func (i GetAccountRolePermissionsZoneSettingsArgs) ToGetAccountRolePermissionsZoneSettingsOutput() GetAccountRolePermissionsZoneSettingsOutput {
-	return i.ToGetAccountRolePermissionsZoneSettingsOutputWithContext(context.Background())
-}
-
-func (i GetAccountRolePermissionsZoneSettingsArgs) ToGetAccountRolePermissionsZoneSettingsOutputWithContext(ctx context.Context) GetAccountRolePermissionsZoneSettingsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolePermissionsZoneSettingsOutput)
-}
-
-type GetAccountRolePermissionsZoneSettingsOutput struct{ *pulumi.OutputState }
-
-func (GetAccountRolePermissionsZoneSettingsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolePermissionsZoneSettings)(nil)).Elem()
-}
-
-func (o GetAccountRolePermissionsZoneSettingsOutput) ToGetAccountRolePermissionsZoneSettingsOutput() GetAccountRolePermissionsZoneSettingsOutput {
-	return o
-}
-
-func (o GetAccountRolePermissionsZoneSettingsOutput) ToGetAccountRolePermissionsZoneSettingsOutputWithContext(ctx context.Context) GetAccountRolePermissionsZoneSettingsOutput {
-	return o
-}
-
-func (o GetAccountRolePermissionsZoneSettingsOutput) Read() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolePermissionsZoneSettings) bool { return v.Read }).(pulumi.BoolOutput)
-}
-
-func (o GetAccountRolePermissionsZoneSettingsOutput) Write() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolePermissionsZoneSettings) bool { return v.Write }).(pulumi.BoolOutput)
-}
-
-type GetAccountRolePermissionsZones struct {
-	Read  bool `pulumi:"read"`
-	Write bool `pulumi:"write"`
-}
-
-// GetAccountRolePermissionsZonesInput is an input type that accepts GetAccountRolePermissionsZonesArgs and GetAccountRolePermissionsZonesOutput values.
-// You can construct a concrete instance of `GetAccountRolePermissionsZonesInput` via:
-//
-//	GetAccountRolePermissionsZonesArgs{...}
-type GetAccountRolePermissionsZonesInput interface {
-	pulumi.Input
-
-	ToGetAccountRolePermissionsZonesOutput() GetAccountRolePermissionsZonesOutput
-	ToGetAccountRolePermissionsZonesOutputWithContext(context.Context) GetAccountRolePermissionsZonesOutput
-}
-
-type GetAccountRolePermissionsZonesArgs struct {
-	Read  pulumi.BoolInput `pulumi:"read"`
-	Write pulumi.BoolInput `pulumi:"write"`
-}
-
-func (GetAccountRolePermissionsZonesArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolePermissionsZones)(nil)).Elem()
-}
-
-func (i GetAccountRolePermissionsZonesArgs) ToGetAccountRolePermissionsZonesOutput() GetAccountRolePermissionsZonesOutput {
-	return i.ToGetAccountRolePermissionsZonesOutputWithContext(context.Background())
-}
-
-func (i GetAccountRolePermissionsZonesArgs) ToGetAccountRolePermissionsZonesOutputWithContext(ctx context.Context) GetAccountRolePermissionsZonesOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolePermissionsZonesOutput)
-}
-
-type GetAccountRolePermissionsZonesOutput struct{ *pulumi.OutputState }
-
-func (GetAccountRolePermissionsZonesOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolePermissionsZones)(nil)).Elem()
-}
-
-func (o GetAccountRolePermissionsZonesOutput) ToGetAccountRolePermissionsZonesOutput() GetAccountRolePermissionsZonesOutput {
-	return o
-}
-
-func (o GetAccountRolePermissionsZonesOutput) ToGetAccountRolePermissionsZonesOutputWithContext(ctx context.Context) GetAccountRolePermissionsZonesOutput {
-	return o
-}
-
-func (o GetAccountRolePermissionsZonesOutput) Read() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolePermissionsZones) bool { return v.Read }).(pulumi.BoolOutput)
-}
-
-func (o GetAccountRolePermissionsZonesOutput) Write() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolePermissionsZones) bool { return v.Write }).(pulumi.BoolOutput)
-}
-
-type GetAccountRolesResult struct {
-	// Description of role's permissions.
-	Description string `pulumi:"description"`
-	// Role identifier tag.
-	Id string `pulumi:"id"`
-	// Role name.
-	Name        string                           `pulumi:"name"`
-	Permissions GetAccountRolesResultPermissions `pulumi:"permissions"`
-}
-
-// GetAccountRolesResultInput is an input type that accepts GetAccountRolesResultArgs and GetAccountRolesResultOutput values.
-// You can construct a concrete instance of `GetAccountRolesResultInput` via:
-//
-//	GetAccountRolesResultArgs{...}
-type GetAccountRolesResultInput interface {
-	pulumi.Input
-
-	ToGetAccountRolesResultOutput() GetAccountRolesResultOutput
-	ToGetAccountRolesResultOutputWithContext(context.Context) GetAccountRolesResultOutput
-}
-
-type GetAccountRolesResultArgs struct {
-	// Description of role's permissions.
-	Description pulumi.StringInput `pulumi:"description"`
-	// Role identifier tag.
-	Id pulumi.StringInput `pulumi:"id"`
-	// Role name.
-	Name        pulumi.StringInput                    `pulumi:"name"`
-	Permissions GetAccountRolesResultPermissionsInput `pulumi:"permissions"`
-}
-
-func (GetAccountRolesResultArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResult)(nil)).Elem()
-}
-
-func (i GetAccountRolesResultArgs) ToGetAccountRolesResultOutput() GetAccountRolesResultOutput {
-	return i.ToGetAccountRolesResultOutputWithContext(context.Background())
-}
-
-func (i GetAccountRolesResultArgs) ToGetAccountRolesResultOutputWithContext(ctx context.Context) GetAccountRolesResultOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultOutput)
-}
-
-// GetAccountRolesResultArrayInput is an input type that accepts GetAccountRolesResultArray and GetAccountRolesResultArrayOutput values.
-// You can construct a concrete instance of `GetAccountRolesResultArrayInput` via:
-//
-//	GetAccountRolesResultArray{ GetAccountRolesResultArgs{...} }
-type GetAccountRolesResultArrayInput interface {
-	pulumi.Input
-
-	ToGetAccountRolesResultArrayOutput() GetAccountRolesResultArrayOutput
-	ToGetAccountRolesResultArrayOutputWithContext(context.Context) GetAccountRolesResultArrayOutput
-}
-
-type GetAccountRolesResultArray []GetAccountRolesResultInput
-
-func (GetAccountRolesResultArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAccountRolesResult)(nil)).Elem()
-}
-
-func (i GetAccountRolesResultArray) ToGetAccountRolesResultArrayOutput() GetAccountRolesResultArrayOutput {
-	return i.ToGetAccountRolesResultArrayOutputWithContext(context.Background())
-}
-
-func (i GetAccountRolesResultArray) ToGetAccountRolesResultArrayOutputWithContext(ctx context.Context) GetAccountRolesResultArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultArrayOutput)
-}
-
-type GetAccountRolesResultOutput struct{ *pulumi.OutputState }
-
-func (GetAccountRolesResultOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResult)(nil)).Elem()
-}
-
-func (o GetAccountRolesResultOutput) ToGetAccountRolesResultOutput() GetAccountRolesResultOutput {
-	return o
-}
-
-func (o GetAccountRolesResultOutput) ToGetAccountRolesResultOutputWithContext(ctx context.Context) GetAccountRolesResultOutput {
-	return o
-}
-
-// Description of role's permissions.
-func (o GetAccountRolesResultOutput) Description() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAccountRolesResult) string { return v.Description }).(pulumi.StringOutput)
-}
-
-// Role identifier tag.
-func (o GetAccountRolesResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAccountRolesResult) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// Role name.
-func (o GetAccountRolesResultOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAccountRolesResult) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetAccountRolesResultOutput) Permissions() GetAccountRolesResultPermissionsOutput {
-	return o.ApplyT(func(v GetAccountRolesResult) GetAccountRolesResultPermissions { return v.Permissions }).(GetAccountRolesResultPermissionsOutput)
-}
-
-type GetAccountRolesResultArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAccountRolesResultArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAccountRolesResult)(nil)).Elem()
-}
-
-func (o GetAccountRolesResultArrayOutput) ToGetAccountRolesResultArrayOutput() GetAccountRolesResultArrayOutput {
-	return o
-}
-
-func (o GetAccountRolesResultArrayOutput) ToGetAccountRolesResultArrayOutputWithContext(ctx context.Context) GetAccountRolesResultArrayOutput {
-	return o
-}
-
-func (o GetAccountRolesResultArrayOutput) Index(i pulumi.IntInput) GetAccountRolesResultOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAccountRolesResult {
-		return vs[0].([]GetAccountRolesResult)[vs[1].(int)]
-	}).(GetAccountRolesResultOutput)
-}
-
-type GetAccountRolesResultPermissions struct {
-	Analytics    GetAccountRolesResultPermissionsAnalytics    `pulumi:"analytics"`
-	Billing      GetAccountRolesResultPermissionsBilling      `pulumi:"billing"`
-	CachePurge   GetAccountRolesResultPermissionsCachePurge   `pulumi:"cachePurge"`
-	Dns          GetAccountRolesResultPermissionsDns          `pulumi:"dns"`
-	DnsRecords   GetAccountRolesResultPermissionsDnsRecords   `pulumi:"dnsRecords"`
-	Lb           GetAccountRolesResultPermissionsLb           `pulumi:"lb"`
-	Logs         GetAccountRolesResultPermissionsLogs         `pulumi:"logs"`
-	Organization GetAccountRolesResultPermissionsOrganization `pulumi:"organization"`
-	Ssl          GetAccountRolesResultPermissionsSsl          `pulumi:"ssl"`
-	Waf          GetAccountRolesResultPermissionsWaf          `pulumi:"waf"`
-	ZoneSettings GetAccountRolesResultPermissionsZoneSettings `pulumi:"zoneSettings"`
-	Zones        GetAccountRolesResultPermissionsZones        `pulumi:"zones"`
-}
-
-// GetAccountRolesResultPermissionsInput is an input type that accepts GetAccountRolesResultPermissionsArgs and GetAccountRolesResultPermissionsOutput values.
-// You can construct a concrete instance of `GetAccountRolesResultPermissionsInput` via:
-//
-//	GetAccountRolesResultPermissionsArgs{...}
-type GetAccountRolesResultPermissionsInput interface {
-	pulumi.Input
-
-	ToGetAccountRolesResultPermissionsOutput() GetAccountRolesResultPermissionsOutput
-	ToGetAccountRolesResultPermissionsOutputWithContext(context.Context) GetAccountRolesResultPermissionsOutput
-}
-
-type GetAccountRolesResultPermissionsArgs struct {
-	Analytics    GetAccountRolesResultPermissionsAnalyticsInput    `pulumi:"analytics"`
-	Billing      GetAccountRolesResultPermissionsBillingInput      `pulumi:"billing"`
-	CachePurge   GetAccountRolesResultPermissionsCachePurgeInput   `pulumi:"cachePurge"`
-	Dns          GetAccountRolesResultPermissionsDnsInput          `pulumi:"dns"`
-	DnsRecords   GetAccountRolesResultPermissionsDnsRecordsInput   `pulumi:"dnsRecords"`
-	Lb           GetAccountRolesResultPermissionsLbInput           `pulumi:"lb"`
-	Logs         GetAccountRolesResultPermissionsLogsInput         `pulumi:"logs"`
-	Organization GetAccountRolesResultPermissionsOrganizationInput `pulumi:"organization"`
-	Ssl          GetAccountRolesResultPermissionsSslInput          `pulumi:"ssl"`
-	Waf          GetAccountRolesResultPermissionsWafInput          `pulumi:"waf"`
-	ZoneSettings GetAccountRolesResultPermissionsZoneSettingsInput `pulumi:"zoneSettings"`
-	Zones        GetAccountRolesResultPermissionsZonesInput        `pulumi:"zones"`
-}
-
-func (GetAccountRolesResultPermissionsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissions)(nil)).Elem()
-}
-
-func (i GetAccountRolesResultPermissionsArgs) ToGetAccountRolesResultPermissionsOutput() GetAccountRolesResultPermissionsOutput {
-	return i.ToGetAccountRolesResultPermissionsOutputWithContext(context.Background())
-}
-
-func (i GetAccountRolesResultPermissionsArgs) ToGetAccountRolesResultPermissionsOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsOutput)
-}
-
-type GetAccountRolesResultPermissionsOutput struct{ *pulumi.OutputState }
-
-func (GetAccountRolesResultPermissionsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissions)(nil)).Elem()
-}
-
-func (o GetAccountRolesResultPermissionsOutput) ToGetAccountRolesResultPermissionsOutput() GetAccountRolesResultPermissionsOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsOutput) ToGetAccountRolesResultPermissionsOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsOutput) Analytics() GetAccountRolesResultPermissionsAnalyticsOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsAnalytics { return v.Analytics }).(GetAccountRolesResultPermissionsAnalyticsOutput)
-}
-
-func (o GetAccountRolesResultPermissionsOutput) Billing() GetAccountRolesResultPermissionsBillingOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsBilling { return v.Billing }).(GetAccountRolesResultPermissionsBillingOutput)
-}
-
-func (o GetAccountRolesResultPermissionsOutput) CachePurge() GetAccountRolesResultPermissionsCachePurgeOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsCachePurge {
-		return v.CachePurge
-	}).(GetAccountRolesResultPermissionsCachePurgeOutput)
-}
-
-func (o GetAccountRolesResultPermissionsOutput) Dns() GetAccountRolesResultPermissionsDnsOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsDns { return v.Dns }).(GetAccountRolesResultPermissionsDnsOutput)
-}
-
-func (o GetAccountRolesResultPermissionsOutput) DnsRecords() GetAccountRolesResultPermissionsDnsRecordsOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsDnsRecords {
-		return v.DnsRecords
-	}).(GetAccountRolesResultPermissionsDnsRecordsOutput)
-}
-
-func (o GetAccountRolesResultPermissionsOutput) Lb() GetAccountRolesResultPermissionsLbOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsLb { return v.Lb }).(GetAccountRolesResultPermissionsLbOutput)
-}
-
-func (o GetAccountRolesResultPermissionsOutput) Logs() GetAccountRolesResultPermissionsLogsOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsLogs { return v.Logs }).(GetAccountRolesResultPermissionsLogsOutput)
-}
-
-func (o GetAccountRolesResultPermissionsOutput) Organization() GetAccountRolesResultPermissionsOrganizationOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsOrganization {
-		return v.Organization
-	}).(GetAccountRolesResultPermissionsOrganizationOutput)
-}
-
-func (o GetAccountRolesResultPermissionsOutput) Ssl() GetAccountRolesResultPermissionsSslOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsSsl { return v.Ssl }).(GetAccountRolesResultPermissionsSslOutput)
-}
-
-func (o GetAccountRolesResultPermissionsOutput) Waf() GetAccountRolesResultPermissionsWafOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsWaf { return v.Waf }).(GetAccountRolesResultPermissionsWafOutput)
-}
-
-func (o GetAccountRolesResultPermissionsOutput) ZoneSettings() GetAccountRolesResultPermissionsZoneSettingsOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsZoneSettings {
-		return v.ZoneSettings
-	}).(GetAccountRolesResultPermissionsZoneSettingsOutput)
-}
-
-func (o GetAccountRolesResultPermissionsOutput) Zones() GetAccountRolesResultPermissionsZonesOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsZones { return v.Zones }).(GetAccountRolesResultPermissionsZonesOutput)
-}
-
-type GetAccountRolesResultPermissionsAnalytics struct {
-	Read  bool `pulumi:"read"`
-	Write bool `pulumi:"write"`
-}
-
-// GetAccountRolesResultPermissionsAnalyticsInput is an input type that accepts GetAccountRolesResultPermissionsAnalyticsArgs and GetAccountRolesResultPermissionsAnalyticsOutput values.
-// You can construct a concrete instance of `GetAccountRolesResultPermissionsAnalyticsInput` via:
-//
-//	GetAccountRolesResultPermissionsAnalyticsArgs{...}
-type GetAccountRolesResultPermissionsAnalyticsInput interface {
-	pulumi.Input
-
-	ToGetAccountRolesResultPermissionsAnalyticsOutput() GetAccountRolesResultPermissionsAnalyticsOutput
-	ToGetAccountRolesResultPermissionsAnalyticsOutputWithContext(context.Context) GetAccountRolesResultPermissionsAnalyticsOutput
-}
-
-type GetAccountRolesResultPermissionsAnalyticsArgs struct {
-	Read  pulumi.BoolInput `pulumi:"read"`
-	Write pulumi.BoolInput `pulumi:"write"`
-}
-
-func (GetAccountRolesResultPermissionsAnalyticsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissionsAnalytics)(nil)).Elem()
-}
-
-func (i GetAccountRolesResultPermissionsAnalyticsArgs) ToGetAccountRolesResultPermissionsAnalyticsOutput() GetAccountRolesResultPermissionsAnalyticsOutput {
-	return i.ToGetAccountRolesResultPermissionsAnalyticsOutputWithContext(context.Background())
-}
-
-func (i GetAccountRolesResultPermissionsAnalyticsArgs) ToGetAccountRolesResultPermissionsAnalyticsOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsAnalyticsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsAnalyticsOutput)
-}
-
-type GetAccountRolesResultPermissionsAnalyticsOutput struct{ *pulumi.OutputState }
-
-func (GetAccountRolesResultPermissionsAnalyticsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissionsAnalytics)(nil)).Elem()
-}
-
-func (o GetAccountRolesResultPermissionsAnalyticsOutput) ToGetAccountRolesResultPermissionsAnalyticsOutput() GetAccountRolesResultPermissionsAnalyticsOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsAnalyticsOutput) ToGetAccountRolesResultPermissionsAnalyticsOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsAnalyticsOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsAnalyticsOutput) Read() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissionsAnalytics) bool { return v.Read }).(pulumi.BoolOutput)
-}
-
-func (o GetAccountRolesResultPermissionsAnalyticsOutput) Write() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissionsAnalytics) bool { return v.Write }).(pulumi.BoolOutput)
-}
-
-type GetAccountRolesResultPermissionsBilling struct {
-	Read  bool `pulumi:"read"`
-	Write bool `pulumi:"write"`
-}
-
-// GetAccountRolesResultPermissionsBillingInput is an input type that accepts GetAccountRolesResultPermissionsBillingArgs and GetAccountRolesResultPermissionsBillingOutput values.
-// You can construct a concrete instance of `GetAccountRolesResultPermissionsBillingInput` via:
-//
-//	GetAccountRolesResultPermissionsBillingArgs{...}
-type GetAccountRolesResultPermissionsBillingInput interface {
-	pulumi.Input
-
-	ToGetAccountRolesResultPermissionsBillingOutput() GetAccountRolesResultPermissionsBillingOutput
-	ToGetAccountRolesResultPermissionsBillingOutputWithContext(context.Context) GetAccountRolesResultPermissionsBillingOutput
-}
-
-type GetAccountRolesResultPermissionsBillingArgs struct {
-	Read  pulumi.BoolInput `pulumi:"read"`
-	Write pulumi.BoolInput `pulumi:"write"`
-}
-
-func (GetAccountRolesResultPermissionsBillingArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissionsBilling)(nil)).Elem()
-}
-
-func (i GetAccountRolesResultPermissionsBillingArgs) ToGetAccountRolesResultPermissionsBillingOutput() GetAccountRolesResultPermissionsBillingOutput {
-	return i.ToGetAccountRolesResultPermissionsBillingOutputWithContext(context.Background())
-}
-
-func (i GetAccountRolesResultPermissionsBillingArgs) ToGetAccountRolesResultPermissionsBillingOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsBillingOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsBillingOutput)
-}
-
-type GetAccountRolesResultPermissionsBillingOutput struct{ *pulumi.OutputState }
-
-func (GetAccountRolesResultPermissionsBillingOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissionsBilling)(nil)).Elem()
-}
-
-func (o GetAccountRolesResultPermissionsBillingOutput) ToGetAccountRolesResultPermissionsBillingOutput() GetAccountRolesResultPermissionsBillingOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsBillingOutput) ToGetAccountRolesResultPermissionsBillingOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsBillingOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsBillingOutput) Read() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissionsBilling) bool { return v.Read }).(pulumi.BoolOutput)
-}
-
-func (o GetAccountRolesResultPermissionsBillingOutput) Write() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissionsBilling) bool { return v.Write }).(pulumi.BoolOutput)
-}
-
-type GetAccountRolesResultPermissionsCachePurge struct {
-	Read  bool `pulumi:"read"`
-	Write bool `pulumi:"write"`
-}
-
-// GetAccountRolesResultPermissionsCachePurgeInput is an input type that accepts GetAccountRolesResultPermissionsCachePurgeArgs and GetAccountRolesResultPermissionsCachePurgeOutput values.
-// You can construct a concrete instance of `GetAccountRolesResultPermissionsCachePurgeInput` via:
-//
-//	GetAccountRolesResultPermissionsCachePurgeArgs{...}
-type GetAccountRolesResultPermissionsCachePurgeInput interface {
-	pulumi.Input
-
-	ToGetAccountRolesResultPermissionsCachePurgeOutput() GetAccountRolesResultPermissionsCachePurgeOutput
-	ToGetAccountRolesResultPermissionsCachePurgeOutputWithContext(context.Context) GetAccountRolesResultPermissionsCachePurgeOutput
-}
-
-type GetAccountRolesResultPermissionsCachePurgeArgs struct {
-	Read  pulumi.BoolInput `pulumi:"read"`
-	Write pulumi.BoolInput `pulumi:"write"`
-}
-
-func (GetAccountRolesResultPermissionsCachePurgeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissionsCachePurge)(nil)).Elem()
-}
-
-func (i GetAccountRolesResultPermissionsCachePurgeArgs) ToGetAccountRolesResultPermissionsCachePurgeOutput() GetAccountRolesResultPermissionsCachePurgeOutput {
-	return i.ToGetAccountRolesResultPermissionsCachePurgeOutputWithContext(context.Background())
-}
-
-func (i GetAccountRolesResultPermissionsCachePurgeArgs) ToGetAccountRolesResultPermissionsCachePurgeOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsCachePurgeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsCachePurgeOutput)
-}
-
-type GetAccountRolesResultPermissionsCachePurgeOutput struct{ *pulumi.OutputState }
-
-func (GetAccountRolesResultPermissionsCachePurgeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissionsCachePurge)(nil)).Elem()
-}
-
-func (o GetAccountRolesResultPermissionsCachePurgeOutput) ToGetAccountRolesResultPermissionsCachePurgeOutput() GetAccountRolesResultPermissionsCachePurgeOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsCachePurgeOutput) ToGetAccountRolesResultPermissionsCachePurgeOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsCachePurgeOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsCachePurgeOutput) Read() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissionsCachePurge) bool { return v.Read }).(pulumi.BoolOutput)
-}
-
-func (o GetAccountRolesResultPermissionsCachePurgeOutput) Write() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissionsCachePurge) bool { return v.Write }).(pulumi.BoolOutput)
-}
-
-type GetAccountRolesResultPermissionsDns struct {
-	Read  bool `pulumi:"read"`
-	Write bool `pulumi:"write"`
-}
-
-// GetAccountRolesResultPermissionsDnsInput is an input type that accepts GetAccountRolesResultPermissionsDnsArgs and GetAccountRolesResultPermissionsDnsOutput values.
-// You can construct a concrete instance of `GetAccountRolesResultPermissionsDnsInput` via:
-//
-//	GetAccountRolesResultPermissionsDnsArgs{...}
-type GetAccountRolesResultPermissionsDnsInput interface {
-	pulumi.Input
-
-	ToGetAccountRolesResultPermissionsDnsOutput() GetAccountRolesResultPermissionsDnsOutput
-	ToGetAccountRolesResultPermissionsDnsOutputWithContext(context.Context) GetAccountRolesResultPermissionsDnsOutput
-}
-
-type GetAccountRolesResultPermissionsDnsArgs struct {
-	Read  pulumi.BoolInput `pulumi:"read"`
-	Write pulumi.BoolInput `pulumi:"write"`
-}
-
-func (GetAccountRolesResultPermissionsDnsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissionsDns)(nil)).Elem()
-}
-
-func (i GetAccountRolesResultPermissionsDnsArgs) ToGetAccountRolesResultPermissionsDnsOutput() GetAccountRolesResultPermissionsDnsOutput {
-	return i.ToGetAccountRolesResultPermissionsDnsOutputWithContext(context.Background())
-}
-
-func (i GetAccountRolesResultPermissionsDnsArgs) ToGetAccountRolesResultPermissionsDnsOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsDnsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsDnsOutput)
-}
-
-type GetAccountRolesResultPermissionsDnsOutput struct{ *pulumi.OutputState }
-
-func (GetAccountRolesResultPermissionsDnsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissionsDns)(nil)).Elem()
-}
-
-func (o GetAccountRolesResultPermissionsDnsOutput) ToGetAccountRolesResultPermissionsDnsOutput() GetAccountRolesResultPermissionsDnsOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsDnsOutput) ToGetAccountRolesResultPermissionsDnsOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsDnsOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsDnsOutput) Read() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissionsDns) bool { return v.Read }).(pulumi.BoolOutput)
-}
-
-func (o GetAccountRolesResultPermissionsDnsOutput) Write() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissionsDns) bool { return v.Write }).(pulumi.BoolOutput)
-}
-
-type GetAccountRolesResultPermissionsDnsRecords struct {
-	Read  bool `pulumi:"read"`
-	Write bool `pulumi:"write"`
-}
-
-// GetAccountRolesResultPermissionsDnsRecordsInput is an input type that accepts GetAccountRolesResultPermissionsDnsRecordsArgs and GetAccountRolesResultPermissionsDnsRecordsOutput values.
-// You can construct a concrete instance of `GetAccountRolesResultPermissionsDnsRecordsInput` via:
-//
-//	GetAccountRolesResultPermissionsDnsRecordsArgs{...}
-type GetAccountRolesResultPermissionsDnsRecordsInput interface {
-	pulumi.Input
-
-	ToGetAccountRolesResultPermissionsDnsRecordsOutput() GetAccountRolesResultPermissionsDnsRecordsOutput
-	ToGetAccountRolesResultPermissionsDnsRecordsOutputWithContext(context.Context) GetAccountRolesResultPermissionsDnsRecordsOutput
-}
-
-type GetAccountRolesResultPermissionsDnsRecordsArgs struct {
-	Read  pulumi.BoolInput `pulumi:"read"`
-	Write pulumi.BoolInput `pulumi:"write"`
-}
-
-func (GetAccountRolesResultPermissionsDnsRecordsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissionsDnsRecords)(nil)).Elem()
-}
-
-func (i GetAccountRolesResultPermissionsDnsRecordsArgs) ToGetAccountRolesResultPermissionsDnsRecordsOutput() GetAccountRolesResultPermissionsDnsRecordsOutput {
-	return i.ToGetAccountRolesResultPermissionsDnsRecordsOutputWithContext(context.Background())
-}
-
-func (i GetAccountRolesResultPermissionsDnsRecordsArgs) ToGetAccountRolesResultPermissionsDnsRecordsOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsDnsRecordsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsDnsRecordsOutput)
-}
-
-type GetAccountRolesResultPermissionsDnsRecordsOutput struct{ *pulumi.OutputState }
-
-func (GetAccountRolesResultPermissionsDnsRecordsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissionsDnsRecords)(nil)).Elem()
-}
-
-func (o GetAccountRolesResultPermissionsDnsRecordsOutput) ToGetAccountRolesResultPermissionsDnsRecordsOutput() GetAccountRolesResultPermissionsDnsRecordsOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsDnsRecordsOutput) ToGetAccountRolesResultPermissionsDnsRecordsOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsDnsRecordsOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsDnsRecordsOutput) Read() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissionsDnsRecords) bool { return v.Read }).(pulumi.BoolOutput)
-}
-
-func (o GetAccountRolesResultPermissionsDnsRecordsOutput) Write() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissionsDnsRecords) bool { return v.Write }).(pulumi.BoolOutput)
-}
-
-type GetAccountRolesResultPermissionsLb struct {
-	Read  bool `pulumi:"read"`
-	Write bool `pulumi:"write"`
-}
-
-// GetAccountRolesResultPermissionsLbInput is an input type that accepts GetAccountRolesResultPermissionsLbArgs and GetAccountRolesResultPermissionsLbOutput values.
-// You can construct a concrete instance of `GetAccountRolesResultPermissionsLbInput` via:
-//
-//	GetAccountRolesResultPermissionsLbArgs{...}
-type GetAccountRolesResultPermissionsLbInput interface {
-	pulumi.Input
-
-	ToGetAccountRolesResultPermissionsLbOutput() GetAccountRolesResultPermissionsLbOutput
-	ToGetAccountRolesResultPermissionsLbOutputWithContext(context.Context) GetAccountRolesResultPermissionsLbOutput
-}
-
-type GetAccountRolesResultPermissionsLbArgs struct {
-	Read  pulumi.BoolInput `pulumi:"read"`
-	Write pulumi.BoolInput `pulumi:"write"`
-}
-
-func (GetAccountRolesResultPermissionsLbArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissionsLb)(nil)).Elem()
-}
-
-func (i GetAccountRolesResultPermissionsLbArgs) ToGetAccountRolesResultPermissionsLbOutput() GetAccountRolesResultPermissionsLbOutput {
-	return i.ToGetAccountRolesResultPermissionsLbOutputWithContext(context.Background())
-}
-
-func (i GetAccountRolesResultPermissionsLbArgs) ToGetAccountRolesResultPermissionsLbOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsLbOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsLbOutput)
-}
-
-type GetAccountRolesResultPermissionsLbOutput struct{ *pulumi.OutputState }
-
-func (GetAccountRolesResultPermissionsLbOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissionsLb)(nil)).Elem()
-}
-
-func (o GetAccountRolesResultPermissionsLbOutput) ToGetAccountRolesResultPermissionsLbOutput() GetAccountRolesResultPermissionsLbOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsLbOutput) ToGetAccountRolesResultPermissionsLbOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsLbOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsLbOutput) Read() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissionsLb) bool { return v.Read }).(pulumi.BoolOutput)
-}
-
-func (o GetAccountRolesResultPermissionsLbOutput) Write() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissionsLb) bool { return v.Write }).(pulumi.BoolOutput)
-}
-
-type GetAccountRolesResultPermissionsLogs struct {
-	Read  bool `pulumi:"read"`
-	Write bool `pulumi:"write"`
-}
-
-// GetAccountRolesResultPermissionsLogsInput is an input type that accepts GetAccountRolesResultPermissionsLogsArgs and GetAccountRolesResultPermissionsLogsOutput values.
-// You can construct a concrete instance of `GetAccountRolesResultPermissionsLogsInput` via:
-//
-//	GetAccountRolesResultPermissionsLogsArgs{...}
-type GetAccountRolesResultPermissionsLogsInput interface {
-	pulumi.Input
-
-	ToGetAccountRolesResultPermissionsLogsOutput() GetAccountRolesResultPermissionsLogsOutput
-	ToGetAccountRolesResultPermissionsLogsOutputWithContext(context.Context) GetAccountRolesResultPermissionsLogsOutput
-}
-
-type GetAccountRolesResultPermissionsLogsArgs struct {
-	Read  pulumi.BoolInput `pulumi:"read"`
-	Write pulumi.BoolInput `pulumi:"write"`
-}
-
-func (GetAccountRolesResultPermissionsLogsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissionsLogs)(nil)).Elem()
-}
-
-func (i GetAccountRolesResultPermissionsLogsArgs) ToGetAccountRolesResultPermissionsLogsOutput() GetAccountRolesResultPermissionsLogsOutput {
-	return i.ToGetAccountRolesResultPermissionsLogsOutputWithContext(context.Background())
-}
-
-func (i GetAccountRolesResultPermissionsLogsArgs) ToGetAccountRolesResultPermissionsLogsOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsLogsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsLogsOutput)
-}
-
-type GetAccountRolesResultPermissionsLogsOutput struct{ *pulumi.OutputState }
-
-func (GetAccountRolesResultPermissionsLogsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissionsLogs)(nil)).Elem()
-}
-
-func (o GetAccountRolesResultPermissionsLogsOutput) ToGetAccountRolesResultPermissionsLogsOutput() GetAccountRolesResultPermissionsLogsOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsLogsOutput) ToGetAccountRolesResultPermissionsLogsOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsLogsOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsLogsOutput) Read() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissionsLogs) bool { return v.Read }).(pulumi.BoolOutput)
-}
-
-func (o GetAccountRolesResultPermissionsLogsOutput) Write() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissionsLogs) bool { return v.Write }).(pulumi.BoolOutput)
-}
-
-type GetAccountRolesResultPermissionsOrganization struct {
-	Read  bool `pulumi:"read"`
-	Write bool `pulumi:"write"`
-}
-
-// GetAccountRolesResultPermissionsOrganizationInput is an input type that accepts GetAccountRolesResultPermissionsOrganizationArgs and GetAccountRolesResultPermissionsOrganizationOutput values.
-// You can construct a concrete instance of `GetAccountRolesResultPermissionsOrganizationInput` via:
-//
-//	GetAccountRolesResultPermissionsOrganizationArgs{...}
-type GetAccountRolesResultPermissionsOrganizationInput interface {
-	pulumi.Input
-
-	ToGetAccountRolesResultPermissionsOrganizationOutput() GetAccountRolesResultPermissionsOrganizationOutput
-	ToGetAccountRolesResultPermissionsOrganizationOutputWithContext(context.Context) GetAccountRolesResultPermissionsOrganizationOutput
-}
-
-type GetAccountRolesResultPermissionsOrganizationArgs struct {
-	Read  pulumi.BoolInput `pulumi:"read"`
-	Write pulumi.BoolInput `pulumi:"write"`
-}
-
-func (GetAccountRolesResultPermissionsOrganizationArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissionsOrganization)(nil)).Elem()
-}
-
-func (i GetAccountRolesResultPermissionsOrganizationArgs) ToGetAccountRolesResultPermissionsOrganizationOutput() GetAccountRolesResultPermissionsOrganizationOutput {
-	return i.ToGetAccountRolesResultPermissionsOrganizationOutputWithContext(context.Background())
-}
-
-func (i GetAccountRolesResultPermissionsOrganizationArgs) ToGetAccountRolesResultPermissionsOrganizationOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsOrganizationOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsOrganizationOutput)
-}
-
-type GetAccountRolesResultPermissionsOrganizationOutput struct{ *pulumi.OutputState }
-
-func (GetAccountRolesResultPermissionsOrganizationOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissionsOrganization)(nil)).Elem()
-}
-
-func (o GetAccountRolesResultPermissionsOrganizationOutput) ToGetAccountRolesResultPermissionsOrganizationOutput() GetAccountRolesResultPermissionsOrganizationOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsOrganizationOutput) ToGetAccountRolesResultPermissionsOrganizationOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsOrganizationOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsOrganizationOutput) Read() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissionsOrganization) bool { return v.Read }).(pulumi.BoolOutput)
-}
-
-func (o GetAccountRolesResultPermissionsOrganizationOutput) Write() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissionsOrganization) bool { return v.Write }).(pulumi.BoolOutput)
-}
-
-type GetAccountRolesResultPermissionsSsl struct {
-	Read  bool `pulumi:"read"`
-	Write bool `pulumi:"write"`
-}
-
-// GetAccountRolesResultPermissionsSslInput is an input type that accepts GetAccountRolesResultPermissionsSslArgs and GetAccountRolesResultPermissionsSslOutput values.
-// You can construct a concrete instance of `GetAccountRolesResultPermissionsSslInput` via:
-//
-//	GetAccountRolesResultPermissionsSslArgs{...}
-type GetAccountRolesResultPermissionsSslInput interface {
-	pulumi.Input
-
-	ToGetAccountRolesResultPermissionsSslOutput() GetAccountRolesResultPermissionsSslOutput
-	ToGetAccountRolesResultPermissionsSslOutputWithContext(context.Context) GetAccountRolesResultPermissionsSslOutput
-}
-
-type GetAccountRolesResultPermissionsSslArgs struct {
-	Read  pulumi.BoolInput `pulumi:"read"`
-	Write pulumi.BoolInput `pulumi:"write"`
-}
-
-func (GetAccountRolesResultPermissionsSslArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissionsSsl)(nil)).Elem()
-}
-
-func (i GetAccountRolesResultPermissionsSslArgs) ToGetAccountRolesResultPermissionsSslOutput() GetAccountRolesResultPermissionsSslOutput {
-	return i.ToGetAccountRolesResultPermissionsSslOutputWithContext(context.Background())
-}
-
-func (i GetAccountRolesResultPermissionsSslArgs) ToGetAccountRolesResultPermissionsSslOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsSslOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsSslOutput)
-}
-
-type GetAccountRolesResultPermissionsSslOutput struct{ *pulumi.OutputState }
-
-func (GetAccountRolesResultPermissionsSslOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissionsSsl)(nil)).Elem()
-}
-
-func (o GetAccountRolesResultPermissionsSslOutput) ToGetAccountRolesResultPermissionsSslOutput() GetAccountRolesResultPermissionsSslOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsSslOutput) ToGetAccountRolesResultPermissionsSslOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsSslOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsSslOutput) Read() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissionsSsl) bool { return v.Read }).(pulumi.BoolOutput)
-}
-
-func (o GetAccountRolesResultPermissionsSslOutput) Write() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissionsSsl) bool { return v.Write }).(pulumi.BoolOutput)
-}
-
-type GetAccountRolesResultPermissionsWaf struct {
-	Read  bool `pulumi:"read"`
-	Write bool `pulumi:"write"`
-}
-
-// GetAccountRolesResultPermissionsWafInput is an input type that accepts GetAccountRolesResultPermissionsWafArgs and GetAccountRolesResultPermissionsWafOutput values.
-// You can construct a concrete instance of `GetAccountRolesResultPermissionsWafInput` via:
-//
-//	GetAccountRolesResultPermissionsWafArgs{...}
-type GetAccountRolesResultPermissionsWafInput interface {
-	pulumi.Input
-
-	ToGetAccountRolesResultPermissionsWafOutput() GetAccountRolesResultPermissionsWafOutput
-	ToGetAccountRolesResultPermissionsWafOutputWithContext(context.Context) GetAccountRolesResultPermissionsWafOutput
-}
-
-type GetAccountRolesResultPermissionsWafArgs struct {
-	Read  pulumi.BoolInput `pulumi:"read"`
-	Write pulumi.BoolInput `pulumi:"write"`
-}
-
-func (GetAccountRolesResultPermissionsWafArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissionsWaf)(nil)).Elem()
-}
-
-func (i GetAccountRolesResultPermissionsWafArgs) ToGetAccountRolesResultPermissionsWafOutput() GetAccountRolesResultPermissionsWafOutput {
-	return i.ToGetAccountRolesResultPermissionsWafOutputWithContext(context.Background())
-}
-
-func (i GetAccountRolesResultPermissionsWafArgs) ToGetAccountRolesResultPermissionsWafOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsWafOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsWafOutput)
-}
-
-type GetAccountRolesResultPermissionsWafOutput struct{ *pulumi.OutputState }
-
-func (GetAccountRolesResultPermissionsWafOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAccountRolesResultPermissionsWaf)(nil)).Elem()
-}
-
-func (o GetAccountRolesResultPermissionsWafOutput) ToGetAccountRolesResultPermissionsWafOutput() GetAccountRolesResultPermissionsWafOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsWafOutput) ToGetAccountRolesResultPermissionsWafOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsWafOutput {
-	return o
-}
-
-func (o GetAccountRolesResultPermissionsWafOutput) Read() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissionsWaf) bool { return v.Read }).(pulumi.BoolOutput)
-}
-
-func (o GetAccountRolesResultPermissionsWafOutput) Write() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAccountRolesResultPermissionsWaf) bool { return v.Write }).(pulumi.BoolOutput)
-}
-
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeAuthMethodInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeAuthMethodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeAuthMethodArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeAzureAdInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeAzureAdArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeAzureAdArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeCertificateInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeCertificateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeCertificatePtrInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeCertificateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeCommonNameInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeCommonNameArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeCommonNameArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeDevicePostureInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeDevicePostureArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeDevicePostureArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeEmailInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeEmailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeEmailPtrInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeEmailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeEmailDomainInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeEmailDomainArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeEmailDomainArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeEmailListInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeEmailListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeEmailListPtrInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeEmailListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeEveryoneInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeEveryoneArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeEveryonePtrInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeEveryoneArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeGeoInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeGeoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeGeoPtrInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeGeoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeGroupInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeGroupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeGroupPtrInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeGroupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeGsuiteInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeGsuiteArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeGsuitePtrInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeGsuiteArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustAccessApplicationPolicyIncludeIpInput)(nil)).Elem(), ZeroTrustAccessApplicationPolicyIncludeIpArgs{})
@@ -73953,6 +75223,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustGatewaySettingsSettingsInspectionPtrInput)(nil)).Elem(), ZeroTrustGatewaySettingsSettingsInspectionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustGatewaySettingsSettingsProtocolDetectionInput)(nil)).Elem(), ZeroTrustGatewaySettingsSettingsProtocolDetectionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustGatewaySettingsSettingsProtocolDetectionPtrInput)(nil)).Elem(), ZeroTrustGatewaySettingsSettingsProtocolDetectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustGatewaySettingsSettingsRegionsInput)(nil)).Elem(), ZeroTrustGatewaySettingsSettingsRegionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustGatewaySettingsSettingsRegionsMapInput)(nil)).Elem(), ZeroTrustGatewaySettingsSettingsRegionsMap{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustGatewaySettingsSettingsRegionsCertificateInput)(nil)).Elem(), ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrInput)(nil)).Elem(), ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptInput)(nil)).Elem(), ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrInput)(nil)).Elem(), ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustGatewaySettingsSettingsSandboxInput)(nil)).Elem(), ZeroTrustGatewaySettingsSettingsSandboxArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustGatewaySettingsSettingsSandboxPtrInput)(nil)).Elem(), ZeroTrustGatewaySettingsSettingsSandboxArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ZeroTrustGatewaySettingsSettingsTlsDecryptInput)(nil)).Elem(), ZeroTrustGatewaySettingsSettingsTlsDecryptArgs{})
@@ -74128,23 +75404,32 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolePermissionsLbInput)(nil)).Elem(), GetAccountRolePermissionsLbArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolePermissionsLogsInput)(nil)).Elem(), GetAccountRolePermissionsLogsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolePermissionsOrganizationInput)(nil)).Elem(), GetAccountRolePermissionsOrganizationArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolePermissionsSslInput)(nil)).Elem(), GetAccountRolePermissionsSslArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolePermissionsWafInput)(nil)).Elem(), GetAccountRolePermissionsWafArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolePermissionsZoneSettingsInput)(nil)).Elem(), GetAccountRolePermissionsZoneSettingsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolePermissionsZonesInput)(nil)).Elem(), GetAccountRolePermissionsZonesArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultInput)(nil)).Elem(), GetAccountRolesResultArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultArrayInput)(nil)).Elem(), GetAccountRolesResultArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsInput)(nil)).Elem(), GetAccountRolesResultPermissionsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsAnalyticsInput)(nil)).Elem(), GetAccountRolesResultPermissionsAnalyticsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsBillingInput)(nil)).Elem(), GetAccountRolesResultPermissionsBillingArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsCachePurgeInput)(nil)).Elem(), GetAccountRolesResultPermissionsCachePurgeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsDnsInput)(nil)).Elem(), GetAccountRolesResultPermissionsDnsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsDnsRecordsInput)(nil)).Elem(), GetAccountRolesResultPermissionsDnsRecordsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsLbInput)(nil)).Elem(), GetAccountRolesResultPermissionsLbArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsLogsInput)(nil)).Elem(), GetAccountRolesResultPermissionsLogsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsOrganizationInput)(nil)).Elem(), GetAccountRolesResultPermissionsOrganizationArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsSslInput)(nil)).Elem(), GetAccountRolesResultPermissionsSslArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsWafInput)(nil)).Elem(), GetAccountRolesResultPermissionsWafArgs{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeAuthMethodOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeAuthMethodPtrOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeAzureAdOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeAzureAdPtrOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeCertificateOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeCertificatePtrOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeCommonNameOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeCommonNamePtrOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeDevicePostureOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeDevicePosturePtrOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeEmailOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeEmailPtrOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeEmailDomainOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeEmailDomainPtrOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeEmailListOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeEmailListPtrOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeEveryoneOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeEveryonePtrOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeExternalEvaluationPtrOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeGeoOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeGeoPtrOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeGithubOrganizationPtrOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeGroupOutput{})
+	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeGroupPtrOutput{})
 	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeGsuiteOutput{})
 	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeGsuitePtrOutput{})
 	pulumi.RegisterOutputType(ZeroTrustAccessApplicationPolicyIncludeIpOutput{})
@@ -74882,6 +76167,12 @@ func init() {
 	pulumi.RegisterOutputType(ZeroTrustGatewaySettingsSettingsInspectionPtrOutput{})
 	pulumi.RegisterOutputType(ZeroTrustGatewaySettingsSettingsProtocolDetectionOutput{})
 	pulumi.RegisterOutputType(ZeroTrustGatewaySettingsSettingsProtocolDetectionPtrOutput{})
+	pulumi.RegisterOutputType(ZeroTrustGatewaySettingsSettingsRegionsOutput{})
+	pulumi.RegisterOutputType(ZeroTrustGatewaySettingsSettingsRegionsMapOutput{})
+	pulumi.RegisterOutputType(ZeroTrustGatewaySettingsSettingsRegionsCertificateOutput{})
+	pulumi.RegisterOutputType(ZeroTrustGatewaySettingsSettingsRegionsCertificatePtrOutput{})
+	pulumi.RegisterOutputType(ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptOutput{})
+	pulumi.RegisterOutputType(ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptPtrOutput{})
 	pulumi.RegisterOutputType(ZeroTrustGatewaySettingsSettingsSandboxOutput{})
 	pulumi.RegisterOutputType(ZeroTrustGatewaySettingsSettingsSandboxPtrOutput{})
 	pulumi.RegisterOutputType(ZeroTrustGatewaySettingsSettingsTlsDecryptOutput{})
@@ -75057,21 +76348,4 @@ func init() {
 	pulumi.RegisterOutputType(GetAccountRolePermissionsLbOutput{})
 	pulumi.RegisterOutputType(GetAccountRolePermissionsLogsOutput{})
 	pulumi.RegisterOutputType(GetAccountRolePermissionsOrganizationOutput{})
-	pulumi.RegisterOutputType(GetAccountRolePermissionsSslOutput{})
-	pulumi.RegisterOutputType(GetAccountRolePermissionsWafOutput{})
-	pulumi.RegisterOutputType(GetAccountRolePermissionsZoneSettingsOutput{})
-	pulumi.RegisterOutputType(GetAccountRolePermissionsZonesOutput{})
-	pulumi.RegisterOutputType(GetAccountRolesResultOutput{})
-	pulumi.RegisterOutputType(GetAccountRolesResultArrayOutput{})
-	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsOutput{})
-	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsAnalyticsOutput{})
-	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsBillingOutput{})
-	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsCachePurgeOutput{})
-	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsDnsOutput{})
-	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsDnsRecordsOutput{})
-	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsLbOutput{})
-	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsLogsOutput{})
-	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsOrganizationOutput{})
-	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsSslOutput{})
-	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsWafOutput{})
 }

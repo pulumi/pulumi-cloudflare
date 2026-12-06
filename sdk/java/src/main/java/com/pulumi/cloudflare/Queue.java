@@ -22,8 +22,13 @@ import javax.annotation.Nullable;
 /**
  * Accepted Permissions
  * 
+ * - `Queues Metadata Read`
  * - `Queues Read`
  * - `Queues Write`
+ * - `Workers Admin`
+ * - `Workers Content Read-Only`
+ * - `Workers Editor`
+ * - `Workers Metadata Read-Only`
  * - `Workers Scripts Read`
  * - `Workers Scripts Write`
  * 
@@ -38,6 +43,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.cloudflare.Queue;
  * import com.pulumi.cloudflare.QueueArgs;
+ * import com.pulumi.cloudflare.inputs.QueueSettingsArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -55,6 +61,10 @@ import javax.annotation.Nullable;
  *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
  *             .queueName("example-queue")
  *             .jurisdiction("eu")
+ *             .settings(QueueSettingsArgs.builder()
+ *                 .deliveryDelay(5.0)
+ *                 .messageRetentionPeriod(3600.0)
+ *                 .build())
  *             .build());
  * 
  *     }
@@ -147,9 +157,17 @@ public class Queue extends com.pulumi.resources.CustomResource {
     public Output<String> queueName() {
         return this.queueName;
     }
+    /**
+     * Optional delivery and message retention settings for the new queue.
+     * 
+     */
     @Export(name="settings", refs={QueueSettings.class}, tree="[0]")
     private Output<QueueSettings> settings;
 
+    /**
+     * @return Optional delivery and message retention settings for the new queue.
+     * 
+     */
     public Output<QueueSettings> settings() {
         return this.settings;
     }

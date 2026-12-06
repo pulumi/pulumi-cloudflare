@@ -21,6 +21,11 @@ import javax.annotation.Nullable;
 /**
  * Accepted Permissions
  * 
+ * - `Workers Admin`
+ * - `Workers Content Read-Only`
+ * - `Workers Editor`
+ * - `Workers Metadata Read-Only`
+ * - `Workers Namespace Admin`
  * - `Workers Scripts Read`
  * - `Workers Scripts Write`
  * - `Workers Tail Read`
@@ -52,6 +57,7 @@ import javax.annotation.Nullable;
  *         var exampleWorkersForPlatformsDispatchNamespace = new WorkersForPlatformsDispatchNamespace("exampleWorkersForPlatformsDispatchNamespace", WorkersForPlatformsDispatchNamespaceArgs.builder()
  *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
  *             .name("my-dispatch-namespace")
+ *             .trustedWorkers(false)
  *             .build());
  * 
  *     }

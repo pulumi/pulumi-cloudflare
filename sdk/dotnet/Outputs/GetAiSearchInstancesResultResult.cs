@@ -59,18 +59,30 @@ namespace Pulumi.Cloudflare.Outputs
         public readonly string Source;
         public readonly Outputs.GetAiSearchInstancesResultSourceParamsResult SourceParams;
         public readonly string Status;
+        /// <summary>
+        /// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly bool Summarization;
+        /// <summary>
+        /// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly string SummarizationModel;
         /// <summary>
         /// Available values: 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400.
         /// </summary>
         public readonly double SyncInterval;
         public readonly string SystemPromptAisearch;
+        /// <summary>
+        /// Deprecated and has no effect. Use indexing*options.file*summary instead.
+        /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly string SystemPromptIndexSummarization;
         public readonly string SystemPromptRewriteQuery;
         public readonly string TokenId;
         /// <summary>
-        /// Available values: "r2", "web-crawler".
+        /// Available values: "r2", "web-crawler", "d1".
         /// </summary>
         public readonly string Type;
 
@@ -203,11 +215,17 @@ namespace Pulumi.Cloudflare.Outputs
             Source = source;
             SourceParams = sourceParams;
             Status = status;
+#pragma warning disable CS0618
             Summarization = summarization;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             SummarizationModel = summarizationModel;
+#pragma warning restore CS0618
             SyncInterval = syncInterval;
             SystemPromptAisearch = systemPromptAisearch;
+#pragma warning disable CS0618
             SystemPromptIndexSummarization = systemPromptIndexSummarization;
+#pragma warning restore CS0618
             SystemPromptRewriteQuery = systemPromptRewriteQuery;
             TokenId = tokenId;
             Type = type;

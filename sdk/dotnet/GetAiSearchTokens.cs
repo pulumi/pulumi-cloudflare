@@ -11,12 +11,39 @@ namespace Pulumi.Cloudflare
 {
     public static class GetAiSearchTokens
     {
+        /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `AI Search Metadata Read`
+        /// - `AI Search Read`
+        /// - `AI Search Write`
+        /// - `Auto Rag Read`
+        /// - `Auto Rag Write`
+        /// </summary>
         public static Task<GetAiSearchTokensResult> InvokeAsync(GetAiSearchTokensArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetAiSearchTokensResult>("cloudflare:index/getAiSearchTokens:getAiSearchTokens", args ?? new GetAiSearchTokensArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `AI Search Metadata Read`
+        /// - `AI Search Read`
+        /// - `AI Search Write`
+        /// - `Auto Rag Read`
+        /// - `Auto Rag Write`
+        /// </summary>
         public static Output<GetAiSearchTokensResult> Invoke(GetAiSearchTokensInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetAiSearchTokensResult>("cloudflare:index/getAiSearchTokens:getAiSearchTokens", args ?? new GetAiSearchTokensInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `AI Search Metadata Read`
+        /// - `AI Search Read`
+        /// - `AI Search Write`
+        /// - `Auto Rag Read`
+        /// - `Auto Rag Write`
+        /// </summary>
         public static Output<GetAiSearchTokensResult> Invoke(GetAiSearchTokensInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetAiSearchTokensResult>("cloudflare:index/getAiSearchTokens:getAiSearchTokens", args ?? new GetAiSearchTokensInvokeArgs(), options.WithDefaults());
     }

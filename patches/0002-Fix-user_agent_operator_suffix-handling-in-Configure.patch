@@ -16,10 +16,10 @@ Three bugs in the same conditional:
   to the User-Agent instead of falling back to terraform/<version>.
 
 diff --git a/internal/provider.go b/internal/provider.go
-index efe4604ec9d0..e849b3f5ae87 100644
+index bae83bb4fada..29aa99273277 100644
 --- a/internal/provider.go
 +++ b/internal/provider.go
-@@ -465,7 +465,8 @@ func (p *CloudflareProvider) Configure(ctx context.Context, req provider.Configu
+@@ -483,7 +483,8 @@ func (p *CloudflareProvider) Configure(ctx context.Context, req provider.Configu
  		PluginVersion:   pluginVersion,
  	}
  

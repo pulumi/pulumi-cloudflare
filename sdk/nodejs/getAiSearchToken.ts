@@ -6,6 +6,15 @@ import * as inputs from "./types/input";
 import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
+/**
+ * Accepted Permissions
+ *
+ * - `AI Search Metadata Read`
+ * - `AI Search Read`
+ * - `AI Search Write`
+ * - `Auto Rag Read`
+ * - `Auto Rag Write`
+ */
 export function getAiSearchToken(args?: GetAiSearchTokenArgs, opts?: pulumi.InvokeOptions): Promise<GetAiSearchTokenResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -47,6 +56,15 @@ export interface GetAiSearchTokenResult {
     readonly modifiedBy: string;
     readonly name: string;
 }
+/**
+ * Accepted Permissions
+ *
+ * - `AI Search Metadata Read`
+ * - `AI Search Read`
+ * - `AI Search Write`
+ * - `Auto Rag Read`
+ * - `Auto Rag Write`
+ */
 export function getAiSearchTokenOutput(args?: GetAiSearchTokenOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetAiSearchTokenResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

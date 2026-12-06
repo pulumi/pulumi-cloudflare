@@ -7,6 +7,8 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
+ * > By default, this data source stores every rule of the ruleset in `rules`. A managed ruleset can have thousands of rules, which makes the state large and plans slow. Set `includeRules = false` when you only need the ruleset's other attributes, such as its ID to deploy a managed ruleset. To look up the IDs of all the rulesets in an account or zone, use the `cloudflare.getRulesets` data source instead, which never includes rules.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -18,6 +20,19 @@ import * as utilities from "./utilities";
  *     id: "2f2feab2026849078ba485f918791bdc",
  * });
  * ```
+ *
+ * ### Without rules
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as cloudflare from "@pulumi/cloudflare";
+ *
+ * const managed = cloudflare.getRuleset({
+ *     zoneId: "9f1839b6152d298aca64c4e906b6d074",
+ *     id: "efb7b8c949ac4650a09736fc376e9aee",
+ *     includeRules: false,
+ * });
+ * ```
  */
 export function getRuleset(args?: GetRulesetArgs, opts?: pulumi.InvokeOptions): Promise<GetRulesetResult> {
     args = args || {};
@@ -25,6 +40,7 @@ export function getRuleset(args?: GetRulesetArgs, opts?: pulumi.InvokeOptions): 
     return pulumi.runtime.invoke("cloudflare:index/getRuleset:getRuleset", {
         "accountId": args.accountId,
         "id": args.id,
+        "includeRules": args.includeRules,
         "rulesetId": args.rulesetId,
         "zoneId": args.zoneId,
     }, opts);
@@ -42,6 +58,10 @@ export interface GetRulesetArgs {
      * The unique ID of the ruleset.
      */
     id?: string;
+    /**
+     * Whether to store the ruleset's rules in `rules`. Defaults to `true`. Set to `false` when you only need the ruleset's other attributes, such as its ID. A managed ruleset can have thousands of rules, which makes the state large and plans slow.
+     */
+    includeRules?: boolean;
     /**
      * The unique ID of the ruleset.
      *
@@ -70,6 +90,10 @@ export interface GetRulesetResult {
      * The unique ID of the ruleset.
      */
     readonly id?: string;
+    /**
+     * Whether to store the ruleset's rules in `rules`. Defaults to `true`. Set to `false` when you only need the ruleset's other attributes, such as its ID. A managed ruleset can have thousands of rules, which makes the state large and plans slow.
+     */
+    readonly includeRules?: boolean;
     /**
      * The kind of the ruleset.
      * Available values: "managed", "custom", "root", "zone".
@@ -108,6 +132,8 @@ export interface GetRulesetResult {
     readonly zoneId?: string;
 }
 /**
+ * > By default, this data source stores every rule of the ruleset in `rules`. A managed ruleset can have thousands of rules, which makes the state large and plans slow. Set `includeRules = false` when you only need the ruleset's other attributes, such as its ID to deploy a managed ruleset. To look up the IDs of all the rulesets in an account or zone, use the `cloudflare.getRulesets` data source instead, which never includes rules.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -119,6 +145,19 @@ export interface GetRulesetResult {
  *     id: "2f2feab2026849078ba485f918791bdc",
  * });
  * ```
+ *
+ * ### Without rules
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as cloudflare from "@pulumi/cloudflare";
+ *
+ * const managed = cloudflare.getRuleset({
+ *     zoneId: "9f1839b6152d298aca64c4e906b6d074",
+ *     id: "efb7b8c949ac4650a09736fc376e9aee",
+ *     includeRules: false,
+ * });
+ * ```
  */
 export function getRulesetOutput(args?: GetRulesetOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetRulesetResult> {
     args = args || {};
@@ -126,6 +165,7 @@ export function getRulesetOutput(args?: GetRulesetOutputArgs, opts?: pulumi.Invo
     return pulumi.runtime.invokeOutput("cloudflare:index/getRuleset:getRuleset", {
         "accountId": args.accountId,
         "id": args.id,
+        "includeRules": args.includeRules,
         "rulesetId": args.rulesetId,
         "zoneId": args.zoneId,
     }, opts);
@@ -143,6 +183,10 @@ export interface GetRulesetOutputArgs {
      * The unique ID of the ruleset.
      */
     id?: pulumi.Input<string | undefined>;
+    /**
+     * Whether to store the ruleset's rules in `rules`. Defaults to `true`. Set to `false` when you only need the ruleset's other attributes, such as its ID. A managed ruleset can have thousands of rules, which makes the state large and plans slow.
+     */
+    includeRules?: pulumi.Input<boolean | undefined>;
     /**
      * The unique ID of the ruleset.
      *

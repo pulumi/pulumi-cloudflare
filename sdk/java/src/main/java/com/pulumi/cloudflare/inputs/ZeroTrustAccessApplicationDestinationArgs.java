@@ -3,9 +3,11 @@
 
 package com.pulumi.cloudflare.inputs;
 
+import com.pulumi.cloudflare.inputs.ZeroTrustAccessApplicationDestinationOverrideArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -75,6 +77,21 @@ public final class ZeroTrustAccessApplicationDestinationArgs extends com.pulumi.
      */
     public Optional<Output<String>> mcpServerId() {
         return Optional.ofNullable(this.mcpServerId);
+    }
+
+    /**
+     * Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+     * 
+     */
+    @Import(name="overrides")
+    private @Nullable Output<List<ZeroTrustAccessApplicationDestinationOverrideArgs>> overrides;
+
+    /**
+     * @return Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+     * 
+     */
+    public Optional<Output<List<ZeroTrustAccessApplicationDestinationOverrideArgs>>> overrides() {
+        return Optional.ofNullable(this.overrides);
     }
 
     /**
@@ -159,6 +176,7 @@ public final class ZeroTrustAccessApplicationDestinationArgs extends com.pulumi.
         this.hostname = $.hostname;
         this.l4Protocol = $.l4Protocol;
         this.mcpServerId = $.mcpServerId;
+        this.overrides = $.overrides;
         this.portRange = $.portRange;
         this.type = $.type;
         this.uri = $.uri;
@@ -268,6 +286,37 @@ public final class ZeroTrustAccessApplicationDestinationArgs extends com.pulumi.
          */
         public Builder mcpServerId(String mcpServerId) {
             return mcpServerId(Output.of(mcpServerId));
+        }
+
+        /**
+         * @param overrides Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder overrides(@Nullable Output<List<ZeroTrustAccessApplicationDestinationOverrideArgs>> overrides) {
+            $.overrides = overrides;
+            return this;
+        }
+
+        /**
+         * @param overrides Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder overrides(List<ZeroTrustAccessApplicationDestinationOverrideArgs> overrides) {
+            return overrides(Output.of(overrides));
+        }
+
+        /**
+         * @param overrides Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder overrides(ZeroTrustAccessApplicationDestinationOverrideArgs... overrides) {
+            return overrides(List.of(overrides));
         }
 
         /**

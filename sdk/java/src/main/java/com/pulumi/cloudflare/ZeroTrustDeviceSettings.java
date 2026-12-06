@@ -64,7 +64,9 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * &gt; This resource does not currently support `pulumi import`.
+ * ```sh
+ * $ pulumi import cloudflare:index/zeroTrustDeviceSettings:ZeroTrustDeviceSettings example &#39;&lt;account_id&gt;&#39;
+ * ```
  * 
  */
 @ResourceType(type="cloudflare:index/zeroTrustDeviceSettings:ZeroTrustDeviceSettings")

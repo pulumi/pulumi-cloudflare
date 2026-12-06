@@ -12,6 +12,11 @@ namespace Pulumi.Cloudflare
     public static class GetPrecursor
     {
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Precursor Read`
+        /// - `Precursor Write`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -34,6 +39,11 @@ namespace Pulumi.Cloudflare
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetPrecursorResult>("cloudflare:index/getPrecursor:getPrecursor", args ?? new GetPrecursorArgs(), options.WithDefaults());
 
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Precursor Read`
+        /// - `Precursor Write`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -56,6 +66,11 @@ namespace Pulumi.Cloudflare
             => global::Pulumi.Deployment.Instance.Invoke<GetPrecursorResult>("cloudflare:index/getPrecursor:getPrecursor", args ?? new GetPrecursorInvokeArgs(), options.WithDefaults());
 
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Precursor Read`
+        /// - `Precursor Write`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp

@@ -12,6 +12,11 @@ namespace Pulumi.Cloudflare
     public static class GetLoadBalancerMonitorGroup
     {
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Load Balancing: Monitors and Pools Read`
+        /// - `Load Balancing: Monitors and Pools Write`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -35,6 +40,11 @@ namespace Pulumi.Cloudflare
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetLoadBalancerMonitorGroupResult>("cloudflare:index/getLoadBalancerMonitorGroup:getLoadBalancerMonitorGroup", args ?? new GetLoadBalancerMonitorGroupArgs(), options.WithDefaults());
 
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Load Balancing: Monitors and Pools Read`
+        /// - `Load Balancing: Monitors and Pools Write`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -58,6 +68,11 @@ namespace Pulumi.Cloudflare
             => global::Pulumi.Deployment.Instance.Invoke<GetLoadBalancerMonitorGroupResult>("cloudflare:index/getLoadBalancerMonitorGroup:getLoadBalancerMonitorGroup", args ?? new GetLoadBalancerMonitorGroupInvokeArgs(), options.WithDefaults());
 
         /// <summary>
+        /// Accepted Permissions
+        /// 
+        /// - `Load Balancing: Monitors and Pools Read`
+        /// - `Load Balancing: Monitors and Pools Write`
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp

@@ -100,6 +100,21 @@ public final class StreamState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The account&#39;s unique customer code.
+     * 
+     */
+    @Import(name="customerCode")
+    private @Nullable Output<String> customerCode;
+
+    /**
+     * @return The account&#39;s unique customer code.
+     * 
+     */
+    public Optional<Output<String>> customerCode() {
+        return Optional.ofNullable(this.customerCode);
+    }
+
+    /**
      * Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients.
      * 
      */
@@ -127,6 +142,23 @@ public final class StreamState extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<Double>> duration() {
         return Optional.ofNullable(this.duration);
+    }
+
+    /**
+     * Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+     * Available values: &#34;default&#34;, &#34;previewFirst&#34;.
+     * 
+     */
+    @Import(name="encodingMode")
+    private @Nullable Output<String> encodingMode;
+
+    /**
+     * @return Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+     * Available values: &#34;default&#34;, &#34;previewFirst&#34;.
+     * 
+     */
+    public Optional<Output<String>> encodingMode() {
+        return Optional.ofNullable(this.encodingMode);
     }
 
     /**
@@ -246,6 +278,23 @@ public final class StreamState extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> preview() {
         return Optional.ofNullable(this.preview);
+    }
+
+    /**
+     * Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+     * Available values: &#34;pending&#34;, &#34;ready&#34;, &#34;error&#34;, &#34;not-eligible-container&#34;, &#34;not-eligible-video-codec&#34;, &#34;not-eligible-audio-codec&#34;, &#34;not-eligible-resolution&#34;, &#34;not-eligible-bitrate&#34;, &#34;not-eligible-gop&#34;, &#34;not-eligible-pixel-format&#34;, &#34;not-eligible-edit-list&#34;.
+     * 
+     */
+    @Import(name="previewStatus")
+    private @Nullable Output<String> previewStatus;
+
+    /**
+     * @return Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+     * Available values: &#34;pending&#34;, &#34;ready&#34;, &#34;error&#34;, &#34;not-eligible-container&#34;, &#34;not-eligible-video-codec&#34;, &#34;not-eligible-audio-codec&#34;, &#34;not-eligible-resolution&#34;, &#34;not-eligible-bitrate&#34;, &#34;not-eligible-gop&#34;, &#34;not-eligible-pixel-format&#34;, &#34;not-eligible-edit-list&#34;.
+     * 
+     */
+    public Optional<Output<String>> previewStatus() {
+        return Optional.ofNullable(this.previewStatus);
     }
 
     /**
@@ -443,8 +492,10 @@ public final class StreamState extends com.pulumi.resources.ResourceArgs {
         this.clippedFrom = $.clippedFrom;
         this.created = $.created;
         this.creator = $.creator;
+        this.customerCode = $.customerCode;
         this.directUser = $.directUser;
         this.duration = $.duration;
+        this.encodingMode = $.encodingMode;
         this.identifier = $.identifier;
         this.input = $.input;
         this.liveInput = $.liveInput;
@@ -454,6 +505,7 @@ public final class StreamState extends com.pulumi.resources.ResourceArgs {
         this.modified = $.modified;
         this.playback = $.playback;
         this.preview = $.preview;
+        this.previewStatus = $.previewStatus;
         this.publicDetails = $.publicDetails;
         this.readyToStream = $.readyToStream;
         this.readyToStreamAt = $.readyToStreamAt;
@@ -603,6 +655,27 @@ public final class StreamState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param customerCode The account&#39;s unique customer code.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder customerCode(@Nullable Output<String> customerCode) {
+            $.customerCode = customerCode;
+            return this;
+        }
+
+        /**
+         * @param customerCode The account&#39;s unique customer code.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder customerCode(String customerCode) {
+            return customerCode(Output.of(customerCode));
+        }
+
+        /**
          * @param directUser Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients.
          * 
          * @return builder
@@ -642,6 +715,29 @@ public final class StreamState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder duration(Double duration) {
             return duration(Output.of(duration));
+        }
+
+        /**
+         * @param encodingMode Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+         * Available values: &#34;default&#34;, &#34;previewFirst&#34;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder encodingMode(@Nullable Output<String> encodingMode) {
+            $.encodingMode = encodingMode;
+            return this;
+        }
+
+        /**
+         * @param encodingMode Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+         * Available values: &#34;default&#34;, &#34;previewFirst&#34;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder encodingMode(String encodingMode) {
+            return encodingMode(Output.of(encodingMode));
         }
 
         /**
@@ -807,6 +903,29 @@ public final class StreamState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder preview(String preview) {
             return preview(Output.of(preview));
+        }
+
+        /**
+         * @param previewStatus Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+         * Available values: &#34;pending&#34;, &#34;ready&#34;, &#34;error&#34;, &#34;not-eligible-container&#34;, &#34;not-eligible-video-codec&#34;, &#34;not-eligible-audio-codec&#34;, &#34;not-eligible-resolution&#34;, &#34;not-eligible-bitrate&#34;, &#34;not-eligible-gop&#34;, &#34;not-eligible-pixel-format&#34;, &#34;not-eligible-edit-list&#34;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder previewStatus(@Nullable Output<String> previewStatus) {
+            $.previewStatus = previewStatus;
+            return this;
+        }
+
+        /**
+         * @param previewStatus Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+         * Available values: &#34;pending&#34;, &#34;ready&#34;, &#34;error&#34;, &#34;not-eligible-container&#34;, &#34;not-eligible-video-codec&#34;, &#34;not-eligible-audio-codec&#34;, &#34;not-eligible-resolution&#34;, &#34;not-eligible-bitrate&#34;, &#34;not-eligible-gop&#34;, &#34;not-eligible-pixel-format&#34;, &#34;not-eligible-edit-list&#34;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder previewStatus(String previewStatus) {
+            return previewStatus(Output.of(previewStatus));
         }
 
         /**

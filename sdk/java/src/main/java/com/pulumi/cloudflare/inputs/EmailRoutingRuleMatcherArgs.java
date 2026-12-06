@@ -17,7 +17,7 @@ public final class EmailRoutingRuleMatcherArgs extends com.pulumi.resources.Reso
     public static final EmailRoutingRuleMatcherArgs Empty = new EmailRoutingRuleMatcherArgs();
 
     /**
-     * Field for type matcher.
+     * Field for type matcher. Required for `literal` matchers, and must be `to`.
      * Available values: &#34;to&#34;.
      * 
      */
@@ -25,7 +25,7 @@ public final class EmailRoutingRuleMatcherArgs extends com.pulumi.resources.Reso
     private @Nullable Output<String> field;
 
     /**
-     * @return Field for type matcher.
+     * @return Field for type matcher. Required for `literal` matchers, and must be `to`.
      * Available values: &#34;to&#34;.
      * 
      */
@@ -92,7 +92,7 @@ public final class EmailRoutingRuleMatcherArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param field Field for type matcher.
+         * @param field Field for type matcher. Required for `literal` matchers, and must be `to`.
          * Available values: &#34;to&#34;.
          * 
          * @return builder
@@ -104,7 +104,7 @@ public final class EmailRoutingRuleMatcherArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param field Field for type matcher.
+         * @param field Field for type matcher. Required for `literal` matchers, and must be `to`.
          * Available values: &#34;to&#34;.
          * 
          * @return builder

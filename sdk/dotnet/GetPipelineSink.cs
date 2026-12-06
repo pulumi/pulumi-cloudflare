@@ -165,6 +165,10 @@ namespace Pulumi.Cloudflare
         /// Specifies the publid ID of the sink.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// Indicates the latest version of this sink.
+        /// </summary>
+        public readonly int Latest;
         public readonly string ModifiedAt;
         /// <summary>
         /// Defines the name of the Sink.
@@ -183,6 +187,14 @@ namespace Pulumi.Cloudflare
         /// Available values: "r2", "r2*data*catalog", "BasinCatalog".
         /// </summary>
         public readonly string Type;
+        /// <summary>
+        /// Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetPipelineSinkUsedByResult> UsedBies;
+        /// <summary>
+        /// Indicates the version of this sink.
+        /// </summary>
+        public readonly int Version;
 
         [OutputConstructor]
         private GetPipelineSinkResult(
@@ -198,6 +210,8 @@ namespace Pulumi.Cloudflare
 
             string id,
 
+            int latest,
+
             string modifiedAt,
 
             string name,
@@ -206,7 +220,11 @@ namespace Pulumi.Cloudflare
 
             string? sinkId,
 
-            string type)
+            string type,
+
+            ImmutableArray<Outputs.GetPipelineSinkUsedByResult> usedBies,
+
+            int version)
         {
             AccountId = accountId;
             Config = config;
@@ -214,11 +232,14 @@ namespace Pulumi.Cloudflare
             Filter = filter;
             Format = format;
             Id = id;
+            Latest = latest;
             ModifiedAt = modifiedAt;
             Name = name;
             Schema = schema;
             SinkId = sinkId;
             Type = type;
+            UsedBies = usedBies;
+            Version = version;
         }
     }
 }

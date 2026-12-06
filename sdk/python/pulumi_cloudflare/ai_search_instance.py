@@ -71,10 +71,14 @@ class AiSearchInstanceArgs:
         :param pulumi.Input['AiSearchInstanceIndexMethodArgs'] index_method: Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required.
         :param pulumi.Input[_builtins.str] rewrite_model: A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model.
         :param pulumi.Input[_builtins.float] score_threshold: Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
+        :param pulumi.Input[_builtins.str] source: The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+        :param pulumi.Input[_builtins.bool] summarization: Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        :param pulumi.Input[_builtins.str] summarization_model: Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
         :param pulumi.Input[_builtins.float] sync_interval: Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h).
                Available values: 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400.
-        :param pulumi.Input[_builtins.str] type: Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-               Available values: "r2", "web-crawler".
+        :param pulumi.Input[_builtins.str] system_prompt_index_summarization: Deprecated and has no effect. Use indexing*options.file*summary instead.
+        :param pulumi.Input[_builtins.str] type: Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+               Available values: "r2", "web-crawler", "d1".
         """
         pulumi.set(__self__, "account_id", account_id)
         pulumi.set(__self__, "ai_search_instance_id", ai_search_instance_id)
@@ -136,13 +140,22 @@ class AiSearchInstanceArgs:
         if source_params is not None:
             pulumi.set(__self__, "source_params", source_params)
         if summarization is not None:
+            warnings.warn("""This attribute is deprecated.""", DeprecationWarning)
+            pulumi.log.warn("""summarization is deprecated: This attribute is deprecated.""")
+        if summarization is not None:
             pulumi.set(__self__, "summarization", summarization)
+        if summarization_model is not None:
+            warnings.warn("""This attribute is deprecated.""", DeprecationWarning)
+            pulumi.log.warn("""summarization_model is deprecated: This attribute is deprecated.""")
         if summarization_model is not None:
             pulumi.set(__self__, "summarization_model", summarization_model)
         if sync_interval is not None:
             pulumi.set(__self__, "sync_interval", sync_interval)
         if system_prompt_aisearch is not None:
             pulumi.set(__self__, "system_prompt_aisearch", system_prompt_aisearch)
+        if system_prompt_index_summarization is not None:
+            warnings.warn("""This attribute is deprecated.""", DeprecationWarning)
+            pulumi.log.warn("""system_prompt_index_summarization is deprecated: This attribute is deprecated.""")
         if system_prompt_index_summarization is not None:
             pulumi.set(__self__, "system_prompt_index_summarization", system_prompt_index_summarization)
         if system_prompt_rewrite_query is not None:
@@ -427,6 +440,9 @@ class AiSearchInstanceArgs:
     @_builtins.property
     @pulumi.getter
     def source(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+        """
         return pulumi.get(self, "source")
 
     @source.setter
@@ -444,7 +460,11 @@ class AiSearchInstanceArgs:
 
     @_builtins.property
     @pulumi.getter
+    @_utilities.deprecated("""This attribute is deprecated.""")
     def summarization(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        """
         return pulumi.get(self, "summarization")
 
     @summarization.setter
@@ -453,7 +473,11 @@ class AiSearchInstanceArgs:
 
     @_builtins.property
     @pulumi.getter(name="summarizationModel")
+    @_utilities.deprecated("""This attribute is deprecated.""")
     def summarization_model(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        """
         return pulumi.get(self, "summarization_model")
 
     @summarization_model.setter
@@ -484,7 +508,11 @@ class AiSearchInstanceArgs:
 
     @_builtins.property
     @pulumi.getter(name="systemPromptIndexSummarization")
+    @_utilities.deprecated("""This attribute is deprecated.""")
     def system_prompt_index_summarization(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Deprecated and has no effect. Use indexing*options.file*summary instead.
+        """
         return pulumi.get(self, "system_prompt_index_summarization")
 
     @system_prompt_index_summarization.setter
@@ -513,8 +541,8 @@ class AiSearchInstanceArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-        Available values: "r2", "web-crawler".
+        Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+        Available values: "r2", "web-crawler", "d1".
         """
         return pulumi.get(self, "type")
 
@@ -585,10 +613,14 @@ class _AiSearchInstanceState:
         :param pulumi.Input['AiSearchInstanceIndexMethodArgs'] index_method: Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required.
         :param pulumi.Input[_builtins.str] rewrite_model: A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model.
         :param pulumi.Input[_builtins.float] score_threshold: Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
+        :param pulumi.Input[_builtins.str] source: The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+        :param pulumi.Input[_builtins.bool] summarization: Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        :param pulumi.Input[_builtins.str] summarization_model: Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
         :param pulumi.Input[_builtins.float] sync_interval: Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h).
                Available values: 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400.
-        :param pulumi.Input[_builtins.str] type: Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-               Available values: "r2", "web-crawler".
+        :param pulumi.Input[_builtins.str] system_prompt_index_summarization: Deprecated and has no effect. Use indexing*options.file*summary instead.
+        :param pulumi.Input[_builtins.str] type: Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+               Available values: "r2", "web-crawler", "d1".
         """
         if account_id is not None:
             pulumi.set(__self__, "account_id", account_id)
@@ -670,13 +702,22 @@ class _AiSearchInstanceState:
         if status is not None:
             pulumi.set(__self__, "status", status)
         if summarization is not None:
+            warnings.warn("""This attribute is deprecated.""", DeprecationWarning)
+            pulumi.log.warn("""summarization is deprecated: This attribute is deprecated.""")
+        if summarization is not None:
             pulumi.set(__self__, "summarization", summarization)
+        if summarization_model is not None:
+            warnings.warn("""This attribute is deprecated.""", DeprecationWarning)
+            pulumi.log.warn("""summarization_model is deprecated: This attribute is deprecated.""")
         if summarization_model is not None:
             pulumi.set(__self__, "summarization_model", summarization_model)
         if sync_interval is not None:
             pulumi.set(__self__, "sync_interval", sync_interval)
         if system_prompt_aisearch is not None:
             pulumi.set(__self__, "system_prompt_aisearch", system_prompt_aisearch)
+        if system_prompt_index_summarization is not None:
+            warnings.warn("""This attribute is deprecated.""", DeprecationWarning)
+            pulumi.log.warn("""system_prompt_index_summarization is deprecated: This attribute is deprecated.""")
         if system_prompt_index_summarization is not None:
             pulumi.set(__self__, "system_prompt_index_summarization", system_prompt_index_summarization)
         if system_prompt_rewrite_query is not None:
@@ -1033,6 +1074,9 @@ class _AiSearchInstanceState:
     @_builtins.property
     @pulumi.getter
     def source(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+        """
         return pulumi.get(self, "source")
 
     @source.setter
@@ -1059,7 +1103,11 @@ class _AiSearchInstanceState:
 
     @_builtins.property
     @pulumi.getter
+    @_utilities.deprecated("""This attribute is deprecated.""")
     def summarization(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        """
         return pulumi.get(self, "summarization")
 
     @summarization.setter
@@ -1068,7 +1116,11 @@ class _AiSearchInstanceState:
 
     @_builtins.property
     @pulumi.getter(name="summarizationModel")
+    @_utilities.deprecated("""This attribute is deprecated.""")
     def summarization_model(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        """
         return pulumi.get(self, "summarization_model")
 
     @summarization_model.setter
@@ -1099,7 +1151,11 @@ class _AiSearchInstanceState:
 
     @_builtins.property
     @pulumi.getter(name="systemPromptIndexSummarization")
+    @_utilities.deprecated("""This attribute is deprecated.""")
     def system_prompt_index_summarization(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Deprecated and has no effect. Use indexing*options.file*summary instead.
+        """
         return pulumi.get(self, "system_prompt_index_summarization")
 
     @system_prompt_index_summarization.setter
@@ -1128,8 +1184,8 @@ class _AiSearchInstanceState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-        Available values: "r2", "web-crawler".
+        Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+        Available values: "r2", "web-crawler", "d1".
         """
         return pulumi.get(self, "type")
 
@@ -1183,6 +1239,14 @@ class AiSearchInstance(pulumi.CustomResource):
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
+        Accepted Permissions
+
+        - `AI Search Metadata Read`
+        - `AI Search Read`
+        - `AI Search Write`
+        - `Auto Rag Read`
+        - `Auto Rag Write`
+
         ## Import
 
         ```sh
@@ -1202,10 +1266,14 @@ class AiSearchInstance(pulumi.CustomResource):
         :param pulumi.Input[Union['AiSearchInstanceIndexMethodArgs', 'AiSearchInstanceIndexMethodArgsDict', 'outputs.AiSearchInstanceIndexMethod']] index_method: Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required.
         :param pulumi.Input[_builtins.str] rewrite_model: A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model.
         :param pulumi.Input[_builtins.float] score_threshold: Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
+        :param pulumi.Input[_builtins.str] source: The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+        :param pulumi.Input[_builtins.bool] summarization: Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        :param pulumi.Input[_builtins.str] summarization_model: Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
         :param pulumi.Input[_builtins.float] sync_interval: Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h).
                Available values: 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400.
-        :param pulumi.Input[_builtins.str] type: Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-               Available values: "r2", "web-crawler".
+        :param pulumi.Input[_builtins.str] system_prompt_index_summarization: Deprecated and has no effect. Use indexing*options.file*summary instead.
+        :param pulumi.Input[_builtins.str] type: Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+               Available values: "r2", "web-crawler", "d1".
         """
         ...
     @overload
@@ -1214,6 +1282,14 @@ class AiSearchInstance(pulumi.CustomResource):
                  args: AiSearchInstanceArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
+        Accepted Permissions
+
+        - `AI Search Metadata Read`
+        - `AI Search Read`
+        - `AI Search Write`
+        - `Auto Rag Read`
+        - `Auto Rag Write`
+
         ## Import
 
         ```sh
@@ -1405,10 +1481,14 @@ class AiSearchInstance(pulumi.CustomResource):
         :param pulumi.Input[Union['AiSearchInstanceIndexMethodArgs', 'AiSearchInstanceIndexMethodArgsDict', 'outputs.AiSearchInstanceIndexMethod']] index_method: Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required.
         :param pulumi.Input[_builtins.str] rewrite_model: A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model.
         :param pulumi.Input[_builtins.float] score_threshold: Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
+        :param pulumi.Input[_builtins.str] source: The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+        :param pulumi.Input[_builtins.bool] summarization: Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        :param pulumi.Input[_builtins.str] summarization_model: Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
         :param pulumi.Input[_builtins.float] sync_interval: Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h).
                Available values: 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400.
-        :param pulumi.Input[_builtins.str] type: Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-               Available values: "r2", "web-crawler".
+        :param pulumi.Input[_builtins.str] system_prompt_index_summarization: Deprecated and has no effect. Use indexing*options.file*summary instead.
+        :param pulumi.Input[_builtins.str] type: Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+               Available values: "r2", "web-crawler", "d1".
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1767,6 +1847,9 @@ class AiSearchInstance(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter
     def source(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+        """
         return pulumi.get(self, "source")
 
     @_builtins.property
@@ -1781,12 +1864,20 @@ class AiSearchInstance(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
+    @_utilities.deprecated("""This attribute is deprecated.""")
     def summarization(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        """
         return pulumi.get(self, "summarization")
 
     @_builtins.property
     @pulumi.getter(name="summarizationModel")
+    @_utilities.deprecated("""This attribute is deprecated.""")
     def summarization_model(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        """
         return pulumi.get(self, "summarization_model")
 
     @_builtins.property
@@ -1805,7 +1896,11 @@ class AiSearchInstance(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="systemPromptIndexSummarization")
+    @_utilities.deprecated("""This attribute is deprecated.""")
     def system_prompt_index_summarization(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Deprecated and has no effect. Use indexing*options.file*summary instead.
+        """
         return pulumi.get(self, "system_prompt_index_summarization")
 
     @_builtins.property
@@ -1822,8 +1917,8 @@ class AiSearchInstance(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-        Available values: "r2", "web-crawler".
+        Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+        Available values: "r2", "web-crawler", "d1".
         """
         return pulumi.get(self, "type")
 

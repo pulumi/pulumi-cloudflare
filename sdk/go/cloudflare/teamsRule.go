@@ -12,6 +12,11 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+// Accepted Permissions
+//
+// - `Zero Trust Read`
+// - `Zero Trust Write`
+//
 // ## Example Usage
 //
 // ```go
@@ -198,13 +203,13 @@ type TeamsRule struct {
 	// Indicate the date of deletion, if any.
 	DeletedAt pulumi.StringOutput `pulumi:"deletedAt"`
 	// Specify the rule description.
-	Description pulumi.StringPtrOutput `pulumi:"description"`
+	Description pulumi.StringOutput `pulumi:"description"`
 	// Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
 	DevicePosture pulumi.StringOutput `pulumi:"devicePosture"`
 	// Specify whether the rule is enabled.
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
-	// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
-	Expiration TeamsRuleExpirationOutput `pulumi:"expiration"`
+	// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
+	Expiration TeamsRuleExpirationPtrOutput `pulumi:"expiration"`
 	// Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
 	Filters pulumi.StringArrayOutput `pulumi:"filters"`
 	// Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
@@ -216,9 +221,9 @@ type TeamsRule struct {
 	// Indicate that this rule is shared via the Orgs API and read only.
 	ReadOnly pulumi.BoolOutput `pulumi:"readOnly"`
 	// Defines settings for this rule. Settings apply only to specific rule types and must use compatible selectors. If Terraform detects drift, confirm the setting supports your rule type and check whether the API modifies the value. Use API-returned values in your configuration to prevent drift.
-	RuleSettings TeamsRuleRuleSettingsOutput `pulumi:"ruleSettings"`
+	RuleSettings TeamsRuleRuleSettingsPtrOutput `pulumi:"ruleSettings"`
 	// Defines the schedule for activating DNS policies. Settable only for `dns` and `dnsResolver` rules.
-	Schedule TeamsRuleScheduleOutput `pulumi:"schedule"`
+	Schedule TeamsRuleSchedulePtrOutput `pulumi:"schedule"`
 	// Indicate that this rule is sharable via the Orgs API.
 	Sharable pulumi.BoolOutput `pulumi:"sharable"`
 	// Provide the account tag of the account that created the rule.
@@ -291,7 +296,7 @@ type teamsRuleState struct {
 	DevicePosture *string `pulumi:"devicePosture"`
 	// Specify whether the rule is enabled.
 	Enabled *bool `pulumi:"enabled"`
-	// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+	// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
 	Expiration *TeamsRuleExpiration `pulumi:"expiration"`
 	// Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
 	Filters []string `pulumi:"filters"`
@@ -335,7 +340,7 @@ type TeamsRuleState struct {
 	DevicePosture pulumi.StringPtrInput
 	// Specify whether the rule is enabled.
 	Enabled pulumi.BoolPtrInput
-	// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+	// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
 	Expiration TeamsRuleExpirationPtrInput
 	// Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
 	Filters pulumi.StringArrayInput
@@ -386,7 +391,7 @@ type teamsRuleArgs struct {
 	DevicePosture *string `pulumi:"devicePosture"`
 	// Specify whether the rule is enabled.
 	Enabled *bool `pulumi:"enabled"`
-	// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+	// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
 	Expiration *TeamsRuleExpiration `pulumi:"expiration"`
 	// Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
 	Filters []string `pulumi:"filters"`
@@ -417,7 +422,7 @@ type TeamsRuleArgs struct {
 	DevicePosture pulumi.StringPtrInput
 	// Specify whether the rule is enabled.
 	Enabled pulumi.BoolPtrInput
-	// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+	// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
 	Expiration TeamsRuleExpirationPtrInput
 	// Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
 	Filters pulumi.StringArrayInput
@@ -543,8 +548,8 @@ func (o TeamsRuleOutput) DeletedAt() pulumi.StringOutput {
 }
 
 // Specify the rule description.
-func (o TeamsRuleOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *TeamsRule) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
+func (o TeamsRuleOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v *TeamsRule) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
 }
 
 // Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
@@ -557,9 +562,9 @@ func (o TeamsRuleOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *TeamsRule) pulumi.BoolOutput { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
-func (o TeamsRuleOutput) Expiration() TeamsRuleExpirationOutput {
-	return o.ApplyT(func(v *TeamsRule) TeamsRuleExpirationOutput { return v.Expiration }).(TeamsRuleExpirationOutput)
+// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
+func (o TeamsRuleOutput) Expiration() TeamsRuleExpirationPtrOutput {
+	return o.ApplyT(func(v *TeamsRule) TeamsRuleExpirationPtrOutput { return v.Expiration }).(TeamsRuleExpirationPtrOutput)
 }
 
 // Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
@@ -588,13 +593,13 @@ func (o TeamsRuleOutput) ReadOnly() pulumi.BoolOutput {
 }
 
 // Defines settings for this rule. Settings apply only to specific rule types and must use compatible selectors. If Terraform detects drift, confirm the setting supports your rule type and check whether the API modifies the value. Use API-returned values in your configuration to prevent drift.
-func (o TeamsRuleOutput) RuleSettings() TeamsRuleRuleSettingsOutput {
-	return o.ApplyT(func(v *TeamsRule) TeamsRuleRuleSettingsOutput { return v.RuleSettings }).(TeamsRuleRuleSettingsOutput)
+func (o TeamsRuleOutput) RuleSettings() TeamsRuleRuleSettingsPtrOutput {
+	return o.ApplyT(func(v *TeamsRule) TeamsRuleRuleSettingsPtrOutput { return v.RuleSettings }).(TeamsRuleRuleSettingsPtrOutput)
 }
 
 // Defines the schedule for activating DNS policies. Settable only for `dns` and `dnsResolver` rules.
-func (o TeamsRuleOutput) Schedule() TeamsRuleScheduleOutput {
-	return o.ApplyT(func(v *TeamsRule) TeamsRuleScheduleOutput { return v.Schedule }).(TeamsRuleScheduleOutput)
+func (o TeamsRuleOutput) Schedule() TeamsRuleSchedulePtrOutput {
+	return o.ApplyT(func(v *TeamsRule) TeamsRuleSchedulePtrOutput { return v.Schedule }).(TeamsRuleSchedulePtrOutput)
 }
 
 // Indicate that this rule is sharable via the Orgs API.

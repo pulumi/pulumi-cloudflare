@@ -31,7 +31,7 @@ namespace Pulumi.Cloudflare
     ///         Frequency = "monthly",
     ///         RatePlan = new Cloudflare.Inputs.AccountSubscriptionRatePlanArgs
     ///         {
-    ///             Id = "free",
+    ///             Id = "business",
     ///             Currency = "USD",
     ///             ExternallyManaged = false,
     ///             IsContract = false,

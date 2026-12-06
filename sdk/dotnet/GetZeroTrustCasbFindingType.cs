@@ -14,6 +14,8 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `CASB Read`
+        /// - `CASB Write`
         /// - `Zero Trust Read`
         /// - `Zero Trust Write`
         /// 
@@ -42,6 +44,8 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `CASB Read`
+        /// - `CASB Write`
         /// - `Zero Trust Read`
         /// - `Zero Trust Write`
         /// 
@@ -70,6 +74,8 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `CASB Read`
+        /// - `CASB Write`
         /// - `Zero Trust Read`
         /// - `Zero Trust Write`
         /// 

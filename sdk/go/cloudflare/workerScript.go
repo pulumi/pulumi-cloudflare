@@ -141,7 +141,12 @@ import (
 //					},
 //				},
 //				Observability: &cloudflare.WorkersScriptObservabilityArgs{
-//					Enabled:          pulumi.Bool(true),
+//					Enabled: pulumi.Bool(true),
+//					Agents: &cloudflare.WorkersScriptObservabilityAgentsArgs{
+//						Enabled:          pulumi.Bool(true),
+//						HeadSamplingRate: pulumi.Float64(0.1),
+//						Persist:          pulumi.Bool(true),
+//					},
 //					HeadSamplingRate: pulumi.Float64(0.1),
 //					Issues: &cloudflare.WorkersScriptObservabilityIssuesArgs{
 //						Enabled: pulumi.Bool(true),
@@ -155,7 +160,7 @@ import (
 //						HeadSamplingRate: pulumi.Float64(0.1),
 //						Persist:          pulumi.Bool(true),
 //					},
-//					RedactQueryString: false,
+//					RedactQueryString: pulumi.Bool(false),
 //					Traces: &cloudflare.WorkersScriptObservabilityTracesArgs{
 //						Destinations: pulumi.StringArray{
 //							pulumi.String("cloudflare"),
@@ -284,7 +289,7 @@ type WorkerScript struct {
 	Observability WorkerScriptObservabilityPtrOutput `pulumi:"observability"`
 	// The list of npm packages that were installed and used when this Worker was built.
 	PackageDependencies WorkerScriptPackageDependencyArrayOutput `pulumi:"packageDependencies"`
-	// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+	// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
 	Placement WorkerScriptPlacementOutput `pulumi:"placement"`
 	// Available values: "smart", "targeted".
 	//
@@ -418,7 +423,7 @@ type workerScriptState struct {
 	Observability *WorkerScriptObservability `pulumi:"observability"`
 	// The list of npm packages that were installed and used when this Worker was built.
 	PackageDependencies []WorkerScriptPackageDependency `pulumi:"packageDependencies"`
-	// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+	// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
 	Placement *WorkerScriptPlacement `pulumi:"placement"`
 	// Available values: "smart", "targeted".
 	//
@@ -511,7 +516,7 @@ type WorkerScriptState struct {
 	Observability WorkerScriptObservabilityPtrInput
 	// The list of npm packages that were installed and used when this Worker was built.
 	PackageDependencies WorkerScriptPackageDependencyArrayInput
-	// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+	// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
 	Placement WorkerScriptPlacementPtrInput
 	// Available values: "smart", "targeted".
 	//
@@ -596,7 +601,7 @@ type workerScriptArgs struct {
 	Observability *WorkerScriptObservability `pulumi:"observability"`
 	// The list of npm packages that were installed and used when this Worker was built.
 	PackageDependencies []WorkerScriptPackageDependency `pulumi:"packageDependencies"`
-	// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+	// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
 	Placement *WorkerScriptPlacement `pulumi:"placement"`
 	// Name of the script, used in URLs and route configuration.
 	ScriptName string `pulumi:"scriptName"`
@@ -663,7 +668,7 @@ type WorkerScriptArgs struct {
 	Observability WorkerScriptObservabilityPtrInput
 	// The list of npm packages that were installed and used when this Worker was built.
 	PackageDependencies WorkerScriptPackageDependencyArrayInput
-	// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+	// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
 	Placement WorkerScriptPlacementPtrInput
 	// Name of the script, used in URLs and route configuration.
 	ScriptName pulumi.StringInput
@@ -935,7 +940,7 @@ func (o WorkerScriptOutput) PackageDependencies() WorkerScriptPackageDependencyA
 	return o.ApplyT(func(v *WorkerScript) WorkerScriptPackageDependencyArrayOutput { return v.PackageDependencies }).(WorkerScriptPackageDependencyArrayOutput)
 }
 
-// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
 func (o WorkerScriptOutput) Placement() WorkerScriptPlacementOutput {
 	return o.ApplyT(func(v *WorkerScript) WorkerScriptPlacementOutput { return v.Placement }).(WorkerScriptPlacementOutput)
 }

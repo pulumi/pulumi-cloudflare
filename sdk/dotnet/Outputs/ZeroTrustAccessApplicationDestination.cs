@@ -31,6 +31,10 @@ namespace Pulumi.Cloudflare.Outputs
         /// </summary>
         public readonly string? McpServerId;
         /// <summary>
+        /// Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.ZeroTrustAccessApplicationDestinationOverride> Overrides;
+        /// <summary>
         /// The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
         /// </summary>
         public readonly string? PortRange;
@@ -61,6 +65,8 @@ namespace Pulumi.Cloudflare.Outputs
 
             string? mcpServerId,
 
+            ImmutableArray<Outputs.ZeroTrustAccessApplicationDestinationOverride> overrides,
+
             string? portRange,
 
             string? type,
@@ -75,6 +81,7 @@ namespace Pulumi.Cloudflare.Outputs
             Hostname = hostname;
             L4Protocol = l4Protocol;
             McpServerId = mcpServerId;
+            Overrides = overrides;
             PortRange = portRange;
             Type = type;
             Uri = uri;

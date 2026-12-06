@@ -15,6 +15,9 @@ import * as utilities from "./utilities";
  * - `Cloudflare One Connectors Write`
  * - `Cloudflare Tunnel Read`
  * - `Cloudflare Tunnel Write`
+ * - `Connectivity Directory Admin`
+ * - `Connectivity Directory Bind`
+ * - `Connectivity Directory Read`
  *
  * ## Example Usage
  *
@@ -132,7 +135,7 @@ export class TunnelConfig extends pulumi.CustomResource {
     /**
      * The tunnel configuration and ingress rules.
      */
-    declare public readonly config: pulumi.Output<outputs.TunnelConfigConfig>;
+    declare public readonly config: pulumi.Output<outputs.TunnelConfigConfig | undefined>;
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
      * Indicates if this is a locally or remotely configured tunnel. If `local`, manage the tunnel using a YAML file on the origin machine. If `cloudflare`, manage the tunnel's configuration on the Zero Trust dashboard.

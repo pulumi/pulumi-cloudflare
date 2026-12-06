@@ -71,6 +71,8 @@ type LookupLogpushJobResult struct {
 	Dataset string `pulumi:"dataset"`
 	// Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included.
 	DestinationConf string `pulumi:"destinationConf"`
+	// Sanitized destination descriptor with credentials removed.
+	DestinationName string `pulumi:"destinationName"`
 	// Flag that indicates if the job is enabled.
 	Enabled bool `pulumi:"enabled"`
 	// If not null, the job is currently failing. Failures are usually. repetitive (example: no permissions to write to destination bucket). Only the last failure is recorded. On successful execution of a job the error*message and last*error are set to null.
@@ -159,6 +161,11 @@ func (o LookupLogpushJobResultOutput) Dataset() pulumi.StringOutput {
 // Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included.
 func (o LookupLogpushJobResultOutput) DestinationConf() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupLogpushJobResult) string { return v.DestinationConf }).(pulumi.StringOutput)
+}
+
+// Sanitized destination descriptor with credentials removed.
+func (o LookupLogpushJobResultOutput) DestinationName() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupLogpushJobResult) string { return v.DestinationName }).(pulumi.StringOutput)
 }
 
 // Flag that indicates if the job is enabled.

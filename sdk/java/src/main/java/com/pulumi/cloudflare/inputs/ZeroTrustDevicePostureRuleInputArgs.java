@@ -111,7 +111,7 @@ public final class ZeroTrustDevicePostureRuleInputArgs extends com.pulumi.resour
 
     /**
      * Compliance Status.
-     * Available values: &#34;compliant&#34;, &#34;noncompliant&#34;, &#34;unknown&#34;, &#34;notapplicable&#34;, &#34;ingraceperiod&#34;, &#34;error&#34;.
+     * Available values: &#34;compliant&#34;, &#34;noncompliant&#34;, &#34;unknown&#34;, &#34;notapplicable&#34;, &#34;ingraceperiod&#34;, &#34;error&#34;, &#34;conflict&#34;, &#34;configmanager&#34;.
      * 
      */
     @Import(name="complianceStatus")
@@ -119,7 +119,7 @@ public final class ZeroTrustDevicePostureRuleInputArgs extends com.pulumi.resour
 
     /**
      * @return Compliance Status.
-     * Available values: &#34;compliant&#34;, &#34;noncompliant&#34;, &#34;unknown&#34;, &#34;notapplicable&#34;, &#34;ingraceperiod&#34;, &#34;error&#34;.
+     * Available values: &#34;compliant&#34;, &#34;noncompliant&#34;, &#34;unknown&#34;, &#34;notapplicable&#34;, &#34;ingraceperiod&#34;, &#34;error&#34;, &#34;conflict&#34;, &#34;configmanager&#34;.
      * 
      */
     public Optional<Output<String>> complianceStatus() {
@@ -906,7 +906,7 @@ public final class ZeroTrustDevicePostureRuleInputArgs extends com.pulumi.resour
 
         /**
          * @param complianceStatus Compliance Status.
-         * Available values: &#34;compliant&#34;, &#34;noncompliant&#34;, &#34;unknown&#34;, &#34;notapplicable&#34;, &#34;ingraceperiod&#34;, &#34;error&#34;.
+         * Available values: &#34;compliant&#34;, &#34;noncompliant&#34;, &#34;unknown&#34;, &#34;notapplicable&#34;, &#34;ingraceperiod&#34;, &#34;error&#34;, &#34;conflict&#34;, &#34;configmanager&#34;.
          * 
          * @return builder
          * 
@@ -918,7 +918,7 @@ public final class ZeroTrustDevicePostureRuleInputArgs extends com.pulumi.resour
 
         /**
          * @param complianceStatus Compliance Status.
-         * Available values: &#34;compliant&#34;, &#34;noncompliant&#34;, &#34;unknown&#34;, &#34;notapplicable&#34;, &#34;ingraceperiod&#34;, &#34;error&#34;.
+         * Available values: &#34;compliant&#34;, &#34;noncompliant&#34;, &#34;unknown&#34;, &#34;notapplicable&#34;, &#34;ingraceperiod&#34;, &#34;error&#34;, &#34;conflict&#34;, &#34;configmanager&#34;.
          * 
          * @return builder
          * 

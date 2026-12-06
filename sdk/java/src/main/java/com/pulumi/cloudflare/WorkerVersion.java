@@ -261,14 +261,20 @@ public class WorkerVersion extends com.pulumi.resources.CustomResource {
         return this.authorId;
     }
     /**
-     * List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+     * Bindings attached to the version, as an array of objects that
+     * each name themselves. A create or patch request can send
+     * `bindings` or `env`, and a read returns both. A request that
+     * sends both fails with error 10021.
      * 
      */
     @Export(name="bindings", refs={List.class,WorkerVersionBinding.class}, tree="[0,1]")
     private Output</* @Nullable */ List<WorkerVersionBinding>> bindings;
 
     /**
-     * @return List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+     * @return Bindings attached to the version, as an array of objects that
+     * each name themselves. A create or patch request can send
+     * `bindings` or `env`, and a read returns both. A request that
+     * sends both fails with error 10021.
      * 
      */
     public Output<Optional<List<WorkerVersionBinding>>> bindings() {

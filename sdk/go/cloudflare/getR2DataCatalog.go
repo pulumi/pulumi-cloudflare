@@ -15,6 +15,7 @@ import (
 //
 // - `Workers R2 Data Catalog Read`
 // - `Workers R2 Data Catalog Write`
+// - `Workers R2 SQL Read`
 //
 // ## Example Usage
 //
@@ -68,6 +69,8 @@ type LookupR2DataCatalogResult struct {
 	Bucket string `pulumi:"bucket"`
 	// Specifies the R2 bucket name.
 	BucketName string `pulumi:"bucketName"`
+	// Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+	CatalogUri string `pulumi:"catalogUri"`
 	// Shows the credential configuration status.
 	// Available values: "present", "absent".
 	CredentialStatus string `pulumi:"credentialStatus"`
@@ -129,6 +132,11 @@ func (o LookupR2DataCatalogResultOutput) Bucket() pulumi.StringOutput {
 // Specifies the R2 bucket name.
 func (o LookupR2DataCatalogResultOutput) BucketName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupR2DataCatalogResult) string { return v.BucketName }).(pulumi.StringOutput)
+}
+
+// Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+func (o LookupR2DataCatalogResultOutput) CatalogUri() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupR2DataCatalogResult) string { return v.CatalogUri }).(pulumi.StringOutput)
 }
 
 // Shows the credential configuration status.

@@ -14,6 +14,9 @@ namespace Pulumi.Cloudflare
     /// 
     /// - `Calls Read`
     /// - `Calls Write`
+    /// - `Realtime`
+    /// - `Realtime Admin`
+    /// - `Realtime Read`
     /// 
     /// ## Example Usage
     /// 

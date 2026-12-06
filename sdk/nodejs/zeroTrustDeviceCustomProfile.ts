@@ -23,6 +23,12 @@ import * as utilities from "./utilities";
  *     allowModeSwitch: true,
  *     allowUpdates: true,
  *     allowedToLeave: true,
+ *     alwaysExcludes: [{
+ *         foo: "bar",
+ *     }],
+ *     alwaysIncludes: [{
+ *         foo: "bar",
+ *     }],
  *     autoConnect: 0,
  *     browserExtensionConfig: {
  *         proxyControl: "unlocked",
@@ -37,12 +43,18 @@ import * as utilities from "./utilities";
  *         description: "Example internal domains",
  *     }],
  *     enableDeviceCredentialAuthentication: false,
+ *     enableNetbt: false,
  *     enabled: true,
  *     excludes: [{
  *         address: "192.0.2.0/24",
  *         description: "Exclude testing domains from the tunnel",
  *     }],
  *     excludeOfficeIps: true,
+ *     fallbackDomains: [{
+ *         suffix: "example.com",
+ *         description: "Domain bypass for local development",
+ *         dnsServer: ["1.1.1.1"],
+ *     }],
  *     globalAcceleration: {
  *         apiEndpoints: ["198.51.100.1:443"],
  *         enabled: true,
@@ -65,6 +77,9 @@ import * as utilities from "./utilities";
  *     serviceModeV2: {
  *         mode: "proxy",
  *         port: 3000,
+ *     },
+ *     speedTestSettings: {
+ *         foo: "bar",
  *     },
  *     supportUrl: "https://1.1.1.1/help",
  *     switchLocked: true,
@@ -136,6 +151,18 @@ export class ZeroTrustDeviceCustomProfile extends pulumi.CustomResource {
      */
     declare public readonly allowedToLeave: pulumi.Output<boolean>;
     /**
+     * Deprecated and unused. This field is ignored by the server.
+     *
+     * @deprecated This attribute is deprecated.
+     */
+    declare public readonly alwaysExcludes: pulumi.Output<{[key: string]: string}[] | undefined>;
+    /**
+     * Deprecated and unused. This field is ignored by the server.
+     *
+     * @deprecated This attribute is deprecated.
+     */
+    declare public readonly alwaysIncludes: pulumi.Output<{[key: string]: string}[] | undefined>;
+    /**
      * The amount of time in seconds to reconnect after having been disabled.
      */
     declare public readonly autoConnect: pulumi.Output<number>;
@@ -168,6 +195,10 @@ export class ZeroTrustDeviceCustomProfile extends pulumi.CustomResource {
      */
     declare public readonly enableDeviceCredentialAuthentication: pulumi.Output<boolean>;
     /**
+     * Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+     */
+    declare public readonly enableNetbt: pulumi.Output<boolean>;
+    /**
      * Whether the policy will be applied to matching devices.
      */
     declare public readonly enabled: pulumi.Output<boolean>;
@@ -190,11 +221,11 @@ export class ZeroTrustDeviceCustomProfile extends pulumi.CustomResource {
      */
     declare public readonly includes: pulumi.Output<outputs.ZeroTrustDeviceCustomProfileInclude[]>;
     /**
-     * The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+     * The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
      */
     declare public readonly lanAllowMinutes: pulumi.Output<number | undefined>;
     /**
-     * The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+     * The size of the subnet for the local access network. Set to null to unset.
      */
     declare public readonly lanAllowSubnetSize: pulumi.Output<number | undefined>;
     /**
@@ -211,7 +242,7 @@ export class ZeroTrustDeviceCustomProfile extends pulumi.CustomResource {
      */
     declare public readonly precedence: pulumi.Output<number>;
     /**
-     * The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+     * The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
      * Available values: "warp", "browserExtension".
      */
     declare public readonly profileType: pulumi.Output<string>;
@@ -224,6 +255,12 @@ export class ZeroTrustDeviceCustomProfile extends pulumi.CustomResource {
      */
     declare public readonly sccmVpnBoundarySupport: pulumi.Output<boolean>;
     declare public readonly serviceModeV2: pulumi.Output<outputs.ZeroTrustDeviceCustomProfileServiceModeV2>;
+    /**
+     * Deprecated and unused. This field is ignored by the server.
+     *
+     * @deprecated This attribute is deprecated.
+     */
+    declare public readonly speedTestSettings: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The URL to launch when the Send Feedback button is clicked.
      */
@@ -266,6 +303,8 @@ export class ZeroTrustDeviceCustomProfile extends pulumi.CustomResource {
             resourceInputs["allowModeSwitch"] = state?.allowModeSwitch;
             resourceInputs["allowUpdates"] = state?.allowUpdates;
             resourceInputs["allowedToLeave"] = state?.allowedToLeave;
+            resourceInputs["alwaysExcludes"] = state?.alwaysExcludes;
+            resourceInputs["alwaysIncludes"] = state?.alwaysIncludes;
             resourceInputs["autoConnect"] = state?.autoConnect;
             resourceInputs["browserExtensionConfig"] = state?.browserExtensionConfig;
             resourceInputs["captivePortal"] = state?.captivePortal;
@@ -274,6 +313,7 @@ export class ZeroTrustDeviceCustomProfile extends pulumi.CustomResource {
             resourceInputs["disableAutoFallback"] = state?.disableAutoFallback;
             resourceInputs["dnsSearchSuffixes"] = state?.dnsSearchSuffixes;
             resourceInputs["enableDeviceCredentialAuthentication"] = state?.enableDeviceCredentialAuthentication;
+            resourceInputs["enableNetbt"] = state?.enableNetbt;
             resourceInputs["enabled"] = state?.enabled;
             resourceInputs["excludeOfficeIps"] = state?.excludeOfficeIps;
             resourceInputs["excludes"] = state?.excludes;
@@ -291,6 +331,7 @@ export class ZeroTrustDeviceCustomProfile extends pulumi.CustomResource {
             resourceInputs["registerInterfaceIpWithDns"] = state?.registerInterfaceIpWithDns;
             resourceInputs["sccmVpnBoundarySupport"] = state?.sccmVpnBoundarySupport;
             resourceInputs["serviceModeV2"] = state?.serviceModeV2;
+            resourceInputs["speedTestSettings"] = state?.speedTestSettings;
             resourceInputs["supportUrl"] = state?.supportUrl;
             resourceInputs["switchLocked"] = state?.switchLocked;
             resourceInputs["targetTests"] = state?.targetTests;
@@ -309,6 +350,8 @@ export class ZeroTrustDeviceCustomProfile extends pulumi.CustomResource {
             resourceInputs["allowModeSwitch"] = args?.allowModeSwitch;
             resourceInputs["allowUpdates"] = args?.allowUpdates;
             resourceInputs["allowedToLeave"] = args?.allowedToLeave;
+            resourceInputs["alwaysExcludes"] = args?.alwaysExcludes;
+            resourceInputs["alwaysIncludes"] = args?.alwaysIncludes;
             resourceInputs["autoConnect"] = args?.autoConnect;
             resourceInputs["browserExtensionConfig"] = args?.browserExtensionConfig;
             resourceInputs["captivePortal"] = args?.captivePortal;
@@ -316,6 +359,7 @@ export class ZeroTrustDeviceCustomProfile extends pulumi.CustomResource {
             resourceInputs["disableAutoFallback"] = args?.disableAutoFallback;
             resourceInputs["dnsSearchSuffixes"] = args?.dnsSearchSuffixes;
             resourceInputs["enableDeviceCredentialAuthentication"] = args?.enableDeviceCredentialAuthentication;
+            resourceInputs["enableNetbt"] = args?.enableNetbt;
             resourceInputs["enabled"] = args?.enabled;
             resourceInputs["excludeOfficeIps"] = args?.excludeOfficeIps;
             resourceInputs["excludes"] = args?.excludes;
@@ -330,6 +374,7 @@ export class ZeroTrustDeviceCustomProfile extends pulumi.CustomResource {
             resourceInputs["registerInterfaceIpWithDns"] = args?.registerInterfaceIpWithDns;
             resourceInputs["sccmVpnBoundarySupport"] = args?.sccmVpnBoundarySupport;
             resourceInputs["serviceModeV2"] = args?.serviceModeV2;
+            resourceInputs["speedTestSettings"] = args?.speedTestSettings;
             resourceInputs["supportUrl"] = args?.supportUrl;
             resourceInputs["switchLocked"] = args?.switchLocked;
             resourceInputs["tunnelProtocol"] = args?.tunnelProtocol;
@@ -366,6 +411,18 @@ export interface ZeroTrustDeviceCustomProfileState {
      */
     allowedToLeave?: pulumi.Input<boolean | undefined>;
     /**
+     * Deprecated and unused. This field is ignored by the server.
+     *
+     * @deprecated This attribute is deprecated.
+     */
+    alwaysExcludes?: pulumi.Input<pulumi.Input<{[key: string]: pulumi.Input<string>}>[] | undefined>;
+    /**
+     * Deprecated and unused. This field is ignored by the server.
+     *
+     * @deprecated This attribute is deprecated.
+     */
+    alwaysIncludes?: pulumi.Input<pulumi.Input<{[key: string]: pulumi.Input<string>}>[] | undefined>;
+    /**
      * The amount of time in seconds to reconnect after having been disabled.
      */
     autoConnect?: pulumi.Input<number | undefined>;
@@ -398,6 +455,10 @@ export interface ZeroTrustDeviceCustomProfileState {
      */
     enableDeviceCredentialAuthentication?: pulumi.Input<boolean | undefined>;
     /**
+     * Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+     */
+    enableNetbt?: pulumi.Input<boolean | undefined>;
+    /**
      * Whether the policy will be applied to matching devices.
      */
     enabled?: pulumi.Input<boolean | undefined>;
@@ -420,11 +481,11 @@ export interface ZeroTrustDeviceCustomProfileState {
      */
     includes?: pulumi.Input<pulumi.Input<inputs.ZeroTrustDeviceCustomProfileInclude>[] | undefined>;
     /**
-     * The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+     * The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
      */
     lanAllowMinutes?: pulumi.Input<number | undefined>;
     /**
-     * The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+     * The size of the subnet for the local access network. Set to null to unset.
      */
     lanAllowSubnetSize?: pulumi.Input<number | undefined>;
     /**
@@ -441,7 +502,7 @@ export interface ZeroTrustDeviceCustomProfileState {
      */
     precedence?: pulumi.Input<number | undefined>;
     /**
-     * The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+     * The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
      * Available values: "warp", "browserExtension".
      */
     profileType?: pulumi.Input<string | undefined>;
@@ -454,6 +515,12 @@ export interface ZeroTrustDeviceCustomProfileState {
      */
     sccmVpnBoundarySupport?: pulumi.Input<boolean | undefined>;
     serviceModeV2?: pulumi.Input<inputs.ZeroTrustDeviceCustomProfileServiceModeV2 | undefined>;
+    /**
+     * Deprecated and unused. This field is ignored by the server.
+     *
+     * @deprecated This attribute is deprecated.
+     */
+    speedTestSettings?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The URL to launch when the Send Feedback button is clicked.
      */
@@ -498,6 +565,18 @@ export interface ZeroTrustDeviceCustomProfileArgs {
      */
     allowedToLeave?: pulumi.Input<boolean | undefined>;
     /**
+     * Deprecated and unused. This field is ignored by the server.
+     *
+     * @deprecated This attribute is deprecated.
+     */
+    alwaysExcludes?: pulumi.Input<pulumi.Input<{[key: string]: pulumi.Input<string>}>[] | undefined>;
+    /**
+     * Deprecated and unused. This field is ignored by the server.
+     *
+     * @deprecated This attribute is deprecated.
+     */
+    alwaysIncludes?: pulumi.Input<pulumi.Input<{[key: string]: pulumi.Input<string>}>[] | undefined>;
+    /**
      * The amount of time in seconds to reconnect after having been disabled.
      */
     autoConnect?: pulumi.Input<number | undefined>;
@@ -526,6 +605,10 @@ export interface ZeroTrustDeviceCustomProfileArgs {
      */
     enableDeviceCredentialAuthentication?: pulumi.Input<boolean | undefined>;
     /**
+     * Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+     */
+    enableNetbt?: pulumi.Input<boolean | undefined>;
+    /**
      * Whether the policy will be applied to matching devices.
      */
     enabled?: pulumi.Input<boolean | undefined>;
@@ -546,11 +629,11 @@ export interface ZeroTrustDeviceCustomProfileArgs {
      */
     includes?: pulumi.Input<pulumi.Input<inputs.ZeroTrustDeviceCustomProfileInclude>[] | undefined>;
     /**
-     * The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+     * The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
      */
     lanAllowMinutes?: pulumi.Input<number | undefined>;
     /**
-     * The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+     * The size of the subnet for the local access network. Set to null to unset.
      */
     lanAllowSubnetSize?: pulumi.Input<number | undefined>;
     /**
@@ -566,7 +649,7 @@ export interface ZeroTrustDeviceCustomProfileArgs {
      */
     precedence?: pulumi.Input<number | undefined>;
     /**
-     * The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+     * The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
      * Available values: "warp", "browserExtension".
      */
     profileType?: pulumi.Input<string | undefined>;
@@ -579,6 +662,12 @@ export interface ZeroTrustDeviceCustomProfileArgs {
      */
     sccmVpnBoundarySupport?: pulumi.Input<boolean | undefined>;
     serviceModeV2?: pulumi.Input<inputs.ZeroTrustDeviceCustomProfileServiceModeV2 | undefined>;
+    /**
+     * Deprecated and unused. This field is ignored by the server.
+     *
+     * @deprecated This attribute is deprecated.
+     */
+    speedTestSettings?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The URL to launch when the Send Feedback button is clicked.
      */

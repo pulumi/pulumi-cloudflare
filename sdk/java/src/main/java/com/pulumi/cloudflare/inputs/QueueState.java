@@ -106,9 +106,17 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.queueName);
     }
 
+    /**
+     * Optional delivery and message retention settings for the new queue.
+     * 
+     */
     @Import(name="settings")
     private @Nullable Output<QueueSettingsArgs> settings;
 
+    /**
+     * @return Optional delivery and message retention settings for the new queue.
+     * 
+     */
     public Optional<Output<QueueSettingsArgs>> settings() {
         return Optional.ofNullable(this.settings);
     }
@@ -269,11 +277,23 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
             return queueName(Output.of(queueName));
         }
 
+        /**
+         * @param settings Optional delivery and message retention settings for the new queue.
+         * 
+         * @return builder
+         * 
+         */
         public Builder settings(@Nullable Output<QueueSettingsArgs> settings) {
             $.settings = settings;
             return this;
         }
 
+        /**
+         * @param settings Optional delivery and message retention settings for the new queue.
+         * 
+         * @return builder
+         * 
+         */
         public Builder settings(QueueSettingsArgs settings) {
             return settings(Output.of(settings));
         }

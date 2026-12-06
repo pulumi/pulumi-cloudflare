@@ -5,6 +5,7 @@ package com.pulumi.cloudflare.inputs;
 
 import com.pulumi.core.annotations.Import;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -13,6 +14,21 @@ import javax.annotation.Nullable;
 public final class GetD1DatabaseFilter extends com.pulumi.resources.InvokeArgs {
 
     public static final GetD1DatabaseFilter Empty = new GetD1DatabaseFilter();
+
+    /**
+     * Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+     * 
+     */
+    @Import(name="fields")
+    private @Nullable List<String> fields;
+
+    /**
+     * @return Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+     * 
+     */
+    public Optional<List<String>> fields() {
+        return Optional.ofNullable(this.fields);
+    }
 
     /**
      * a database name to search for.
@@ -32,6 +48,7 @@ public final class GetD1DatabaseFilter extends com.pulumi.resources.InvokeArgs {
     private GetD1DatabaseFilter() {}
 
     private GetD1DatabaseFilter(GetD1DatabaseFilter $) {
+        this.fields = $.fields;
         this.name = $.name;
     }
 
@@ -51,6 +68,27 @@ public final class GetD1DatabaseFilter extends com.pulumi.resources.InvokeArgs {
 
         public Builder(GetD1DatabaseFilter defaults) {
             $ = new GetD1DatabaseFilter(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param fields Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder fields(@Nullable List<String> fields) {
+            $.fields = fields;
+            return this;
+        }
+
+        /**
+         * @param fields Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder fields(String... fields) {
+            return fields(List.of(fields));
         }
 
         /**

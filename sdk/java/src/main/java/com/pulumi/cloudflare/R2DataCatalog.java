@@ -21,6 +21,7 @@ import javax.annotation.Nullable;
  * 
  * - `Workers R2 Data Catalog Read`
  * - `Workers R2 Data Catalog Write`
+ * - `Workers R2 SQL Read`
  * 
  * ## Example Usage
  * 
@@ -110,6 +111,20 @@ public class R2DataCatalog extends com.pulumi.resources.CustomResource {
      */
     public Output<String> bucketName() {
         return this.bucketName;
+    }
+    /**
+     * Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+     * 
+     */
+    @Export(name="catalogUri", refs={String.class}, tree="[0]")
+    private Output<String> catalogUri;
+
+    /**
+     * @return Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+     * 
+     */
+    public Output<String> catalogUri() {
+        return this.catalogUri;
     }
     /**
      * Contains request to store catalog credentials.

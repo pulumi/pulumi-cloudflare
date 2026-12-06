@@ -156,6 +156,8 @@ def get_zone_subscription(zone_id: Optional[_builtins.str] = None,
     - `Billing Read`
     - `Billing Write`
 
+    > Zones on the Free plan normally have no zone subscription. For these zones the API returns `404 Not Found` with error code `1207` ("The zone does not have an active core subscription"), and this data source fails.
+
     ## Example Usage
 
     ```python
@@ -190,6 +192,8 @@ def get_zone_subscription_output(zone_id: pulumi.Input[Optional[Optional[_builti
 
     - `Billing Read`
     - `Billing Write`
+
+    > Zones on the Free plan normally have no zone subscription. For these zones the API returns `404 Not Found` with error code `1207` ("The zone does not have an active core subscription"), and this data source fails.
 
     ## Example Usage
 

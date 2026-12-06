@@ -88,7 +88,14 @@ def get_ai_search_namespaces(account_id: Optional[_builtins.str] = None,
                              search: Optional[_builtins.str] = None,
                              opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAiSearchNamespacesResult:
     """
-    Use this data source to access information about an existing resource.
+    Accepted Permissions
+
+    - `AI Search Metadata Read`
+    - `AI Search Read`
+    - `AI Search Write`
+    - `Auto Rag Read`
+    - `Auto Rag Write`
+
 
     :param _builtins.int max_items: Max items to fetch, default: 1000
     :param _builtins.str search: Filter namespaces whose name or description contains this string (case-insensitive).
@@ -110,7 +117,14 @@ def get_ai_search_namespaces_output(account_id: pulumi.Input[Optional[_builtins.
                                     search: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAiSearchNamespacesResult]:
     """
-    Use this data source to access information about an existing resource.
+    Accepted Permissions
+
+    - `AI Search Metadata Read`
+    - `AI Search Read`
+    - `AI Search Write`
+    - `Auto Rag Read`
+    - `Auto Rag Write`
+
 
     :param _builtins.int max_items: Max items to fetch, default: 1000
     :param _builtins.str search: Filter namespaces whose name or description contains this string (case-insensitive).

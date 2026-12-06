@@ -20,6 +20,9 @@ import (
 // - `Cloudflare One Connectors Write`
 // - `Cloudflare Tunnel Read`
 // - `Cloudflare Tunnel Write`
+// - `Connectivity Directory Admin`
+// - `Connectivity Directory Bind`
+// - `Connectivity Directory Read`
 //
 // ## Example Usage
 //
@@ -114,8 +117,8 @@ type ZeroTrustTunnelCloudflaredConfig struct {
 	// Identifier.
 	AccountId pulumi.StringOutput `pulumi:"accountId"`
 	// The tunnel configuration and ingress rules.
-	Config    ZeroTrustTunnelCloudflaredConfigConfigOutput `pulumi:"config"`
-	CreatedAt pulumi.StringOutput                          `pulumi:"createdAt"`
+	Config    ZeroTrustTunnelCloudflaredConfigConfigPtrOutput `pulumi:"config"`
+	CreatedAt pulumi.StringOutput                             `pulumi:"createdAt"`
 	// Indicates if this is a locally or remotely configured tunnel. If `local`, manage the tunnel using a YAML file on the origin machine. If `cloudflare`, manage the tunnel's configuration on the Zero Trust dashboard.
 	// Available values: "local", "cloudflare".
 	Source pulumi.StringOutput `pulumi:"source"`
@@ -324,10 +327,10 @@ func (o ZeroTrustTunnelCloudflaredConfigOutput) AccountId() pulumi.StringOutput 
 }
 
 // The tunnel configuration and ingress rules.
-func (o ZeroTrustTunnelCloudflaredConfigOutput) Config() ZeroTrustTunnelCloudflaredConfigConfigOutput {
-	return o.ApplyT(func(v *ZeroTrustTunnelCloudflaredConfig) ZeroTrustTunnelCloudflaredConfigConfigOutput {
+func (o ZeroTrustTunnelCloudflaredConfigOutput) Config() ZeroTrustTunnelCloudflaredConfigConfigPtrOutput {
+	return o.ApplyT(func(v *ZeroTrustTunnelCloudflaredConfig) ZeroTrustTunnelCloudflaredConfigConfigPtrOutput {
 		return v.Config
-	}).(ZeroTrustTunnelCloudflaredConfigConfigOutput)
+	}).(ZeroTrustTunnelCloudflaredConfigConfigPtrOutput)
 }
 
 func (o ZeroTrustTunnelCloudflaredConfigOutput) CreatedAt() pulumi.StringOutput {

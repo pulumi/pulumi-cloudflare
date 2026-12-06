@@ -276,6 +276,11 @@ class EmailSendingSubdomain(pulumi.CustomResource):
                  zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
+        Accepted Permissions
+
+        - `Email Sending Read`
+        - `Email Sending Write`
+
         ## Example Usage
 
         ```python
@@ -310,6 +315,11 @@ class EmailSendingSubdomain(pulumi.CustomResource):
                  args: EmailSendingSubdomainArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
+        Accepted Permissions
+
+        - `Email Sending Read`
+        - `Email Sending Write`
+
         ## Example Usage
 
         ```python

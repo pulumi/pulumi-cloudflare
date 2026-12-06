@@ -161,7 +161,7 @@ namespace Pulumi.Cloudflare
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Matching patterns to forward to your actions.
+        /// Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEmailRoutingRuleMatcherResult> Matchers;
         /// <summary>

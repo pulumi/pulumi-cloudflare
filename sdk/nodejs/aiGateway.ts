@@ -9,8 +9,11 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `AI Gateway Metadata Read`
  * - `AI Gateway Read`
  * - `AI Gateway Write`
+ * - `AI Search Index Engine`
+ * - `Auto Rag Write Run Engine`
  *
  * ## Example Usage
  *
@@ -74,6 +77,7 @@ import * as utilities from "./utilities";
  *     logManagementStrategy: "STOP_INSERTING",
  *     logpush: true,
  *     logpushPublicKey: "xxxxxxxxxxxxxxxx",
+ *     multiproviderEnabled: true,
  *     otels: [{
  *         headers: {
  *             foo: "string",
@@ -196,6 +200,10 @@ export class AiGateway extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly fedrampMode: pulumi.Output<string>;
     declare public readonly guardrails: pulumi.Output<outputs.AiGatewayGuardrails | undefined>;
+    /**
+     * Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+     */
+    declare public /*out*/ readonly internalId: pulumi.Output<string>;
     declare public /*out*/ readonly isDefault: pulumi.Output<boolean>;
     declare public readonly logClassification: pulumi.Output<boolean>;
     declare public readonly logManagement: pulumi.Output<number>;
@@ -206,6 +214,10 @@ export class AiGateway extends pulumi.CustomResource {
     declare public readonly logpush: pulumi.Output<boolean>;
     declare public readonly logpushPublicKey: pulumi.Output<string | undefined>;
     declare public /*out*/ readonly modifiedAt: pulumi.Output<string>;
+    /**
+     * Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+     */
+    declare public readonly multiproviderEnabled: pulumi.Output<boolean>;
     declare public readonly otels: pulumi.Output<outputs.AiGatewayOtel[]>;
     declare public readonly rateLimitingInterval: pulumi.Output<number>;
     declare public readonly rateLimitingLimit: pulumi.Output<number>;
@@ -264,6 +276,7 @@ export class AiGateway extends pulumi.CustomResource {
             resourceInputs["fedrampLevel"] = state?.fedrampLevel;
             resourceInputs["fedrampMode"] = state?.fedrampMode;
             resourceInputs["guardrails"] = state?.guardrails;
+            resourceInputs["internalId"] = state?.internalId;
             resourceInputs["isDefault"] = state?.isDefault;
             resourceInputs["logClassification"] = state?.logClassification;
             resourceInputs["logManagement"] = state?.logManagement;
@@ -271,6 +284,7 @@ export class AiGateway extends pulumi.CustomResource {
             resourceInputs["logpush"] = state?.logpush;
             resourceInputs["logpushPublicKey"] = state?.logpushPublicKey;
             resourceInputs["modifiedAt"] = state?.modifiedAt;
+            resourceInputs["multiproviderEnabled"] = state?.multiproviderEnabled;
             resourceInputs["otels"] = state?.otels;
             resourceInputs["rateLimitingInterval"] = state?.rateLimitingInterval;
             resourceInputs["rateLimitingLimit"] = state?.rateLimitingLimit;
@@ -320,6 +334,7 @@ export class AiGateway extends pulumi.CustomResource {
             resourceInputs["logManagementStrategy"] = args?.logManagementStrategy;
             resourceInputs["logpush"] = args?.logpush;
             resourceInputs["logpushPublicKey"] = args?.logpushPublicKey;
+            resourceInputs["multiproviderEnabled"] = args?.multiproviderEnabled;
             resourceInputs["otels"] = args?.otels;
             resourceInputs["rateLimitingInterval"] = args?.rateLimitingInterval;
             resourceInputs["rateLimitingLimit"] = args?.rateLimitingLimit;
@@ -335,6 +350,7 @@ export class AiGateway extends pulumi.CustomResource {
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["fedrampLevel"] = undefined /*out*/;
             resourceInputs["fedrampMode"] = undefined /*out*/;
+            resourceInputs["internalId"] = undefined /*out*/;
             resourceInputs["isDefault"] = undefined /*out*/;
             resourceInputs["modifiedAt"] = undefined /*out*/;
         }
@@ -376,6 +392,10 @@ export interface AiGatewayState {
      */
     fedrampMode?: pulumi.Input<string | undefined>;
     guardrails?: pulumi.Input<inputs.AiGatewayGuardrails | undefined>;
+    /**
+     * Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+     */
+    internalId?: pulumi.Input<string | undefined>;
     isDefault?: pulumi.Input<boolean | undefined>;
     logClassification?: pulumi.Input<boolean | undefined>;
     logManagement?: pulumi.Input<number | undefined>;
@@ -386,6 +406,10 @@ export interface AiGatewayState {
     logpush?: pulumi.Input<boolean | undefined>;
     logpushPublicKey?: pulumi.Input<string | undefined>;
     modifiedAt?: pulumi.Input<string | undefined>;
+    /**
+     * Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+     */
+    multiproviderEnabled?: pulumi.Input<boolean | undefined>;
     otels?: pulumi.Input<pulumi.Input<inputs.AiGatewayOtel>[] | undefined>;
     rateLimitingInterval?: pulumi.Input<number | undefined>;
     rateLimitingLimit?: pulumi.Input<number | undefined>;
@@ -450,6 +474,10 @@ export interface AiGatewayArgs {
     logManagementStrategy?: pulumi.Input<string | undefined>;
     logpush?: pulumi.Input<boolean | undefined>;
     logpushPublicKey?: pulumi.Input<string | undefined>;
+    /**
+     * Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+     */
+    multiproviderEnabled?: pulumi.Input<boolean | undefined>;
     otels?: pulumi.Input<pulumi.Input<inputs.AiGatewayOtel>[] | undefined>;
     rateLimitingInterval: pulumi.Input<number>;
     rateLimitingLimit: pulumi.Input<number>;

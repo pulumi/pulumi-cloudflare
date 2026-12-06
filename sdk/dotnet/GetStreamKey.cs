@@ -14,6 +14,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `Stream Metadata Read`
         /// - `Stream Read`
         /// - `Stream Write`
         /// 
@@ -30,6 +31,7 @@ namespace Pulumi.Cloudflare
         ///     var exampleStreamKey = Cloudflare.GetStreamKey.Invoke(new()
         ///     {
         ///         AccountId = "023e105f4ecef8ad9ca31a8372d0c353",
+        ///         KeyId = "023e105f4ecef8ad9ca31a8372d0c353",
         ///     });
         /// 
         /// });
@@ -41,6 +43,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `Stream Metadata Read`
         /// - `Stream Read`
         /// - `Stream Write`
         /// 
@@ -57,6 +60,7 @@ namespace Pulumi.Cloudflare
         ///     var exampleStreamKey = Cloudflare.GetStreamKey.Invoke(new()
         ///     {
         ///         AccountId = "023e105f4ecef8ad9ca31a8372d0c353",
+        ///         KeyId = "023e105f4ecef8ad9ca31a8372d0c353",
         ///     });
         /// 
         /// });
@@ -68,6 +72,7 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `Stream Metadata Read`
         /// - `Stream Read`
         /// - `Stream Write`
         /// 
@@ -84,6 +89,7 @@ namespace Pulumi.Cloudflare
         ///     var exampleStreamKey = Cloudflare.GetStreamKey.Invoke(new()
         ///     {
         ///         AccountId = "023e105f4ecef8ad9ca31a8372d0c353",
+        ///         KeyId = "023e105f4ecef8ad9ca31a8372d0c353",
         ///     });
         /// 
         /// });
@@ -102,6 +108,12 @@ namespace Pulumi.Cloudflare
         [Input("accountId")]
         public string? AccountId { get; set; }
 
+        /// <summary>
+        /// The unique identifier for the signing key. Set it to select a key of the account. When it is not set, the account's only key is used. It is required when the account has several keys, since none is preferred.
+        /// </summary>
+        [Input("keyId")]
+        public string? KeyId { get; set; }
+
         public GetStreamKeyArgs()
         {
         }
@@ -115,6 +127,12 @@ namespace Pulumi.Cloudflare
         /// </summary>
         [Input("accountId")]
         public Input<string>? AccountId { get; set; }
+
+        /// <summary>
+        /// The unique identifier for the signing key. Set it to select a key of the account. When it is not set, the account's only key is used. It is required when the account has several keys, since none is preferred.
+        /// </summary>
+        [Input("keyId")]
+        public Input<string>? KeyId { get; set; }
 
         public GetStreamKeyInvokeArgs()
         {
@@ -139,7 +157,7 @@ namespace Pulumi.Cloudflare
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The unique identifier for the signing key.
+        /// The unique identifier for the signing key. Set it to select a key of the account. When it is not set, the account's only key is used. It is required when the account has several keys, since none is preferred.
         /// </summary>
         public readonly string KeyId;
 

@@ -69,7 +69,21 @@ public final class GetAiSearchInstancesResult {
     private String source;
     private GetAiSearchInstancesResultSourceParams sourceParams;
     private String status;
+    /**
+     * @return Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+     * 
+     * @deprecated This attribute is deprecated.
+     * 
+     */
+    @Deprecated
     private Boolean summarization;
+    /**
+     * @return Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+     * 
+     * @deprecated This attribute is deprecated.
+     * 
+     */
+    @Deprecated
     private String summarizationModel;
     /**
      * @return Available values: 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400.
@@ -77,11 +91,18 @@ public final class GetAiSearchInstancesResult {
      */
     private Double syncInterval;
     private String systemPromptAisearch;
+    /**
+     * @return Deprecated and has no effect. Use indexing*options.file*summary instead.
+     * 
+     * @deprecated This attribute is deprecated.
+     * 
+     */
+    @Deprecated
     private String systemPromptIndexSummarization;
     private String systemPromptRewriteQuery;
     private String tokenId;
     /**
-     * @return Available values: &#34;r2&#34;, &#34;web-crawler&#34;.
+     * @return Available values: &#34;r2&#34;, &#34;web-crawler&#34;, &#34;d1&#34;.
      * 
      */
     private String type;
@@ -210,9 +231,23 @@ public final class GetAiSearchInstancesResult {
     public String status() {
         return this.status;
     }
+    /**
+     * @return Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+     * 
+     * @deprecated This attribute is deprecated.
+     * 
+     */
+    @Deprecated
     public Boolean summarization() {
         return this.summarization;
     }
+    /**
+     * @return Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+     * 
+     * @deprecated This attribute is deprecated.
+     * 
+     */
+    @Deprecated
     public String summarizationModel() {
         return this.summarizationModel;
     }
@@ -226,6 +261,13 @@ public final class GetAiSearchInstancesResult {
     public String systemPromptAisearch() {
         return this.systemPromptAisearch;
     }
+    /**
+     * @return Deprecated and has no effect. Use indexing*options.file*summary instead.
+     * 
+     * @deprecated This attribute is deprecated.
+     * 
+     */
+    @Deprecated
     public String systemPromptIndexSummarization() {
         return this.systemPromptIndexSummarization;
     }
@@ -236,7 +278,7 @@ public final class GetAiSearchInstancesResult {
         return this.tokenId;
     }
     /**
-     * @return Available values: &#34;r2&#34;, &#34;web-crawler&#34;.
+     * @return Available values: &#34;r2&#34;, &#34;web-crawler&#34;, &#34;d1&#34;.
      * 
      */
     public String type() {

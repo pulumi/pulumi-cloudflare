@@ -45,10 +45,21 @@ public final class GetStreamResult {
      */
     private String creator;
     /**
+     * @return The account&#39;s unique customer code.
+     * 
+     */
+    private String customerCode;
+    /**
      * @return The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
      * 
      */
     private Double duration;
+    /**
+     * @return Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+     * Available values: &#34;default&#34;, &#34;previewFirst&#34;.
+     * 
+     */
+    private String encodingMode;
     /**
      * @return A Cloudflare-generated unique identifier for a media item.
      * 
@@ -86,6 +97,12 @@ public final class GetStreamResult {
      * 
      */
     private String preview;
+    /**
+     * @return Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+     * Available values: &#34;pending&#34;, &#34;ready&#34;, &#34;error&#34;, &#34;not-eligible-container&#34;, &#34;not-eligible-video-codec&#34;, &#34;not-eligible-audio-codec&#34;, &#34;not-eligible-resolution&#34;, &#34;not-eligible-bitrate&#34;, &#34;not-eligible-gop&#34;, &#34;not-eligible-pixel-format&#34;, &#34;not-eligible-edit-list&#34;.
+     * 
+     */
+    private String previewStatus;
     /**
      * @return Public details for the video including title, share link, channel link, and logo.
      * 
@@ -185,11 +202,26 @@ public final class GetStreamResult {
         return this.creator;
     }
     /**
+     * @return The account&#39;s unique customer code.
+     * 
+     */
+    public String customerCode() {
+        return this.customerCode;
+    }
+    /**
      * @return The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
      * 
      */
     public Double duration() {
         return this.duration;
+    }
+    /**
+     * @return Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+     * Available values: &#34;default&#34;, &#34;previewFirst&#34;.
+     * 
+     */
+    public String encodingMode() {
+        return this.encodingMode;
     }
     /**
      * @return A Cloudflare-generated unique identifier for a media item.
@@ -245,6 +277,14 @@ public final class GetStreamResult {
      */
     public String preview() {
         return this.preview;
+    }
+    /**
+     * @return Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+     * Available values: &#34;pending&#34;, &#34;ready&#34;, &#34;error&#34;, &#34;not-eligible-container&#34;, &#34;not-eligible-video-codec&#34;, &#34;not-eligible-audio-codec&#34;, &#34;not-eligible-resolution&#34;, &#34;not-eligible-bitrate&#34;, &#34;not-eligible-gop&#34;, &#34;not-eligible-pixel-format&#34;, &#34;not-eligible-edit-list&#34;.
+     * 
+     */
+    public String previewStatus() {
+        return this.previewStatus;
     }
     /**
      * @return Public details for the video including title, share link, channel link, and logo.
@@ -348,7 +388,9 @@ public final class GetStreamResult {
         private String clippedFrom;
         private String created;
         private String creator;
+        private String customerCode;
         private Double duration;
+        private String encodingMode;
         private String identifier;
         private GetStreamInput input;
         private String liveInput;
@@ -358,6 +400,7 @@ public final class GetStreamResult {
         private String modified;
         private GetStreamPlayback playback;
         private String preview;
+        private String previewStatus;
         private GetStreamPublicDetails publicDetails;
         private Boolean readyToStream;
         private String readyToStreamAt;
@@ -379,7 +422,9 @@ public final class GetStreamResult {
     	      this.clippedFrom = defaults.clippedFrom;
     	      this.created = defaults.created;
     	      this.creator = defaults.creator;
+    	      this.customerCode = defaults.customerCode;
     	      this.duration = defaults.duration;
+    	      this.encodingMode = defaults.encodingMode;
     	      this.identifier = defaults.identifier;
     	      this.input = defaults.input;
     	      this.liveInput = defaults.liveInput;
@@ -389,6 +434,7 @@ public final class GetStreamResult {
     	      this.modified = defaults.modified;
     	      this.playback = defaults.playback;
     	      this.preview = defaults.preview;
+    	      this.previewStatus = defaults.previewStatus;
     	      this.publicDetails = defaults.publicDetails;
     	      this.readyToStream = defaults.readyToStream;
     	      this.readyToStreamAt = defaults.readyToStreamAt;
@@ -448,11 +494,27 @@ public final class GetStreamResult {
             return this;
         }
         @CustomType.Setter
+        public Builder customerCode(String customerCode) {
+            if (customerCode == null) {
+              throw new MissingRequiredPropertyException("GetStreamResult", "customerCode");
+            }
+            this.customerCode = customerCode;
+            return this;
+        }
+        @CustomType.Setter
         public Builder duration(Double duration) {
             if (duration == null) {
               throw new MissingRequiredPropertyException("GetStreamResult", "duration");
             }
             this.duration = duration;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder encodingMode(String encodingMode) {
+            if (encodingMode == null) {
+              throw new MissingRequiredPropertyException("GetStreamResult", "encodingMode");
+            }
+            this.encodingMode = encodingMode;
             return this;
         }
         @CustomType.Setter
@@ -525,6 +587,14 @@ public final class GetStreamResult {
               throw new MissingRequiredPropertyException("GetStreamResult", "preview");
             }
             this.preview = preview;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder previewStatus(String previewStatus) {
+            if (previewStatus == null) {
+              throw new MissingRequiredPropertyException("GetStreamResult", "previewStatus");
+            }
+            this.previewStatus = previewStatus;
             return this;
         }
         @CustomType.Setter
@@ -638,7 +708,9 @@ public final class GetStreamResult {
             _resultValue.clippedFrom = clippedFrom;
             _resultValue.created = created;
             _resultValue.creator = creator;
+            _resultValue.customerCode = customerCode;
             _resultValue.duration = duration;
+            _resultValue.encodingMode = encodingMode;
             _resultValue.identifier = identifier;
             _resultValue.input = input;
             _resultValue.liveInput = liveInput;
@@ -648,6 +720,7 @@ public final class GetStreamResult {
             _resultValue.modified = modified;
             _resultValue.playback = playback;
             _resultValue.preview = preview;
+            _resultValue.previewStatus = previewStatus;
             _resultValue.publicDetails = publicDetails;
             _resultValue.readyToStream = readyToStream;
             _resultValue.readyToStreamAt = readyToStreamAt;

@@ -12,6 +12,9 @@ namespace Pulumi.Cloudflare
     /// <summary>
     /// Accepted Permissions
     /// 
+    /// - `AI Search Index Engine`
+    /// - `Auto Rag Write Run Engine`
+    /// - `Workers R2 Storage Metadata Read`
     /// - `Workers R2 Storage Read`
     /// - `Workers R2 Storage Write`
     /// 
@@ -44,7 +47,17 @@ namespace Pulumi.Cloudflare
     /// 
     /// ## Import
     /// 
-    /// &gt; This resource does not currently support `pulumi import`.
+    /// Import a domain on a bucket in the default jurisdiction
+    /// 
+    /// ```sh
+    /// $ pulumi import cloudflare:index/r2CustomDomain:R2CustomDomain example '&lt;account_id&gt;/&lt;bucket_name&gt;/&lt;domain&gt;'
+    /// ```
+    /// 
+    /// Import a domain on a bucket in another jurisdiction, such as eu or fedramp
+    /// 
+    /// ```sh
+    /// $ pulumi import cloudflare:index/r2CustomDomain:R2CustomDomain example '&lt;account_id&gt;/&lt;bucket_name&gt;/&lt;domain&gt;/&lt;jurisdiction&gt;'
+    /// ```
     /// </summary>
     [CloudflareResourceType("cloudflare:index/r2CustomDomain:R2CustomDomain")]
     public partial class R2CustomDomain : global::Pulumi.CustomResource

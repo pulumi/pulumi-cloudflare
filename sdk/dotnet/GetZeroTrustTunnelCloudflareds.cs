@@ -20,6 +20,9 @@ namespace Pulumi.Cloudflare
         /// - `Cloudflare One Connectors Write`
         /// - `Cloudflare Tunnel Read`
         /// - `Cloudflare Tunnel Write`
+        /// - `Connectivity Directory Admin`
+        /// - `Connectivity Directory Bind`
+        /// - `Connectivity Directory Read`
         /// 
         /// ## Example Usage
         /// 
@@ -60,6 +63,9 @@ namespace Pulumi.Cloudflare
         /// - `Cloudflare One Connectors Write`
         /// - `Cloudflare Tunnel Read`
         /// - `Cloudflare Tunnel Write`
+        /// - `Connectivity Directory Admin`
+        /// - `Connectivity Directory Bind`
+        /// - `Connectivity Directory Read`
         /// 
         /// ## Example Usage
         /// 
@@ -100,6 +106,9 @@ namespace Pulumi.Cloudflare
         /// - `Cloudflare One Connectors Write`
         /// - `Cloudflare Tunnel Read`
         /// - `Cloudflare Tunnel Write`
+        /// - `Connectivity Directory Admin`
+        /// - `Connectivity Directory Bind`
+        /// - `Connectivity Directory Read`
         /// 
         /// ## Example Usage
         /// 

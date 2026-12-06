@@ -36,7 +36,7 @@ namespace Pulumi.Cloudflare.Outputs
         /// </summary>
         public readonly bool Enabled;
         /// <summary>
-        /// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `Schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `Dns` rules.
+        /// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `Schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `Dns` rules.
         /// </summary>
         public readonly Outputs.GetZeroTrustGatewayPoliciesResultExpirationResult Expiration;
         /// <summary>

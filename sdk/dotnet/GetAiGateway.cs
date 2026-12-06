@@ -14,8 +14,11 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `AI Gateway Metadata Read`
         /// - `AI Gateway Read`
         /// - `AI Gateway Write`
+        /// - `AI Search Index Engine`
+        /// - `Auto Rag Write Run Engine`
         /// 
         /// ## Example Usage
         /// 
@@ -42,8 +45,11 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `AI Gateway Metadata Read`
         /// - `AI Gateway Read`
         /// - `AI Gateway Write`
+        /// - `AI Search Index Engine`
+        /// - `Auto Rag Write Run Engine`
         /// 
         /// ## Example Usage
         /// 
@@ -70,8 +76,11 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `AI Gateway Metadata Read`
         /// - `AI Gateway Read`
         /// - `AI Gateway Write`
+        /// - `AI Search Index Engine`
+        /// - `Auto Rag Write Run Engine`
         /// 
         /// ## Example Usage
         /// 
@@ -171,6 +180,10 @@ namespace Pulumi.Cloudflare
         /// Unique identifier of the AI Gateway within the account.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+        /// </summary>
+        public readonly string InternalId;
         public readonly bool IsDefault;
         public readonly bool LogClassification;
         public readonly int LogManagement;
@@ -181,6 +194,10 @@ namespace Pulumi.Cloudflare
         public readonly bool Logpush;
         public readonly string LogpushPublicKey;
         public readonly string ModifiedAt;
+        /// <summary>
+        /// Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+        /// </summary>
+        public readonly bool MultiproviderEnabled;
         public readonly ImmutableArray<Outputs.GetAiGatewayOtelResult> Otels;
         public readonly int RateLimitingInterval;
         public readonly int RateLimitingLimit;
@@ -242,6 +259,8 @@ namespace Pulumi.Cloudflare
 
             string id,
 
+            string internalId,
+
             bool isDefault,
 
             bool logClassification,
@@ -255,6 +274,8 @@ namespace Pulumi.Cloudflare
             string logpushPublicKey,
 
             string modifiedAt,
+
+            bool multiproviderEnabled,
 
             ImmutableArray<Outputs.GetAiGatewayOtelResult> otels,
 
@@ -293,6 +314,7 @@ namespace Pulumi.Cloudflare
             Filter = filter;
             Guardrails = guardrails;
             Id = id;
+            InternalId = internalId;
             IsDefault = isDefault;
             LogClassification = logClassification;
             LogManagement = logManagement;
@@ -300,6 +322,7 @@ namespace Pulumi.Cloudflare
             Logpush = logpush;
             LogpushPublicKey = logpushPublicKey;
             ModifiedAt = modifiedAt;
+            MultiproviderEnabled = multiproviderEnabled;
             Otels = otels;
             RateLimitingInterval = rateLimitingInterval;
             RateLimitingLimit = rateLimitingLimit;

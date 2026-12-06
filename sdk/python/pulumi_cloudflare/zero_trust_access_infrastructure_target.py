@@ -221,6 +221,11 @@ class ZeroTrustAccessInfrastructureTarget(pulumi.CustomResource):
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
+        Accepted Permissions
+
+        - `Zero Trust Read`
+        - `Zero Trust Write`
+
         ## Example Usage
 
         ```python
@@ -270,6 +275,11 @@ class ZeroTrustAccessInfrastructureTarget(pulumi.CustomResource):
                  args: ZeroTrustAccessInfrastructureTargetArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
+        Accepted Permissions
+
+        - `Zero Trust Read`
+        - `Zero Trust Write`
+
         ## Example Usage
 
         ```python

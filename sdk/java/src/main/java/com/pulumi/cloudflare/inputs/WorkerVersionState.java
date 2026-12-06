@@ -107,14 +107,20 @@ public final class WorkerVersionState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+     * Bindings attached to the version, as an array of objects that
+     * each name themselves. A create or patch request can send
+     * `bindings` or `env`, and a read returns both. A request that
+     * sends both fails with error 10021.
      * 
      */
     @Import(name="bindings")
     private @Nullable Output<List<WorkerVersionBindingArgs>> bindings;
 
     /**
-     * @return List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+     * @return Bindings attached to the version, as an array of objects that
+     * each name themselves. A create or patch request can send
+     * `bindings` or `env`, and a read returns both. A request that
+     * sends both fails with error 10021.
      * 
      */
     public Optional<Output<List<WorkerVersionBindingArgs>>> bindings() {
@@ -674,7 +680,10 @@ public final class WorkerVersionState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param bindings List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+         * @param bindings Bindings attached to the version, as an array of objects that
+         * each name themselves. A create or patch request can send
+         * `bindings` or `env`, and a read returns both. A request that
+         * sends both fails with error 10021.
          * 
          * @return builder
          * 
@@ -685,7 +694,10 @@ public final class WorkerVersionState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param bindings List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+         * @param bindings Bindings attached to the version, as an array of objects that
+         * each name themselves. A create or patch request can send
+         * `bindings` or `env`, and a read returns both. A request that
+         * sends both fails with error 10021.
          * 
          * @return builder
          * 
@@ -695,7 +707,10 @@ public final class WorkerVersionState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param bindings List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+         * @param bindings Bindings attached to the version, as an array of objects that
+         * each name themselves. A create or patch request can send
+         * `bindings` or `env`, and a read returns both. A request that
+         * sends both fails with error 10021.
          * 
          * @return builder
          * 

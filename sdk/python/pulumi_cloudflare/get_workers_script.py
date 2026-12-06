@@ -69,6 +69,9 @@ class GetWorkersScriptResult:
     @_builtins.property
     @pulumi.getter
     def script(self) -> _builtins.str:
+        """
+        The script of a Worker in service worker syntax.
+        """
         return pulumi.get(self, "script")
 
     @_builtins.property

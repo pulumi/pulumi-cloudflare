@@ -90,8 +90,11 @@ def get_ai_gateways(account_id: Optional[_builtins.str] = None,
     """
     Accepted Permissions
 
+    - `AI Gateway Metadata Read`
     - `AI Gateway Read`
     - `AI Gateway Write`
+    - `AI Search Index Engine`
+    - `Auto Rag Write Run Engine`
 
     ## Example Usage
 
@@ -126,8 +129,11 @@ def get_ai_gateways_output(account_id: pulumi.Input[Optional[Optional[_builtins.
     """
     Accepted Permissions
 
+    - `AI Gateway Metadata Read`
     - `AI Gateway Read`
     - `AI Gateway Write`
+    - `AI Search Index Engine`
+    - `Auto Rag Write Run Engine`
 
     ## Example Usage
 

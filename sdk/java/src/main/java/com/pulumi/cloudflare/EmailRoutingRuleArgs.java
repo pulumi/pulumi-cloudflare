@@ -52,14 +52,14 @@ public final class EmailRoutingRuleArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Matching patterns to forward to your actions.
+     * Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
      * 
      */
     @Import(name="matchers", required=true)
     private Output<List<EmailRoutingRuleMatcherArgs>> matchers;
 
     /**
-     * @return Matching patterns to forward to your actions.
+     * @return Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
      * 
      */
     public Output<List<EmailRoutingRuleMatcherArgs>> matchers() {
@@ -233,7 +233,7 @@ public final class EmailRoutingRuleArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param matchers Matching patterns to forward to your actions.
+         * @param matchers Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
          * 
          * @return builder
          * 
@@ -244,7 +244,7 @@ public final class EmailRoutingRuleArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param matchers Matching patterns to forward to your actions.
+         * @param matchers Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class EmailRoutingRuleArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param matchers Matching patterns to forward to your actions.
+         * @param matchers Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
          * 
          * @return builder
          * 

@@ -34,12 +34,14 @@ import * as utilities from "./utilities";
  *         exact: "127.0.0.1",
  *         startswith: "127.0.",
  *     },
+ *     cursor: "cursor",
  *     name: {
  *         contains: "w.example.",
  *         endswith: ".example.com",
  *         exact: "www.example.com",
  *         startswith: "www.example",
  *     },
+ *     prevCursor: "x",
  *     search: "www.cloudflare.com",
  *     shadowedByName: "sub.example.com",
  *     shadowingName: "www.sub.example.com",
@@ -61,12 +63,14 @@ export function getDnsRecords(args?: GetDnsRecordsArgs, opts?: pulumi.InvokeOpti
     return pulumi.runtime.invoke("cloudflare:index/getDnsRecords:getDnsRecords", {
         "comment": args.comment,
         "content": args.content,
+        "cursor": args.cursor,
         "direction": args.direction,
         "includeShadowMetadata": args.includeShadowMetadata,
         "match": args.match,
         "maxItems": args.maxItems,
         "name": args.name,
         "order": args.order,
+        "prevCursor": args.prevCursor,
         "proxied": args.proxied,
         "search": args.search,
         "shadowedByName": args.shadowedByName,
@@ -84,6 +88,10 @@ export function getDnsRecords(args?: GetDnsRecordsArgs, opts?: pulumi.InvokeOpti
 export interface GetDnsRecordsArgs {
     comment?: inputs.GetDnsRecordsComment;
     content?: inputs.GetDnsRecordsContent;
+    /**
+     * Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prevCursor`.
+     */
+    cursor?: string;
     /**
      * Direction to order DNS records in.
      * Available values: "asc", "desc".
@@ -105,9 +113,13 @@ export interface GetDnsRecordsArgs {
     name?: inputs.GetDnsRecordsName;
     /**
      * Field to order DNS records by.
-     * Available values: "type", "name", "content", "ttl", "proxied".
+     * Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
      */
     order?: string;
+    /**
+     * Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+     */
+    prevCursor?: string;
     /**
      * Whether the record is receiving the performance and security benefits of Cloudflare.
      */
@@ -126,7 +138,7 @@ export interface GetDnsRecordsArgs {
     shadowingName?: string;
     tag?: inputs.GetDnsRecordsTag;
     /**
-     * Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+     * Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
      * Available values: "any", "all".
      */
     tagMatch?: string;
@@ -148,6 +160,10 @@ export interface GetDnsRecordsResult {
     readonly comment?: outputs.GetDnsRecordsComment;
     readonly content?: outputs.GetDnsRecordsContent;
     /**
+     * Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prevCursor`.
+     */
+    readonly cursor?: string;
+    /**
      * Direction to order DNS records in.
      * Available values: "asc", "desc".
      */
@@ -168,9 +184,13 @@ export interface GetDnsRecordsResult {
     readonly name?: outputs.GetDnsRecordsName;
     /**
      * Field to order DNS records by.
-     * Available values: "type", "name", "content", "ttl", "proxied".
+     * Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
      */
     readonly order: string;
+    /**
+     * Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+     */
+    readonly prevCursor?: string;
     /**
      * Whether the record is receiving the performance and security benefits of Cloudflare.
      */
@@ -193,7 +213,7 @@ export interface GetDnsRecordsResult {
     readonly shadowingName?: string;
     readonly tag?: outputs.GetDnsRecordsTag;
     /**
-     * Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+     * Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
      * Available values: "any", "all".
      */
     readonly tagMatch: string;
@@ -235,12 +255,14 @@ export interface GetDnsRecordsResult {
  *         exact: "127.0.0.1",
  *         startswith: "127.0.",
  *     },
+ *     cursor: "cursor",
  *     name: {
  *         contains: "w.example.",
  *         endswith: ".example.com",
  *         exact: "www.example.com",
  *         startswith: "www.example",
  *     },
+ *     prevCursor: "x",
  *     search: "www.cloudflare.com",
  *     shadowedByName: "sub.example.com",
  *     shadowingName: "www.sub.example.com",
@@ -262,12 +284,14 @@ export function getDnsRecordsOutput(args?: GetDnsRecordsOutputArgs, opts?: pulum
     return pulumi.runtime.invokeOutput("cloudflare:index/getDnsRecords:getDnsRecords", {
         "comment": args.comment,
         "content": args.content,
+        "cursor": args.cursor,
         "direction": args.direction,
         "includeShadowMetadata": args.includeShadowMetadata,
         "match": args.match,
         "maxItems": args.maxItems,
         "name": args.name,
         "order": args.order,
+        "prevCursor": args.prevCursor,
         "proxied": args.proxied,
         "search": args.search,
         "shadowedByName": args.shadowedByName,
@@ -285,6 +309,10 @@ export function getDnsRecordsOutput(args?: GetDnsRecordsOutputArgs, opts?: pulum
 export interface GetDnsRecordsOutputArgs {
     comment?: pulumi.Input<inputs.GetDnsRecordsCommentArgs | undefined>;
     content?: pulumi.Input<inputs.GetDnsRecordsContentArgs | undefined>;
+    /**
+     * Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prevCursor`.
+     */
+    cursor?: pulumi.Input<string | undefined>;
     /**
      * Direction to order DNS records in.
      * Available values: "asc", "desc".
@@ -306,9 +334,13 @@ export interface GetDnsRecordsOutputArgs {
     name?: pulumi.Input<inputs.GetDnsRecordsNameArgs | undefined>;
     /**
      * Field to order DNS records by.
-     * Available values: "type", "name", "content", "ttl", "proxied".
+     * Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
      */
     order?: pulumi.Input<string | undefined>;
+    /**
+     * Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+     */
+    prevCursor?: pulumi.Input<string | undefined>;
     /**
      * Whether the record is receiving the performance and security benefits of Cloudflare.
      */
@@ -327,7 +359,7 @@ export interface GetDnsRecordsOutputArgs {
     shadowingName?: pulumi.Input<string | undefined>;
     tag?: pulumi.Input<inputs.GetDnsRecordsTagArgs | undefined>;
     /**
-     * Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+     * Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
      * Available values: "any", "all".
      */
     tagMatch?: pulumi.Input<string | undefined>;

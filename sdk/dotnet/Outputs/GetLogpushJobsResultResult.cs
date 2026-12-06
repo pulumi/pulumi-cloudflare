@@ -23,6 +23,10 @@ namespace Pulumi.Cloudflare.Outputs
         /// </summary>
         public readonly string DestinationConf;
         /// <summary>
+        /// Sanitized destination descriptor with credentials removed.
+        /// </summary>
+        public readonly string DestinationName;
+        /// <summary>
         /// Flag that indicates if the job is enabled.
         /// </summary>
         public readonly bool Enabled;
@@ -89,6 +93,8 @@ namespace Pulumi.Cloudflare.Outputs
 
             string destinationConf,
 
+            string destinationName,
+
             bool enabled,
 
             string errorMessage,
@@ -119,6 +125,7 @@ namespace Pulumi.Cloudflare.Outputs
         {
             Dataset = dataset;
             DestinationConf = destinationConf;
+            DestinationName = destinationName;
             Enabled = enabled;
             ErrorMessage = errorMessage;
             FilterAttackTraffic = filterAttackTraffic;

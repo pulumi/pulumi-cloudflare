@@ -51,7 +51,7 @@ import javax.annotation.Nullable;
  *             .accountId("account_id")
  *             .frequency("monthly")
  *             .ratePlan(AccountSubscriptionRatePlanArgs.builder()
- *                 .id("free")
+ *                 .id("business")
  *                 .currency("USD")
  *                 .externallyManaged(false)
  *                 .isContract(false)

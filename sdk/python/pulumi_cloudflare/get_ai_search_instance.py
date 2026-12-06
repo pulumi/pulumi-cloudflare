@@ -360,6 +360,9 @@ class GetAiSearchInstanceResult:
     @_builtins.property
     @pulumi.getter
     def source(self) -> _builtins.str:
+        """
+        The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+        """
         return pulumi.get(self, "source")
 
     @_builtins.property
@@ -390,8 +393,8 @@ class GetAiSearchInstanceResult:
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage.
-        Available values: "r2", "web-crawler".
+        Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+        Available values: "r2", "web-crawler", "d1".
         """
         return pulumi.get(self, "type")
 
@@ -451,7 +454,14 @@ def get_ai_search_instance(account_id: Optional[_builtins.str] = None,
                            namespace: Optional[_builtins.str] = None,
                            opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAiSearchInstanceResult:
     """
-    Use this data source to access information about an existing resource.
+    Accepted Permissions
+
+    - `AI Search Metadata Read`
+    - `AI Search Read`
+    - `AI Search Write`
+    - `Auto Rag Read`
+    - `Auto Rag Write`
+
 
     :param _builtins.str id: The ID of this resource.
     """
@@ -511,7 +521,14 @@ def get_ai_search_instance_output(account_id: pulumi.Input[Optional[Optional[_bu
                                   namespace: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAiSearchInstanceResult]:
     """
-    Use this data source to access information about an existing resource.
+    Accepted Permissions
+
+    - `AI Search Metadata Read`
+    - `AI Search Read`
+    - `AI Search Write`
+    - `Auto Rag Read`
+    - `Auto Rag Write`
+
 
     :param _builtins.str id: The ID of this resource.
     """

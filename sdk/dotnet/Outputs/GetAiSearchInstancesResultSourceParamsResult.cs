@@ -13,6 +13,10 @@ namespace Pulumi.Cloudflare.Outputs
     [OutputType]
     public sealed class GetAiSearchInstancesResultSourceParamsResult
     {
+        /// <summary>
+        /// D1 source configuration of a d1 instance.
+        /// </summary>
+        public readonly Outputs.GetAiSearchInstancesResultSourceParamsD1Result D1;
         public readonly ImmutableArray<string> ExcludeItems;
         public readonly ImmutableArray<string> IncludeItems;
         public readonly string Prefix;
@@ -21,6 +25,8 @@ namespace Pulumi.Cloudflare.Outputs
 
         [OutputConstructor]
         private GetAiSearchInstancesResultSourceParamsResult(
+            Outputs.GetAiSearchInstancesResultSourceParamsD1Result d1,
+
             ImmutableArray<string> excludeItems,
 
             ImmutableArray<string> includeItems,
@@ -31,6 +37,7 @@ namespace Pulumi.Cloudflare.Outputs
 
             Outputs.GetAiSearchInstancesResultSourceParamsWebCrawlerResult webCrawler)
         {
+            D1 = d1;
             ExcludeItems = excludeItems;
             IncludeItems = includeItems;
             Prefix = prefix;

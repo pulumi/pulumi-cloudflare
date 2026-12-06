@@ -12,8 +12,11 @@ namespace Pulumi.Cloudflare
     /// <summary>
     /// Accepted Permissions
     /// 
+    /// - `AI Gateway Metadata Read`
     /// - `AI Gateway Read`
     /// - `AI Gateway Write`
+    /// - `AI Search Index Engine`
+    /// - `Auto Rag Write Run Engine`
     /// 
     /// ## Example Usage
     /// 
@@ -89,6 +92,7 @@ namespace Pulumi.Cloudflare
     ///         LogManagementStrategy = "STOP_INSERTING",
     ///         Logpush = true,
     ///         LogpushPublicKey = "xxxxxxxxxxxxxxxx",
+    ///         MultiproviderEnabled = true,
     ///         Otels = new[]
     ///         {
     ///             new Cloudflare.Inputs.AiGatewayOtelArgs
@@ -226,6 +230,12 @@ namespace Pulumi.Cloudflare
         [Output("guardrails")]
         public Output<Outputs.AiGatewayGuardrails?> Guardrails { get; private set; } = null!;
 
+        /// <summary>
+        /// Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+        /// </summary>
+        [Output("internalId")]
+        public Output<string> InternalId { get; private set; } = null!;
+
         [Output("isDefault")]
         public Output<bool> IsDefault { get; private set; } = null!;
 
@@ -249,6 +259,12 @@ namespace Pulumi.Cloudflare
 
         [Output("modifiedAt")]
         public Output<string> ModifiedAt { get; private set; } = null!;
+
+        /// <summary>
+        /// Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+        /// </summary>
+        [Output("multiproviderEnabled")]
+        public Output<bool> MultiproviderEnabled { get; private set; } = null!;
 
         [Output("otels")]
         public Output<ImmutableArray<Outputs.AiGatewayOtel>> Otels { get; private set; } = null!;
@@ -406,6 +422,12 @@ namespace Pulumi.Cloudflare
         [Input("logpushPublicKey")]
         public Input<string>? LogpushPublicKey { get; set; }
 
+        /// <summary>
+        /// Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+        /// </summary>
+        [Input("multiproviderEnabled")]
+        public Input<bool>? MultiproviderEnabled { get; set; }
+
         [Input("otels")]
         private InputList<Inputs.AiGatewayOtelArgs>? _otels;
         public InputList<Inputs.AiGatewayOtelArgs> Otels
@@ -528,6 +550,12 @@ namespace Pulumi.Cloudflare
         [Input("guardrails")]
         public Input<Inputs.AiGatewayGuardrailsGetArgs>? Guardrails { get; set; }
 
+        /// <summary>
+        /// Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+        /// </summary>
+        [Input("internalId")]
+        public Input<string>? InternalId { get; set; }
+
         [Input("isDefault")]
         public Input<bool>? IsDefault { get; set; }
 
@@ -551,6 +579,12 @@ namespace Pulumi.Cloudflare
 
         [Input("modifiedAt")]
         public Input<string>? ModifiedAt { get; set; }
+
+        /// <summary>
+        /// Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+        /// </summary>
+        [Input("multiproviderEnabled")]
+        public Input<bool>? MultiproviderEnabled { get; set; }
 
         [Input("otels")]
         private InputList<Inputs.AiGatewayOtelGetArgs>? _otels;

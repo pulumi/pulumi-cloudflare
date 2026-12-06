@@ -79,6 +79,7 @@ class _R2DataCatalogState:
                  account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  bucket: pulumi.Input[Optional[_builtins.str]] = None,
                  bucket_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 catalog_uri: pulumi.Input[Optional[_builtins.str]] = None,
                  credential: pulumi.Input[Optional['R2DataCatalogCredentialArgs']] = None,
                  credential_status: pulumi.Input[Optional[_builtins.str]] = None,
                  jurisdiction: pulumi.Input[Optional[_builtins.str]] = None,
@@ -91,6 +92,7 @@ class _R2DataCatalogState:
         :param pulumi.Input[_builtins.str] account_id: Use this to identify the account.
         :param pulumi.Input[_builtins.str] bucket: Specifies the associated R2 bucket name.
         :param pulumi.Input[_builtins.str] bucket_name: Specifies the R2 bucket name.
+        :param pulumi.Input[_builtins.str] catalog_uri: Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
         :param pulumi.Input['R2DataCatalogCredentialArgs'] credential: Contains request to store catalog credentials.
         :param pulumi.Input[_builtins.str] credential_status: Shows the credential configuration status.
                Available values: "present", "absent".
@@ -106,6 +108,8 @@ class _R2DataCatalogState:
             pulumi.set(__self__, "bucket", bucket)
         if bucket_name is not None:
             pulumi.set(__self__, "bucket_name", bucket_name)
+        if catalog_uri is not None:
+            pulumi.set(__self__, "catalog_uri", catalog_uri)
         if credential is not None:
             pulumi.set(__self__, "credential", credential)
         if credential_status is not None:
@@ -154,6 +158,18 @@ class _R2DataCatalogState:
     @bucket_name.setter
     def bucket_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "bucket_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="catalogUri")
+    def catalog_uri(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+        """
+        return pulumi.get(self, "catalog_uri")
+
+    @catalog_uri.setter
+    def catalog_uri(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "catalog_uri", value)
 
     @_builtins.property
     @pulumi.getter
@@ -245,6 +261,7 @@ class R2DataCatalog(pulumi.CustomResource):
 
         - `Workers R2 Data Catalog Read`
         - `Workers R2 Data Catalog Write`
+        - `Workers R2 SQL Read`
 
         ## Example Usage
 
@@ -284,6 +301,7 @@ class R2DataCatalog(pulumi.CustomResource):
 
         - `Workers R2 Data Catalog Read`
         - `Workers R2 Data Catalog Write`
+        - `Workers R2 SQL Read`
 
         ## Example Usage
 
@@ -341,6 +359,7 @@ class R2DataCatalog(pulumi.CustomResource):
             __props__.__dict__["bucket_name"] = bucket_name
             __props__.__dict__["credential"] = credential
             __props__.__dict__["bucket"] = None
+            __props__.__dict__["catalog_uri"] = None
             __props__.__dict__["credential_status"] = None
             __props__.__dict__["jurisdiction"] = None
             __props__.__dict__["maintenance_config"] = None
@@ -359,6 +378,7 @@ class R2DataCatalog(pulumi.CustomResource):
             account_id: pulumi.Input[Optional[_builtins.str]] = None,
             bucket: pulumi.Input[Optional[_builtins.str]] = None,
             bucket_name: pulumi.Input[Optional[_builtins.str]] = None,
+            catalog_uri: pulumi.Input[Optional[_builtins.str]] = None,
             credential: pulumi.Input[Optional[Union['R2DataCatalogCredentialArgs', 'R2DataCatalogCredentialArgsDict', 'outputs.R2DataCatalogCredential']]] = None,
             credential_status: pulumi.Input[Optional[_builtins.str]] = None,
             jurisdiction: pulumi.Input[Optional[_builtins.str]] = None,
@@ -375,6 +395,7 @@ class R2DataCatalog(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] account_id: Use this to identify the account.
         :param pulumi.Input[_builtins.str] bucket: Specifies the associated R2 bucket name.
         :param pulumi.Input[_builtins.str] bucket_name: Specifies the R2 bucket name.
+        :param pulumi.Input[_builtins.str] catalog_uri: Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
         :param pulumi.Input[Union['R2DataCatalogCredentialArgs', 'R2DataCatalogCredentialArgsDict', 'outputs.R2DataCatalogCredential']] credential: Contains request to store catalog credentials.
         :param pulumi.Input[_builtins.str] credential_status: Shows the credential configuration status.
                Available values: "present", "absent".
@@ -391,6 +412,7 @@ class R2DataCatalog(pulumi.CustomResource):
         __props__.__dict__["account_id"] = account_id
         __props__.__dict__["bucket"] = bucket
         __props__.__dict__["bucket_name"] = bucket_name
+        __props__.__dict__["catalog_uri"] = catalog_uri
         __props__.__dict__["credential"] = credential
         __props__.__dict__["credential_status"] = credential_status
         __props__.__dict__["jurisdiction"] = jurisdiction
@@ -405,6 +427,7 @@ class R2DataCatalog(pulumi.CustomResource):
             account_id: pulumi.Input[Optional[_builtins.str]] = None,
             bucket: pulumi.Input[Optional[_builtins.str]] = None,
             bucket_name: pulumi.Input[Optional[_builtins.str]] = None,
+            catalog_uri: pulumi.Input[Optional[_builtins.str]] = None,
             credential: pulumi.Input[Optional[Union['R2DataCatalogCredentialArgs', 'R2DataCatalogCredentialArgsDict', 'outputs.R2DataCatalogCredential']]] = None,
             credential_status: pulumi.Input[Optional[_builtins.str]] = None,
             jurisdiction: pulumi.Input[Optional[_builtins.str]] = None,
@@ -415,6 +438,7 @@ class R2DataCatalog(pulumi.CustomResource):
         __props__["accountId"] = account_id
         __props__["bucket"] = bucket
         __props__["bucketName"] = bucket_name
+        __props__["catalogUri"] = catalog_uri
         __props__["credential"] = credential
         __props__["credentialStatus"] = credential_status
         __props__["jurisdiction"] = jurisdiction
@@ -446,6 +470,14 @@ class R2DataCatalog(pulumi.CustomResource):
         Specifies the R2 bucket name.
         """
         return pulumi.get(self, "bucket_name")
+
+    @_builtins.property
+    @pulumi.getter(name="catalogUri")
+    def catalog_uri(self) -> pulumi.Output[_builtins.str]:
+        """
+        Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+        """
+        return pulumi.get(self, "catalog_uri")
 
     @_builtins.property
     @pulumi.getter

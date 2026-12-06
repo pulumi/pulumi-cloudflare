@@ -71,6 +71,9 @@ export interface GetWorkersScriptResult {
      * Name of the script.
      */
     readonly id: string;
+    /**
+     * The script of a Worker in service worker syntax.
+     */
     readonly script: string;
     /**
      * Name of the script.

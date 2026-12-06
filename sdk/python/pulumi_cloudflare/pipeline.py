@@ -80,6 +80,7 @@ class _PipelineState:
                  failure_reason: pulumi.Input[Optional[_builtins.str]] = None,
                  modified_at: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 outdated: pulumi.Input[Optional[_builtins.bool]] = None,
                  sql: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  tables: pulumi.Input[Optional[Sequence[pulumi.Input['PipelineTableArgs']]]] = None):
@@ -89,6 +90,7 @@ class _PipelineState:
         :param pulumi.Input[_builtins.str] account_id: Specifies the public ID of the account.
         :param pulumi.Input[_builtins.str] failure_reason: Indicates the reason for the failure of the Pipeline.
         :param pulumi.Input[_builtins.str] name: Specifies the name of the Pipeline.
+        :param pulumi.Input[_builtins.bool] outdated: Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
         :param pulumi.Input[_builtins.str] sql: Specifies SQL for the Pipeline processing flow.
         :param pulumi.Input[_builtins.str] status: Indicates the current status of the Pipeline.
         :param pulumi.Input[Sequence[pulumi.Input['PipelineTableArgs']]] tables: List of streams and sinks used by this pipeline.
@@ -103,6 +105,8 @@ class _PipelineState:
             pulumi.set(__self__, "modified_at", modified_at)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if outdated is not None:
+            pulumi.set(__self__, "outdated", outdated)
         if sql is not None:
             pulumi.set(__self__, "sql", sql)
         if status is not None:
@@ -163,6 +167,18 @@ class _PipelineState:
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def outdated(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+        """
+        return pulumi.get(self, "outdated")
+
+    @outdated.setter
+    def outdated(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "outdated", value)
 
     @_builtins.property
     @pulumi.getter
@@ -312,6 +328,7 @@ class Pipeline(pulumi.CustomResource):
             __props__.__dict__["created_at"] = None
             __props__.__dict__["failure_reason"] = None
             __props__.__dict__["modified_at"] = None
+            __props__.__dict__["outdated"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["tables"] = None
         super(Pipeline, __self__).__init__(
@@ -329,6 +346,7 @@ class Pipeline(pulumi.CustomResource):
             failure_reason: pulumi.Input[Optional[_builtins.str]] = None,
             modified_at: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            outdated: pulumi.Input[Optional[_builtins.bool]] = None,
             sql: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tables: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PipelineTableArgs', 'PipelineTableArgsDict', 'outputs.PipelineTable']]]]] = None) -> 'Pipeline':
@@ -342,6 +360,7 @@ class Pipeline(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] account_id: Specifies the public ID of the account.
         :param pulumi.Input[_builtins.str] failure_reason: Indicates the reason for the failure of the Pipeline.
         :param pulumi.Input[_builtins.str] name: Specifies the name of the Pipeline.
+        :param pulumi.Input[_builtins.bool] outdated: Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
         :param pulumi.Input[_builtins.str] sql: Specifies SQL for the Pipeline processing flow.
         :param pulumi.Input[_builtins.str] status: Indicates the current status of the Pipeline.
         :param pulumi.Input[Sequence[pulumi.Input[Union['PipelineTableArgs', 'PipelineTableArgsDict', 'outputs.PipelineTable']]]] tables: List of streams and sinks used by this pipeline.
@@ -355,6 +374,7 @@ class Pipeline(pulumi.CustomResource):
         __props__.__dict__["failure_reason"] = failure_reason
         __props__.__dict__["modified_at"] = modified_at
         __props__.__dict__["name"] = name
+        __props__.__dict__["outdated"] = outdated
         __props__.__dict__["sql"] = sql
         __props__.__dict__["status"] = status
         __props__.__dict__["tables"] = tables
@@ -368,6 +388,7 @@ class Pipeline(pulumi.CustomResource):
             failure_reason: pulumi.Input[Optional[_builtins.str]] = None,
             modified_at: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            outdated: pulumi.Input[Optional[_builtins.bool]] = None,
             sql: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tables: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PipelineTableArgs', 'PipelineTableArgsDict', 'outputs.PipelineTable']]]]] = None) -> pulumi.Output[bool]:
@@ -377,6 +398,7 @@ class Pipeline(pulumi.CustomResource):
         __props__["failureReason"] = failure_reason
         __props__["modifiedAt"] = modified_at
         __props__["name"] = name
+        __props__["outdated"] = outdated
         __props__["sql"] = sql
         __props__["status"] = status
         __props__["tables"] = tables
@@ -415,6 +437,14 @@ class Pipeline(pulumi.CustomResource):
         Specifies the name of the Pipeline.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def outdated(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+        """
+        return pulumi.get(self, "outdated")
 
     @_builtins.property
     @pulumi.getter

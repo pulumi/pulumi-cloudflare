@@ -14,7 +14,7 @@ namespace Pulumi.Cloudflare.Outputs
     public sealed class GetEmailRoutingRulesResultMatcherResult
     {
         /// <summary>
-        /// Field for type matcher.
+        /// Field for type matcher. Required for `Literal` matchers, and must be `To`.
         /// Available values: "to".
         /// </summary>
         public readonly string Field;

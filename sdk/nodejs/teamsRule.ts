@@ -7,6 +7,11 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
+ * Accepted Permissions
+ *
+ * - `Zero Trust Read`
+ * - `Zero Trust Write`
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -212,7 +217,7 @@ export class TeamsRule extends pulumi.CustomResource {
     /**
      * Specify the rule description.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    declare public readonly description: pulumi.Output<string>;
     /**
      * Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
      */
@@ -222,9 +227,9 @@ export class TeamsRule extends pulumi.CustomResource {
      */
     declare public readonly enabled: pulumi.Output<boolean>;
     /**
-     * Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+     * Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
      */
-    declare public readonly expiration: pulumi.Output<outputs.TeamsRuleExpiration>;
+    declare public readonly expiration: pulumi.Output<outputs.TeamsRuleExpiration | undefined>;
     /**
      * Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
      */
@@ -248,11 +253,11 @@ export class TeamsRule extends pulumi.CustomResource {
     /**
      * Defines settings for this rule. Settings apply only to specific rule types and must use compatible selectors. If Terraform detects drift, confirm the setting supports your rule type and check whether the API modifies the value. Use API-returned values in your configuration to prevent drift.
      */
-    declare public readonly ruleSettings: pulumi.Output<outputs.TeamsRuleRuleSettings>;
+    declare public readonly ruleSettings: pulumi.Output<outputs.TeamsRuleRuleSettings | undefined>;
     /**
      * Defines the schedule for activating DNS policies. Settable only for `dns` and `dnsResolver` rules.
      */
-    declare public readonly schedule: pulumi.Output<outputs.TeamsRuleSchedule>;
+    declare public readonly schedule: pulumi.Output<outputs.TeamsRuleSchedule | undefined>;
     /**
      * Indicate that this rule is sharable via the Orgs API.
      */
@@ -383,7 +388,7 @@ export interface TeamsRuleState {
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+     * Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
      */
     expiration?: pulumi.Input<inputs.TeamsRuleExpiration | undefined>;
     /**
@@ -463,7 +468,7 @@ export interface TeamsRuleArgs {
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+     * Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
      */
     expiration?: pulumi.Input<inputs.TeamsRuleExpiration | undefined>;
     /**

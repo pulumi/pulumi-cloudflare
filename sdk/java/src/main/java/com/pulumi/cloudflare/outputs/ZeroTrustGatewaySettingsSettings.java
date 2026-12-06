@@ -15,10 +15,13 @@ import com.pulumi.cloudflare.outputs.ZeroTrustGatewaySettingsSettingsFips;
 import com.pulumi.cloudflare.outputs.ZeroTrustGatewaySettingsSettingsHostSelector;
 import com.pulumi.cloudflare.outputs.ZeroTrustGatewaySettingsSettingsInspection;
 import com.pulumi.cloudflare.outputs.ZeroTrustGatewaySettingsSettingsProtocolDetection;
+import com.pulumi.cloudflare.outputs.ZeroTrustGatewaySettingsSettingsRegions;
 import com.pulumi.cloudflare.outputs.ZeroTrustGatewaySettingsSettingsSandbox;
 import com.pulumi.cloudflare.outputs.ZeroTrustGatewaySettingsSettingsTlsDecrypt;
 import com.pulumi.core.annotations.CustomType;
 import java.lang.Integer;
+import java.lang.String;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -93,6 +96,11 @@ public final class ZeroTrustGatewaySettingsSettings {
      * 
      */
     private @Nullable ZeroTrustGatewaySettingsSettingsProtocolDetection protocolDetection;
+    /**
+     * @return Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+     * 
+     */
+    private @Nullable Map<String,ZeroTrustGatewaySettingsSettingsRegions> regions;
     /**
      * @return Specify whether to enable the sandbox.
      * 
@@ -200,6 +208,13 @@ public final class ZeroTrustGatewaySettingsSettings {
         return Optional.ofNullable(this.protocolDetection);
     }
     /**
+     * @return Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+     * 
+     */
+    public Map<String,ZeroTrustGatewaySettingsSettingsRegions> regions() {
+        return this.regions == null ? Map.of() : this.regions;
+    }
+    /**
      * @return Specify whether to enable the sandbox.
      * 
      */
@@ -236,6 +251,7 @@ public final class ZeroTrustGatewaySettingsSettings {
         private @Nullable ZeroTrustGatewaySettingsSettingsInspection inspection;
         private @Nullable Integer maxTtlSecs;
         private @Nullable ZeroTrustGatewaySettingsSettingsProtocolDetection protocolDetection;
+        private @Nullable Map<String,ZeroTrustGatewaySettingsSettingsRegions> regions;
         private @Nullable ZeroTrustGatewaySettingsSettingsSandbox sandbox;
         private @Nullable ZeroTrustGatewaySettingsSettingsTlsDecrypt tlsDecrypt;
         public Builder() {}
@@ -254,6 +270,7 @@ public final class ZeroTrustGatewaySettingsSettings {
     	      this.inspection = defaults.inspection;
     	      this.maxTtlSecs = defaults.maxTtlSecs;
     	      this.protocolDetection = defaults.protocolDetection;
+    	      this.regions = defaults.regions;
     	      this.sandbox = defaults.sandbox;
     	      this.tlsDecrypt = defaults.tlsDecrypt;
         }
@@ -337,6 +354,12 @@ public final class ZeroTrustGatewaySettingsSettings {
             return this;
         }
         @CustomType.Setter
+        public Builder regions(@Nullable Map<String,ZeroTrustGatewaySettingsSettingsRegions> regions) {
+
+            this.regions = regions;
+            return this;
+        }
+        @CustomType.Setter
         public Builder sandbox(@Nullable ZeroTrustGatewaySettingsSettingsSandbox sandbox) {
 
             this.sandbox = sandbox;
@@ -363,6 +386,7 @@ public final class ZeroTrustGatewaySettingsSettings {
             _resultValue.inspection = inspection;
             _resultValue.maxTtlSecs = maxTtlSecs;
             _resultValue.protocolDetection = protocolDetection;
+            _resultValue.regions = regions;
             _resultValue.sandbox = sandbox;
             _resultValue.tlsDecrypt = tlsDecrypt;
             return _resultValue;

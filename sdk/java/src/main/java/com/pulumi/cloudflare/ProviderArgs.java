@@ -5,6 +5,7 @@ package com.pulumi.cloudflare;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -91,6 +92,66 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Maximum retry delay in whole seconds. Defaults to 30. Must be at least min_backoff. A `Retry-After` or `Retry-After-Ms` header from the API takes precedence and is not capped. Alternatively, can be configured using the `CLOUDFLARE_V5_MAX_BACKOFF` environment variable. Explicit configuration takes precedence. Legacy v4 request-policy environment variables are ignored.
+     * 
+     */
+    @Import(name="maxBackoff", json=true)
+    private @Nullable Output<Integer> maxBackoff;
+
+    /**
+     * @return Maximum retry delay in whole seconds. Defaults to 30. Must be at least min_backoff. A `Retry-After` or `Retry-After-Ms` header from the API takes precedence and is not capped. Alternatively, can be configured using the `CLOUDFLARE_V5_MAX_BACKOFF` environment variable. Explicit configuration takes precedence. Legacy v4 request-policy environment variables are ignored.
+     * 
+     */
+    public Optional<Output<Integer>> maxBackoff() {
+        return Optional.ofNullable(this.maxBackoff);
+    }
+
+    /**
+     * Initial retry delay in whole seconds. Defaults to 1. The delay doubles on each retry up to max_backoff, less up to a quarter of it as jitter. A `Retry-After` or `Retry-After-Ms` header from the API takes precedence. Set both minBackoff and maxBackoff to 0 for immediate retries. Alternatively, can be configured using the `CLOUDFLARE_V5_MIN_BACKOFF` environment variable. Explicit configuration takes precedence. Legacy v4 request-policy environment variables are ignored.
+     * 
+     */
+    @Import(name="minBackoff", json=true)
+    private @Nullable Output<Integer> minBackoff;
+
+    /**
+     * @return Initial retry delay in whole seconds. Defaults to 1. The delay doubles on each retry up to max_backoff, less up to a quarter of it as jitter. A `Retry-After` or `Retry-After-Ms` header from the API takes precedence. Set both minBackoff and maxBackoff to 0 for immediate retries. Alternatively, can be configured using the `CLOUDFLARE_V5_MIN_BACKOFF` environment variable. Explicit configuration takes precedence. Legacy v4 request-policy environment variables are ignored.
+     * 
+     */
+    public Optional<Output<Integer>> minBackoff() {
+        return Optional.ofNullable(this.minBackoff);
+    }
+
+    /**
+     * Maximum retries after the initial attempt (0 through 35) for connection errors and 408, 409, 429 and 5xx responses. Defaults to 4. Set to 0 to turn retries off. The upper bound prevents duration overflow in the current SDK&#39;s connection-error backoff. Alternatively, can be configured using the `CLOUDFLARE_V5_RETRIES` environment variable. Explicit configuration takes precedence. Legacy v4 request-policy environment variables are ignored.
+     * 
+     */
+    @Import(name="retries", json=true)
+    private @Nullable Output<Integer> retries;
+
+    /**
+     * @return Maximum retries after the initial attempt (0 through 35) for connection errors and 408, 409, 429 and 5xx responses. Defaults to 4. Set to 0 to turn retries off. The upper bound prevents duration overflow in the current SDK&#39;s connection-error backoff. Alternatively, can be configured using the `CLOUDFLARE_V5_RETRIES` environment variable. Explicit configuration takes precedence. Legacy v4 request-policy environment variables are ignored.
+     * 
+     */
+    public Optional<Output<Integer>> retries() {
+        return Optional.ofNullable(this.retries);
+    }
+
+    /**
+     * Requests per second, shared by every resource, data source and retry in this provider instance, with a burst of one. Defaults to 4, which matches the API limit of 1200 requests per 5 minutes per user. Set to 0 to turn pacing off. Alternatively, can be configured using the `CLOUDFLARE_V5_RPS` environment variable. Explicit configuration takes precedence. Legacy v4 request-policy environment variables are ignored.
+     * 
+     */
+    @Import(name="rps", json=true)
+    private @Nullable Output<Integer> rps;
+
+    /**
+     * @return Requests per second, shared by every resource, data source and retry in this provider instance, with a burst of one. Defaults to 4, which matches the API limit of 1200 requests per 5 minutes per user. Set to 0 to turn pacing off. Alternatively, can be configured using the `CLOUDFLARE_V5_RPS` environment variable. Explicit configuration takes precedence. Legacy v4 request-policy environment variables are ignored.
+     * 
+     */
+    public Optional<Output<Integer>> rps() {
+        return Optional.ofNullable(this.rps);
+    }
+
+    /**
      * A value appended to the HTTP User Agent sent with every API call, used to identify the tool making the request. Defaults to `pulumi/&lt;version&gt;`. Set it to a value of your own to identify your traffic differently, or to the empty string to remove the Pulumi identifier entirely. Alternatively, can be configured using the `CLOUDFLARE_USER_AGENT_OPERATOR_SUFFIX` environment variable.
      * 
      */
@@ -113,6 +174,10 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         this.apiUserServiceKey = $.apiUserServiceKey;
         this.baseUrl = $.baseUrl;
         this.email = $.email;
+        this.maxBackoff = $.maxBackoff;
+        this.minBackoff = $.minBackoff;
+        this.retries = $.retries;
+        this.rps = $.rps;
         this.userAgentOperatorSuffix = $.userAgentOperatorSuffix;
     }
 
@@ -237,6 +302,90 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder email(String email) {
             return email(Output.of(email));
+        }
+
+        /**
+         * @param maxBackoff Maximum retry delay in whole seconds. Defaults to 30. Must be at least min_backoff. A `Retry-After` or `Retry-After-Ms` header from the API takes precedence and is not capped. Alternatively, can be configured using the `CLOUDFLARE_V5_MAX_BACKOFF` environment variable. Explicit configuration takes precedence. Legacy v4 request-policy environment variables are ignored.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder maxBackoff(@Nullable Output<Integer> maxBackoff) {
+            $.maxBackoff = maxBackoff;
+            return this;
+        }
+
+        /**
+         * @param maxBackoff Maximum retry delay in whole seconds. Defaults to 30. Must be at least min_backoff. A `Retry-After` or `Retry-After-Ms` header from the API takes precedence and is not capped. Alternatively, can be configured using the `CLOUDFLARE_V5_MAX_BACKOFF` environment variable. Explicit configuration takes precedence. Legacy v4 request-policy environment variables are ignored.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder maxBackoff(Integer maxBackoff) {
+            return maxBackoff(Output.of(maxBackoff));
+        }
+
+        /**
+         * @param minBackoff Initial retry delay in whole seconds. Defaults to 1. The delay doubles on each retry up to max_backoff, less up to a quarter of it as jitter. A `Retry-After` or `Retry-After-Ms` header from the API takes precedence. Set both minBackoff and maxBackoff to 0 for immediate retries. Alternatively, can be configured using the `CLOUDFLARE_V5_MIN_BACKOFF` environment variable. Explicit configuration takes precedence. Legacy v4 request-policy environment variables are ignored.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder minBackoff(@Nullable Output<Integer> minBackoff) {
+            $.minBackoff = minBackoff;
+            return this;
+        }
+
+        /**
+         * @param minBackoff Initial retry delay in whole seconds. Defaults to 1. The delay doubles on each retry up to max_backoff, less up to a quarter of it as jitter. A `Retry-After` or `Retry-After-Ms` header from the API takes precedence. Set both minBackoff and maxBackoff to 0 for immediate retries. Alternatively, can be configured using the `CLOUDFLARE_V5_MIN_BACKOFF` environment variable. Explicit configuration takes precedence. Legacy v4 request-policy environment variables are ignored.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder minBackoff(Integer minBackoff) {
+            return minBackoff(Output.of(minBackoff));
+        }
+
+        /**
+         * @param retries Maximum retries after the initial attempt (0 through 35) for connection errors and 408, 409, 429 and 5xx responses. Defaults to 4. Set to 0 to turn retries off. The upper bound prevents duration overflow in the current SDK&#39;s connection-error backoff. Alternatively, can be configured using the `CLOUDFLARE_V5_RETRIES` environment variable. Explicit configuration takes precedence. Legacy v4 request-policy environment variables are ignored.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder retries(@Nullable Output<Integer> retries) {
+            $.retries = retries;
+            return this;
+        }
+
+        /**
+         * @param retries Maximum retries after the initial attempt (0 through 35) for connection errors and 408, 409, 429 and 5xx responses. Defaults to 4. Set to 0 to turn retries off. The upper bound prevents duration overflow in the current SDK&#39;s connection-error backoff. Alternatively, can be configured using the `CLOUDFLARE_V5_RETRIES` environment variable. Explicit configuration takes precedence. Legacy v4 request-policy environment variables are ignored.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder retries(Integer retries) {
+            return retries(Output.of(retries));
+        }
+
+        /**
+         * @param rps Requests per second, shared by every resource, data source and retry in this provider instance, with a burst of one. Defaults to 4, which matches the API limit of 1200 requests per 5 minutes per user. Set to 0 to turn pacing off. Alternatively, can be configured using the `CLOUDFLARE_V5_RPS` environment variable. Explicit configuration takes precedence. Legacy v4 request-policy environment variables are ignored.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder rps(@Nullable Output<Integer> rps) {
+            $.rps = rps;
+            return this;
+        }
+
+        /**
+         * @param rps Requests per second, shared by every resource, data source and retry in this provider instance, with a burst of one. Defaults to 4, which matches the API limit of 1200 requests per 5 minutes per user. Set to 0 to turn pacing off. Alternatively, can be configured using the `CLOUDFLARE_V5_RPS` environment variable. Explicit configuration takes precedence. Legacy v4 request-policy environment variables are ignored.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder rps(Integer rps) {
+            return rps(Output.of(rps));
         }
 
         /**

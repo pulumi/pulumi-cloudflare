@@ -14,8 +14,12 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `Access: Keys Read`
+        /// - `Access: Keys Write`
         /// - `Access: Organizations, Identity Providers, and Groups Read`
         /// - `Access: Organizations, Identity Providers, and Groups Write`
+        /// - `Zero Trust Read`
+        /// - `Zero Trust Write`
         /// 
         /// ## Example Usage
         /// 
@@ -41,8 +45,12 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `Access: Keys Read`
+        /// - `Access: Keys Write`
         /// - `Access: Organizations, Identity Providers, and Groups Read`
         /// - `Access: Organizations, Identity Providers, and Groups Write`
+        /// - `Zero Trust Read`
+        /// - `Zero Trust Write`
         /// 
         /// ## Example Usage
         /// 
@@ -68,8 +76,12 @@ namespace Pulumi.Cloudflare
         /// <summary>
         /// Accepted Permissions
         /// 
+        /// - `Access: Keys Read`
+        /// - `Access: Keys Write`
         /// - `Access: Organizations, Identity Providers, and Groups Read`
         /// - `Access: Organizations, Identity Providers, and Groups Write`
+        /// - `Zero Trust Read`
+        /// - `Zero Trust Write`
         /// 
         /// ## Example Usage
         /// 

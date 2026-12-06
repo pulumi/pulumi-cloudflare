@@ -14,7 +14,6 @@ import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.Boolean;
 import java.lang.String;
-import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
@@ -211,14 +210,14 @@ public class BotManagement extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="botPreferenceSyncEnabled", refs={Boolean.class}, tree="[0]")
-    private Output</* @Nullable */ Boolean> botPreferenceSyncEnabled;
+    private Output<Boolean> botPreferenceSyncEnabled;
 
     /**
      * @return Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone&#39;s AI Search, AI User, and AI Training preferences.
      * 
      */
-    public Output<Optional<Boolean>> botPreferenceSyncEnabled() {
-        return Codegen.optional(this.botPreferenceSyncEnabled);
+    public Output<Boolean> botPreferenceSyncEnabled() {
+        return this.botPreferenceSyncEnabled;
     }
     /**
      * Specifies the Robots Access Control License variant to use.

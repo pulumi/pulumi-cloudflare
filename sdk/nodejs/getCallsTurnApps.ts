@@ -11,6 +11,9 @@ import * as utilities from "./utilities";
  *
  * - `Calls Read`
  * - `Calls Write`
+ * - `Realtime`
+ * - `Realtime Admin`
+ * - `Realtime Read`
  *
  * ## Example Usage
  *
@@ -68,6 +71,9 @@ export interface GetCallsTurnAppsResult {
  *
  * - `Calls Read`
  * - `Calls Write`
+ * - `Realtime`
+ * - `Realtime Admin`
+ * - `Realtime Read`
  *
  * ## Example Usage
  *

@@ -49,14 +49,29 @@ public final class ZeroTrustGatewayCertificateArgs extends com.pulumi.resources.
     }
 
     /**
-     * Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+     * Pin the generated certificate authority&#39;s key material to one of the account&#39;s selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+     * 
+     */
+    @Import(name="region")
+    private @Nullable Output<String> region;
+
+    /**
+     * @return Pin the generated certificate authority&#39;s key material to one of the account&#39;s selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+     * 
+     */
+    public Optional<Output<String>> region() {
+        return Optional.ofNullable(this.region);
+    }
+
+    /**
+     * Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
      * 
      */
     @Import(name="validityPeriodDays")
     private @Nullable Output<Integer> validityPeriodDays;
 
     /**
-     * @return Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+     * @return Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
      * 
      */
     public Optional<Output<Integer>> validityPeriodDays() {
@@ -68,6 +83,7 @@ public final class ZeroTrustGatewayCertificateArgs extends com.pulumi.resources.
     private ZeroTrustGatewayCertificateArgs(ZeroTrustGatewayCertificateArgs $) {
         this.accountId = $.accountId;
         this.activate = $.activate;
+        this.region = $.region;
         this.validityPeriodDays = $.validityPeriodDays;
     }
 
@@ -132,7 +148,28 @@ public final class ZeroTrustGatewayCertificateArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param validityPeriodDays Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+         * @param region Pin the generated certificate authority&#39;s key material to one of the account&#39;s selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder region(@Nullable Output<String> region) {
+            $.region = region;
+            return this;
+        }
+
+        /**
+         * @param region Pin the generated certificate authority&#39;s key material to one of the account&#39;s selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder region(String region) {
+            return region(Output.of(region));
+        }
+
+        /**
+         * @param validityPeriodDays Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
          * 
          * @return builder
          * 
@@ -143,7 +180,7 @@ public final class ZeroTrustGatewayCertificateArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param validityPeriodDays Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+         * @param validityPeriodDays Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
          * 
          * @return builder
          * 

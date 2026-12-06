@@ -7,6 +7,11 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `Workers Admin`
+ * - `Workers Content Read-Only`
+ * - `Workers Editor`
+ * - `Workers Metadata Read-Only`
+ * - `Workers Namespace Admin`
  * - `Workers Scripts Read`
  * - `Workers Scripts Write`
  * - `Workers Tail Read`
@@ -20,6 +25,7 @@ import * as utilities from "./utilities";
  * const exampleWorkersForPlatformsDispatchNamespace = new cloudflare.WorkersForPlatformsDispatchNamespace("example_workers_for_platforms_dispatch_namespace", {
  *     accountId: "023e105f4ecef8ad9ca31a8372d0c353",
  *     name: "my-dispatch-namespace",
+ *     trustedWorkers: false,
  * });
  * ```
  *
@@ -110,7 +116,7 @@ export class WorkersForPlatformsNamespace extends pulumi.CustomResource {
     /**
      * Whether the Workers in the namespace are executed in a "trusted" manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are "untrusted".
      */
-    declare public /*out*/ readonly trustedWorkers: pulumi.Output<boolean>;
+    declare public readonly trustedWorkers: pulumi.Output<boolean>;
 
     /**
      * Create a WorkersForPlatformsNamespace resource with the given unique name, arguments, and options.
@@ -145,6 +151,7 @@ export class WorkersForPlatformsNamespace extends pulumi.CustomResource {
             }
             resourceInputs["accountId"] = args?.accountId;
             resourceInputs["name"] = args?.name;
+            resourceInputs["trustedWorkers"] = args?.trustedWorkers;
             resourceInputs["createdBy"] = undefined /*out*/;
             resourceInputs["createdOn"] = undefined /*out*/;
             resourceInputs["modifiedBy"] = undefined /*out*/;
@@ -152,7 +159,6 @@ export class WorkersForPlatformsNamespace extends pulumi.CustomResource {
             resourceInputs["namespaceId"] = undefined /*out*/;
             resourceInputs["namespaceName"] = undefined /*out*/;
             resourceInputs["scriptCount"] = undefined /*out*/;
-            resourceInputs["trustedWorkers"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const aliasOpts = { aliases: [{ type: "cloudflare:index/workersForPlatformsNamespace:WorkersForPlatformsNamespace" }] };
@@ -219,4 +225,8 @@ export interface WorkersForPlatformsNamespaceArgs {
      * The name of the dispatch namespace.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * Whether the Workers in the namespace are executed in a "trusted" manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are "untrusted".
+     */
+    trustedWorkers?: pulumi.Input<boolean | undefined>;
 }

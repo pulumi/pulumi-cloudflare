@@ -96,7 +96,7 @@ class GetEmailRoutingRuleResult:
     @pulumi.getter
     def matchers(self) -> Sequence['outputs.GetEmailRoutingRuleMatcherResult']:
         """
-        Matching patterns to forward to your actions.
+        Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
         """
         return pulumi.get(self, "matchers")
 

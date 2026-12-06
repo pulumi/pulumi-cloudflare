@@ -18,14 +18,14 @@ public final class WorkersScriptPlacementArgs extends com.pulumi.resources.Resou
     public static final WorkersScriptPlacementArgs Empty = new WorkersScriptPlacementArgs();
 
     /**
-     * TCP host and port for targeted placement.
+     * Not supported: setting it fails validation. Use mode=&#39;targeted&#39; and target = [{ host = &#34;db.example.com:5432&#34; }] instead.
      * 
      */
     @Import(name="host")
     private @Nullable Output<String> host;
 
     /**
-     * @return TCP host and port for targeted placement.
+     * @return Not supported: setting it fails validation. Use mode=&#39;targeted&#39; and target = [{ host = &#34;db.example.com:5432&#34; }] instead.
      * 
      */
     public Optional<Output<String>> host() {
@@ -33,14 +33,14 @@ public final class WorkersScriptPlacementArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * HTTP hostname for targeted placement.
+     * Not supported: setting it fails validation. Use mode=&#39;targeted&#39; and target = [{ hostname = &#34;api.example.com&#34; }] instead.
      * 
      */
     @Import(name="hostname")
     private @Nullable Output<String> hostname;
 
     /**
-     * @return HTTP hostname for targeted placement.
+     * @return Not supported: setting it fails validation. Use mode=&#39;targeted&#39; and target = [{ hostname = &#34;api.example.com&#34; }] instead.
      * 
      */
     public Optional<Output<String>> hostname() {
@@ -63,14 +63,16 @@ public final class WorkersScriptPlacementArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
+     * Placement mode. &#34;smart&#34; enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). &#34;targeted&#34; runs the Worker near the one entry in target, which is required.
+     * Available values: &#34;smart&#34;, &#34;targeted&#34;.
      * 
      */
     @Import(name="mode")
     private @Nullable Output<String> mode;
 
     /**
-     * @return Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
+     * @return Placement mode. &#34;smart&#34; enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). &#34;targeted&#34; runs the Worker near the one entry in target, which is required.
+     * Available values: &#34;smart&#34;, &#34;targeted&#34;.
      * 
      */
     public Optional<Output<String>> mode() {
@@ -78,14 +80,14 @@ public final class WorkersScriptPlacementArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Cloud region for targeted placement in format &#39;provider:region&#39;.
+     * Not supported: setting it fails validation. Use mode=&#39;targeted&#39; and target = [{ region = &#34;aws:us-east-1&#34; }] instead.
      * 
      */
     @Import(name="region")
     private @Nullable Output<String> region;
 
     /**
-     * @return Cloud region for targeted placement in format &#39;provider:region&#39;.
+     * @return Not supported: setting it fails validation. Use mode=&#39;targeted&#39; and target = [{ region = &#34;aws:us-east-1&#34; }] instead.
      * 
      */
     public Optional<Output<String>> region() {
@@ -94,7 +96,7 @@ public final class WorkersScriptPlacementArgs extends com.pulumi.resources.Resou
 
     /**
      * Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-     * Available values: &#34;SUCCESS&#34;, &#34;UNSUPPORTED_APPLICATION&#34;, &#34;INSUFFICIENT_INVOCATIONS&#34;.
+     * Available values: &#34;SUCCESS&#34;, &#34;UNSUPPORTED*APPLICATION&#34;, &#34;INSUFFICIENT*INVOCATIONS&#34;.
      * 
      */
     @Import(name="status")
@@ -102,7 +104,7 @@ public final class WorkersScriptPlacementArgs extends com.pulumi.resources.Resou
 
     /**
      * @return Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-     * Available values: &#34;SUCCESS&#34;, &#34;UNSUPPORTED_APPLICATION&#34;, &#34;INSUFFICIENT_INVOCATIONS&#34;.
+     * Available values: &#34;SUCCESS&#34;, &#34;UNSUPPORTED*APPLICATION&#34;, &#34;INSUFFICIENT*INVOCATIONS&#34;.
      * 
      */
     public Optional<Output<String>> status() {
@@ -110,14 +112,14 @@ public final class WorkersScriptPlacementArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Array of placement targets (currently limited to single target).
+     * Array of placement targets (currently limited to single target). Requires mode=&#39;targeted&#39;.
      * 
      */
     @Import(name="targets")
     private @Nullable Output<List<WorkersScriptPlacementTargetArgs>> targets;
 
     /**
-     * @return Array of placement targets (currently limited to single target).
+     * @return Array of placement targets (currently limited to single target). Requires mode=&#39;targeted&#39;.
      * 
      */
     public Optional<Output<List<WorkersScriptPlacementTargetArgs>>> targets() {
@@ -155,7 +157,7 @@ public final class WorkersScriptPlacementArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param host TCP host and port for targeted placement.
+         * @param host Not supported: setting it fails validation. Use mode=&#39;targeted&#39; and target = [{ host = &#34;db.example.com:5432&#34; }] instead.
          * 
          * @return builder
          * 
@@ -166,7 +168,7 @@ public final class WorkersScriptPlacementArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param host TCP host and port for targeted placement.
+         * @param host Not supported: setting it fails validation. Use mode=&#39;targeted&#39; and target = [{ host = &#34;db.example.com:5432&#34; }] instead.
          * 
          * @return builder
          * 
@@ -176,7 +178,7 @@ public final class WorkersScriptPlacementArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param hostname HTTP hostname for targeted placement.
+         * @param hostname Not supported: setting it fails validation. Use mode=&#39;targeted&#39; and target = [{ hostname = &#34;api.example.com&#34; }] instead.
          * 
          * @return builder
          * 
@@ -187,7 +189,7 @@ public final class WorkersScriptPlacementArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param hostname HTTP hostname for targeted placement.
+         * @param hostname Not supported: setting it fails validation. Use mode=&#39;targeted&#39; and target = [{ hostname = &#34;api.example.com&#34; }] instead.
          * 
          * @return builder
          * 
@@ -218,7 +220,8 @@ public final class WorkersScriptPlacementArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param mode Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
+         * @param mode Placement mode. &#34;smart&#34; enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). &#34;targeted&#34; runs the Worker near the one entry in target, which is required.
+         * Available values: &#34;smart&#34;, &#34;targeted&#34;.
          * 
          * @return builder
          * 
@@ -229,7 +232,8 @@ public final class WorkersScriptPlacementArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param mode Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
+         * @param mode Placement mode. &#34;smart&#34; enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). &#34;targeted&#34; runs the Worker near the one entry in target, which is required.
+         * Available values: &#34;smart&#34;, &#34;targeted&#34;.
          * 
          * @return builder
          * 
@@ -239,7 +243,7 @@ public final class WorkersScriptPlacementArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param region Cloud region for targeted placement in format &#39;provider:region&#39;.
+         * @param region Not supported: setting it fails validation. Use mode=&#39;targeted&#39; and target = [{ region = &#34;aws:us-east-1&#34; }] instead.
          * 
          * @return builder
          * 
@@ -250,7 +254,7 @@ public final class WorkersScriptPlacementArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param region Cloud region for targeted placement in format &#39;provider:region&#39;.
+         * @param region Not supported: setting it fails validation. Use mode=&#39;targeted&#39; and target = [{ region = &#34;aws:us-east-1&#34; }] instead.
          * 
          * @return builder
          * 
@@ -261,7 +265,7 @@ public final class WorkersScriptPlacementArgs extends com.pulumi.resources.Resou
 
         /**
          * @param status Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-         * Available values: &#34;SUCCESS&#34;, &#34;UNSUPPORTED_APPLICATION&#34;, &#34;INSUFFICIENT_INVOCATIONS&#34;.
+         * Available values: &#34;SUCCESS&#34;, &#34;UNSUPPORTED*APPLICATION&#34;, &#34;INSUFFICIENT*INVOCATIONS&#34;.
          * 
          * @return builder
          * 
@@ -273,7 +277,7 @@ public final class WorkersScriptPlacementArgs extends com.pulumi.resources.Resou
 
         /**
          * @param status Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-         * Available values: &#34;SUCCESS&#34;, &#34;UNSUPPORTED_APPLICATION&#34;, &#34;INSUFFICIENT_INVOCATIONS&#34;.
+         * Available values: &#34;SUCCESS&#34;, &#34;UNSUPPORTED*APPLICATION&#34;, &#34;INSUFFICIENT*INVOCATIONS&#34;.
          * 
          * @return builder
          * 
@@ -283,7 +287,7 @@ public final class WorkersScriptPlacementArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param targets Array of placement targets (currently limited to single target).
+         * @param targets Array of placement targets (currently limited to single target). Requires mode=&#39;targeted&#39;.
          * 
          * @return builder
          * 
@@ -294,7 +298,7 @@ public final class WorkersScriptPlacementArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param targets Array of placement targets (currently limited to single target).
+         * @param targets Array of placement targets (currently limited to single target). Requires mode=&#39;targeted&#39;.
          * 
          * @return builder
          * 
@@ -304,7 +308,7 @@ public final class WorkersScriptPlacementArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param targets Array of placement targets (currently limited to single target).
+         * @param targets Array of placement targets (currently limited to single target). Requires mode=&#39;targeted&#39;.
          * 
          * @return builder
          * 

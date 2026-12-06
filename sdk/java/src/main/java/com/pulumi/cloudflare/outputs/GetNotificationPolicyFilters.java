@@ -42,10 +42,35 @@ public final class GetNotificationPolicyFilters {
      */
     private List<String> alertTriggerPreferences;
     /**
+     * @return Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+     * 
+     */
+    private List<String> alertTriggerPreferencesLongWindows;
+    /**
+     * @return Usage depends on specific alert type. Takes at most one value, a number as a string.
+     * 
+     */
+    private List<String> alertTriggerPreferencesMinimumThresholds;
+    /**
+     * @return Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `&lt;` unless alert*trigger*preferences is threshold.
+     * 
+     */
+    private List<String> alertTriggerPreferencesOperators;
+    /**
+     * @return Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+     * 
+     */
+    private List<String> alertTriggerPreferencesShortWindows;
+    /**
      * @return Usage depends on specific alert type
      * 
      */
     private List<String> alertTriggerPreferencesValues;
+    /**
+     * @return Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+     * 
+     */
+    private List<String> checkIds;
     /**
      * @return Used for configuring load*balancing*pool*enablement*alert
      * 
@@ -71,6 +96,11 @@ public final class GetNotificationPolicyFilters {
      * 
      */
     private List<String> events;
+    /**
+     * @return Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can&#39;t be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it&#39;s omitted, the API sets it to that minimum.
+     * 
+     */
+    private List<String> executionIntervals;
     /**
      * @return Usage depends on specific alert type
      * 
@@ -152,6 +182,11 @@ public final class GetNotificationPolicyFilters {
      */
     private List<String> protocols;
     /**
+     * @return Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+     * 
+     */
+    private List<String> queryIds;
+    /**
      * @return Usage depends on specific alert type
      * 
      */
@@ -177,6 +212,11 @@ public final class GetNotificationPolicyFilters {
      */
     private List<String> slos;
     /**
+     * @return Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+     * 
+     */
+    private List<String> sources;
+    /**
      * @return Used for configuring health*check*status_notification
      * 
      */
@@ -201,6 +241,11 @@ public final class GetNotificationPolicyFilters {
      * 
      */
     private List<String> tokenIds;
+    /**
+     * @return Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+     * 
+     */
+    private List<String> totalSpendDollars;
     /**
      * @return Used for configuring traffic*anomalies*alert
      * 
@@ -276,11 +321,46 @@ public final class GetNotificationPolicyFilters {
         return this.alertTriggerPreferences;
     }
     /**
+     * @return Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+     * 
+     */
+    public List<String> alertTriggerPreferencesLongWindows() {
+        return this.alertTriggerPreferencesLongWindows;
+    }
+    /**
+     * @return Usage depends on specific alert type. Takes at most one value, a number as a string.
+     * 
+     */
+    public List<String> alertTriggerPreferencesMinimumThresholds() {
+        return this.alertTriggerPreferencesMinimumThresholds;
+    }
+    /**
+     * @return Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `&lt;` unless alert*trigger*preferences is threshold.
+     * 
+     */
+    public List<String> alertTriggerPreferencesOperators() {
+        return this.alertTriggerPreferencesOperators;
+    }
+    /**
+     * @return Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+     * 
+     */
+    public List<String> alertTriggerPreferencesShortWindows() {
+        return this.alertTriggerPreferencesShortWindows;
+    }
+    /**
      * @return Usage depends on specific alert type
      * 
      */
     public List<String> alertTriggerPreferencesValues() {
         return this.alertTriggerPreferencesValues;
+    }
+    /**
+     * @return Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+     * 
+     */
+    public List<String> checkIds() {
+        return this.checkIds;
     }
     /**
      * @return Used for configuring load*balancing*pool*enablement*alert
@@ -316,6 +396,13 @@ public final class GetNotificationPolicyFilters {
      */
     public List<String> events() {
         return this.events;
+    }
+    /**
+     * @return Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can&#39;t be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it&#39;s omitted, the API sets it to that minimum.
+     * 
+     */
+    public List<String> executionIntervals() {
+        return this.executionIntervals;
     }
     /**
      * @return Usage depends on specific alert type
@@ -430,6 +517,13 @@ public final class GetNotificationPolicyFilters {
         return this.protocols;
     }
     /**
+     * @return Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+     * 
+     */
+    public List<String> queryIds() {
+        return this.queryIds;
+    }
+    /**
      * @return Usage depends on specific alert type
      * 
      */
@@ -465,6 +559,13 @@ public final class GetNotificationPolicyFilters {
         return this.slos;
     }
     /**
+     * @return Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+     * 
+     */
+    public List<String> sources() {
+        return this.sources;
+    }
+    /**
      * @return Used for configuring health*check*status_notification
      * 
      */
@@ -498,6 +599,13 @@ public final class GetNotificationPolicyFilters {
      */
     public List<String> tokenIds() {
         return this.tokenIds;
+    }
+    /**
+     * @return Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+     * 
+     */
+    public List<String> totalSpendDollars() {
+        return this.totalSpendDollars;
     }
     /**
      * @return Used for configuring traffic*anomalies*alert
@@ -557,12 +665,18 @@ public final class GetNotificationPolicyFilters {
         private List<String> affectedLocations;
         private List<String> airportCodes;
         private List<String> alertTriggerPreferences;
+        private List<String> alertTriggerPreferencesLongWindows;
+        private List<String> alertTriggerPreferencesMinimumThresholds;
+        private List<String> alertTriggerPreferencesOperators;
+        private List<String> alertTriggerPreferencesShortWindows;
         private List<String> alertTriggerPreferencesValues;
+        private List<String> checkIds;
         private List<String> enableds;
         private List<String> environments;
         private List<String> eventSources;
         private List<String> eventTypes;
         private List<String> events;
+        private List<String> executionIntervals;
         private List<String> groupBies;
         private List<String> healthCheckIds;
         private List<String> incidentImpacts;
@@ -579,16 +693,19 @@ public final class GetNotificationPolicyFilters {
         private List<String> products;
         private List<String> projectIds;
         private List<String> protocols;
+        private List<String> queryIds;
         private List<String> queryTags;
         private List<String> requestsPerSeconds;
         private List<String> selectors;
         private List<String> services;
         private List<String> slos;
+        private List<String> sources;
         private List<String> statuses;
         private List<String> targetHostnames;
         private List<String> targetIps;
         private List<String> targetZoneNames;
         private List<String> tokenIds;
+        private List<String> totalSpendDollars;
         private List<String> trafficExclusions;
         private List<String> tunnelIds;
         private List<String> tunnelNames;
@@ -604,12 +721,18 @@ public final class GetNotificationPolicyFilters {
     	      this.affectedLocations = defaults.affectedLocations;
     	      this.airportCodes = defaults.airportCodes;
     	      this.alertTriggerPreferences = defaults.alertTriggerPreferences;
+    	      this.alertTriggerPreferencesLongWindows = defaults.alertTriggerPreferencesLongWindows;
+    	      this.alertTriggerPreferencesMinimumThresholds = defaults.alertTriggerPreferencesMinimumThresholds;
+    	      this.alertTriggerPreferencesOperators = defaults.alertTriggerPreferencesOperators;
+    	      this.alertTriggerPreferencesShortWindows = defaults.alertTriggerPreferencesShortWindows;
     	      this.alertTriggerPreferencesValues = defaults.alertTriggerPreferencesValues;
+    	      this.checkIds = defaults.checkIds;
     	      this.enableds = defaults.enableds;
     	      this.environments = defaults.environments;
     	      this.eventSources = defaults.eventSources;
     	      this.eventTypes = defaults.eventTypes;
     	      this.events = defaults.events;
+    	      this.executionIntervals = defaults.executionIntervals;
     	      this.groupBies = defaults.groupBies;
     	      this.healthCheckIds = defaults.healthCheckIds;
     	      this.incidentImpacts = defaults.incidentImpacts;
@@ -626,16 +749,19 @@ public final class GetNotificationPolicyFilters {
     	      this.products = defaults.products;
     	      this.projectIds = defaults.projectIds;
     	      this.protocols = defaults.protocols;
+    	      this.queryIds = defaults.queryIds;
     	      this.queryTags = defaults.queryTags;
     	      this.requestsPerSeconds = defaults.requestsPerSeconds;
     	      this.selectors = defaults.selectors;
     	      this.services = defaults.services;
     	      this.slos = defaults.slos;
+    	      this.sources = defaults.sources;
     	      this.statuses = defaults.statuses;
     	      this.targetHostnames = defaults.targetHostnames;
     	      this.targetIps = defaults.targetIps;
     	      this.targetZoneNames = defaults.targetZoneNames;
     	      this.tokenIds = defaults.tokenIds;
+    	      this.totalSpendDollars = defaults.totalSpendDollars;
     	      this.trafficExclusions = defaults.trafficExclusions;
     	      this.tunnelIds = defaults.tunnelIds;
     	      this.tunnelNames = defaults.tunnelNames;
@@ -711,6 +837,50 @@ public final class GetNotificationPolicyFilters {
             return alertTriggerPreferences(List.of(alertTriggerPreferences));
         }
         @CustomType.Setter
+        public Builder alertTriggerPreferencesLongWindows(List<String> alertTriggerPreferencesLongWindows) {
+            if (alertTriggerPreferencesLongWindows == null) {
+              throw new MissingRequiredPropertyException("GetNotificationPolicyFilters", "alertTriggerPreferencesLongWindows");
+            }
+            this.alertTriggerPreferencesLongWindows = alertTriggerPreferencesLongWindows;
+            return this;
+        }
+        public Builder alertTriggerPreferencesLongWindows(String... alertTriggerPreferencesLongWindows) {
+            return alertTriggerPreferencesLongWindows(List.of(alertTriggerPreferencesLongWindows));
+        }
+        @CustomType.Setter
+        public Builder alertTriggerPreferencesMinimumThresholds(List<String> alertTriggerPreferencesMinimumThresholds) {
+            if (alertTriggerPreferencesMinimumThresholds == null) {
+              throw new MissingRequiredPropertyException("GetNotificationPolicyFilters", "alertTriggerPreferencesMinimumThresholds");
+            }
+            this.alertTriggerPreferencesMinimumThresholds = alertTriggerPreferencesMinimumThresholds;
+            return this;
+        }
+        public Builder alertTriggerPreferencesMinimumThresholds(String... alertTriggerPreferencesMinimumThresholds) {
+            return alertTriggerPreferencesMinimumThresholds(List.of(alertTriggerPreferencesMinimumThresholds));
+        }
+        @CustomType.Setter
+        public Builder alertTriggerPreferencesOperators(List<String> alertTriggerPreferencesOperators) {
+            if (alertTriggerPreferencesOperators == null) {
+              throw new MissingRequiredPropertyException("GetNotificationPolicyFilters", "alertTriggerPreferencesOperators");
+            }
+            this.alertTriggerPreferencesOperators = alertTriggerPreferencesOperators;
+            return this;
+        }
+        public Builder alertTriggerPreferencesOperators(String... alertTriggerPreferencesOperators) {
+            return alertTriggerPreferencesOperators(List.of(alertTriggerPreferencesOperators));
+        }
+        @CustomType.Setter
+        public Builder alertTriggerPreferencesShortWindows(List<String> alertTriggerPreferencesShortWindows) {
+            if (alertTriggerPreferencesShortWindows == null) {
+              throw new MissingRequiredPropertyException("GetNotificationPolicyFilters", "alertTriggerPreferencesShortWindows");
+            }
+            this.alertTriggerPreferencesShortWindows = alertTriggerPreferencesShortWindows;
+            return this;
+        }
+        public Builder alertTriggerPreferencesShortWindows(String... alertTriggerPreferencesShortWindows) {
+            return alertTriggerPreferencesShortWindows(List.of(alertTriggerPreferencesShortWindows));
+        }
+        @CustomType.Setter
         public Builder alertTriggerPreferencesValues(List<String> alertTriggerPreferencesValues) {
             if (alertTriggerPreferencesValues == null) {
               throw new MissingRequiredPropertyException("GetNotificationPolicyFilters", "alertTriggerPreferencesValues");
@@ -720,6 +890,17 @@ public final class GetNotificationPolicyFilters {
         }
         public Builder alertTriggerPreferencesValues(String... alertTriggerPreferencesValues) {
             return alertTriggerPreferencesValues(List.of(alertTriggerPreferencesValues));
+        }
+        @CustomType.Setter
+        public Builder checkIds(List<String> checkIds) {
+            if (checkIds == null) {
+              throw new MissingRequiredPropertyException("GetNotificationPolicyFilters", "checkIds");
+            }
+            this.checkIds = checkIds;
+            return this;
+        }
+        public Builder checkIds(String... checkIds) {
+            return checkIds(List.of(checkIds));
         }
         @CustomType.Setter
         public Builder enableds(List<String> enableds) {
@@ -775,6 +956,17 @@ public final class GetNotificationPolicyFilters {
         }
         public Builder events(String... events) {
             return events(List.of(events));
+        }
+        @CustomType.Setter
+        public Builder executionIntervals(List<String> executionIntervals) {
+            if (executionIntervals == null) {
+              throw new MissingRequiredPropertyException("GetNotificationPolicyFilters", "executionIntervals");
+            }
+            this.executionIntervals = executionIntervals;
+            return this;
+        }
+        public Builder executionIntervals(String... executionIntervals) {
+            return executionIntervals(List.of(executionIntervals));
         }
         @CustomType.Setter
         public Builder groupBies(List<String> groupBies) {
@@ -953,6 +1145,17 @@ public final class GetNotificationPolicyFilters {
             return protocols(List.of(protocols));
         }
         @CustomType.Setter
+        public Builder queryIds(List<String> queryIds) {
+            if (queryIds == null) {
+              throw new MissingRequiredPropertyException("GetNotificationPolicyFilters", "queryIds");
+            }
+            this.queryIds = queryIds;
+            return this;
+        }
+        public Builder queryIds(String... queryIds) {
+            return queryIds(List.of(queryIds));
+        }
+        @CustomType.Setter
         public Builder queryTags(List<String> queryTags) {
             if (queryTags == null) {
               throw new MissingRequiredPropertyException("GetNotificationPolicyFilters", "queryTags");
@@ -1008,6 +1211,17 @@ public final class GetNotificationPolicyFilters {
             return slos(List.of(slos));
         }
         @CustomType.Setter
+        public Builder sources(List<String> sources) {
+            if (sources == null) {
+              throw new MissingRequiredPropertyException("GetNotificationPolicyFilters", "sources");
+            }
+            this.sources = sources;
+            return this;
+        }
+        public Builder sources(String... sources) {
+            return sources(List.of(sources));
+        }
+        @CustomType.Setter
         public Builder statuses(List<String> statuses) {
             if (statuses == null) {
               throw new MissingRequiredPropertyException("GetNotificationPolicyFilters", "statuses");
@@ -1061,6 +1275,17 @@ public final class GetNotificationPolicyFilters {
         }
         public Builder tokenIds(String... tokenIds) {
             return tokenIds(List.of(tokenIds));
+        }
+        @CustomType.Setter
+        public Builder totalSpendDollars(List<String> totalSpendDollars) {
+            if (totalSpendDollars == null) {
+              throw new MissingRequiredPropertyException("GetNotificationPolicyFilters", "totalSpendDollars");
+            }
+            this.totalSpendDollars = totalSpendDollars;
+            return this;
+        }
+        public Builder totalSpendDollars(String... totalSpendDollars) {
+            return totalSpendDollars(List.of(totalSpendDollars));
         }
         @CustomType.Setter
         public Builder trafficExclusions(List<String> trafficExclusions) {
@@ -1136,12 +1361,18 @@ public final class GetNotificationPolicyFilters {
             _resultValue.affectedLocations = affectedLocations;
             _resultValue.airportCodes = airportCodes;
             _resultValue.alertTriggerPreferences = alertTriggerPreferences;
+            _resultValue.alertTriggerPreferencesLongWindows = alertTriggerPreferencesLongWindows;
+            _resultValue.alertTriggerPreferencesMinimumThresholds = alertTriggerPreferencesMinimumThresholds;
+            _resultValue.alertTriggerPreferencesOperators = alertTriggerPreferencesOperators;
+            _resultValue.alertTriggerPreferencesShortWindows = alertTriggerPreferencesShortWindows;
             _resultValue.alertTriggerPreferencesValues = alertTriggerPreferencesValues;
+            _resultValue.checkIds = checkIds;
             _resultValue.enableds = enableds;
             _resultValue.environments = environments;
             _resultValue.eventSources = eventSources;
             _resultValue.eventTypes = eventTypes;
             _resultValue.events = events;
+            _resultValue.executionIntervals = executionIntervals;
             _resultValue.groupBies = groupBies;
             _resultValue.healthCheckIds = healthCheckIds;
             _resultValue.incidentImpacts = incidentImpacts;
@@ -1158,16 +1389,19 @@ public final class GetNotificationPolicyFilters {
             _resultValue.products = products;
             _resultValue.projectIds = projectIds;
             _resultValue.protocols = protocols;
+            _resultValue.queryIds = queryIds;
             _resultValue.queryTags = queryTags;
             _resultValue.requestsPerSeconds = requestsPerSeconds;
             _resultValue.selectors = selectors;
             _resultValue.services = services;
             _resultValue.slos = slos;
+            _resultValue.sources = sources;
             _resultValue.statuses = statuses;
             _resultValue.targetHostnames = targetHostnames;
             _resultValue.targetIps = targetIps;
             _resultValue.targetZoneNames = targetZoneNames;
             _resultValue.tokenIds = tokenIds;
+            _resultValue.totalSpendDollars = totalSpendDollars;
             _resultValue.trafficExclusions = trafficExclusions;
             _resultValue.tunnelIds = tunnelIds;
             _resultValue.tunnelNames = tunnelNames;

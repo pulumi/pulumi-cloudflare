@@ -78,6 +78,11 @@ def get_email_sending_subdomains(max_items: Optional[_builtins.int] = None,
                                  zone_id: Optional[_builtins.str] = None,
                                  opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetEmailSendingSubdomainsResult:
     """
+    Accepted Permissions
+
+    - `Email Sending Read`
+    - `Email Sending Write`
+
     ## Example Usage
 
     ```python
@@ -105,6 +110,11 @@ def get_email_sending_subdomains_output(max_items: pulumi.Input[Optional[Optiona
                                         zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEmailSendingSubdomainsResult]:
     """
+    Accepted Permissions
+
+    - `Email Sending Read`
+    - `Email Sending Write`
+
     ## Example Usage
 
     ```python

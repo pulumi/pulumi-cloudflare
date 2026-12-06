@@ -11,6 +11,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -118,6 +119,20 @@ public class Pipeline extends com.pulumi.resources.CustomResource {
      */
     public Output<String> name() {
         return this.name;
+    }
+    /**
+     * Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+     * 
+     */
+    @Export(name="outdated", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> outdated;
+
+    /**
+     * @return Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+     * 
+     */
+    public Output<Boolean> outdated() {
+        return this.outdated;
     }
     /**
      * Specifies SQL for the Pipeline processing flow.

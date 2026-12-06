@@ -18,6 +18,7 @@ import javax.annotation.Nullable;
 /**
  * Accepted Permissions
  * 
+ * - `Stream Metadata Read`
  * - `Stream Read`
  * - `Stream Write`
  * 

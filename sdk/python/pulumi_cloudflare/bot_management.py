@@ -1322,7 +1322,7 @@ class BotManagement(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="botPreferenceSyncEnabled")
-    def bot_preference_sync_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
+    def bot_preference_sync_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
         Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences.
         """

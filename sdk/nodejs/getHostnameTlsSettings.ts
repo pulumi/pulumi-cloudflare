@@ -21,13 +21,17 @@ import * as utilities from "./utilities";
  * const exampleHostnameTlsSettings = cloudflare.getHostnameTlsSettings({
  *     zoneId: "023e105f4ecef8ad9ca31a8372d0c353",
  *     settingId: "ciphers",
+ *     limit: 0,
+ *     offset: 0,
  * });
  * ```
  */
 export function getHostnameTlsSettings(args: GetHostnameTlsSettingsArgs, opts?: pulumi.InvokeOptions): Promise<GetHostnameTlsSettingsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("cloudflare:index/getHostnameTlsSettings:getHostnameTlsSettings", {
+        "limit": args.limit,
         "maxItems": args.maxItems,
+        "offset": args.offset,
         "settingId": args.settingId,
         "zoneId": args.zoneId,
     }, opts);
@@ -38,9 +42,17 @@ export function getHostnameTlsSettings(args: GetHostnameTlsSettingsArgs, opts?: 
  */
 export interface GetHostnameTlsSettingsArgs {
     /**
+     * Alias for per*page. Defaults to 50 when neither per*page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000.
+     */
+    limit?: number;
+    /**
      * Max items to fetch, default: 1000
      */
     maxItems?: number;
+    /**
+     * Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0.
+     */
+    offset?: number;
     /**
      * The TLS Setting name.
      * The value type depends on the setting:
@@ -57,9 +69,17 @@ export interface GetHostnameTlsSettingsArgs {
  */
 export interface GetHostnameTlsSettingsResult {
     /**
+     * Alias for per*page. Defaults to 50 when neither per*page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000.
+     */
+    readonly limit?: number;
+    /**
      * Max items to fetch, default: 1000
      */
     readonly maxItems?: number;
+    /**
+     * Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0.
+     */
+    readonly offset?: number;
     /**
      * The items returned by the data source
      */
@@ -89,13 +109,17 @@ export interface GetHostnameTlsSettingsResult {
  * const exampleHostnameTlsSettings = cloudflare.getHostnameTlsSettings({
  *     zoneId: "023e105f4ecef8ad9ca31a8372d0c353",
  *     settingId: "ciphers",
+ *     limit: 0,
+ *     offset: 0,
  * });
  * ```
  */
 export function getHostnameTlsSettingsOutput(args: GetHostnameTlsSettingsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetHostnameTlsSettingsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("cloudflare:index/getHostnameTlsSettings:getHostnameTlsSettings", {
+        "limit": args.limit,
         "maxItems": args.maxItems,
+        "offset": args.offset,
         "settingId": args.settingId,
         "zoneId": args.zoneId,
     }, opts);
@@ -106,9 +130,17 @@ export function getHostnameTlsSettingsOutput(args: GetHostnameTlsSettingsOutputA
  */
 export interface GetHostnameTlsSettingsOutputArgs {
     /**
+     * Alias for per*page. Defaults to 50 when neither per*page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000.
+     */
+    limit?: pulumi.Input<number | undefined>;
+    /**
      * Max items to fetch, default: 1000
      */
     maxItems?: pulumi.Input<number | undefined>;
+    /**
+     * Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0.
+     */
+    offset?: pulumi.Input<number | undefined>;
     /**
      * The TLS Setting name.
      * The value type depends on the setting:

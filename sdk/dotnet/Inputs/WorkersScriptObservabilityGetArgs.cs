@@ -13,6 +13,12 @@ namespace Pulumi.Cloudflare.Inputs
     public sealed class WorkersScriptObservabilityGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Agents observability settings for the Worker.
+        /// </summary>
+        [Input("agents")]
+        public Input<Inputs.WorkersScriptObservabilityAgentsGetArgs>? Agents { get; set; }
+
+        /// <summary>
         /// Whether observability is enabled for the Worker.
         /// </summary>
         [Input("enabled", required: true)]
@@ -35,6 +41,12 @@ namespace Pulumi.Cloudflare.Inputs
         /// </summary>
         [Input("logs")]
         public Input<Inputs.WorkersScriptObservabilityLogsGetArgs>? Logs { get; set; }
+
+        /// <summary>
+        /// Whether query strings are removed from request URLs in logs and traces.
+        /// </summary>
+        [Input("redactQueryString")]
+        public Input<bool>? RedactQueryString { get; set; }
 
         /// <summary>
         /// Trace settings for the Worker.

@@ -13,10 +13,24 @@ namespace Pulumi.Cloudflare.Outputs
     [OutputType]
     public sealed class GetZeroTrustRiskBehaviorBehaviorsResult
     {
+        /// <summary>
+        /// Explains what the behavior detects.
+        /// </summary>
         public readonly string Description;
+        /// <summary>
+        /// Whether the behavior counts toward the risk score.
+        /// </summary>
         public readonly bool Enabled;
+        /// <summary>
+        /// Display name of the behavior.
+        /// </summary>
         public readonly string Name;
         /// <summary>
+        /// Risk score points of a behavior.
+        /// </summary>
+        public readonly int Points;
+        /// <summary>
+        /// Risk level of a behavior or an event.
         /// Available values: "info", "low", "medium", "high".
         /// </summary>
         public readonly string RiskLevel;
@@ -29,11 +43,14 @@ namespace Pulumi.Cloudflare.Outputs
 
             string name,
 
+            int points,
+
             string riskLevel)
         {
             Description = description;
             Enabled = enabled;
             Name = name;
+            Points = points;
             RiskLevel = riskLevel;
         }
     }

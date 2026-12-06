@@ -9,6 +9,10 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `Workers Admin`
+ * - `Workers Content Read-Only`
+ * - `Workers Editor`
+ * - `Workers Metadata Read-Only`
  * - `Workers Scripts Read`
  * - `Workers Scripts Write`
  *
@@ -103,6 +107,10 @@ export interface GetWorkersCustomDomainResult {
 /**
  * Accepted Permissions
  *
+ * - `Workers Admin`
+ * - `Workers Content Read-Only`
+ * - `Workers Editor`
+ * - `Workers Metadata Read-Only`
  * - `Workers Scripts Read`
  * - `Workers Scripts Write`
  *

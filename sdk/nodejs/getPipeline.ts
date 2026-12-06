@@ -69,6 +69,10 @@ export interface GetPipelineResult {
      */
     readonly name: string;
     /**
+     * Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+     */
+    readonly outdated: boolean;
+    /**
      * Specifies the public ID of the pipeline.
      */
     readonly pipelineId: string;

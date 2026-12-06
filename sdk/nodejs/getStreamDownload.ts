@@ -7,6 +7,8 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `AI Search Index Engine`
+ * - `Stream Metadata Read`
  * - `Stream Read`
  * - `Stream Write`
  *
@@ -60,6 +62,8 @@ export interface GetStreamDownloadResult {
 /**
  * Accepted Permissions
  *
+ * - `AI Search Index Engine`
+ * - `Stream Metadata Read`
  * - `Stream Read`
  * - `Stream Write`
  *

@@ -322,6 +322,8 @@ class ZeroTrustDevicePostureRule(pulumi.CustomResource):
 
         - `Zero Trust Write`
 
+        > For rules of type `gateway`, `warp` and `tanium`, the API ignores `description`, `expiration`, `input`, `match` and `schedule`. Terraform keeps the configured values in state so they don't show as drift, but they have no effect, and the provider warns about them at plan time.
+
         ## Example Usage
 
         ```python
@@ -375,6 +377,8 @@ class ZeroTrustDevicePostureRule(pulumi.CustomResource):
         Accepted Permissions
 
         - `Zero Trust Write`
+
+        > For rules of type `gateway`, `warp` and `tanium`, the API ignores `description`, `expiration`, `input`, `match` and `schedule`. Terraform keeps the configured values in state so they don't show as drift, but they have no effect, and the provider warns about them at plan time.
 
         ## Example Usage
 

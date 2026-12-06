@@ -28,7 +28,7 @@ class GetWorkerResult:
     """
     A collection of values returned by getWorker.
     """
-    def __init__(__self__, account_id=None, created_on=None, deployed_on=None, filter=None, id=None, logpush=None, name=None, observability=None, previews_base_config=None, references=None, subdomain=None, tags=None, tail_consumers=None, updated_on=None, worker_id=None):
+    def __init__(__self__, account_id=None, created_on=None, deployed_on=None, filter=None, id=None, immutable_id=None, logpush=None, name=None, observability=None, previews_base_config=None, references=None, subdomain=None, tags=None, tail_consumers=None, updated_on=None, worker_id=None):
         if account_id and not isinstance(account_id, str):
             raise TypeError("Expected argument 'account_id' to be a str")
         pulumi.set(__self__, "account_id", account_id)
@@ -44,6 +44,9 @@ class GetWorkerResult:
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
+        if immutable_id and not isinstance(immutable_id, str):
+            raise TypeError("Expected argument 'immutable_id' to be a str")
+        pulumi.set(__self__, "immutable_id", immutable_id)
         if logpush and not isinstance(logpush, bool):
             raise TypeError("Expected argument 'logpush' to be a bool")
         pulumi.set(__self__, "logpush", logpush)
@@ -108,9 +111,17 @@ class GetWorkerResult:
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        Identifier for the Worker, which can be ID or name.
+        Lookup identifier for the Worker, which can be ID or name. Use immutable_id for the immutable Worker ID returned by the API.
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="immutableId")
+    def immutable_id(self) -> _builtins.str:
+        """
+        Immutable ID of the Worker returned by the API, independent of whether worker_id is an ID or name. Use this ID when scoping account API tokens to the Worker.
+        """
+        return pulumi.get(self, "immutable_id")
 
     @_builtins.property
     @pulumi.getter
@@ -204,6 +215,7 @@ class AwaitableGetWorkerResult(GetWorkerResult):
             deployed_on=self.deployed_on,
             filter=self.filter,
             id=self.id,
+            immutable_id=self.immutable_id,
             logpush=self.logpush,
             name=self.name,
             observability=self.observability,
@@ -262,6 +274,7 @@ def get_worker(account_id: Optional[_builtins.str] = None,
         deployed_on=pulumi.get(__ret__, 'deployed_on'),
         filter=pulumi.get(__ret__, 'filter'),
         id=pulumi.get(__ret__, 'id'),
+        immutable_id=pulumi.get(__ret__, 'immutable_id'),
         logpush=pulumi.get(__ret__, 'logpush'),
         name=pulumi.get(__ret__, 'name'),
         observability=pulumi.get(__ret__, 'observability'),
@@ -317,6 +330,7 @@ def get_worker_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]
         deployed_on=pulumi.get(__response__, 'deployed_on'),
         filter=pulumi.get(__response__, 'filter'),
         id=pulumi.get(__response__, 'id'),
+        immutable_id=pulumi.get(__response__, 'immutable_id'),
         logpush=pulumi.get(__response__, 'logpush'),
         name=pulumi.get(__response__, 'name'),
         observability=pulumi.get(__response__, 'observability'),

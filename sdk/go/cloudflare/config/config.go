@@ -36,6 +36,26 @@ func GetEmail(ctx *pulumi.Context) string {
 	return config.Get(ctx, "cloudflare:email")
 }
 
+// Maximum retry delay in whole seconds. Defaults to 30. Must be at least min_backoff. A `Retry-After` or `Retry-After-Ms` header from the API takes precedence and is not capped. Alternatively, can be configured using the `CLOUDFLARE_V5_MAX_BACKOFF` environment variable. Explicit configuration takes precedence. Legacy v4 request-policy environment variables are ignored.
+func GetMaxBackoff(ctx *pulumi.Context) int {
+	return config.GetInt(ctx, "cloudflare:maxBackoff")
+}
+
+// Initial retry delay in whole seconds. Defaults to 1. The delay doubles on each retry up to max_backoff, less up to a quarter of it as jitter. A `Retry-After` or `Retry-After-Ms` header from the API takes precedence. Set both minBackoff and maxBackoff to 0 for immediate retries. Alternatively, can be configured using the `CLOUDFLARE_V5_MIN_BACKOFF` environment variable. Explicit configuration takes precedence. Legacy v4 request-policy environment variables are ignored.
+func GetMinBackoff(ctx *pulumi.Context) int {
+	return config.GetInt(ctx, "cloudflare:minBackoff")
+}
+
+// Maximum retries after the initial attempt (0 through 35) for connection errors and 408, 409, 429 and 5xx responses. Defaults to 4. Set to 0 to turn retries off. The upper bound prevents duration overflow in the current SDK's connection-error backoff. Alternatively, can be configured using the `CLOUDFLARE_V5_RETRIES` environment variable. Explicit configuration takes precedence. Legacy v4 request-policy environment variables are ignored.
+func GetRetries(ctx *pulumi.Context) int {
+	return config.GetInt(ctx, "cloudflare:retries")
+}
+
+// Requests per second, shared by every resource, data source and retry in this provider instance, with a burst of one. Defaults to 4, which matches the API limit of 1200 requests per 5 minutes per user. Set to 0 to turn pacing off. Alternatively, can be configured using the `CLOUDFLARE_V5_RPS` environment variable. Explicit configuration takes precedence. Legacy v4 request-policy environment variables are ignored.
+func GetRps(ctx *pulumi.Context) int {
+	return config.GetInt(ctx, "cloudflare:rps")
+}
+
 // A value appended to the HTTP User Agent sent with every API call, used to identify the tool making the request. Defaults to `pulumi/<version>`. Set it to a value of your own to identify your traffic differently, or to the empty string to remove the Pulumi identifier entirely. Alternatively, can be configured using the `CLOUDFLARE_USER_AGENT_OPERATOR_SUFFIX` environment variable.
 func GetUserAgentOperatorSuffix(ctx *pulumi.Context) string {
 	return config.Get(ctx, "cloudflare:userAgentOperatorSuffix")

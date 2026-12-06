@@ -6,6 +6,7 @@ package com.pulumi.cloudflare.inputs;
 import com.pulumi.cloudflare.inputs.PipelineTableArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -77,6 +78,21 @@ public final class PipelineState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+     * 
+     */
+    @Import(name="outdated")
+    private @Nullable Output<Boolean> outdated;
+
+    /**
+     * @return Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+     * 
+     */
+    public Optional<Output<Boolean>> outdated() {
+        return Optional.ofNullable(this.outdated);
+    }
+
+    /**
      * Specifies SQL for the Pipeline processing flow.
      * 
      */
@@ -129,6 +145,7 @@ public final class PipelineState extends com.pulumi.resources.ResourceArgs {
         this.failureReason = $.failureReason;
         this.modifiedAt = $.modifiedAt;
         this.name = $.name;
+        this.outdated = $.outdated;
         this.sql = $.sql;
         this.status = $.status;
         this.tables = $.tables;
@@ -231,6 +248,27 @@ public final class PipelineState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder name(String name) {
             return name(Output.of(name));
+        }
+
+        /**
+         * @param outdated Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder outdated(@Nullable Output<Boolean> outdated) {
+            $.outdated = outdated;
+            return this;
+        }
+
+        /**
+         * @param outdated Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder outdated(Boolean outdated) {
+            return outdated(Output.of(outdated));
         }
 
         /**

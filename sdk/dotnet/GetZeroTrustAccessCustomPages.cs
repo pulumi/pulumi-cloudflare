@@ -16,6 +16,8 @@ namespace Pulumi.Cloudflare
         /// 
         /// - `Access: Custom Pages Read`
         /// - `Access: Custom Pages Write`
+        /// - `Zero Trust Read`
+        /// - `Zero Trust Write`
         /// 
         /// ## Example Usage
         /// 
@@ -43,6 +45,8 @@ namespace Pulumi.Cloudflare
         /// 
         /// - `Access: Custom Pages Read`
         /// - `Access: Custom Pages Write`
+        /// - `Zero Trust Read`
+        /// - `Zero Trust Write`
         /// 
         /// ## Example Usage
         /// 
@@ -70,6 +74,8 @@ namespace Pulumi.Cloudflare
         /// 
         /// - `Access: Custom Pages Read`
         /// - `Access: Custom Pages Write`
+        /// - `Zero Trust Read`
+        /// - `Zero Trust Write`
         /// 
         /// ## Example Usage
         /// 

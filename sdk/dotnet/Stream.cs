@@ -12,6 +12,8 @@ namespace Pulumi.Cloudflare
     /// <summary>
     /// Accepted Permissions
     /// 
+    /// - `AI Search Index Engine`
+    /// - `Stream Metadata Read`
     /// - `Stream Read`
     /// - `Stream Write`
     /// 
@@ -71,6 +73,12 @@ namespace Pulumi.Cloudflare
         public Output<string?> Creator { get; private set; } = null!;
 
         /// <summary>
+        /// The account's unique customer code.
+        /// </summary>
+        [Output("customerCode")]
+        public Output<string> CustomerCode { get; private set; } = null!;
+
+        /// <summary>
         /// Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients.
         /// </summary>
         [Output("directUser")]
@@ -81,6 +89,13 @@ namespace Pulumi.Cloudflare
         /// </summary>
         [Output("duration")]
         public Output<double> Duration { get; private set; } = null!;
+
+        /// <summary>
+        /// Specifies whether to generate a preview rendition before the standard encoding ladder. `Default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+        /// Available values: "default", "previewFirst".
+        /// </summary>
+        [Output("encodingMode")]
+        public Output<string> EncodingMode { get; private set; } = null!;
 
         /// <summary>
         /// A Cloudflare-generated unique identifier for a media item.
@@ -129,6 +144,13 @@ namespace Pulumi.Cloudflare
         /// </summary>
         [Output("preview")]
         public Output<string> Preview { get; private set; } = null!;
+
+        /// <summary>
+        /// Reports the current status of preview generation. This value is `Null` when `encodingMode` is `Default`.
+        /// Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+        /// </summary>
+        [Output("previewStatus")]
+        public Output<string> PreviewStatus { get; private set; } = null!;
 
         /// <summary>
         /// Public details for the video including title, share link, channel link, and logo.
@@ -380,6 +402,12 @@ namespace Pulumi.Cloudflare
         public Input<string>? Creator { get; set; }
 
         /// <summary>
+        /// The account's unique customer code.
+        /// </summary>
+        [Input("customerCode")]
+        public Input<string>? CustomerCode { get; set; }
+
+        /// <summary>
         /// Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients.
         /// </summary>
         [Input("directUser")]
@@ -390,6 +418,13 @@ namespace Pulumi.Cloudflare
         /// </summary>
         [Input("duration")]
         public Input<double>? Duration { get; set; }
+
+        /// <summary>
+        /// Specifies whether to generate a preview rendition before the standard encoding ladder. `Default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+        /// Available values: "default", "previewFirst".
+        /// </summary>
+        [Input("encodingMode")]
+        public Input<string>? EncodingMode { get; set; }
 
         /// <summary>
         /// A Cloudflare-generated unique identifier for a media item.
@@ -438,6 +473,13 @@ namespace Pulumi.Cloudflare
         /// </summary>
         [Input("preview")]
         public Input<string>? Preview { get; set; }
+
+        /// <summary>
+        /// Reports the current status of preview generation. This value is `Null` when `encodingMode` is `Default`.
+        /// Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+        /// </summary>
+        [Input("previewStatus")]
+        public Input<string>? PreviewStatus { get; set; }
 
         /// <summary>
         /// Public details for the video including title, share link, channel link, and logo.

@@ -520,6 +520,10 @@ import com.pulumi.cloudflare.inputs.GetSecretsStoreSecretsArgs;
 import com.pulumi.cloudflare.inputs.GetSecretsStoreSecretsPlainArgs;
 import com.pulumi.cloudflare.inputs.GetSecretsStoresArgs;
 import com.pulumi.cloudflare.inputs.GetSecretsStoresPlainArgs;
+import com.pulumi.cloudflare.inputs.GetSecurityInsightsConfigurationArgs;
+import com.pulumi.cloudflare.inputs.GetSecurityInsightsConfigurationPlainArgs;
+import com.pulumi.cloudflare.inputs.GetSecurityTxtArgs;
+import com.pulumi.cloudflare.inputs.GetSecurityTxtPlainArgs;
 import com.pulumi.cloudflare.inputs.GetShareArgs;
 import com.pulumi.cloudflare.inputs.GetSharePlainArgs;
 import com.pulumi.cloudflare.inputs.GetShareRecipientArgs;
@@ -616,6 +620,8 @@ import com.pulumi.cloudflare.inputs.GetVulnerabilityScannerTargetEnvironmentArgs
 import com.pulumi.cloudflare.inputs.GetVulnerabilityScannerTargetEnvironmentPlainArgs;
 import com.pulumi.cloudflare.inputs.GetVulnerabilityScannerTargetEnvironmentsArgs;
 import com.pulumi.cloudflare.inputs.GetVulnerabilityScannerTargetEnvironmentsPlainArgs;
+import com.pulumi.cloudflare.inputs.GetWafPayloadLoggingKeyArgs;
+import com.pulumi.cloudflare.inputs.GetWafPayloadLoggingKeyPlainArgs;
 import com.pulumi.cloudflare.inputs.GetWaitingRoomArgs;
 import com.pulumi.cloudflare.inputs.GetWaitingRoomEventArgs;
 import com.pulumi.cloudflare.inputs.GetWaitingRoomEventPlainArgs;
@@ -1258,6 +1264,8 @@ import com.pulumi.cloudflare.outputs.GetSecretsStoreResult;
 import com.pulumi.cloudflare.outputs.GetSecretsStoreSecretResult;
 import com.pulumi.cloudflare.outputs.GetSecretsStoreSecretsInvokeResult;
 import com.pulumi.cloudflare.outputs.GetSecretsStoresInvokeResult;
+import com.pulumi.cloudflare.outputs.GetSecurityInsightsConfigurationResult;
+import com.pulumi.cloudflare.outputs.GetSecurityTxtResult;
 import com.pulumi.cloudflare.outputs.GetShareRecipientResult;
 import com.pulumi.cloudflare.outputs.GetShareRecipientsInvokeResult;
 import com.pulumi.cloudflare.outputs.GetShareResourceResult;
@@ -1307,6 +1315,7 @@ import com.pulumi.cloudflare.outputs.GetVulnerabilityScannerCredentialSetsInvoke
 import com.pulumi.cloudflare.outputs.GetVulnerabilityScannerCredentialsInvokeResult;
 import com.pulumi.cloudflare.outputs.GetVulnerabilityScannerTargetEnvironmentResult;
 import com.pulumi.cloudflare.outputs.GetVulnerabilityScannerTargetEnvironmentsInvokeResult;
+import com.pulumi.cloudflare.outputs.GetWafPayloadLoggingKeyResult;
 import com.pulumi.cloudflare.outputs.GetWaitingRoomEventResult;
 import com.pulumi.cloudflare.outputs.GetWaitingRoomEventsInvokeResult;
 import com.pulumi.cloudflare.outputs.GetWaitingRoomResult;
@@ -2197,10 +2206,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -2215,11 +2231,18 @@ public final class CloudflareFunctions {
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -2267,10 +2290,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -2285,11 +2315,18 @@ public final class CloudflareFunctions {
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -2337,10 +2374,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -2355,11 +2399,18 @@ public final class CloudflareFunctions {
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -2407,10 +2458,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -2425,11 +2483,18 @@ public final class CloudflareFunctions {
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -2477,10 +2542,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -2495,11 +2567,18 @@ public final class CloudflareFunctions {
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -2547,10 +2626,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -2565,11 +2651,18 @@ public final class CloudflareFunctions {
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -2617,10 +2710,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -2635,11 +2735,18 @@ public final class CloudflareFunctions {
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -4941,10 +5048,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -4959,11 +5073,18 @@ public final class CloudflareFunctions {
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -5012,10 +5133,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -5030,11 +5158,18 @@ public final class CloudflareFunctions {
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -5083,10 +5218,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -5101,11 +5243,18 @@ public final class CloudflareFunctions {
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -5154,10 +5303,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -5172,11 +5328,18 @@ public final class CloudflareFunctions {
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -5225,10 +5388,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -5243,11 +5413,18 @@ public final class CloudflareFunctions {
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -5296,10 +5473,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -5314,11 +5498,18 @@ public final class CloudflareFunctions {
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -5369,10 +5560,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -5387,11 +5585,18 @@ public final class CloudflareFunctions {
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -5442,10 +5647,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -5460,11 +5672,18 @@ public final class CloudflareFunctions {
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -5515,10 +5734,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -5533,11 +5759,18 @@ public final class CloudflareFunctions {
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -5588,10 +5821,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -5606,11 +5846,18 @@ public final class CloudflareFunctions {
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -5661,10 +5908,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -5679,11 +5933,18 @@ public final class CloudflareFunctions {
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -5734,10 +5995,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Account Abuse Protection PII Read`
      * - `Account Firewall Access Rules Read`
      * - `Account Firewall Access Rules Write`
+     * - `Account Security Center Insights Read`
+     * - `Account Security Center Insights Write`
+     * - `Account Security Insights Partner Integrations Read`
+     * - `Account Security Insights Partner Integrations Write`
      * - `Account Settings Read`
      * - `Account Settings Write`
+     * - `Auto Rag Write Run Engine`
      * - `Billing Read`
      * - `Billing Write`
      * - `DDoS Botnet Feed Read`
@@ -5752,11 +6020,18 @@ public final class CloudflareFunctions {
      * - `Load Balancers Account Write`
      * - `Load Balancing: Monitors and Pools Read`
      * - `Load Balancing: Monitors and Pools Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `SCIM Provisioning`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
+     * - `Workers Metadata Read-Only`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * - `Workers Scripts Read`
@@ -8058,8 +8333,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      * 
      * ## Example Usage
      * 
@@ -8102,8 +8380,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      * 
      * ## Example Usage
      * 
@@ -8146,8 +8427,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      * 
      * ## Example Usage
      * 
@@ -8190,8 +8474,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      * 
      * ## Example Usage
      * 
@@ -8234,8 +8521,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      * 
      * ## Example Usage
      * 
@@ -8278,8 +8568,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      * 
      * ## Example Usage
      * 
@@ -8322,8 +8615,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      * 
      * ## Example Usage
      * 
@@ -8366,8 +8662,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      * 
      * ## Example Usage
      * 
@@ -8411,8 +8710,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      * 
      * ## Example Usage
      * 
@@ -8456,8 +8758,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      * 
      * ## Example Usage
      * 
@@ -8501,8 +8806,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      * 
      * ## Example Usage
      * 
@@ -8546,8 +8854,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      * 
      * ## Example Usage
      * 
@@ -8591,8 +8902,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      * 
      * ## Example Usage
      * 
@@ -8635,8 +8949,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      * 
      * ## Example Usage
      * 
@@ -8679,8 +8996,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      * 
      * ## Example Usage
      * 
@@ -8723,8 +9043,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      * 
      * ## Example Usage
      * 
@@ -8767,8 +9090,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      * 
      * ## Example Usage
      * 
@@ -8811,8 +9137,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      * 
      * ## Example Usage
      * 
@@ -8855,8 +9184,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Gateway Metadata Read`
      * - `AI Gateway Read`
      * - `AI Gateway Write`
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
      * 
      * ## Example Usage
      * 
@@ -8896,117 +9228,497 @@ public final class CloudflareFunctions {
     public static CompletableFuture<GetAiGatewaysInvokeResult> getAiGatewaysPlain(GetAiGatewaysPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getAiGateways:getAiGateways", TypeShape.of(GetAiGatewaysInvokeResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchInstanceResult> getAiSearchInstance() {
         return getAiSearchInstance(GetAiSearchInstanceArgs.Empty, InvokeOptions.Empty);
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static CompletableFuture<GetAiSearchInstanceResult> getAiSearchInstancePlain() {
         return getAiSearchInstancePlain(GetAiSearchInstancePlainArgs.Empty, InvokeOptions.Empty);
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchInstanceResult> getAiSearchInstance(GetAiSearchInstanceArgs args) {
         return getAiSearchInstance(args, InvokeOptions.Empty);
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static CompletableFuture<GetAiSearchInstanceResult> getAiSearchInstancePlain(GetAiSearchInstancePlainArgs args) {
         return getAiSearchInstancePlain(args, InvokeOptions.Empty);
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchInstanceResult> getAiSearchInstance(GetAiSearchInstanceArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("cloudflare:index/getAiSearchInstance:getAiSearchInstance", TypeShape.of(GetAiSearchInstanceResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchInstanceResult> getAiSearchInstance(GetAiSearchInstanceArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("cloudflare:index/getAiSearchInstance:getAiSearchInstance", TypeShape.of(GetAiSearchInstanceResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static CompletableFuture<GetAiSearchInstanceResult> getAiSearchInstancePlain(GetAiSearchInstancePlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getAiSearchInstance:getAiSearchInstance", TypeShape.of(GetAiSearchInstanceResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchInstancesInvokeResult> getAiSearchInstances() {
         return getAiSearchInstances(GetAiSearchInstancesArgs.Empty, InvokeOptions.Empty);
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static CompletableFuture<GetAiSearchInstancesInvokeResult> getAiSearchInstancesPlain() {
         return getAiSearchInstancesPlain(GetAiSearchInstancesPlainArgs.Empty, InvokeOptions.Empty);
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchInstancesInvokeResult> getAiSearchInstances(GetAiSearchInstancesArgs args) {
         return getAiSearchInstances(args, InvokeOptions.Empty);
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static CompletableFuture<GetAiSearchInstancesInvokeResult> getAiSearchInstancesPlain(GetAiSearchInstancesPlainArgs args) {
         return getAiSearchInstancesPlain(args, InvokeOptions.Empty);
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchInstancesInvokeResult> getAiSearchInstances(GetAiSearchInstancesArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("cloudflare:index/getAiSearchInstances:getAiSearchInstances", TypeShape.of(GetAiSearchInstancesInvokeResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchInstancesInvokeResult> getAiSearchInstances(GetAiSearchInstancesArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("cloudflare:index/getAiSearchInstances:getAiSearchInstances", TypeShape.of(GetAiSearchInstancesInvokeResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static CompletableFuture<GetAiSearchInstancesInvokeResult> getAiSearchInstancesPlain(GetAiSearchInstancesPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getAiSearchInstances:getAiSearchInstances", TypeShape.of(GetAiSearchInstancesInvokeResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchNamespaceResult> getAiSearchNamespace(GetAiSearchNamespaceArgs args) {
         return getAiSearchNamespace(args, InvokeOptions.Empty);
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static CompletableFuture<GetAiSearchNamespaceResult> getAiSearchNamespacePlain(GetAiSearchNamespacePlainArgs args) {
         return getAiSearchNamespacePlain(args, InvokeOptions.Empty);
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchNamespaceResult> getAiSearchNamespace(GetAiSearchNamespaceArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("cloudflare:index/getAiSearchNamespace:getAiSearchNamespace", TypeShape.of(GetAiSearchNamespaceResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchNamespaceResult> getAiSearchNamespace(GetAiSearchNamespaceArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("cloudflare:index/getAiSearchNamespace:getAiSearchNamespace", TypeShape.of(GetAiSearchNamespaceResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static CompletableFuture<GetAiSearchNamespaceResult> getAiSearchNamespacePlain(GetAiSearchNamespacePlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getAiSearchNamespace:getAiSearchNamespace", TypeShape.of(GetAiSearchNamespaceResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchNamespacesInvokeResult> getAiSearchNamespaces(GetAiSearchNamespacesArgs args) {
         return getAiSearchNamespaces(args, InvokeOptions.Empty);
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static CompletableFuture<GetAiSearchNamespacesInvokeResult> getAiSearchNamespacesPlain(GetAiSearchNamespacesPlainArgs args) {
         return getAiSearchNamespacesPlain(args, InvokeOptions.Empty);
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchNamespacesInvokeResult> getAiSearchNamespaces(GetAiSearchNamespacesArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("cloudflare:index/getAiSearchNamespaces:getAiSearchNamespaces", TypeShape.of(GetAiSearchNamespacesInvokeResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchNamespacesInvokeResult> getAiSearchNamespaces(GetAiSearchNamespacesArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("cloudflare:index/getAiSearchNamespaces:getAiSearchNamespaces", TypeShape.of(GetAiSearchNamespacesInvokeResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static CompletableFuture<GetAiSearchNamespacesInvokeResult> getAiSearchNamespacesPlain(GetAiSearchNamespacesPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getAiSearchNamespaces:getAiSearchNamespaces", TypeShape.of(GetAiSearchNamespacesInvokeResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchTokenResult> getAiSearchToken() {
         return getAiSearchToken(GetAiSearchTokenArgs.Empty, InvokeOptions.Empty);
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static CompletableFuture<GetAiSearchTokenResult> getAiSearchTokenPlain() {
         return getAiSearchTokenPlain(GetAiSearchTokenPlainArgs.Empty, InvokeOptions.Empty);
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchTokenResult> getAiSearchToken(GetAiSearchTokenArgs args) {
         return getAiSearchToken(args, InvokeOptions.Empty);
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static CompletableFuture<GetAiSearchTokenResult> getAiSearchTokenPlain(GetAiSearchTokenPlainArgs args) {
         return getAiSearchTokenPlain(args, InvokeOptions.Empty);
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchTokenResult> getAiSearchToken(GetAiSearchTokenArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("cloudflare:index/getAiSearchToken:getAiSearchToken", TypeShape.of(GetAiSearchTokenResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchTokenResult> getAiSearchToken(GetAiSearchTokenArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("cloudflare:index/getAiSearchToken:getAiSearchToken", TypeShape.of(GetAiSearchTokenResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static CompletableFuture<GetAiSearchTokenResult> getAiSearchTokenPlain(GetAiSearchTokenPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getAiSearchToken:getAiSearchToken", TypeShape.of(GetAiSearchTokenResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchTokensInvokeResult> getAiSearchTokens() {
         return getAiSearchTokens(GetAiSearchTokensArgs.Empty, InvokeOptions.Empty);
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static CompletableFuture<GetAiSearchTokensInvokeResult> getAiSearchTokensPlain() {
         return getAiSearchTokensPlain(GetAiSearchTokensPlainArgs.Empty, InvokeOptions.Empty);
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchTokensInvokeResult> getAiSearchTokens(GetAiSearchTokensArgs args) {
         return getAiSearchTokens(args, InvokeOptions.Empty);
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static CompletableFuture<GetAiSearchTokensInvokeResult> getAiSearchTokensPlain(GetAiSearchTokensPlainArgs args) {
         return getAiSearchTokensPlain(args, InvokeOptions.Empty);
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchTokensInvokeResult> getAiSearchTokens(GetAiSearchTokensArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("cloudflare:index/getAiSearchTokens:getAiSearchTokens", TypeShape.of(GetAiSearchTokensInvokeResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static Output<GetAiSearchTokensInvokeResult> getAiSearchTokens(GetAiSearchTokensArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("cloudflare:index/getAiSearchTokens:getAiSearchTokens", TypeShape.of(GetAiSearchTokensInvokeResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Accepted Permissions
+     * 
+     * - `AI Search Metadata Read`
+     * - `AI Search Read`
+     * - `AI Search Write`
+     * - `Auto Rag Read`
+     * - `Auto Rag Write`
+     * 
+     */
     public static CompletableFuture<GetAiSearchTokensInvokeResult> getAiSearchTokensPlain(GetAiSearchTokensPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getAiSearchTokens:getAiSearchTokens", TypeShape.of(GetAiSearchTokensInvokeResult.class), args, Utilities.withVersion(options));
     }
@@ -12791,6 +13503,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Routes Read`
+     * - `Workers Routes Write`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * 
@@ -12834,6 +13552,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Routes Read`
+     * - `Workers Routes Write`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * 
@@ -12877,6 +13601,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Routes Read`
+     * - `Workers Routes Write`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * 
@@ -12920,6 +13650,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Routes Read`
+     * - `Workers Routes Write`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * 
@@ -12963,6 +13699,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Routes Read`
+     * - `Workers Routes Write`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * 
@@ -13006,6 +13748,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Routes Read`
+     * - `Workers Routes Write`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * 
@@ -13049,6 +13797,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Routes Read`
+     * - `Workers Routes Write`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * 
@@ -15797,6 +16551,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -15841,6 +16598,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -15885,6 +16645,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -15929,6 +16692,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -15973,6 +16739,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -16017,6 +16786,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -16060,6 +16832,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -16103,6 +16878,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -16146,6 +16924,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -16189,6 +16970,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -16232,6 +17016,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -16275,6 +17062,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -16318,6 +17108,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -16362,6 +17155,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -16406,6 +17202,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -16450,6 +17249,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -16494,6 +17296,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -16538,6 +17343,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -16581,6 +17389,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -16624,6 +17435,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -16667,6 +17481,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -16710,6 +17527,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -16753,6 +17573,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -16796,6 +17619,9 @@ public final class CloudflareFunctions {
      * 
      * - `Calls Read`
      * - `Calls Write`
+     * - `Realtime`
+     * - `Realtime Admin`
+     * - `Realtime Read`
      * 
      * ## Example Usage
      * 
@@ -19869,6 +20695,12 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getCloudforceOneRequests:getCloudforceOneRequests", TypeShape.of(GetCloudforceOneRequestsInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -19908,6 +20740,12 @@ public final class CloudflareFunctions {
         return getConnectivityDirectoryService(GetConnectivityDirectoryServiceArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -19947,6 +20785,12 @@ public final class CloudflareFunctions {
         return getConnectivityDirectoryServicePlain(GetConnectivityDirectoryServicePlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -19986,6 +20830,12 @@ public final class CloudflareFunctions {
         return getConnectivityDirectoryService(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -20025,6 +20875,12 @@ public final class CloudflareFunctions {
         return getConnectivityDirectoryServicePlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -20064,6 +20920,12 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getConnectivityDirectoryService:getConnectivityDirectoryService", TypeShape.of(GetConnectivityDirectoryServiceResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -20103,6 +20965,12 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getConnectivityDirectoryService:getConnectivityDirectoryService", TypeShape.of(GetConnectivityDirectoryServiceResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -20142,6 +21010,12 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getConnectivityDirectoryService:getConnectivityDirectoryService", TypeShape.of(GetConnectivityDirectoryServiceResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -20181,6 +21055,12 @@ public final class CloudflareFunctions {
         return getConnectivityDirectoryServices(GetConnectivityDirectoryServicesArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -20220,6 +21100,12 @@ public final class CloudflareFunctions {
         return getConnectivityDirectoryServicesPlain(GetConnectivityDirectoryServicesPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -20259,6 +21145,12 @@ public final class CloudflareFunctions {
         return getConnectivityDirectoryServices(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -20298,6 +21190,12 @@ public final class CloudflareFunctions {
         return getConnectivityDirectoryServicesPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -20337,6 +21235,12 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getConnectivityDirectoryServices:getConnectivityDirectoryServices", TypeShape.of(GetConnectivityDirectoryServicesInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -20376,6 +21280,12 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getConnectivityDirectoryServices:getConnectivityDirectoryServices", TypeShape.of(GetConnectivityDirectoryServicesInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -23507,6 +24417,15 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getCustomOriginTrustStores:getCustomOriginTrustStores", TypeShape.of(GetCustomOriginTrustStoresInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Account Custom Asset Read`
+     * - `Account Custom Asset Write`
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -23547,6 +24466,15 @@ public final class CloudflareFunctions {
         return getCustomPageAsset(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Account Custom Asset Read`
+     * - `Account Custom Asset Write`
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -23587,6 +24515,15 @@ public final class CloudflareFunctions {
         return getCustomPageAssetPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Account Custom Asset Read`
+     * - `Account Custom Asset Write`
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -23627,6 +24564,15 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getCustomPageAsset:getCustomPageAsset", TypeShape.of(GetCustomPageAssetResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Account Custom Asset Read`
+     * - `Account Custom Asset Write`
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -23667,6 +24613,15 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getCustomPageAsset:getCustomPageAsset", TypeShape.of(GetCustomPageAssetResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Account Custom Asset Read`
+     * - `Account Custom Asset Write`
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -23707,6 +24662,15 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getCustomPageAsset:getCustomPageAsset", TypeShape.of(GetCustomPageAssetResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Account Custom Asset Read`
+     * - `Account Custom Asset Write`
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -23746,6 +24710,15 @@ public final class CloudflareFunctions {
         return getCustomPageAssets(GetCustomPageAssetsArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Account Custom Asset Read`
+     * - `Account Custom Asset Write`
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -23785,6 +24758,15 @@ public final class CloudflareFunctions {
         return getCustomPageAssetsPlain(GetCustomPageAssetsPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Account Custom Asset Read`
+     * - `Account Custom Asset Write`
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -23824,6 +24806,15 @@ public final class CloudflareFunctions {
         return getCustomPageAssets(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Account Custom Asset Read`
+     * - `Account Custom Asset Write`
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -23863,6 +24854,15 @@ public final class CloudflareFunctions {
         return getCustomPageAssetsPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Account Custom Asset Read`
+     * - `Account Custom Asset Write`
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -23902,6 +24902,15 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getCustomPageAssets:getCustomPageAssets", TypeShape.of(GetCustomPageAssetsInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Account Custom Asset Read`
+     * - `Account Custom Asset Write`
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -23941,6 +24950,15 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getCustomPageAssets:getCustomPageAssets", TypeShape.of(GetCustomPageAssetsInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Account Custom Asset Read`
+     * - `Account Custom Asset Write`
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -25195,6 +26213,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `D1 Metadata Read`
      * - `D1 Read`
      * - `D1 Write`
      * 
@@ -25240,6 +26260,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `D1 Metadata Read`
      * - `D1 Read`
      * - `D1 Write`
      * 
@@ -25285,6 +26307,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `D1 Metadata Read`
      * - `D1 Read`
      * - `D1 Write`
      * 
@@ -25330,6 +26354,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `D1 Metadata Read`
      * - `D1 Read`
      * - `D1 Write`
      * 
@@ -25375,6 +26401,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `D1 Metadata Read`
      * - `D1 Read`
      * - `D1 Write`
      * 
@@ -25420,6 +26448,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `D1 Metadata Read`
      * - `D1 Read`
      * - `D1 Write`
      * 
@@ -25465,6 +26495,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `D1 Metadata Read`
      * - `D1 Read`
      * - `D1 Write`
      * 
@@ -25510,6 +26542,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `D1 Metadata Read`
      * - `D1 Read`
      * - `D1 Write`
      * 
@@ -25539,6 +26573,7 @@ public final class CloudflareFunctions {
      *     public static void stack(Context ctx) {
      *         final var exampleD1Databases = CloudflareFunctions.getD1Databases(GetD1DatabasesArgs.builder()
      *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .fields("uuid")
      *             .name("name")
      *             .build());
      * 
@@ -25554,6 +26589,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `D1 Metadata Read`
      * - `D1 Read`
      * - `D1 Write`
      * 
@@ -25583,6 +26620,7 @@ public final class CloudflareFunctions {
      *     public static void stack(Context ctx) {
      *         final var exampleD1Databases = CloudflareFunctions.getD1Databases(GetD1DatabasesArgs.builder()
      *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .fields("uuid")
      *             .name("name")
      *             .build());
      * 
@@ -25598,6 +26636,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `D1 Metadata Read`
      * - `D1 Read`
      * - `D1 Write`
      * 
@@ -25627,6 +26667,7 @@ public final class CloudflareFunctions {
      *     public static void stack(Context ctx) {
      *         final var exampleD1Databases = CloudflareFunctions.getD1Databases(GetD1DatabasesArgs.builder()
      *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .fields("uuid")
      *             .name("name")
      *             .build());
      * 
@@ -25642,6 +26683,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `D1 Metadata Read`
      * - `D1 Read`
      * - `D1 Write`
      * 
@@ -25671,6 +26714,7 @@ public final class CloudflareFunctions {
      *     public static void stack(Context ctx) {
      *         final var exampleD1Databases = CloudflareFunctions.getD1Databases(GetD1DatabasesArgs.builder()
      *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .fields("uuid")
      *             .name("name")
      *             .build());
      * 
@@ -25686,6 +26730,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `D1 Metadata Read`
      * - `D1 Read`
      * - `D1 Write`
      * 
@@ -25715,6 +26761,7 @@ public final class CloudflareFunctions {
      *     public static void stack(Context ctx) {
      *         final var exampleD1Databases = CloudflareFunctions.getD1Databases(GetD1DatabasesArgs.builder()
      *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .fields("uuid")
      *             .name("name")
      *             .build());
      * 
@@ -25730,6 +26777,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `D1 Metadata Read`
      * - `D1 Read`
      * - `D1 Write`
      * 
@@ -25759,6 +26808,7 @@ public final class CloudflareFunctions {
      *     public static void stack(Context ctx) {
      *         final var exampleD1Databases = CloudflareFunctions.getD1Databases(GetD1DatabasesArgs.builder()
      *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .fields("uuid")
      *             .name("name")
      *             .build());
      * 
@@ -25774,6 +26824,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `D1 Metadata Read`
      * - `D1 Read`
      * - `D1 Write`
      * 
@@ -25803,6 +26855,7 @@ public final class CloudflareFunctions {
      *     public static void stack(Context ctx) {
      *         final var exampleD1Databases = CloudflareFunctions.getD1Databases(GetD1DatabasesArgs.builder()
      *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .fields("uuid")
      *             .name("name")
      *             .build());
      * 
@@ -27437,12 +28490,14 @@ public final class CloudflareFunctions {
      *                 .exact("127.0.0.1")
      *                 .startswith("127.0.")
      *                 .build())
+     *             .cursor("cursor")
      *             .name(GetDnsRecordsNameArgs.builder()
      *                 .contains("w.example.")
      *                 .endswith(".example.com")
      *                 .exact("www.example.com")
      *                 .startswith("www.example")
      *                 .build())
+     *             .prevCursor("x")
      *             .search("www.cloudflare.com")
      *             .shadowedByName("sub.example.com")
      *             .shadowingName("www.sub.example.com")
@@ -27516,12 +28571,14 @@ public final class CloudflareFunctions {
      *                 .exact("127.0.0.1")
      *                 .startswith("127.0.")
      *                 .build())
+     *             .cursor("cursor")
      *             .name(GetDnsRecordsNameArgs.builder()
      *                 .contains("w.example.")
      *                 .endswith(".example.com")
      *                 .exact("www.example.com")
      *                 .startswith("www.example")
      *                 .build())
+     *             .prevCursor("x")
      *             .search("www.cloudflare.com")
      *             .shadowedByName("sub.example.com")
      *             .shadowingName("www.sub.example.com")
@@ -27595,12 +28652,14 @@ public final class CloudflareFunctions {
      *                 .exact("127.0.0.1")
      *                 .startswith("127.0.")
      *                 .build())
+     *             .cursor("cursor")
      *             .name(GetDnsRecordsNameArgs.builder()
      *                 .contains("w.example.")
      *                 .endswith(".example.com")
      *                 .exact("www.example.com")
      *                 .startswith("www.example")
      *                 .build())
+     *             .prevCursor("x")
      *             .search("www.cloudflare.com")
      *             .shadowedByName("sub.example.com")
      *             .shadowingName("www.sub.example.com")
@@ -27674,12 +28733,14 @@ public final class CloudflareFunctions {
      *                 .exact("127.0.0.1")
      *                 .startswith("127.0.")
      *                 .build())
+     *             .cursor("cursor")
      *             .name(GetDnsRecordsNameArgs.builder()
      *                 .contains("w.example.")
      *                 .endswith(".example.com")
      *                 .exact("www.example.com")
      *                 .startswith("www.example")
      *                 .build())
+     *             .prevCursor("x")
      *             .search("www.cloudflare.com")
      *             .shadowedByName("sub.example.com")
      *             .shadowingName("www.sub.example.com")
@@ -27753,12 +28814,14 @@ public final class CloudflareFunctions {
      *                 .exact("127.0.0.1")
      *                 .startswith("127.0.")
      *                 .build())
+     *             .cursor("cursor")
      *             .name(GetDnsRecordsNameArgs.builder()
      *                 .contains("w.example.")
      *                 .endswith(".example.com")
      *                 .exact("www.example.com")
      *                 .startswith("www.example")
      *                 .build())
+     *             .prevCursor("x")
      *             .search("www.cloudflare.com")
      *             .shadowedByName("sub.example.com")
      *             .shadowingName("www.sub.example.com")
@@ -27832,12 +28895,14 @@ public final class CloudflareFunctions {
      *                 .exact("127.0.0.1")
      *                 .startswith("127.0.")
      *                 .build())
+     *             .cursor("cursor")
      *             .name(GetDnsRecordsNameArgs.builder()
      *                 .contains("w.example.")
      *                 .endswith(".example.com")
      *                 .exact("www.example.com")
      *                 .startswith("www.example")
      *                 .build())
+     *             .prevCursor("x")
      *             .search("www.cloudflare.com")
      *             .shadowedByName("sub.example.com")
      *             .shadowingName("www.sub.example.com")
@@ -27911,12 +28976,14 @@ public final class CloudflareFunctions {
      *                 .exact("127.0.0.1")
      *                 .startswith("127.0.")
      *                 .build())
+     *             .cursor("cursor")
      *             .name(GetDnsRecordsNameArgs.builder()
      *                 .contains("w.example.")
      *                 .endswith(".example.com")
      *                 .exact("www.example.com")
      *                 .startswith("www.example")
      *                 .build())
+     *             .prevCursor("x")
      *             .search("www.cloudflare.com")
      *             .shadowedByName("sub.example.com")
      *             .shadowingName("www.sub.example.com")
@@ -34908,6 +35975,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getEmailSecurityTrustedDomainsList:getEmailSecurityTrustedDomainsList", TypeShape.of(GetEmailSecurityTrustedDomainsListInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Email Sending Read`
+     * - `Email Sending Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -34947,6 +36019,11 @@ public final class CloudflareFunctions {
         return getEmailSendingSubdomain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Email Sending Read`
+     * - `Email Sending Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -34986,6 +36063,11 @@ public final class CloudflareFunctions {
         return getEmailSendingSubdomainPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Email Sending Read`
+     * - `Email Sending Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -35025,6 +36107,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getEmailSendingSubdomain:getEmailSendingSubdomain", TypeShape.of(GetEmailSendingSubdomainResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Email Sending Read`
+     * - `Email Sending Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -35064,6 +36151,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getEmailSendingSubdomain:getEmailSendingSubdomain", TypeShape.of(GetEmailSendingSubdomainResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Email Sending Read`
+     * - `Email Sending Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -35103,6 +36195,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getEmailSendingSubdomain:getEmailSendingSubdomain", TypeShape.of(GetEmailSendingSubdomainResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Email Sending Read`
+     * - `Email Sending Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -35141,6 +36238,11 @@ public final class CloudflareFunctions {
         return getEmailSendingSubdomains(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Email Sending Read`
+     * - `Email Sending Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -35179,6 +36281,11 @@ public final class CloudflareFunctions {
         return getEmailSendingSubdomainsPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Email Sending Read`
+     * - `Email Sending Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -35217,6 +36324,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getEmailSendingSubdomains:getEmailSendingSubdomains", TypeShape.of(GetEmailSendingSubdomainsInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Email Sending Read`
+     * - `Email Sending Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -35255,6 +36367,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getEmailSendingSubdomains:getEmailSendingSubdomains", TypeShape.of(GetEmailSendingSubdomainsInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Email Sending Read`
+     * - `Email Sending Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -38607,6 +39724,8 @@ public final class CloudflareFunctions {
      *         final var exampleHostnameTlsSettings = CloudflareFunctions.getHostnameTlsSettings(GetHostnameTlsSettingsArgs.builder()
      *             .zoneId("023e105f4ecef8ad9ca31a8372d0c353")
      *             .settingId("ciphers")
+     *             .limit(0)
+     *             .offset(0)
      *             .build());
      * 
      *     }
@@ -38651,6 +39770,8 @@ public final class CloudflareFunctions {
      *         final var exampleHostnameTlsSettings = CloudflareFunctions.getHostnameTlsSettings(GetHostnameTlsSettingsArgs.builder()
      *             .zoneId("023e105f4ecef8ad9ca31a8372d0c353")
      *             .settingId("ciphers")
+     *             .limit(0)
+     *             .offset(0)
      *             .build());
      * 
      *     }
@@ -38695,6 +39816,8 @@ public final class CloudflareFunctions {
      *         final var exampleHostnameTlsSettings = CloudflareFunctions.getHostnameTlsSettings(GetHostnameTlsSettingsArgs.builder()
      *             .zoneId("023e105f4ecef8ad9ca31a8372d0c353")
      *             .settingId("ciphers")
+     *             .limit(0)
+     *             .offset(0)
      *             .build());
      * 
      *     }
@@ -38739,6 +39862,8 @@ public final class CloudflareFunctions {
      *         final var exampleHostnameTlsSettings = CloudflareFunctions.getHostnameTlsSettings(GetHostnameTlsSettingsArgs.builder()
      *             .zoneId("023e105f4ecef8ad9ca31a8372d0c353")
      *             .settingId("ciphers")
+     *             .limit(0)
+     *             .offset(0)
      *             .build());
      * 
      *     }
@@ -38783,6 +39908,8 @@ public final class CloudflareFunctions {
      *         final var exampleHostnameTlsSettings = CloudflareFunctions.getHostnameTlsSettings(GetHostnameTlsSettingsArgs.builder()
      *             .zoneId("023e105f4ecef8ad9ca31a8372d0c353")
      *             .settingId("ciphers")
+     *             .limit(0)
+     *             .offset(0)
      *             .build());
      * 
      *     }
@@ -39318,6 +40445,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      * 
@@ -39362,6 +40490,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      * 
@@ -39406,6 +40535,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      * 
@@ -39450,6 +40580,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      * 
@@ -39494,6 +40625,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      * 
@@ -39538,6 +40670,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      * 
@@ -39582,6 +40715,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      * 
@@ -39626,6 +40760,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      * 
@@ -39670,6 +40805,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      * 
@@ -39714,6 +40850,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      * 
@@ -39758,6 +40895,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      * 
@@ -39802,6 +40940,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      * 
@@ -39846,6 +40985,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      * 
@@ -39890,6 +41030,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      * 
@@ -39934,6 +41075,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      * 
@@ -39978,6 +41120,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      * 
@@ -40022,6 +41165,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Images Metadata Read`
      * - `Images Read`
      * - `Images Write`
      * 
@@ -40332,11 +41476,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -40348,14 +41498,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -40365,6 +41527,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -40410,11 +41575,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -40426,14 +41597,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -40443,6 +41626,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -40488,11 +41674,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -40504,14 +41696,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -40521,6 +41725,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -40566,11 +41773,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -40582,14 +41795,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -40599,6 +41824,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -40644,11 +41872,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -40660,14 +41894,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -40677,6 +41923,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -43297,6 +44546,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getLoadBalancerMonitor:getLoadBalancerMonitor", TypeShape.of(GetLoadBalancerMonitorResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Load Balancing: Monitors and Pools Read`
+     * - `Load Balancing: Monitors and Pools Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -43336,6 +44590,11 @@ public final class CloudflareFunctions {
         return getLoadBalancerMonitorGroup(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Load Balancing: Monitors and Pools Read`
+     * - `Load Balancing: Monitors and Pools Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -43375,6 +44634,11 @@ public final class CloudflareFunctions {
         return getLoadBalancerMonitorGroupPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Load Balancing: Monitors and Pools Read`
+     * - `Load Balancing: Monitors and Pools Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -43414,6 +44678,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getLoadBalancerMonitorGroup:getLoadBalancerMonitorGroup", TypeShape.of(GetLoadBalancerMonitorGroupResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Load Balancing: Monitors and Pools Read`
+     * - `Load Balancing: Monitors and Pools Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -43453,6 +44722,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getLoadBalancerMonitorGroup:getLoadBalancerMonitorGroup", TypeShape.of(GetLoadBalancerMonitorGroupResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Load Balancing: Monitors and Pools Read`
+     * - `Load Balancing: Monitors and Pools Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -43492,6 +44766,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getLoadBalancerMonitorGroup:getLoadBalancerMonitorGroup", TypeShape.of(GetLoadBalancerMonitorGroupResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Load Balancing: Monitors and Pools Read`
+     * - `Load Balancing: Monitors and Pools Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -43530,6 +44809,11 @@ public final class CloudflareFunctions {
         return getLoadBalancerMonitorGroups(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Load Balancing: Monitors and Pools Read`
+     * - `Load Balancing: Monitors and Pools Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -43568,6 +44852,11 @@ public final class CloudflareFunctions {
         return getLoadBalancerMonitorGroupsPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Load Balancing: Monitors and Pools Read`
+     * - `Load Balancing: Monitors and Pools Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -43606,6 +44895,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getLoadBalancerMonitorGroups:getLoadBalancerMonitorGroups", TypeShape.of(GetLoadBalancerMonitorGroupsInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Load Balancing: Monitors and Pools Read`
+     * - `Load Balancing: Monitors and Pools Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -43644,6 +44938,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getLoadBalancerMonitorGroups:getLoadBalancerMonitorGroups", TypeShape.of(GetLoadBalancerMonitorGroupsInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Load Balancing: Monitors and Pools Read`
+     * - `Load Balancing: Monitors and Pools Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -45254,6 +46553,8 @@ public final class CloudflareFunctions {
      * 
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * 
      * ## Example Usage
      * 
@@ -45297,6 +46598,8 @@ public final class CloudflareFunctions {
      * 
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * 
      * ## Example Usage
      * 
@@ -45340,6 +46643,8 @@ public final class CloudflareFunctions {
      * 
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * 
      * ## Example Usage
      * 
@@ -45383,6 +46688,8 @@ public final class CloudflareFunctions {
      * 
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * 
      * ## Example Usage
      * 
@@ -45426,6 +46733,8 @@ public final class CloudflareFunctions {
      * 
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * 
      * ## Example Usage
      * 
@@ -45469,6 +46778,8 @@ public final class CloudflareFunctions {
      * 
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * 
      * ## Example Usage
      * 
@@ -45512,6 +46823,8 @@ public final class CloudflareFunctions {
      * 
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * 
      * ## Example Usage
      * 
@@ -51540,6 +52853,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
      * - `Account Rulesets Read`
      * - `Account Rulesets Write`
      * - `Account WAF Read`
@@ -51552,6 +52869,8 @@ public final class CloudflareFunctions {
      * - `Config Settings Write`
      * - `Custom Errors Read`
      * - `Custom Errors Write`
+     * - `Custom Pages Read`
+     * - `Custom Pages Write`
      * - `Dynamic URL Redirects Read`
      * - `Dynamic URL Redirects Write`
      * - `HTTP DDoS Managed Ruleset Read`
@@ -51621,6 +52940,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
      * - `Account Rulesets Read`
      * - `Account Rulesets Write`
      * - `Account WAF Read`
@@ -51633,6 +52956,8 @@ public final class CloudflareFunctions {
      * - `Config Settings Write`
      * - `Custom Errors Read`
      * - `Custom Errors Write`
+     * - `Custom Pages Read`
+     * - `Custom Pages Write`
      * - `Dynamic URL Redirects Read`
      * - `Dynamic URL Redirects Write`
      * - `HTTP DDoS Managed Ruleset Read`
@@ -51702,6 +53027,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
      * - `Account Rulesets Read`
      * - `Account Rulesets Write`
      * - `Account WAF Read`
@@ -51714,6 +53043,8 @@ public final class CloudflareFunctions {
      * - `Config Settings Write`
      * - `Custom Errors Read`
      * - `Custom Errors Write`
+     * - `Custom Pages Read`
+     * - `Custom Pages Write`
      * - `Dynamic URL Redirects Read`
      * - `Dynamic URL Redirects Write`
      * - `HTTP DDoS Managed Ruleset Read`
@@ -51783,6 +53114,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
      * - `Account Rulesets Read`
      * - `Account Rulesets Write`
      * - `Account WAF Read`
@@ -51795,6 +53130,8 @@ public final class CloudflareFunctions {
      * - `Config Settings Write`
      * - `Custom Errors Read`
      * - `Custom Errors Write`
+     * - `Custom Pages Read`
+     * - `Custom Pages Write`
      * - `Dynamic URL Redirects Read`
      * - `Dynamic URL Redirects Write`
      * - `HTTP DDoS Managed Ruleset Read`
@@ -51864,6 +53201,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
      * - `Account Rulesets Read`
      * - `Account Rulesets Write`
      * - `Account WAF Read`
@@ -51876,6 +53217,8 @@ public final class CloudflareFunctions {
      * - `Config Settings Write`
      * - `Custom Errors Read`
      * - `Custom Errors Write`
+     * - `Custom Pages Read`
+     * - `Custom Pages Write`
      * - `Dynamic URL Redirects Read`
      * - `Dynamic URL Redirects Write`
      * - `HTTP DDoS Managed Ruleset Read`
@@ -51945,6 +53288,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
      * - `Account Rulesets Read`
      * - `Account Rulesets Write`
      * - `Account WAF Read`
@@ -51957,6 +53304,8 @@ public final class CloudflareFunctions {
      * - `Config Settings Write`
      * - `Custom Errors Read`
      * - `Custom Errors Write`
+     * - `Custom Pages Read`
+     * - `Custom Pages Write`
      * - `Dynamic URL Redirects Read`
      * - `Dynamic URL Redirects Write`
      * - `HTTP DDoS Managed Ruleset Read`
@@ -52026,6 +53375,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
      * - `Account Rulesets Read`
      * - `Account Rulesets Write`
      * - `Account WAF Read`
@@ -52038,6 +53391,8 @@ public final class CloudflareFunctions {
      * - `Config Settings Write`
      * - `Custom Errors Read`
      * - `Custom Errors Write`
+     * - `Custom Pages Read`
+     * - `Custom Pages Write`
      * - `Dynamic URL Redirects Read`
      * - `Dynamic URL Redirects Write`
      * - `HTTP DDoS Managed Ruleset Read`
@@ -53511,6 +54866,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -53557,6 +54914,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -53603,6 +54962,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -53649,6 +55010,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -53695,6 +55058,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -53741,6 +55106,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -53787,6 +55154,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -53833,6 +55202,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -53880,6 +55251,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -53927,6 +55300,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -53974,6 +55349,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -54021,6 +55398,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -54068,6 +55447,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -54115,6 +55496,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -54162,6 +55545,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -54209,6 +55594,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -54256,6 +55643,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -54303,6 +55692,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -54349,6 +55740,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -54395,6 +55788,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -54441,6 +55836,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -54487,6 +55884,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -54533,6 +55932,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -54579,6 +55980,8 @@ public final class CloudflareFunctions {
      * - `Account Settings Write`
      * - `Notifications Read`
      * - `Notifications Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Zero Trust: PII Read`
      * 
      * ## Example Usage
@@ -57402,11 +58805,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -57418,14 +58827,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -57435,6 +58856,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -57480,11 +58904,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -57496,14 +58926,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -57513,6 +58955,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -57558,11 +59003,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -57574,14 +59025,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -57591,6 +59054,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -57636,11 +59102,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -57652,14 +59124,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -57669,6 +59153,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -57714,11 +59201,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -57730,14 +59223,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -57747,6 +59252,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -60327,6 +61835,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -60372,6 +61881,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -60417,6 +61927,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -60462,6 +61973,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -60507,6 +62019,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -60552,6 +62065,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -60596,6 +62110,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -60640,6 +62155,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -60684,6 +62200,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -60728,6 +62245,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -60772,6 +62290,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -60816,6 +62335,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -60860,6 +62380,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -60904,6 +62425,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -60948,6 +62470,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -60992,6 +62515,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -61035,6 +62559,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -61078,6 +62603,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -61121,6 +62647,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -61164,6 +62691,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -61207,6 +62735,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -61250,6 +62779,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Pages Metadata Read`
      * - `Pages Read`
      * - `Pages Write`
      * 
@@ -62771,6 +64301,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getPipelineStreams:getPipelineStreams", TypeShape.of(GetPipelineStreamsInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -62809,6 +64344,11 @@ public final class CloudflareFunctions {
         return getPrecursor(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -62847,6 +64387,11 @@ public final class CloudflareFunctions {
         return getPrecursorPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -62885,6 +64430,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getPrecursor:getPrecursor", TypeShape.of(GetPrecursorResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -62923,6 +64473,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getPrecursor:getPrecursor", TypeShape.of(GetPrecursorResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -62963,8 +64518,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63009,8 +64569,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63055,8 +64620,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63101,8 +64671,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63147,8 +64722,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63193,8 +64773,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63240,8 +64825,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63287,8 +64877,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63334,8 +64929,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63381,8 +64981,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63428,8 +65033,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63474,8 +65084,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63520,8 +65135,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63566,8 +65186,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63612,8 +65237,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63658,8 +65288,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63703,8 +65338,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63748,8 +65388,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63793,8 +65438,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63838,8 +65488,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63883,8 +65538,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -63928,8 +65588,13 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Queues Metadata Read`
      * - `Queues Read`
      * - `Queues Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -64363,6 +66028,9 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * 
@@ -64408,6 +66076,9 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * 
@@ -64453,6 +66124,9 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * 
@@ -64498,6 +66172,9 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * 
@@ -64543,6 +66220,9 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * 
@@ -65173,6 +66853,9 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * 
@@ -65218,6 +66901,9 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * 
@@ -65263,6 +66949,9 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * 
@@ -65308,6 +66997,9 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * 
@@ -65353,6 +67045,9 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Auto Rag Write Run Engine`
+     * - `Workers R2 Storage Metadata Read`
      * - `Workers R2 Storage Read`
      * - `Workers R2 Storage Write`
      * 
@@ -65400,6 +67095,7 @@ public final class CloudflareFunctions {
      * 
      * - `Workers R2 Data Catalog Read`
      * - `Workers R2 Data Catalog Write`
+     * - `Workers R2 SQL Read`
      * 
      * ## Example Usage
      * 
@@ -65444,6 +67140,7 @@ public final class CloudflareFunctions {
      * 
      * - `Workers R2 Data Catalog Read`
      * - `Workers R2 Data Catalog Write`
+     * - `Workers R2 SQL Read`
      * 
      * ## Example Usage
      * 
@@ -65488,6 +67185,7 @@ public final class CloudflareFunctions {
      * 
      * - `Workers R2 Data Catalog Read`
      * - `Workers R2 Data Catalog Write`
+     * - `Workers R2 SQL Read`
      * 
      * ## Example Usage
      * 
@@ -65532,6 +67230,7 @@ public final class CloudflareFunctions {
      * 
      * - `Workers R2 Data Catalog Read`
      * - `Workers R2 Data Catalog Write`
+     * - `Workers R2 SQL Read`
      * 
      * ## Example Usage
      * 
@@ -65576,6 +67275,7 @@ public final class CloudflareFunctions {
      * 
      * - `Workers R2 Data Catalog Read`
      * - `Workers R2 Data Catalog Write`
+     * - `Workers R2 SQL Read`
      * 
      * ## Example Usage
      * 
@@ -65838,6 +67538,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `DLS: Read`
+     * - `DLS: Write`
      * - `DNS Read`
      * - `DNS Write`
      * 
@@ -65882,6 +67584,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `DLS: Read`
+     * - `DLS: Write`
      * - `DNS Read`
      * - `DNS Write`
      * 
@@ -65926,6 +67630,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `DLS: Read`
+     * - `DLS: Write`
      * - `DNS Read`
      * - `DNS Write`
      * 
@@ -65970,6 +67676,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `DLS: Read`
+     * - `DLS: Write`
      * - `DNS Read`
      * - `DNS Write`
      * 
@@ -66014,6 +67722,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `DLS: Read`
+     * - `DLS: Write`
      * - `DNS Read`
      * - `DNS Write`
      * 
@@ -66058,6 +67768,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `DLS: Read`
+     * - `DLS: Write`
      * - `DNS Read`
      * - `DNS Write`
      * 
@@ -66101,6 +67813,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `DLS: Read`
+     * - `DLS: Write`
      * - `DNS Read`
      * - `DNS Write`
      * 
@@ -66144,6 +67858,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `DLS: Read`
+     * - `DLS: Write`
      * - `DNS Read`
      * - `DNS Write`
      * 
@@ -66187,6 +67903,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `DLS: Read`
+     * - `DLS: Write`
      * - `DNS Read`
      * - `DNS Write`
      * 
@@ -66230,6 +67948,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `DLS: Read`
+     * - `DLS: Write`
      * - `DNS Read`
      * - `DNS Write`
      * 
@@ -66273,6 +67993,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `DLS: Read`
+     * - `DLS: Write`
      * - `DNS Read`
      * - `DNS Write`
      * 
@@ -66316,6 +68038,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `DLS: Read`
+     * - `DLS: Write`
      * - `DNS Read`
      * - `DNS Write`
      * 
@@ -67219,6 +68943,8 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getResourceGroups:getResourceGroups", TypeShape.of(GetResourceGroupsInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * &gt; By default, this data source stores every rule of the ruleset in `rules`. A managed ruleset can have thousands of rules, which makes the state large and plans slow. Set `includeRules = false` when you only need the ruleset&#39;s other attributes, such as its ID to deploy a managed ruleset. To look up the IDs of all the rulesets in an account or zone, use the `cloudflare.getRulesets` data source instead, which never includes rules.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -67246,6 +68972,41 @@ public final class CloudflareFunctions {
      *         final var exampleRuleset = CloudflareFunctions.getRuleset(GetRulesetArgs.builder()
      *             .zoneId("9f1839b6152d298aca64c4e906b6d074")
      *             .id("2f2feab2026849078ba485f918791bdc")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ### Without rules
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetRulesetArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var managed = CloudflareFunctions.getRuleset(GetRulesetArgs.builder()
+     *             .zoneId("9f1839b6152d298aca64c4e906b6d074")
+     *             .id("efb7b8c949ac4650a09736fc376e9aee")
+     *             .includeRules(false)
      *             .build());
      * 
      *     }
@@ -67258,6 +69019,8 @@ public final class CloudflareFunctions {
         return getRuleset(GetRulesetArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * &gt; By default, this data source stores every rule of the ruleset in `rules`. A managed ruleset can have thousands of rules, which makes the state large and plans slow. Set `includeRules = false` when you only need the ruleset&#39;s other attributes, such as its ID to deploy a managed ruleset. To look up the IDs of all the rulesets in an account or zone, use the `cloudflare.getRulesets` data source instead, which never includes rules.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -67285,6 +69048,41 @@ public final class CloudflareFunctions {
      *         final var exampleRuleset = CloudflareFunctions.getRuleset(GetRulesetArgs.builder()
      *             .zoneId("9f1839b6152d298aca64c4e906b6d074")
      *             .id("2f2feab2026849078ba485f918791bdc")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ### Without rules
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetRulesetArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var managed = CloudflareFunctions.getRuleset(GetRulesetArgs.builder()
+     *             .zoneId("9f1839b6152d298aca64c4e906b6d074")
+     *             .id("efb7b8c949ac4650a09736fc376e9aee")
+     *             .includeRules(false)
      *             .build());
      * 
      *     }
@@ -67297,6 +69095,8 @@ public final class CloudflareFunctions {
         return getRulesetPlain(GetRulesetPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * &gt; By default, this data source stores every rule of the ruleset in `rules`. A managed ruleset can have thousands of rules, which makes the state large and plans slow. Set `includeRules = false` when you only need the ruleset&#39;s other attributes, such as its ID to deploy a managed ruleset. To look up the IDs of all the rulesets in an account or zone, use the `cloudflare.getRulesets` data source instead, which never includes rules.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -67324,6 +69124,41 @@ public final class CloudflareFunctions {
      *         final var exampleRuleset = CloudflareFunctions.getRuleset(GetRulesetArgs.builder()
      *             .zoneId("9f1839b6152d298aca64c4e906b6d074")
      *             .id("2f2feab2026849078ba485f918791bdc")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ### Without rules
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetRulesetArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var managed = CloudflareFunctions.getRuleset(GetRulesetArgs.builder()
+     *             .zoneId("9f1839b6152d298aca64c4e906b6d074")
+     *             .id("efb7b8c949ac4650a09736fc376e9aee")
+     *             .includeRules(false)
      *             .build());
      * 
      *     }
@@ -67336,6 +69171,8 @@ public final class CloudflareFunctions {
         return getRuleset(args, InvokeOptions.Empty);
     }
     /**
+     * &gt; By default, this data source stores every rule of the ruleset in `rules`. A managed ruleset can have thousands of rules, which makes the state large and plans slow. Set `includeRules = false` when you only need the ruleset&#39;s other attributes, such as its ID to deploy a managed ruleset. To look up the IDs of all the rulesets in an account or zone, use the `cloudflare.getRulesets` data source instead, which never includes rules.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -67363,6 +69200,41 @@ public final class CloudflareFunctions {
      *         final var exampleRuleset = CloudflareFunctions.getRuleset(GetRulesetArgs.builder()
      *             .zoneId("9f1839b6152d298aca64c4e906b6d074")
      *             .id("2f2feab2026849078ba485f918791bdc")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ### Without rules
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetRulesetArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var managed = CloudflareFunctions.getRuleset(GetRulesetArgs.builder()
+     *             .zoneId("9f1839b6152d298aca64c4e906b6d074")
+     *             .id("efb7b8c949ac4650a09736fc376e9aee")
+     *             .includeRules(false)
      *             .build());
      * 
      *     }
@@ -67375,6 +69247,8 @@ public final class CloudflareFunctions {
         return getRulesetPlain(args, InvokeOptions.Empty);
     }
     /**
+     * &gt; By default, this data source stores every rule of the ruleset in `rules`. A managed ruleset can have thousands of rules, which makes the state large and plans slow. Set `includeRules = false` when you only need the ruleset&#39;s other attributes, such as its ID to deploy a managed ruleset. To look up the IDs of all the rulesets in an account or zone, use the `cloudflare.getRulesets` data source instead, which never includes rules.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -67402,6 +69276,41 @@ public final class CloudflareFunctions {
      *         final var exampleRuleset = CloudflareFunctions.getRuleset(GetRulesetArgs.builder()
      *             .zoneId("9f1839b6152d298aca64c4e906b6d074")
      *             .id("2f2feab2026849078ba485f918791bdc")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ### Without rules
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetRulesetArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var managed = CloudflareFunctions.getRuleset(GetRulesetArgs.builder()
+     *             .zoneId("9f1839b6152d298aca64c4e906b6d074")
+     *             .id("efb7b8c949ac4650a09736fc376e9aee")
+     *             .includeRules(false)
      *             .build());
      * 
      *     }
@@ -67414,6 +69323,8 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getRuleset:getRuleset", TypeShape.of(GetRulesetResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * &gt; By default, this data source stores every rule of the ruleset in `rules`. A managed ruleset can have thousands of rules, which makes the state large and plans slow. Set `includeRules = false` when you only need the ruleset&#39;s other attributes, such as its ID to deploy a managed ruleset. To look up the IDs of all the rulesets in an account or zone, use the `cloudflare.getRulesets` data source instead, which never includes rules.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -67448,11 +69359,48 @@ public final class CloudflareFunctions {
      * }
      * </pre>
      * 
+     * ### Without rules
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetRulesetArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var managed = CloudflareFunctions.getRuleset(GetRulesetArgs.builder()
+     *             .zoneId("9f1839b6152d298aca64c4e906b6d074")
+     *             .id("efb7b8c949ac4650a09736fc376e9aee")
+     *             .includeRules(false)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
      */
     public static Output<GetRulesetResult> getRuleset(GetRulesetArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("cloudflare:index/getRuleset:getRuleset", TypeShape.of(GetRulesetResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * &gt; By default, this data source stores every rule of the ruleset in `rules`. A managed ruleset can have thousands of rules, which makes the state large and plans slow. Set `includeRules = false` when you only need the ruleset&#39;s other attributes, such as its ID to deploy a managed ruleset. To look up the IDs of all the rulesets in an account or zone, use the `cloudflare.getRulesets` data source instead, which never includes rules.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -67480,6 +69428,41 @@ public final class CloudflareFunctions {
      *         final var exampleRuleset = CloudflareFunctions.getRuleset(GetRulesetArgs.builder()
      *             .zoneId("9f1839b6152d298aca64c4e906b6d074")
      *             .id("2f2feab2026849078ba485f918791bdc")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ### Without rules
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetRulesetArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var managed = CloudflareFunctions.getRuleset(GetRulesetArgs.builder()
+     *             .zoneId("9f1839b6152d298aca64c4e906b6d074")
+     *             .id("efb7b8c949ac4650a09736fc376e9aee")
+     *             .includeRules(false)
      *             .build());
      * 
      *     }
@@ -70157,6 +72140,446 @@ public final class CloudflareFunctions {
      */
     public static CompletableFuture<GetSecretsStoresInvokeResult> getSecretsStoresPlain(GetSecretsStoresPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getSecretsStores:getSecretsStores", TypeShape.of(GetSecretsStoresInvokeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Account-level Security Insights configuration for enabling or disabling
+     * scheduled security scans.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetSecurityInsightsConfigurationArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var exampleSecurityInsightsConfiguration = CloudflareFunctions.getSecurityInsightsConfiguration(GetSecurityInsightsConfigurationArgs.builder()
+     *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSecurityInsightsConfigurationResult> getSecurityInsightsConfiguration(GetSecurityInsightsConfigurationArgs args) {
+        return getSecurityInsightsConfiguration(args, InvokeOptions.Empty);
+    }
+    /**
+     * Account-level Security Insights configuration for enabling or disabling
+     * scheduled security scans.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetSecurityInsightsConfigurationArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var exampleSecurityInsightsConfiguration = CloudflareFunctions.getSecurityInsightsConfiguration(GetSecurityInsightsConfigurationArgs.builder()
+     *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSecurityInsightsConfigurationResult> getSecurityInsightsConfigurationPlain(GetSecurityInsightsConfigurationPlainArgs args) {
+        return getSecurityInsightsConfigurationPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Account-level Security Insights configuration for enabling or disabling
+     * scheduled security scans.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetSecurityInsightsConfigurationArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var exampleSecurityInsightsConfiguration = CloudflareFunctions.getSecurityInsightsConfiguration(GetSecurityInsightsConfigurationArgs.builder()
+     *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSecurityInsightsConfigurationResult> getSecurityInsightsConfiguration(GetSecurityInsightsConfigurationArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("cloudflare:index/getSecurityInsightsConfiguration:getSecurityInsightsConfiguration", TypeShape.of(GetSecurityInsightsConfigurationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Account-level Security Insights configuration for enabling or disabling
+     * scheduled security scans.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetSecurityInsightsConfigurationArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var exampleSecurityInsightsConfiguration = CloudflareFunctions.getSecurityInsightsConfiguration(GetSecurityInsightsConfigurationArgs.builder()
+     *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSecurityInsightsConfigurationResult> getSecurityInsightsConfiguration(GetSecurityInsightsConfigurationArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("cloudflare:index/getSecurityInsightsConfiguration:getSecurityInsightsConfiguration", TypeShape.of(GetSecurityInsightsConfigurationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Account-level Security Insights configuration for enabling or disabling
+     * scheduled security scans.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetSecurityInsightsConfigurationArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var exampleSecurityInsightsConfiguration = CloudflareFunctions.getSecurityInsightsConfiguration(GetSecurityInsightsConfigurationArgs.builder()
+     *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSecurityInsightsConfigurationResult> getSecurityInsightsConfigurationPlain(GetSecurityInsightsConfigurationPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("cloudflare:index/getSecurityInsightsConfiguration:getSecurityInsightsConfiguration", TypeShape.of(GetSecurityInsightsConfigurationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zone Settings Read`
+     * - `Zone Settings Write`
+     * 
+     * Security.txt configuration for a zone, including vulnerability reporting
+     * contacts, disclosure policies, and other information published at
+     * `/.well-known/security.txt` when enabled.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetSecurityTxtArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var exampleSecurityTxt = CloudflareFunctions.getSecurityTxt(GetSecurityTxtArgs.builder()
+     *             .zoneId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSecurityTxtResult> getSecurityTxt(GetSecurityTxtArgs args) {
+        return getSecurityTxt(args, InvokeOptions.Empty);
+    }
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zone Settings Read`
+     * - `Zone Settings Write`
+     * 
+     * Security.txt configuration for a zone, including vulnerability reporting
+     * contacts, disclosure policies, and other information published at
+     * `/.well-known/security.txt` when enabled.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetSecurityTxtArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var exampleSecurityTxt = CloudflareFunctions.getSecurityTxt(GetSecurityTxtArgs.builder()
+     *             .zoneId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSecurityTxtResult> getSecurityTxtPlain(GetSecurityTxtPlainArgs args) {
+        return getSecurityTxtPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zone Settings Read`
+     * - `Zone Settings Write`
+     * 
+     * Security.txt configuration for a zone, including vulnerability reporting
+     * contacts, disclosure policies, and other information published at
+     * `/.well-known/security.txt` when enabled.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetSecurityTxtArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var exampleSecurityTxt = CloudflareFunctions.getSecurityTxt(GetSecurityTxtArgs.builder()
+     *             .zoneId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSecurityTxtResult> getSecurityTxt(GetSecurityTxtArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("cloudflare:index/getSecurityTxt:getSecurityTxt", TypeShape.of(GetSecurityTxtResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zone Settings Read`
+     * - `Zone Settings Write`
+     * 
+     * Security.txt configuration for a zone, including vulnerability reporting
+     * contacts, disclosure policies, and other information published at
+     * `/.well-known/security.txt` when enabled.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetSecurityTxtArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var exampleSecurityTxt = CloudflareFunctions.getSecurityTxt(GetSecurityTxtArgs.builder()
+     *             .zoneId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSecurityTxtResult> getSecurityTxt(GetSecurityTxtArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("cloudflare:index/getSecurityTxt:getSecurityTxt", TypeShape.of(GetSecurityTxtResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Accepted Permissions
+     * 
+     * - `Zone Settings Read`
+     * - `Zone Settings Write`
+     * 
+     * Security.txt configuration for a zone, including vulnerability reporting
+     * contacts, disclosure policies, and other information published at
+     * `/.well-known/security.txt` when enabled.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetSecurityTxtArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var exampleSecurityTxt = CloudflareFunctions.getSecurityTxt(GetSecurityTxtArgs.builder()
+     *             .zoneId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSecurityTxtResult> getSecurityTxtPlain(GetSecurityTxtPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("cloudflare:index/getSecurityTxt:getSecurityTxt", TypeShape.of(GetSecurityTxtResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Accepted Permissions
@@ -73709,6 +76132,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -73753,6 +76178,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -73797,6 +76224,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -73841,6 +76270,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -73885,6 +76316,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -73929,6 +76362,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -73973,6 +76408,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74017,6 +76454,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74061,6 +76500,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74105,6 +76546,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74149,6 +76592,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74194,6 +76639,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74239,6 +76686,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74284,6 +76733,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74329,6 +76780,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74374,6 +76827,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74418,6 +76873,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74462,6 +76919,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74506,6 +76965,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74550,6 +77011,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74594,6 +77057,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74623,6 +77087,7 @@ public final class CloudflareFunctions {
      *     public static void stack(Context ctx) {
      *         final var exampleStreamKey = CloudflareFunctions.getStreamKey(GetStreamKeyArgs.builder()
      *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .keyId("023e105f4ecef8ad9ca31a8372d0c353")
      *             .build());
      * 
      *     }
@@ -74637,6 +77102,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74666,6 +77132,7 @@ public final class CloudflareFunctions {
      *     public static void stack(Context ctx) {
      *         final var exampleStreamKey = CloudflareFunctions.getStreamKey(GetStreamKeyArgs.builder()
      *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .keyId("023e105f4ecef8ad9ca31a8372d0c353")
      *             .build());
      * 
      *     }
@@ -74680,6 +77147,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74709,6 +77177,7 @@ public final class CloudflareFunctions {
      *     public static void stack(Context ctx) {
      *         final var exampleStreamKey = CloudflareFunctions.getStreamKey(GetStreamKeyArgs.builder()
      *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .keyId("023e105f4ecef8ad9ca31a8372d0c353")
      *             .build());
      * 
      *     }
@@ -74723,6 +77192,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74752,6 +77222,7 @@ public final class CloudflareFunctions {
      *     public static void stack(Context ctx) {
      *         final var exampleStreamKey = CloudflareFunctions.getStreamKey(GetStreamKeyArgs.builder()
      *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .keyId("023e105f4ecef8ad9ca31a8372d0c353")
      *             .build());
      * 
      *     }
@@ -74766,6 +77237,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74795,6 +77267,7 @@ public final class CloudflareFunctions {
      *     public static void stack(Context ctx) {
      *         final var exampleStreamKey = CloudflareFunctions.getStreamKey(GetStreamKeyArgs.builder()
      *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .keyId("023e105f4ecef8ad9ca31a8372d0c353")
      *             .build());
      * 
      *     }
@@ -74809,6 +77282,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74838,6 +77312,7 @@ public final class CloudflareFunctions {
      *     public static void stack(Context ctx) {
      *         final var exampleStreamKey = CloudflareFunctions.getStreamKey(GetStreamKeyArgs.builder()
      *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .keyId("023e105f4ecef8ad9ca31a8372d0c353")
      *             .build());
      * 
      *     }
@@ -74852,6 +77327,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74881,6 +77357,7 @@ public final class CloudflareFunctions {
      *     public static void stack(Context ctx) {
      *         final var exampleStreamKey = CloudflareFunctions.getStreamKey(GetStreamKeyArgs.builder()
      *             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
+     *             .keyId("023e105f4ecef8ad9ca31a8372d0c353")
      *             .build());
      * 
      *     }
@@ -74895,6 +77372,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74939,6 +77417,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -74983,6 +77462,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75027,6 +77507,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75071,6 +77552,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75115,6 +77597,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75159,6 +77642,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75203,6 +77687,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75247,6 +77732,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75291,6 +77777,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75335,6 +77822,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75378,6 +77866,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75421,6 +77910,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75464,6 +77954,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75507,6 +77998,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75550,6 +78042,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75593,6 +78086,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75636,6 +78130,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75679,6 +78174,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75722,6 +78218,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75765,6 +78262,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75808,6 +78306,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75851,6 +78350,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75894,6 +78394,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75937,6 +78438,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -75993,6 +78496,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -76049,6 +78554,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -76105,6 +78612,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -76161,6 +78670,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -76217,6 +78728,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -76273,6 +78786,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `AI Search Index Engine`
+     * - `Stream Metadata Read`
      * - `Stream Read`
      * - `Stream Write`
      * 
@@ -79135,6 +81650,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
      * - `Account Rulesets Read`
      * - `Account Rulesets Write`
      * - `Account WAF Read`
@@ -79147,6 +81666,8 @@ public final class CloudflareFunctions {
      * - `Config Settings Write`
      * - `Custom Errors Read`
      * - `Custom Errors Write`
+     * - `Custom Pages Read`
+     * - `Custom Pages Write`
      * - `Dynamic URL Redirects Read`
      * - `Dynamic URL Redirects Write`
      * - `HTTP DDoS Managed Ruleset Read`
@@ -79216,6 +81737,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
      * - `Account Rulesets Read`
      * - `Account Rulesets Write`
      * - `Account WAF Read`
@@ -79228,6 +81753,8 @@ public final class CloudflareFunctions {
      * - `Config Settings Write`
      * - `Custom Errors Read`
      * - `Custom Errors Write`
+     * - `Custom Pages Read`
+     * - `Custom Pages Write`
      * - `Dynamic URL Redirects Read`
      * - `Dynamic URL Redirects Write`
      * - `HTTP DDoS Managed Ruleset Read`
@@ -79297,6 +81824,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
      * - `Account Rulesets Read`
      * - `Account Rulesets Write`
      * - `Account WAF Read`
@@ -79309,6 +81840,8 @@ public final class CloudflareFunctions {
      * - `Config Settings Write`
      * - `Custom Errors Read`
      * - `Custom Errors Write`
+     * - `Custom Pages Read`
+     * - `Custom Pages Write`
      * - `Dynamic URL Redirects Read`
      * - `Dynamic URL Redirects Write`
      * - `HTTP DDoS Managed Ruleset Read`
@@ -79378,6 +81911,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
      * - `Account Rulesets Read`
      * - `Account Rulesets Write`
      * - `Account WAF Read`
@@ -79390,6 +81927,8 @@ public final class CloudflareFunctions {
      * - `Config Settings Write`
      * - `Custom Errors Read`
      * - `Custom Errors Write`
+     * - `Custom Pages Read`
+     * - `Custom Pages Write`
      * - `Dynamic URL Redirects Read`
      * - `Dynamic URL Redirects Write`
      * - `HTTP DDoS Managed Ruleset Read`
@@ -79459,6 +81998,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
      * - `Account Rulesets Read`
      * - `Account Rulesets Write`
      * - `Account WAF Read`
@@ -79471,6 +82014,8 @@ public final class CloudflareFunctions {
      * - `Config Settings Write`
      * - `Custom Errors Read`
      * - `Custom Errors Write`
+     * - `Custom Pages Read`
+     * - `Custom Pages Write`
      * - `Dynamic URL Redirects Read`
      * - `Dynamic URL Redirects Write`
      * - `HTTP DDoS Managed Ruleset Read`
@@ -79540,6 +82085,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
      * - `Account Rulesets Read`
      * - `Account Rulesets Write`
      * - `Account WAF Read`
@@ -79552,6 +82101,8 @@ public final class CloudflareFunctions {
      * - `Config Settings Write`
      * - `Custom Errors Read`
      * - `Custom Errors Write`
+     * - `Custom Pages Read`
+     * - `Custom Pages Write`
      * - `Dynamic URL Redirects Read`
      * - `Dynamic URL Redirects Write`
      * - `HTTP DDoS Managed Ruleset Read`
@@ -79621,6 +82172,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Account Custom Error Rules Read`
+     * - `Account Custom Error Rules Write`
+     * - `Account Custom Pages Read`
+     * - `Account Custom Pages Write`
      * - `Account Rulesets Read`
      * - `Account Rulesets Write`
      * - `Account WAF Read`
@@ -79633,6 +82188,8 @@ public final class CloudflareFunctions {
      * - `Config Settings Write`
      * - `Custom Errors Read`
      * - `Custom Errors Write`
+     * - `Custom Pages Read`
+     * - `Custom Pages Write`
      * - `Dynamic URL Redirects Read`
      * - `Dynamic URL Redirects Write`
      * - `HTTP DDoS Managed Ruleset Read`
@@ -82620,6 +85177,272 @@ public final class CloudflareFunctions {
      */
     public static CompletableFuture<GetVulnerabilityScannerTargetEnvironmentsInvokeResult> getVulnerabilityScannerTargetEnvironmentsPlain(GetVulnerabilityScannerTargetEnvironmentsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getVulnerabilityScannerTargetEnvironments:getVulnerabilityScannerTargetEnvironments", TypeShape.of(GetVulnerabilityScannerTargetEnvironmentsInvokeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetWafPayloadLoggingKeyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var exampleWafPayloadLoggingKey = CloudflareFunctions.getWafPayloadLoggingKey(GetWafPayloadLoggingKeyArgs.builder()
+     *             .zoneId("zone_id")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetWafPayloadLoggingKeyResult> getWafPayloadLoggingKey() {
+        return getWafPayloadLoggingKey(GetWafPayloadLoggingKeyArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetWafPayloadLoggingKeyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var exampleWafPayloadLoggingKey = CloudflareFunctions.getWafPayloadLoggingKey(GetWafPayloadLoggingKeyArgs.builder()
+     *             .zoneId("zone_id")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetWafPayloadLoggingKeyResult> getWafPayloadLoggingKeyPlain() {
+        return getWafPayloadLoggingKeyPlain(GetWafPayloadLoggingKeyPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetWafPayloadLoggingKeyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var exampleWafPayloadLoggingKey = CloudflareFunctions.getWafPayloadLoggingKey(GetWafPayloadLoggingKeyArgs.builder()
+     *             .zoneId("zone_id")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetWafPayloadLoggingKeyResult> getWafPayloadLoggingKey(GetWafPayloadLoggingKeyArgs args) {
+        return getWafPayloadLoggingKey(args, InvokeOptions.Empty);
+    }
+    /**
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetWafPayloadLoggingKeyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var exampleWafPayloadLoggingKey = CloudflareFunctions.getWafPayloadLoggingKey(GetWafPayloadLoggingKeyArgs.builder()
+     *             .zoneId("zone_id")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetWafPayloadLoggingKeyResult> getWafPayloadLoggingKeyPlain(GetWafPayloadLoggingKeyPlainArgs args) {
+        return getWafPayloadLoggingKeyPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetWafPayloadLoggingKeyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var exampleWafPayloadLoggingKey = CloudflareFunctions.getWafPayloadLoggingKey(GetWafPayloadLoggingKeyArgs.builder()
+     *             .zoneId("zone_id")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetWafPayloadLoggingKeyResult> getWafPayloadLoggingKey(GetWafPayloadLoggingKeyArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("cloudflare:index/getWafPayloadLoggingKey:getWafPayloadLoggingKey", TypeShape.of(GetWafPayloadLoggingKeyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetWafPayloadLoggingKeyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var exampleWafPayloadLoggingKey = CloudflareFunctions.getWafPayloadLoggingKey(GetWafPayloadLoggingKeyArgs.builder()
+     *             .zoneId("zone_id")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetWafPayloadLoggingKeyResult> getWafPayloadLoggingKey(GetWafPayloadLoggingKeyArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("cloudflare:index/getWafPayloadLoggingKey:getWafPayloadLoggingKey", TypeShape.of(GetWafPayloadLoggingKeyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.cloudflare.CloudflareFunctions;
+     * import com.pulumi.cloudflare.inputs.GetWafPayloadLoggingKeyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var exampleWafPayloadLoggingKey = CloudflareFunctions.getWafPayloadLoggingKey(GetWafPayloadLoggingKeyArgs.builder()
+     *             .zoneId("zone_id")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetWafPayloadLoggingKeyResult> getWafPayloadLoggingKeyPlain(GetWafPayloadLoggingKeyPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("cloudflare:index/getWafPayloadLoggingKey:getWafPayloadLoggingKey", TypeShape.of(GetWafPayloadLoggingKeyResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Accepted Permissions
@@ -86759,6 +89582,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -86803,6 +89630,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -86847,6 +89678,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -86891,6 +89726,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -86935,6 +89774,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -86979,6 +89822,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -87029,6 +89876,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -87079,6 +89930,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -87129,6 +89984,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -87179,6 +90038,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * 
@@ -87774,6 +90637,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Namespace Admin`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -87819,6 +90687,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Namespace Admin`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -87864,6 +90737,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Namespace Admin`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -87909,6 +90787,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Namespace Admin`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -87954,6 +90837,11 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Namespace Admin`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -87999,6 +90887,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -88043,6 +90935,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -88087,6 +90983,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -88131,6 +91031,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -88175,6 +91079,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -88219,6 +91127,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -88263,6 +91175,10 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -88532,6 +91448,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers KV Storage Metadata Read`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
      * 
@@ -88576,6 +91493,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers KV Storage Metadata Read`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
      * 
@@ -88620,6 +91538,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers KV Storage Metadata Read`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
      * 
@@ -88664,6 +91583,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers KV Storage Metadata Read`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
      * 
@@ -88708,6 +91628,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers KV Storage Metadata Read`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
      * 
@@ -88752,6 +91673,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers KV Storage Metadata Read`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
      * 
@@ -88796,6 +91718,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers KV Storage Metadata Read`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
      * 
@@ -88840,6 +91763,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers KV Storage Metadata Read`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
      * 
@@ -88885,6 +91809,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers KV Storage Metadata Read`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
      * 
@@ -88930,6 +91855,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers KV Storage Metadata Read`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
      * 
@@ -88975,6 +91901,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers KV Storage Metadata Read`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
      * 
@@ -89020,6 +91947,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers KV Storage Metadata Read`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
      * 
@@ -89065,6 +91993,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers KV Storage Metadata Read`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
      * 
@@ -89110,6 +92039,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers KV Storage Metadata Read`
      * - `Workers KV Storage Read`
      * - `Workers KV Storage Write`
      * 
@@ -89155,6 +92085,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * 
@@ -89199,6 +92130,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * 
@@ -89243,6 +92175,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * 
@@ -89287,6 +92220,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * 
@@ -89331,6 +92265,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * 
@@ -89375,6 +92310,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * 
@@ -89418,6 +92354,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * 
@@ -89461,6 +92398,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * 
@@ -89504,6 +92442,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * 
@@ -89547,6 +92486,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * 
@@ -89590,6 +92530,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * 
@@ -89633,6 +92574,7 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * 
@@ -90683,6 +93625,15 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Granular Workers Scripts Read`
+     * - `Individual Workers Admin`
+     * - `Individual Workers Content Read-Only`
+     * - `Individual Workers Editor`
+     * - `Individual Workers Metadata Read-Only`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -90728,6 +93679,15 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Granular Workers Scripts Read`
+     * - `Individual Workers Admin`
+     * - `Individual Workers Content Read-Only`
+     * - `Individual Workers Editor`
+     * - `Individual Workers Metadata Read-Only`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -90773,6 +93733,15 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Granular Workers Scripts Read`
+     * - `Individual Workers Admin`
+     * - `Individual Workers Content Read-Only`
+     * - `Individual Workers Editor`
+     * - `Individual Workers Metadata Read-Only`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -90818,6 +93787,15 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Granular Workers Scripts Read`
+     * - `Individual Workers Admin`
+     * - `Individual Workers Content Read-Only`
+     * - `Individual Workers Editor`
+     * - `Individual Workers Metadata Read-Only`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -90863,6 +93841,15 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Granular Workers Scripts Read`
+     * - `Individual Workers Admin`
+     * - `Individual Workers Content Read-Only`
+     * - `Individual Workers Editor`
+     * - `Individual Workers Metadata Read-Only`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -90908,6 +93895,15 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Granular Workers Scripts Read`
+     * - `Individual Workers Admin`
+     * - `Individual Workers Content Read-Only`
+     * - `Individual Workers Editor`
+     * - `Individual Workers Metadata Read-Only`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -90953,6 +93949,15 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Granular Workers Scripts Read`
+     * - `Individual Workers Admin`
+     * - `Individual Workers Content Read-Only`
+     * - `Individual Workers Editor`
+     * - `Individual Workers Metadata Read-Only`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -90998,6 +94003,15 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Granular Workers Scripts Read`
+     * - `Individual Workers Admin`
+     * - `Individual Workers Content Read-Only`
+     * - `Individual Workers Editor`
+     * - `Individual Workers Metadata Read-Only`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -91043,6 +94057,15 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Granular Workers Scripts Read`
+     * - `Individual Workers Admin`
+     * - `Individual Workers Content Read-Only`
+     * - `Individual Workers Editor`
+     * - `Individual Workers Metadata Read-Only`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -91088,6 +94111,15 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Granular Workers Scripts Read`
+     * - `Individual Workers Admin`
+     * - `Individual Workers Content Read-Only`
+     * - `Individual Workers Editor`
+     * - `Individual Workers Metadata Read-Only`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -91133,6 +94165,15 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Granular Workers Scripts Read`
+     * - `Individual Workers Admin`
+     * - `Individual Workers Content Read-Only`
+     * - `Individual Workers Editor`
+     * - `Individual Workers Metadata Read-Only`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -91178,6 +94219,15 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Granular Workers Scripts Read`
+     * - `Individual Workers Admin`
+     * - `Individual Workers Content Read-Only`
+     * - `Individual Workers Editor`
+     * - `Individual Workers Metadata Read-Only`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -91223,6 +94273,15 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Granular Workers Scripts Read`
+     * - `Individual Workers Admin`
+     * - `Individual Workers Content Read-Only`
+     * - `Individual Workers Editor`
+     * - `Individual Workers Metadata Read-Only`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -91268,6 +94327,15 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Granular Workers Scripts Read`
+     * - `Individual Workers Admin`
+     * - `Individual Workers Content Read-Only`
+     * - `Individual Workers Editor`
+     * - `Individual Workers Metadata Read-Only`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Scripts Read`
      * - `Workers Scripts Write`
      * - `Workers Tail Read`
@@ -93135,6 +96203,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Custom Pages Read`
      * - `Access: Custom Pages Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -93179,6 +96249,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Custom Pages Read`
      * - `Access: Custom Pages Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -93223,6 +96295,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Custom Pages Read`
      * - `Access: Custom Pages Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -93267,6 +96341,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Custom Pages Read`
      * - `Access: Custom Pages Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -93311,6 +96387,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Custom Pages Read`
      * - `Access: Custom Pages Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -93355,6 +96433,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Custom Pages Read`
      * - `Access: Custom Pages Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -93398,6 +96478,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Custom Pages Read`
      * - `Access: Custom Pages Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -93441,6 +96523,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Custom Pages Read`
      * - `Access: Custom Pages Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -93484,6 +96568,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Custom Pages Read`
      * - `Access: Custom Pages Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -93527,6 +96613,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Custom Pages Read`
      * - `Access: Custom Pages Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -93570,6 +96658,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Custom Pages Read`
      * - `Access: Custom Pages Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -93613,6 +96703,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Custom Pages Read`
      * - `Access: Custom Pages Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -93654,8 +96746,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Groups Read`
+     * - `Access: Groups Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -93699,8 +96795,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Groups Read`
+     * - `Access: Groups Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -93744,8 +96844,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Groups Read`
+     * - `Access: Groups Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -93789,8 +96893,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Groups Read`
+     * - `Access: Groups Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -93834,8 +96942,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Groups Read`
+     * - `Access: Groups Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -93879,8 +96991,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Groups Read`
+     * - `Access: Groups Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -93924,8 +97040,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Groups Read`
+     * - `Access: Groups Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -93969,8 +97089,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Groups Read`
+     * - `Access: Groups Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94015,8 +97139,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Groups Read`
+     * - `Access: Groups Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94061,8 +97189,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Groups Read`
+     * - `Access: Groups Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94107,8 +97239,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Groups Read`
+     * - `Access: Groups Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94153,8 +97289,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Groups Read`
+     * - `Access: Groups Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94199,8 +97339,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Groups Read`
+     * - `Access: Groups Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94245,8 +97389,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Groups Read`
+     * - `Access: Groups Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94291,8 +97439,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Identity Providers Read`
+     * - `Access: Identity Providers Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Individual Access Identity Provider Admin`
+     * - `Individual Access Identity Provider Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94336,8 +97490,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Identity Providers Read`
+     * - `Access: Identity Providers Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Individual Access Identity Provider Admin`
+     * - `Individual Access Identity Provider Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94381,8 +97541,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Identity Providers Read`
+     * - `Access: Identity Providers Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Individual Access Identity Provider Admin`
+     * - `Individual Access Identity Provider Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94426,8 +97592,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Identity Providers Read`
+     * - `Access: Identity Providers Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Individual Access Identity Provider Admin`
+     * - `Individual Access Identity Provider Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94471,8 +97643,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Identity Providers Read`
+     * - `Access: Identity Providers Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Individual Access Identity Provider Admin`
+     * - `Individual Access Identity Provider Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94516,8 +97694,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Identity Providers Read`
+     * - `Access: Identity Providers Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Individual Access Identity Provider Admin`
+     * - `Individual Access Identity Provider Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94561,8 +97745,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Identity Providers Read`
+     * - `Access: Identity Providers Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Individual Access Identity Provider Admin`
+     * - `Individual Access Identity Provider Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94606,8 +97796,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Identity Providers Read`
+     * - `Access: Identity Providers Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Individual Access Identity Provider Admin`
+     * - `Individual Access Identity Provider Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94651,8 +97847,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Identity Providers Read`
+     * - `Access: Identity Providers Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Individual Access Identity Provider Admin`
+     * - `Individual Access Identity Provider Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94696,8 +97898,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Identity Providers Read`
+     * - `Access: Identity Providers Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Individual Access Identity Provider Admin`
+     * - `Individual Access Identity Provider Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94741,8 +97949,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Identity Providers Read`
+     * - `Access: Identity Providers Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Individual Access Identity Provider Admin`
+     * - `Individual Access Identity Provider Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94786,8 +98000,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Identity Providers Read`
+     * - `Access: Identity Providers Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Individual Access Identity Provider Admin`
+     * - `Individual Access Identity Provider Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94831,8 +98051,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Identity Providers Read`
+     * - `Access: Identity Providers Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Individual Access Identity Provider Admin`
+     * - `Individual Access Identity Provider Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94876,8 +98102,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Identity Providers Read`
+     * - `Access: Identity Providers Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Individual Access Identity Provider Admin`
+     * - `Individual Access Identity Provider Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -94919,6 +98151,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getZeroTrustAccessIdentityProviders:getZeroTrustAccessIdentityProviders", TypeShape.of(GetZeroTrustAccessIdentityProvidersInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -94958,6 +98195,11 @@ public final class CloudflareFunctions {
         return getZeroTrustAccessInfrastructureTarget(GetZeroTrustAccessInfrastructureTargetArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -94997,6 +98239,11 @@ public final class CloudflareFunctions {
         return getZeroTrustAccessInfrastructureTargetPlain(GetZeroTrustAccessInfrastructureTargetPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -95036,6 +98283,11 @@ public final class CloudflareFunctions {
         return getZeroTrustAccessInfrastructureTarget(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -95075,6 +98327,11 @@ public final class CloudflareFunctions {
         return getZeroTrustAccessInfrastructureTargetPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -95114,6 +98371,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustAccessInfrastructureTarget:getZeroTrustAccessInfrastructureTarget", TypeShape.of(GetZeroTrustAccessInfrastructureTargetResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -95153,6 +98415,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustAccessInfrastructureTarget:getZeroTrustAccessInfrastructureTarget", TypeShape.of(GetZeroTrustAccessInfrastructureTargetResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -95192,6 +98459,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getZeroTrustAccessInfrastructureTarget:getZeroTrustAccessInfrastructureTarget", TypeShape.of(GetZeroTrustAccessInfrastructureTargetResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -95249,6 +98521,11 @@ public final class CloudflareFunctions {
         return getZeroTrustAccessInfrastructureTargets(GetZeroTrustAccessInfrastructureTargetsArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -95306,6 +98583,11 @@ public final class CloudflareFunctions {
         return getZeroTrustAccessInfrastructureTargetsPlain(GetZeroTrustAccessInfrastructureTargetsPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -95363,6 +98645,11 @@ public final class CloudflareFunctions {
         return getZeroTrustAccessInfrastructureTargets(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -95420,6 +98707,11 @@ public final class CloudflareFunctions {
         return getZeroTrustAccessInfrastructureTargetsPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -95477,6 +98769,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustAccessInfrastructureTargets:getZeroTrustAccessInfrastructureTargets", TypeShape.of(GetZeroTrustAccessInfrastructureTargetsInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -95534,6 +98831,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustAccessInfrastructureTargets:getZeroTrustAccessInfrastructureTargets", TypeShape.of(GetZeroTrustAccessInfrastructureTargetsInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -95593,8 +98895,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Keys Read`
+     * - `Access: Keys Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -95636,8 +98942,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Keys Read`
+     * - `Access: Keys Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -95679,8 +98989,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Keys Read`
+     * - `Access: Keys Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -95722,8 +99036,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Keys Read`
+     * - `Access: Keys Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -95765,8 +99083,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Keys Read`
+     * - `Access: Keys Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -95808,8 +99130,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Keys Read`
+     * - `Access: Keys Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -95851,8 +99177,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Keys Read`
+     * - `Access: Keys Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -95896,6 +99226,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -95941,6 +99273,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -95986,6 +99320,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96031,6 +99367,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96076,6 +99414,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96121,6 +99461,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96165,6 +99507,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96209,6 +99553,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96253,6 +99599,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96297,6 +99645,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96341,6 +99691,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96385,6 +99737,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96429,6 +99783,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96473,6 +99829,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96517,6 +99875,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96561,6 +99921,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96605,6 +99967,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96649,6 +100013,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96693,6 +100059,8 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Mutual TLS Certificates Read`
      * - `Access: Mutual TLS Certificates Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96737,6 +100105,12 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Individual Access Policy Admin`
+     * - `Individual Access Policy Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96780,6 +100154,12 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Individual Access Policy Admin`
+     * - `Individual Access Policy Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96823,6 +100203,12 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Individual Access Policy Admin`
+     * - `Individual Access Policy Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96866,6 +100252,12 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Individual Access Policy Admin`
+     * - `Individual Access Policy Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96909,6 +100301,12 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Individual Access Policy Admin`
+     * - `Individual Access Policy Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96952,6 +100350,12 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Individual Access Policy Admin`
+     * - `Individual Access Policy Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -96995,6 +100399,12 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Individual Access Policy Admin`
+     * - `Individual Access Policy Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97038,6 +100448,12 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Individual Access Policy Admin`
+     * - `Individual Access Policy Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97082,6 +100498,12 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Individual Access Policy Admin`
+     * - `Individual Access Policy Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97126,6 +100548,12 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Individual Access Policy Admin`
+     * - `Individual Access Policy Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97170,6 +100598,12 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Individual Access Policy Admin`
+     * - `Individual Access Policy Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97214,6 +100648,12 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Individual Access Policy Admin`
+     * - `Individual Access Policy Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97258,6 +100698,10 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Service Tokens Read`
      * - `Access: Service Tokens Write`
+     * - `Individual Access Service Token Admin`
+     * - `Individual Access Service Token Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97303,6 +100747,10 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Service Tokens Read`
      * - `Access: Service Tokens Write`
+     * - `Individual Access Service Token Admin`
+     * - `Individual Access Service Token Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97348,6 +100796,10 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Service Tokens Read`
      * - `Access: Service Tokens Write`
+     * - `Individual Access Service Token Admin`
+     * - `Individual Access Service Token Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97393,6 +100845,10 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Service Tokens Read`
      * - `Access: Service Tokens Write`
+     * - `Individual Access Service Token Admin`
+     * - `Individual Access Service Token Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97438,6 +100894,10 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Service Tokens Read`
      * - `Access: Service Tokens Write`
+     * - `Individual Access Service Token Admin`
+     * - `Individual Access Service Token Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97483,6 +100943,10 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Service Tokens Read`
      * - `Access: Service Tokens Write`
+     * - `Individual Access Service Token Admin`
+     * - `Individual Access Service Token Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97528,6 +100992,10 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Service Tokens Read`
      * - `Access: Service Tokens Write`
+     * - `Individual Access Service Token Admin`
+     * - `Individual Access Service Token Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97573,6 +101041,10 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Service Tokens Read`
      * - `Access: Service Tokens Write`
+     * - `Individual Access Service Token Admin`
+     * - `Individual Access Service Token Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97619,6 +101091,10 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Service Tokens Read`
      * - `Access: Service Tokens Write`
+     * - `Individual Access Service Token Admin`
+     * - `Individual Access Service Token Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97665,6 +101141,10 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Service Tokens Read`
      * - `Access: Service Tokens Write`
+     * - `Individual Access Service Token Admin`
+     * - `Individual Access Service Token Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97711,6 +101191,10 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Service Tokens Read`
      * - `Access: Service Tokens Write`
+     * - `Individual Access Service Token Admin`
+     * - `Individual Access Service Token Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97757,6 +101241,10 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Service Tokens Read`
      * - `Access: Service Tokens Write`
+     * - `Individual Access Service Token Admin`
+     * - `Individual Access Service Token Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97803,6 +101291,10 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Service Tokens Read`
      * - `Access: Service Tokens Write`
+     * - `Individual Access Service Token Admin`
+     * - `Individual Access Service Token Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97849,6 +101341,10 @@ public final class CloudflareFunctions {
      * 
      * - `Access: Service Tokens Read`
      * - `Access: Service Tokens Write`
+     * - `Individual Access Service Token Admin`
+     * - `Individual Access Service Token Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97893,8 +101389,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Individual Access App Admin`
+     * - `Individual Access App Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97938,8 +101440,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Individual Access App Admin`
+     * - `Individual Access App Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -97983,8 +101491,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Individual Access App Admin`
+     * - `Individual Access App Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -98028,8 +101542,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Individual Access App Admin`
+     * - `Individual Access App Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -98073,8 +101593,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Individual Access App Admin`
+     * - `Individual Access App Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -98118,8 +101644,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Individual Access App Admin`
+     * - `Individual Access App Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -98162,8 +101694,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Individual Access App Admin`
+     * - `Individual Access App Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -98206,8 +101744,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Individual Access App Admin`
+     * - `Individual Access App Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -98250,8 +101794,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Individual Access App Admin`
+     * - `Individual Access App Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -98294,8 +101844,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Individual Access App Admin`
+     * - `Individual Access App Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -98338,8 +101894,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Individual Access App Admin`
+     * - `Individual Access App Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -98382,8 +101944,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Write`
+     * - `Individual Access App Admin`
+     * - `Individual Access App Read`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -98424,6 +101992,15 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getZeroTrustAccessShortLivedCertificates:getZeroTrustAccessShortLivedCertificates", TypeShape.of(GetZeroTrustAccessShortLivedCertificatesInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Access: Apps and Policies Read`
+     * - `Access: Apps and Policies Write`
+     * - `Access: Tags Read`
+     * - `Access: Tags Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -98463,6 +102040,15 @@ public final class CloudflareFunctions {
         return getZeroTrustAccessTag(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Access: Apps and Policies Read`
+     * - `Access: Apps and Policies Write`
+     * - `Access: Tags Read`
+     * - `Access: Tags Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -98502,6 +102088,15 @@ public final class CloudflareFunctions {
         return getZeroTrustAccessTagPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Access: Apps and Policies Read`
+     * - `Access: Apps and Policies Write`
+     * - `Access: Tags Read`
+     * - `Access: Tags Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -98541,6 +102136,15 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustAccessTag:getZeroTrustAccessTag", TypeShape.of(GetZeroTrustAccessTagResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Access: Apps and Policies Read`
+     * - `Access: Apps and Policies Write`
+     * - `Access: Tags Read`
+     * - `Access: Tags Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -98580,6 +102184,15 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustAccessTag:getZeroTrustAccessTag", TypeShape.of(GetZeroTrustAccessTagResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Access: Apps and Policies Read`
+     * - `Access: Apps and Policies Write`
+     * - `Access: Tags Read`
+     * - `Access: Tags Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -98619,6 +102232,15 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getZeroTrustAccessTag:getZeroTrustAccessTag", TypeShape.of(GetZeroTrustAccessTagResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Access: Apps and Policies Read`
+     * - `Access: Apps and Policies Write`
+     * - `Access: Tags Read`
+     * - `Access: Tags Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -98657,6 +102279,15 @@ public final class CloudflareFunctions {
         return getZeroTrustAccessTags(GetZeroTrustAccessTagsArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Access: Apps and Policies Read`
+     * - `Access: Apps and Policies Write`
+     * - `Access: Tags Read`
+     * - `Access: Tags Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -98695,6 +102326,15 @@ public final class CloudflareFunctions {
         return getZeroTrustAccessTagsPlain(GetZeroTrustAccessTagsPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Access: Apps and Policies Read`
+     * - `Access: Apps and Policies Write`
+     * - `Access: Tags Read`
+     * - `Access: Tags Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -98733,6 +102373,15 @@ public final class CloudflareFunctions {
         return getZeroTrustAccessTags(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Access: Apps and Policies Read`
+     * - `Access: Apps and Policies Write`
+     * - `Access: Tags Read`
+     * - `Access: Tags Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -98771,6 +102420,15 @@ public final class CloudflareFunctions {
         return getZeroTrustAccessTagsPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Access: Apps and Policies Read`
+     * - `Access: Apps and Policies Write`
+     * - `Access: Tags Read`
+     * - `Access: Tags Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -98809,6 +102467,15 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustAccessTags:getZeroTrustAccessTags", TypeShape.of(GetZeroTrustAccessTagsInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Access: Apps and Policies Read`
+     * - `Access: Apps and Policies Write`
+     * - `Access: Tags Read`
+     * - `Access: Tags Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -98847,6 +102514,15 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustAccessTags:getZeroTrustAccessTags", TypeShape.of(GetZeroTrustAccessTagsInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Access: Apps and Policies Read`
+     * - `Access: Apps and Policies Write`
+     * - `Access: Tags Read`
+     * - `Access: Tags Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -98887,6 +102563,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -98931,6 +102609,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -98975,6 +102655,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -99019,6 +102701,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -99063,6 +102747,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -99107,6 +102793,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -99160,6 +102848,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -99213,6 +102903,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -99266,6 +102958,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -99319,6 +103013,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -99802,6 +103498,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -99845,6 +103543,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -99888,6 +103588,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -99931,6 +103633,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -99974,6 +103678,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -100017,6 +103723,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -100061,6 +103769,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -100105,6 +103815,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -100149,6 +103861,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -100193,6 +103907,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -100237,6 +103953,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -100281,6 +103999,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -100325,6 +104045,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -100369,6 +104091,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -100413,6 +104137,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -100457,6 +104183,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -100500,6 +104228,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -100543,6 +104273,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -100586,6 +104318,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -100629,6 +104363,8 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `CASB Read`
+     * - `CASB Write`
      * - `Zero Trust Read`
      * - `Zero Trust Write`
      * 
@@ -105255,6 +108991,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getZeroTrustCwsWorkloads:getZeroTrustCwsWorkloads", TypeShape.of(GetZeroTrustCwsWorkloadsInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -105294,6 +109035,11 @@ public final class CloudflareFunctions {
         return getZeroTrustDeviceCustomProfile(GetZeroTrustDeviceCustomProfileArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -105333,6 +109079,11 @@ public final class CloudflareFunctions {
         return getZeroTrustDeviceCustomProfilePlain(GetZeroTrustDeviceCustomProfilePlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -105372,6 +109123,11 @@ public final class CloudflareFunctions {
         return getZeroTrustDeviceCustomProfile(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -105411,6 +109167,11 @@ public final class CloudflareFunctions {
         return getZeroTrustDeviceCustomProfilePlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -105450,6 +109211,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustDeviceCustomProfile:getZeroTrustDeviceCustomProfile", TypeShape.of(GetZeroTrustDeviceCustomProfileResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -105489,6 +109255,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustDeviceCustomProfile:getZeroTrustDeviceCustomProfile", TypeShape.of(GetZeroTrustDeviceCustomProfileResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -105723,6 +109494,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getZeroTrustDeviceCustomProfileLocalDomainFallback:getZeroTrustDeviceCustomProfileLocalDomainFallback", TypeShape.of(GetZeroTrustDeviceCustomProfileLocalDomainFallbackResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -105761,6 +109537,11 @@ public final class CloudflareFunctions {
         return getZeroTrustDeviceCustomProfiles(GetZeroTrustDeviceCustomProfilesArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -105799,6 +109580,11 @@ public final class CloudflareFunctions {
         return getZeroTrustDeviceCustomProfilesPlain(GetZeroTrustDeviceCustomProfilesPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -105837,6 +109623,11 @@ public final class CloudflareFunctions {
         return getZeroTrustDeviceCustomProfiles(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -105875,6 +109666,11 @@ public final class CloudflareFunctions {
         return getZeroTrustDeviceCustomProfilesPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -105913,6 +109709,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustDeviceCustomProfiles:getZeroTrustDeviceCustomProfiles", TypeShape.of(GetZeroTrustDeviceCustomProfilesInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -105951,6 +109752,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustDeviceCustomProfiles:getZeroTrustDeviceCustomProfiles", TypeShape.of(GetZeroTrustDeviceCustomProfilesInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -106822,6 +110628,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getZeroTrustDeviceDefaultProfileLocalDomainFallback:getZeroTrustDeviceDefaultProfileLocalDomainFallback", TypeShape.of(GetZeroTrustDeviceDefaultProfileLocalDomainFallbackResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -106861,6 +110672,11 @@ public final class CloudflareFunctions {
         return getZeroTrustDeviceDeploymentGroups(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -106900,6 +110716,11 @@ public final class CloudflareFunctions {
         return getZeroTrustDeviceDeploymentGroupsPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -106939,6 +110760,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustDeviceDeploymentGroups:getZeroTrustDeviceDeploymentGroups", TypeShape.of(GetZeroTrustDeviceDeploymentGroupsResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -106978,6 +110804,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustDeviceDeploymentGroups:getZeroTrustDeviceDeploymentGroups", TypeShape.of(GetZeroTrustDeviceDeploymentGroupsResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -118686,6 +122517,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getZeroTrustGatewayCategoriesList:getZeroTrustGatewayCategoriesList", TypeShape.of(GetZeroTrustGatewayCategoriesListInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -118725,6 +122561,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayCertificate(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -118764,6 +122605,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayCertificatePlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -118803,6 +122649,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustGatewayCertificate:getZeroTrustGatewayCertificate", TypeShape.of(GetZeroTrustGatewayCertificateResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -118842,6 +122693,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustGatewayCertificate:getZeroTrustGatewayCertificate", TypeShape.of(GetZeroTrustGatewayCertificateResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -118881,6 +122737,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getZeroTrustGatewayCertificate:getZeroTrustGatewayCertificate", TypeShape.of(GetZeroTrustGatewayCertificateResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -118919,6 +122780,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayCertificates(GetZeroTrustGatewayCertificatesArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -118957,6 +122823,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayCertificatesPlain(GetZeroTrustGatewayCertificatesPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -118995,6 +122866,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayCertificates(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -119033,6 +122909,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayCertificatesPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -119071,6 +122952,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustGatewayCertificates:getZeroTrustGatewayCertificates", TypeShape.of(GetZeroTrustGatewayCertificatesInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -119109,6 +122995,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustGatewayCertificates:getZeroTrustGatewayCertificates", TypeShape.of(GetZeroTrustGatewayCertificatesInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -119367,6 +123258,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getZeroTrustGatewayDnsDestinationIpsList:getZeroTrustGatewayDnsDestinationIpsList", TypeShape.of(GetZeroTrustGatewayDnsDestinationIpsListInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -119405,6 +123301,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayLogging(GetZeroTrustGatewayLoggingArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -119443,6 +123344,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayLoggingPlain(GetZeroTrustGatewayLoggingPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -119481,6 +123387,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayLogging(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -119519,6 +123430,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayLoggingPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -119557,6 +123473,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustGatewayLogging:getZeroTrustGatewayLogging", TypeShape.of(GetZeroTrustGatewayLoggingResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -119595,6 +123516,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustGatewayLogging:getZeroTrustGatewayLogging", TypeShape.of(GetZeroTrustGatewayLoggingResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120154,6 +124080,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getZeroTrustGatewayPacfiles:getZeroTrustGatewayPacfiles", TypeShape.of(GetZeroTrustGatewayPacfilesInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120196,6 +124127,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayPolicies(GetZeroTrustGatewayPoliciesArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120238,6 +124174,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayPoliciesPlain(GetZeroTrustGatewayPoliciesPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120280,6 +124221,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayPolicies(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120322,6 +124268,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayPoliciesPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120364,6 +124315,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustGatewayPolicies:getZeroTrustGatewayPolicies", TypeShape.of(GetZeroTrustGatewayPoliciesInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120406,6 +124362,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustGatewayPolicies:getZeroTrustGatewayPolicies", TypeShape.of(GetZeroTrustGatewayPoliciesInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120448,6 +124409,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getZeroTrustGatewayPolicies:getZeroTrustGatewayPolicies", TypeShape.of(GetZeroTrustGatewayPoliciesInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120487,6 +124453,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayPolicy(GetZeroTrustGatewayPolicyArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120526,6 +124497,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayPolicyPlain(GetZeroTrustGatewayPolicyPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120565,6 +124541,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayPolicy(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120604,6 +124585,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayPolicyPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120643,6 +124629,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustGatewayPolicy:getZeroTrustGatewayPolicy", TypeShape.of(GetZeroTrustGatewayPolicyResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120682,6 +124673,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustGatewayPolicy:getZeroTrustGatewayPolicy", TypeShape.of(GetZeroTrustGatewayPolicyResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120721,6 +124717,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getZeroTrustGatewayPolicy:getZeroTrustGatewayPolicy", TypeShape.of(GetZeroTrustGatewayPolicyResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120760,6 +124761,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayProxyEndpoint(GetZeroTrustGatewayProxyEndpointArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120799,6 +124805,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayProxyEndpointPlain(GetZeroTrustGatewayProxyEndpointPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120838,6 +124849,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayProxyEndpoint(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120877,6 +124893,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayProxyEndpointPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120916,6 +124937,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustGatewayProxyEndpoint:getZeroTrustGatewayProxyEndpoint", TypeShape.of(GetZeroTrustGatewayProxyEndpointResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120955,6 +124981,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustGatewayProxyEndpoint:getZeroTrustGatewayProxyEndpoint", TypeShape.of(GetZeroTrustGatewayProxyEndpointResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -120994,6 +125025,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getZeroTrustGatewayProxyEndpoint:getZeroTrustGatewayProxyEndpoint", TypeShape.of(GetZeroTrustGatewayProxyEndpointResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121036,6 +125072,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayProxyEndpoints(GetZeroTrustGatewayProxyEndpointsArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121078,6 +125119,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayProxyEndpointsPlain(GetZeroTrustGatewayProxyEndpointsPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121120,6 +125166,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayProxyEndpoints(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121162,6 +125213,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewayProxyEndpointsPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121204,6 +125260,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustGatewayProxyEndpoints:getZeroTrustGatewayProxyEndpoints", TypeShape.of(GetZeroTrustGatewayProxyEndpointsInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121246,6 +125307,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustGatewayProxyEndpoints:getZeroTrustGatewayProxyEndpoints", TypeShape.of(GetZeroTrustGatewayProxyEndpointsInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121288,6 +125354,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getZeroTrustGatewayProxyEndpoints:getZeroTrustGatewayProxyEndpoints", TypeShape.of(GetZeroTrustGatewayProxyEndpointsInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121326,6 +125397,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewaySettings(GetZeroTrustGatewaySettingsArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121364,6 +125440,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewaySettingsPlain(GetZeroTrustGatewaySettingsPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121402,6 +125483,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewaySettings(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121440,6 +125526,11 @@ public final class CloudflareFunctions {
         return getZeroTrustGatewaySettingsPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121478,6 +125569,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustGatewaySettings:getZeroTrustGatewaySettings", TypeShape.of(GetZeroTrustGatewaySettingsResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121516,6 +125612,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustGatewaySettings:getZeroTrustGatewaySettings", TypeShape.of(GetZeroTrustGatewaySettingsResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121554,6 +125655,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getZeroTrustGatewaySettings:getZeroTrustGatewaySettings", TypeShape.of(GetZeroTrustGatewaySettingsResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121593,6 +125699,11 @@ public final class CloudflareFunctions {
         return getZeroTrustList(GetZeroTrustListArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121632,6 +125743,11 @@ public final class CloudflareFunctions {
         return getZeroTrustListPlain(GetZeroTrustListPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121671,6 +125787,11 @@ public final class CloudflareFunctions {
         return getZeroTrustList(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121710,6 +125831,11 @@ public final class CloudflareFunctions {
         return getZeroTrustListPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121749,6 +125875,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustList:getZeroTrustList", TypeShape.of(GetZeroTrustListResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121788,6 +125919,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustList:getZeroTrustList", TypeShape.of(GetZeroTrustListResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121827,6 +125963,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invokeAsync("cloudflare:index/getZeroTrustList:getZeroTrustList", TypeShape.of(GetZeroTrustListResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121870,6 +126011,11 @@ public final class CloudflareFunctions {
         return getZeroTrustLists(GetZeroTrustListsArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121913,6 +126059,11 @@ public final class CloudflareFunctions {
         return getZeroTrustListsPlain(GetZeroTrustListsPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121956,6 +126107,11 @@ public final class CloudflareFunctions {
         return getZeroTrustLists(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -121999,6 +126155,11 @@ public final class CloudflareFunctions {
         return getZeroTrustListsPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -122042,6 +126203,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustLists:getZeroTrustLists", TypeShape.of(GetZeroTrustListsInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -122085,6 +126251,11 @@ public final class CloudflareFunctions {
         return Deployment.getInstance().invoke("cloudflare:index/getZeroTrustLists:getZeroTrustLists", TypeShape.of(GetZeroTrustListsInvokeResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Accepted Permissions
+     * 
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -122802,9 +126973,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Organizations Read`
+     * - `Access: Organizations Revoke`
+     * - `Access: Organizations Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Revoke`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -122847,9 +127023,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Organizations Read`
+     * - `Access: Organizations Revoke`
+     * - `Access: Organizations Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Revoke`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -122892,9 +127073,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Organizations Read`
+     * - `Access: Organizations Revoke`
+     * - `Access: Organizations Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Revoke`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -122937,9 +127123,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Organizations Read`
+     * - `Access: Organizations Revoke`
+     * - `Access: Organizations Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Revoke`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -122982,9 +127173,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Organizations Read`
+     * - `Access: Organizations Revoke`
+     * - `Access: Organizations Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Revoke`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -123027,9 +127223,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Organizations Read`
+     * - `Access: Organizations Revoke`
+     * - `Access: Organizations Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Revoke`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -123072,9 +127273,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Organizations Read`
+     * - `Access: Organizations Revoke`
+     * - `Access: Organizations Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Revoke`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -123117,9 +127323,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Organizations Read`
+     * - `Access: Organizations Revoke`
+     * - `Access: Organizations Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Revoke`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -123161,9 +127372,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Organizations Read`
+     * - `Access: Organizations Revoke`
+     * - `Access: Organizations Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Revoke`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -123205,9 +127421,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Organizations Read`
+     * - `Access: Organizations Revoke`
+     * - `Access: Organizations Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Revoke`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -123249,9 +127470,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Organizations Read`
+     * - `Access: Organizations Revoke`
+     * - `Access: Organizations Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Revoke`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -123293,9 +127519,14 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Organizations Read`
+     * - `Access: Organizations Revoke`
+     * - `Access: Organizations Write`
      * - `Access: Organizations, Identity Providers, and Groups Read`
      * - `Access: Organizations, Identity Providers, and Groups Revoke`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Zero Trust Read`
+     * - `Zero Trust Write`
      * 
      * ## Example Usage
      * 
@@ -124300,93 +128531,7 @@ public final class CloudflareFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var exampleZeroTrustRiskBehavior = CloudflareFunctions.getZeroTrustRiskBehavior(GetZeroTrustRiskBehaviorArgs.builder()
-     *             .accountId("account_id")
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetZeroTrustRiskBehaviorResult> getZeroTrustRiskBehavior() {
-        return getZeroTrustRiskBehavior(GetZeroTrustRiskBehaviorArgs.Empty, InvokeOptions.Empty);
-    }
-    /**
-     * Accepted Permissions
-     * 
-     * - `Zero Trust Read`
-     * - `Zero Trust Write`
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.cloudflare.CloudflareFunctions;
-     * import com.pulumi.cloudflare.inputs.GetZeroTrustRiskBehaviorArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var exampleZeroTrustRiskBehavior = CloudflareFunctions.getZeroTrustRiskBehavior(GetZeroTrustRiskBehaviorArgs.builder()
-     *             .accountId("account_id")
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetZeroTrustRiskBehaviorResult> getZeroTrustRiskBehaviorPlain() {
-        return getZeroTrustRiskBehaviorPlain(GetZeroTrustRiskBehaviorPlainArgs.Empty, InvokeOptions.Empty);
-    }
-    /**
-     * Accepted Permissions
-     * 
-     * - `Zero Trust Read`
-     * - `Zero Trust Write`
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.cloudflare.CloudflareFunctions;
-     * import com.pulumi.cloudflare.inputs.GetZeroTrustRiskBehaviorArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var exampleZeroTrustRiskBehavior = CloudflareFunctions.getZeroTrustRiskBehavior(GetZeroTrustRiskBehaviorArgs.builder()
-     *             .accountId("account_id")
+     *             .accountId("0ee7ea44703746e777422a5a11d797b9")
      *             .build());
      * 
      *     }
@@ -124429,7 +128574,7 @@ public final class CloudflareFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var exampleZeroTrustRiskBehavior = CloudflareFunctions.getZeroTrustRiskBehavior(GetZeroTrustRiskBehaviorArgs.builder()
-     *             .accountId("account_id")
+     *             .accountId("0ee7ea44703746e777422a5a11d797b9")
      *             .build());
      * 
      *     }
@@ -124472,7 +128617,7 @@ public final class CloudflareFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var exampleZeroTrustRiskBehavior = CloudflareFunctions.getZeroTrustRiskBehavior(GetZeroTrustRiskBehaviorArgs.builder()
-     *             .accountId("account_id")
+     *             .accountId("0ee7ea44703746e777422a5a11d797b9")
      *             .build());
      * 
      *     }
@@ -124515,7 +128660,7 @@ public final class CloudflareFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var exampleZeroTrustRiskBehavior = CloudflareFunctions.getZeroTrustRiskBehavior(GetZeroTrustRiskBehaviorArgs.builder()
-     *             .accountId("account_id")
+     *             .accountId("0ee7ea44703746e777422a5a11d797b9")
      *             .build());
      * 
      *     }
@@ -124558,7 +128703,7 @@ public final class CloudflareFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var exampleZeroTrustRiskBehavior = CloudflareFunctions.getZeroTrustRiskBehavior(GetZeroTrustRiskBehaviorArgs.builder()
-     *             .accountId("account_id")
+     *             .accountId("0ee7ea44703746e777422a5a11d797b9")
      *             .build());
      * 
      *     }
@@ -125100,6 +129245,9 @@ public final class CloudflareFunctions {
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      * 
      * ## Example Usage
      * 
@@ -125148,6 +129296,9 @@ public final class CloudflareFunctions {
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      * 
      * ## Example Usage
      * 
@@ -125196,6 +129347,9 @@ public final class CloudflareFunctions {
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      * 
      * ## Example Usage
      * 
@@ -125244,6 +129398,9 @@ public final class CloudflareFunctions {
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      * 
      * ## Example Usage
      * 
@@ -125292,6 +129449,9 @@ public final class CloudflareFunctions {
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      * 
      * ## Example Usage
      * 
@@ -125340,6 +129500,9 @@ public final class CloudflareFunctions {
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      * 
      * ## Example Usage
      * 
@@ -125388,6 +129551,9 @@ public final class CloudflareFunctions {
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      * 
      * ## Example Usage
      * 
@@ -125436,6 +129602,9 @@ public final class CloudflareFunctions {
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      * 
      * ## Example Usage
      * 
@@ -125484,6 +129653,9 @@ public final class CloudflareFunctions {
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      * 
      * ## Example Usage
      * 
@@ -125532,6 +129704,9 @@ public final class CloudflareFunctions {
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      * 
      * ## Example Usage
      * 
@@ -125580,6 +129755,9 @@ public final class CloudflareFunctions {
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      * 
      * ## Example Usage
      * 
@@ -125628,6 +129806,9 @@ public final class CloudflareFunctions {
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      * 
      * ## Example Usage
      * 
@@ -127266,6 +131447,9 @@ public final class CloudflareFunctions {
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      * 
      * ## Example Usage
      * 
@@ -127322,6 +131506,9 @@ public final class CloudflareFunctions {
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      * 
      * ## Example Usage
      * 
@@ -127378,6 +131565,9 @@ public final class CloudflareFunctions {
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      * 
      * ## Example Usage
      * 
@@ -127434,6 +131624,9 @@ public final class CloudflareFunctions {
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      * 
      * ## Example Usage
      * 
@@ -127490,6 +131683,9 @@ public final class CloudflareFunctions {
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      * 
      * ## Example Usage
      * 
@@ -127546,6 +131742,9 @@ public final class CloudflareFunctions {
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      * 
      * ## Example Usage
      * 
@@ -127602,6 +131801,9 @@ public final class CloudflareFunctions {
      * - `Cloudflare One Connectors Write`
      * - `Cloudflare Tunnel Read`
      * - `Cloudflare Tunnel Write`
+     * - `Connectivity Directory Admin`
+     * - `Connectivity Directory Bind`
+     * - `Connectivity Directory Read`
      * 
      * ## Example Usage
      * 
@@ -128807,11 +133009,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -128823,14 +133031,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -128840,6 +133060,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -128885,11 +133108,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -128901,14 +133130,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -128918,6 +133159,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -128963,11 +133207,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -128979,14 +133229,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -128996,6 +133258,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -129041,11 +133306,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -129057,14 +133328,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -129074,6 +133357,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -129119,11 +133405,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -129135,14 +133427,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -129152,6 +133456,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -129197,11 +133504,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -129213,14 +133526,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -129230,6 +133555,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -129275,11 +133603,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -129291,14 +133625,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -129308,6 +133654,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -130789,11 +135138,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -130805,14 +135160,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -130822,6 +135189,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -130866,11 +135236,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -130882,14 +135258,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -130899,6 +135287,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -130943,11 +135334,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -130959,14 +135356,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -130976,6 +135385,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -131020,11 +135432,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -131036,14 +135454,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -131053,6 +135483,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -131097,11 +135530,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -131113,14 +135552,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -131130,6 +135581,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -131174,11 +135628,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -131190,14 +135650,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -131207,6 +135679,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -131251,11 +135726,17 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Access: Apps Read`
+     * - `Access: Apps Revoke`
+     * - `Access: Apps Write`
      * - `Access: Apps and Policies Read`
      * - `Access: Apps and Policies Revoke`
      * - `Access: Apps and Policies Write`
      * - `Access: Mutual TLS Certificates Write`
      * - `Access: Organizations, Identity Providers, and Groups Write`
+     * - `Access: Policies Read`
+     * - `Access: Policies Write`
+     * - `Account Abuse Protection PII Read`
      * - `Analytics Read`
      * - `Apps Write`
      * - `Cache Purge`
@@ -131267,14 +135748,26 @@ public final class CloudflareFunctions {
      * - `Load Balancers Write`
      * - `Logs Read`
      * - `Logs Write`
+     * - `Observability Read`
+     * - `Observability Write`
      * - `Page Rules Read`
      * - `Page Rules Write`
+     * - `Precursor Read`
+     * - `Precursor Write`
+     * - `Registrar Domains Admin`
+     * - `Registrar Domains Read`
+     * - `Registrar Sandbox Domains Admin`
+     * - `Registrar Sandbox Domains Read`
      * - `SSL and Certificates Read`
      * - `SSL and Certificates Write`
      * - `Stream Read`
      * - `Stream Write`
      * - `Trust and Safety Read`
      * - `Trust and Safety Write`
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
      * - `Workers Routes Read`
      * - `Workers Routes Write`
      * - `Workers Scripts Read`
@@ -131284,6 +135777,9 @@ public final class CloudflareFunctions {
      * - `Zaraz Read`
      * - `Zero Trust: PII Read`
      * - `Zone Read`
+     * - `Zone Security Center Insights Read`
+     * - `Zone Security Center Insights Write`
+     * - `Zone Security Insights Partner Assets Read`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * - `Zone Write`
@@ -132000,6 +136496,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Routes Read`
+     * - `Workers Routes Write`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * 
@@ -132012,7 +136514,7 @@ public final class CloudflareFunctions {
      * 
      * | Setting ID | Value Type | Description |
      * |---|---|---|
-     * | `0rtt` | `&#34;on&#34;` / `&#34;off&#34;` | 0-RTT session resumption enabled for this zone. |
+     * | `0rtt` | `&#34;on&#34;` / `&#34;off&#34;` | 0-RTT session resumption enabled for this zone. Changing this setting does no... |
      * | `advancedDdos` | `&#34;on&#34;` / `&#34;off&#34;` | Advanced protection from Distributed Denial of Service (DDoS) attacks on your... |
      * | `aegis` | Object | Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your... |
      * | `alwaysOnline` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare serves limited copies of web pages available from th... |
@@ -132053,7 +136555,7 @@ public final class CloudflareFunctions {
      * | `preRender` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI c... |
      * | `prefetchPreload` | `&#34;on&#34;` / `&#34;off&#34;` | Cloudflare will prefetch any URLs that are included in the response headers. ... |
      * | `privacyPass` | `&#34;on&#34;` / `&#34;off&#34;` | Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to... |
-     * | `proxyReadTimeout` | Number | Maximum time between two read operations from origin. |
+     * | `proxyReadTimeout` | String | Maximum time in seconds between two read operations from origin, from `&#34;1&#34;` to `&#34;6000&#34;`. |
      * | `pseudoIpv4` | `&#34;off&#34;`, `&#34;addHeader&#34;`, `&#34;overwriteHeader&#34;` | The value set for the Pseudo IPv4 setting. |
      * | `redirectsForAiTraining` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare will redirect verified AI training crawlers to canon... |
      * | `replaceInsecureJs` | `&#34;on&#34;` / `&#34;off&#34;` | Automatically replace insecure JavaScript libraries with safer and faster alt... |
@@ -132068,7 +136570,7 @@ public final class CloudflareFunctions {
      * | `ssl` | `&#34;off&#34;`, `&#34;flexible&#34;`, `&#34;full&#34;`, `&#34;strict&#34;` | SSL encrypts your visitor&#39;s connection and safeguards credit card numbers and... |
      * | `sslRecommender` | Uses `enabled` attr | Enrollment in the SSL/TLS Recommender service which tries to detect and recom... |
      * | `tls12Only` | `&#34;on&#34;` / `&#34;off&#34;` | Only allows TLS1.2. |
-     * | `tls13` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;zrt&#34;` | Enables Crypto TLS 1.3 feature for a zone. |
+     * | `tls13` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;zrt&#34;` | Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. ... |
      * | `tlsClientAuth` | `&#34;on&#34;` / `&#34;off&#34;` | TLS Client Auth requires Cloudflare to connect to your origin server using a ... |
      * | `transformations` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;open&#34;` | Media Transformations provides on-demand resizing, conversion and optimizatio... |
      * | `transformationsAllowedOrigins` | String | Media Transformations Allowed Origins restricts transformations for images an... |
@@ -132123,6 +136625,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Routes Read`
+     * - `Workers Routes Write`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * 
@@ -132135,7 +136643,7 @@ public final class CloudflareFunctions {
      * 
      * | Setting ID | Value Type | Description |
      * |---|---|---|
-     * | `0rtt` | `&#34;on&#34;` / `&#34;off&#34;` | 0-RTT session resumption enabled for this zone. |
+     * | `0rtt` | `&#34;on&#34;` / `&#34;off&#34;` | 0-RTT session resumption enabled for this zone. Changing this setting does no... |
      * | `advancedDdos` | `&#34;on&#34;` / `&#34;off&#34;` | Advanced protection from Distributed Denial of Service (DDoS) attacks on your... |
      * | `aegis` | Object | Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your... |
      * | `alwaysOnline` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare serves limited copies of web pages available from th... |
@@ -132176,7 +136684,7 @@ public final class CloudflareFunctions {
      * | `preRender` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI c... |
      * | `prefetchPreload` | `&#34;on&#34;` / `&#34;off&#34;` | Cloudflare will prefetch any URLs that are included in the response headers. ... |
      * | `privacyPass` | `&#34;on&#34;` / `&#34;off&#34;` | Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to... |
-     * | `proxyReadTimeout` | Number | Maximum time between two read operations from origin. |
+     * | `proxyReadTimeout` | String | Maximum time in seconds between two read operations from origin, from `&#34;1&#34;` to `&#34;6000&#34;`. |
      * | `pseudoIpv4` | `&#34;off&#34;`, `&#34;addHeader&#34;`, `&#34;overwriteHeader&#34;` | The value set for the Pseudo IPv4 setting. |
      * | `redirectsForAiTraining` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare will redirect verified AI training crawlers to canon... |
      * | `replaceInsecureJs` | `&#34;on&#34;` / `&#34;off&#34;` | Automatically replace insecure JavaScript libraries with safer and faster alt... |
@@ -132191,7 +136699,7 @@ public final class CloudflareFunctions {
      * | `ssl` | `&#34;off&#34;`, `&#34;flexible&#34;`, `&#34;full&#34;`, `&#34;strict&#34;` | SSL encrypts your visitor&#39;s connection and safeguards credit card numbers and... |
      * | `sslRecommender` | Uses `enabled` attr | Enrollment in the SSL/TLS Recommender service which tries to detect and recom... |
      * | `tls12Only` | `&#34;on&#34;` / `&#34;off&#34;` | Only allows TLS1.2. |
-     * | `tls13` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;zrt&#34;` | Enables Crypto TLS 1.3 feature for a zone. |
+     * | `tls13` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;zrt&#34;` | Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. ... |
      * | `tlsClientAuth` | `&#34;on&#34;` / `&#34;off&#34;` | TLS Client Auth requires Cloudflare to connect to your origin server using a ... |
      * | `transformations` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;open&#34;` | Media Transformations provides on-demand resizing, conversion and optimizatio... |
      * | `transformationsAllowedOrigins` | String | Media Transformations Allowed Origins restricts transformations for images an... |
@@ -132246,6 +136754,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Routes Read`
+     * - `Workers Routes Write`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * 
@@ -132258,7 +136772,7 @@ public final class CloudflareFunctions {
      * 
      * | Setting ID | Value Type | Description |
      * |---|---|---|
-     * | `0rtt` | `&#34;on&#34;` / `&#34;off&#34;` | 0-RTT session resumption enabled for this zone. |
+     * | `0rtt` | `&#34;on&#34;` / `&#34;off&#34;` | 0-RTT session resumption enabled for this zone. Changing this setting does no... |
      * | `advancedDdos` | `&#34;on&#34;` / `&#34;off&#34;` | Advanced protection from Distributed Denial of Service (DDoS) attacks on your... |
      * | `aegis` | Object | Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your... |
      * | `alwaysOnline` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare serves limited copies of web pages available from th... |
@@ -132299,7 +136813,7 @@ public final class CloudflareFunctions {
      * | `preRender` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI c... |
      * | `prefetchPreload` | `&#34;on&#34;` / `&#34;off&#34;` | Cloudflare will prefetch any URLs that are included in the response headers. ... |
      * | `privacyPass` | `&#34;on&#34;` / `&#34;off&#34;` | Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to... |
-     * | `proxyReadTimeout` | Number | Maximum time between two read operations from origin. |
+     * | `proxyReadTimeout` | String | Maximum time in seconds between two read operations from origin, from `&#34;1&#34;` to `&#34;6000&#34;`. |
      * | `pseudoIpv4` | `&#34;off&#34;`, `&#34;addHeader&#34;`, `&#34;overwriteHeader&#34;` | The value set for the Pseudo IPv4 setting. |
      * | `redirectsForAiTraining` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare will redirect verified AI training crawlers to canon... |
      * | `replaceInsecureJs` | `&#34;on&#34;` / `&#34;off&#34;` | Automatically replace insecure JavaScript libraries with safer and faster alt... |
@@ -132314,7 +136828,7 @@ public final class CloudflareFunctions {
      * | `ssl` | `&#34;off&#34;`, `&#34;flexible&#34;`, `&#34;full&#34;`, `&#34;strict&#34;` | SSL encrypts your visitor&#39;s connection and safeguards credit card numbers and... |
      * | `sslRecommender` | Uses `enabled` attr | Enrollment in the SSL/TLS Recommender service which tries to detect and recom... |
      * | `tls12Only` | `&#34;on&#34;` / `&#34;off&#34;` | Only allows TLS1.2. |
-     * | `tls13` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;zrt&#34;` | Enables Crypto TLS 1.3 feature for a zone. |
+     * | `tls13` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;zrt&#34;` | Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. ... |
      * | `tlsClientAuth` | `&#34;on&#34;` / `&#34;off&#34;` | TLS Client Auth requires Cloudflare to connect to your origin server using a ... |
      * | `transformations` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;open&#34;` | Media Transformations provides on-demand resizing, conversion and optimizatio... |
      * | `transformationsAllowedOrigins` | String | Media Transformations Allowed Origins restricts transformations for images an... |
@@ -132369,6 +136883,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Routes Read`
+     * - `Workers Routes Write`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * 
@@ -132381,7 +136901,7 @@ public final class CloudflareFunctions {
      * 
      * | Setting ID | Value Type | Description |
      * |---|---|---|
-     * | `0rtt` | `&#34;on&#34;` / `&#34;off&#34;` | 0-RTT session resumption enabled for this zone. |
+     * | `0rtt` | `&#34;on&#34;` / `&#34;off&#34;` | 0-RTT session resumption enabled for this zone. Changing this setting does no... |
      * | `advancedDdos` | `&#34;on&#34;` / `&#34;off&#34;` | Advanced protection from Distributed Denial of Service (DDoS) attacks on your... |
      * | `aegis` | Object | Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your... |
      * | `alwaysOnline` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare serves limited copies of web pages available from th... |
@@ -132422,7 +136942,7 @@ public final class CloudflareFunctions {
      * | `preRender` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI c... |
      * | `prefetchPreload` | `&#34;on&#34;` / `&#34;off&#34;` | Cloudflare will prefetch any URLs that are included in the response headers. ... |
      * | `privacyPass` | `&#34;on&#34;` / `&#34;off&#34;` | Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to... |
-     * | `proxyReadTimeout` | Number | Maximum time between two read operations from origin. |
+     * | `proxyReadTimeout` | String | Maximum time in seconds between two read operations from origin, from `&#34;1&#34;` to `&#34;6000&#34;`. |
      * | `pseudoIpv4` | `&#34;off&#34;`, `&#34;addHeader&#34;`, `&#34;overwriteHeader&#34;` | The value set for the Pseudo IPv4 setting. |
      * | `redirectsForAiTraining` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare will redirect verified AI training crawlers to canon... |
      * | `replaceInsecureJs` | `&#34;on&#34;` / `&#34;off&#34;` | Automatically replace insecure JavaScript libraries with safer and faster alt... |
@@ -132437,7 +136957,7 @@ public final class CloudflareFunctions {
      * | `ssl` | `&#34;off&#34;`, `&#34;flexible&#34;`, `&#34;full&#34;`, `&#34;strict&#34;` | SSL encrypts your visitor&#39;s connection and safeguards credit card numbers and... |
      * | `sslRecommender` | Uses `enabled` attr | Enrollment in the SSL/TLS Recommender service which tries to detect and recom... |
      * | `tls12Only` | `&#34;on&#34;` / `&#34;off&#34;` | Only allows TLS1.2. |
-     * | `tls13` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;zrt&#34;` | Enables Crypto TLS 1.3 feature for a zone. |
+     * | `tls13` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;zrt&#34;` | Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. ... |
      * | `tlsClientAuth` | `&#34;on&#34;` / `&#34;off&#34;` | TLS Client Auth requires Cloudflare to connect to your origin server using a ... |
      * | `transformations` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;open&#34;` | Media Transformations provides on-demand resizing, conversion and optimizatio... |
      * | `transformationsAllowedOrigins` | String | Media Transformations Allowed Origins restricts transformations for images an... |
@@ -132492,6 +137012,12 @@ public final class CloudflareFunctions {
     /**
      * Accepted Permissions
      * 
+     * - `Workers Admin`
+     * - `Workers Content Read-Only`
+     * - `Workers Editor`
+     * - `Workers Metadata Read-Only`
+     * - `Workers Routes Read`
+     * - `Workers Routes Write`
      * - `Zone Settings Read`
      * - `Zone Settings Write`
      * 
@@ -132504,7 +137030,7 @@ public final class CloudflareFunctions {
      * 
      * | Setting ID | Value Type | Description |
      * |---|---|---|
-     * | `0rtt` | `&#34;on&#34;` / `&#34;off&#34;` | 0-RTT session resumption enabled for this zone. |
+     * | `0rtt` | `&#34;on&#34;` / `&#34;off&#34;` | 0-RTT session resumption enabled for this zone. Changing this setting does no... |
      * | `advancedDdos` | `&#34;on&#34;` / `&#34;off&#34;` | Advanced protection from Distributed Denial of Service (DDoS) attacks on your... |
      * | `aegis` | Object | Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your... |
      * | `alwaysOnline` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare serves limited copies of web pages available from th... |
@@ -132545,7 +137071,7 @@ public final class CloudflareFunctions {
      * | `preRender` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI c... |
      * | `prefetchPreload` | `&#34;on&#34;` / `&#34;off&#34;` | Cloudflare will prefetch any URLs that are included in the response headers. ... |
      * | `privacyPass` | `&#34;on&#34;` / `&#34;off&#34;` | Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to... |
-     * | `proxyReadTimeout` | Number | Maximum time between two read operations from origin. |
+     * | `proxyReadTimeout` | String | Maximum time in seconds between two read operations from origin, from `&#34;1&#34;` to `&#34;6000&#34;`. |
      * | `pseudoIpv4` | `&#34;off&#34;`, `&#34;addHeader&#34;`, `&#34;overwriteHeader&#34;` | The value set for the Pseudo IPv4 setting. |
      * | `redirectsForAiTraining` | `&#34;on&#34;` / `&#34;off&#34;` | When enabled, Cloudflare will redirect verified AI training crawlers to canon... |
      * | `replaceInsecureJs` | `&#34;on&#34;` / `&#34;off&#34;` | Automatically replace insecure JavaScript libraries with safer and faster alt... |
@@ -132560,7 +137086,7 @@ public final class CloudflareFunctions {
      * | `ssl` | `&#34;off&#34;`, `&#34;flexible&#34;`, `&#34;full&#34;`, `&#34;strict&#34;` | SSL encrypts your visitor&#39;s connection and safeguards credit card numbers and... |
      * | `sslRecommender` | Uses `enabled` attr | Enrollment in the SSL/TLS Recommender service which tries to detect and recom... |
      * | `tls12Only` | `&#34;on&#34;` / `&#34;off&#34;` | Only allows TLS1.2. |
-     * | `tls13` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;zrt&#34;` | Enables Crypto TLS 1.3 feature for a zone. |
+     * | `tls13` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;zrt&#34;` | Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. ... |
      * | `tlsClientAuth` | `&#34;on&#34;` / `&#34;off&#34;` | TLS Client Auth requires Cloudflare to connect to your origin server using a ... |
      * | `transformations` | `&#34;on&#34;`, `&#34;off&#34;`, `&#34;open&#34;` | Media Transformations provides on-demand resizing, conversion and optimizatio... |
      * | `transformationsAllowedOrigins` | String | Media Transformations Allowed Origins restricts transformations for images an... |
@@ -132618,6 +137144,8 @@ public final class CloudflareFunctions {
      * - `Billing Read`
      * - `Billing Write`
      * 
+     * &gt; Zones on the Free plan normally have no zone subscription. For these zones the API returns `404 Not Found` with error code `1207` (&#34;The zone does not have an active core subscription&#34;), and this data source fails.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -132660,6 +137188,8 @@ public final class CloudflareFunctions {
      * 
      * - `Billing Read`
      * - `Billing Write`
+     * 
+     * &gt; Zones on the Free plan normally have no zone subscription. For these zones the API returns `404 Not Found` with error code `1207` (&#34;The zone does not have an active core subscription&#34;), and this data source fails.
      * 
      * ## Example Usage
      * 
@@ -132704,6 +137234,8 @@ public final class CloudflareFunctions {
      * - `Billing Read`
      * - `Billing Write`
      * 
+     * &gt; Zones on the Free plan normally have no zone subscription. For these zones the API returns `404 Not Found` with error code `1207` (&#34;The zone does not have an active core subscription&#34;), and this data source fails.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -132746,6 +137278,8 @@ public final class CloudflareFunctions {
      * 
      * - `Billing Read`
      * - `Billing Write`
+     * 
+     * &gt; Zones on the Free plan normally have no zone subscription. For these zones the API returns `404 Not Found` with error code `1207` (&#34;The zone does not have an active core subscription&#34;), and this data source fails.
      * 
      * ## Example Usage
      * 
@@ -132790,6 +137324,8 @@ public final class CloudflareFunctions {
      * - `Billing Read`
      * - `Billing Write`
      * 
+     * &gt; Zones on the Free plan normally have no zone subscription. For these zones the API returns `404 Not Found` with error code `1207` (&#34;The zone does not have an active core subscription&#34;), and this data source fails.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -132833,6 +137369,8 @@ public final class CloudflareFunctions {
      * - `Billing Read`
      * - `Billing Write`
      * 
+     * &gt; Zones on the Free plan normally have no zone subscription. For these zones the API returns `404 Not Found` with error code `1207` (&#34;The zone does not have an active core subscription&#34;), and this data source fails.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -132875,6 +137413,8 @@ public final class CloudflareFunctions {
      * 
      * - `Billing Read`
      * - `Billing Write`
+     * 
+     * &gt; Zones on the Free plan normally have no zone subscription. For these zones the API returns `404 Not Found` with error code `1207` (&#34;The zone does not have an active core subscription&#34;), and this data source fails.
      * 
      * ## Example Usage
      * 

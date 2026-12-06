@@ -13,6 +13,1020 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type GetAccountRolePermissionsSsl struct {
+	Read  bool `pulumi:"read"`
+	Write bool `pulumi:"write"`
+}
+
+// GetAccountRolePermissionsSslInput is an input type that accepts GetAccountRolePermissionsSslArgs and GetAccountRolePermissionsSslOutput values.
+// You can construct a concrete instance of `GetAccountRolePermissionsSslInput` via:
+//
+//	GetAccountRolePermissionsSslArgs{...}
+type GetAccountRolePermissionsSslInput interface {
+	pulumi.Input
+
+	ToGetAccountRolePermissionsSslOutput() GetAccountRolePermissionsSslOutput
+	ToGetAccountRolePermissionsSslOutputWithContext(context.Context) GetAccountRolePermissionsSslOutput
+}
+
+type GetAccountRolePermissionsSslArgs struct {
+	Read  pulumi.BoolInput `pulumi:"read"`
+	Write pulumi.BoolInput `pulumi:"write"`
+}
+
+func (GetAccountRolePermissionsSslArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolePermissionsSsl)(nil)).Elem()
+}
+
+func (i GetAccountRolePermissionsSslArgs) ToGetAccountRolePermissionsSslOutput() GetAccountRolePermissionsSslOutput {
+	return i.ToGetAccountRolePermissionsSslOutputWithContext(context.Background())
+}
+
+func (i GetAccountRolePermissionsSslArgs) ToGetAccountRolePermissionsSslOutputWithContext(ctx context.Context) GetAccountRolePermissionsSslOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolePermissionsSslOutput)
+}
+
+type GetAccountRolePermissionsSslOutput struct{ *pulumi.OutputState }
+
+func (GetAccountRolePermissionsSslOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolePermissionsSsl)(nil)).Elem()
+}
+
+func (o GetAccountRolePermissionsSslOutput) ToGetAccountRolePermissionsSslOutput() GetAccountRolePermissionsSslOutput {
+	return o
+}
+
+func (o GetAccountRolePermissionsSslOutput) ToGetAccountRolePermissionsSslOutputWithContext(ctx context.Context) GetAccountRolePermissionsSslOutput {
+	return o
+}
+
+func (o GetAccountRolePermissionsSslOutput) Read() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolePermissionsSsl) bool { return v.Read }).(pulumi.BoolOutput)
+}
+
+func (o GetAccountRolePermissionsSslOutput) Write() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolePermissionsSsl) bool { return v.Write }).(pulumi.BoolOutput)
+}
+
+type GetAccountRolePermissionsWaf struct {
+	Read  bool `pulumi:"read"`
+	Write bool `pulumi:"write"`
+}
+
+// GetAccountRolePermissionsWafInput is an input type that accepts GetAccountRolePermissionsWafArgs and GetAccountRolePermissionsWafOutput values.
+// You can construct a concrete instance of `GetAccountRolePermissionsWafInput` via:
+//
+//	GetAccountRolePermissionsWafArgs{...}
+type GetAccountRolePermissionsWafInput interface {
+	pulumi.Input
+
+	ToGetAccountRolePermissionsWafOutput() GetAccountRolePermissionsWafOutput
+	ToGetAccountRolePermissionsWafOutputWithContext(context.Context) GetAccountRolePermissionsWafOutput
+}
+
+type GetAccountRolePermissionsWafArgs struct {
+	Read  pulumi.BoolInput `pulumi:"read"`
+	Write pulumi.BoolInput `pulumi:"write"`
+}
+
+func (GetAccountRolePermissionsWafArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolePermissionsWaf)(nil)).Elem()
+}
+
+func (i GetAccountRolePermissionsWafArgs) ToGetAccountRolePermissionsWafOutput() GetAccountRolePermissionsWafOutput {
+	return i.ToGetAccountRolePermissionsWafOutputWithContext(context.Background())
+}
+
+func (i GetAccountRolePermissionsWafArgs) ToGetAccountRolePermissionsWafOutputWithContext(ctx context.Context) GetAccountRolePermissionsWafOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolePermissionsWafOutput)
+}
+
+type GetAccountRolePermissionsWafOutput struct{ *pulumi.OutputState }
+
+func (GetAccountRolePermissionsWafOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolePermissionsWaf)(nil)).Elem()
+}
+
+func (o GetAccountRolePermissionsWafOutput) ToGetAccountRolePermissionsWafOutput() GetAccountRolePermissionsWafOutput {
+	return o
+}
+
+func (o GetAccountRolePermissionsWafOutput) ToGetAccountRolePermissionsWafOutputWithContext(ctx context.Context) GetAccountRolePermissionsWafOutput {
+	return o
+}
+
+func (o GetAccountRolePermissionsWafOutput) Read() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolePermissionsWaf) bool { return v.Read }).(pulumi.BoolOutput)
+}
+
+func (o GetAccountRolePermissionsWafOutput) Write() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolePermissionsWaf) bool { return v.Write }).(pulumi.BoolOutput)
+}
+
+type GetAccountRolePermissionsZoneSettings struct {
+	Read  bool `pulumi:"read"`
+	Write bool `pulumi:"write"`
+}
+
+// GetAccountRolePermissionsZoneSettingsInput is an input type that accepts GetAccountRolePermissionsZoneSettingsArgs and GetAccountRolePermissionsZoneSettingsOutput values.
+// You can construct a concrete instance of `GetAccountRolePermissionsZoneSettingsInput` via:
+//
+//	GetAccountRolePermissionsZoneSettingsArgs{...}
+type GetAccountRolePermissionsZoneSettingsInput interface {
+	pulumi.Input
+
+	ToGetAccountRolePermissionsZoneSettingsOutput() GetAccountRolePermissionsZoneSettingsOutput
+	ToGetAccountRolePermissionsZoneSettingsOutputWithContext(context.Context) GetAccountRolePermissionsZoneSettingsOutput
+}
+
+type GetAccountRolePermissionsZoneSettingsArgs struct {
+	Read  pulumi.BoolInput `pulumi:"read"`
+	Write pulumi.BoolInput `pulumi:"write"`
+}
+
+func (GetAccountRolePermissionsZoneSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolePermissionsZoneSettings)(nil)).Elem()
+}
+
+func (i GetAccountRolePermissionsZoneSettingsArgs) ToGetAccountRolePermissionsZoneSettingsOutput() GetAccountRolePermissionsZoneSettingsOutput {
+	return i.ToGetAccountRolePermissionsZoneSettingsOutputWithContext(context.Background())
+}
+
+func (i GetAccountRolePermissionsZoneSettingsArgs) ToGetAccountRolePermissionsZoneSettingsOutputWithContext(ctx context.Context) GetAccountRolePermissionsZoneSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolePermissionsZoneSettingsOutput)
+}
+
+type GetAccountRolePermissionsZoneSettingsOutput struct{ *pulumi.OutputState }
+
+func (GetAccountRolePermissionsZoneSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolePermissionsZoneSettings)(nil)).Elem()
+}
+
+func (o GetAccountRolePermissionsZoneSettingsOutput) ToGetAccountRolePermissionsZoneSettingsOutput() GetAccountRolePermissionsZoneSettingsOutput {
+	return o
+}
+
+func (o GetAccountRolePermissionsZoneSettingsOutput) ToGetAccountRolePermissionsZoneSettingsOutputWithContext(ctx context.Context) GetAccountRolePermissionsZoneSettingsOutput {
+	return o
+}
+
+func (o GetAccountRolePermissionsZoneSettingsOutput) Read() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolePermissionsZoneSettings) bool { return v.Read }).(pulumi.BoolOutput)
+}
+
+func (o GetAccountRolePermissionsZoneSettingsOutput) Write() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolePermissionsZoneSettings) bool { return v.Write }).(pulumi.BoolOutput)
+}
+
+type GetAccountRolePermissionsZones struct {
+	Read  bool `pulumi:"read"`
+	Write bool `pulumi:"write"`
+}
+
+// GetAccountRolePermissionsZonesInput is an input type that accepts GetAccountRolePermissionsZonesArgs and GetAccountRolePermissionsZonesOutput values.
+// You can construct a concrete instance of `GetAccountRolePermissionsZonesInput` via:
+//
+//	GetAccountRolePermissionsZonesArgs{...}
+type GetAccountRolePermissionsZonesInput interface {
+	pulumi.Input
+
+	ToGetAccountRolePermissionsZonesOutput() GetAccountRolePermissionsZonesOutput
+	ToGetAccountRolePermissionsZonesOutputWithContext(context.Context) GetAccountRolePermissionsZonesOutput
+}
+
+type GetAccountRolePermissionsZonesArgs struct {
+	Read  pulumi.BoolInput `pulumi:"read"`
+	Write pulumi.BoolInput `pulumi:"write"`
+}
+
+func (GetAccountRolePermissionsZonesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolePermissionsZones)(nil)).Elem()
+}
+
+func (i GetAccountRolePermissionsZonesArgs) ToGetAccountRolePermissionsZonesOutput() GetAccountRolePermissionsZonesOutput {
+	return i.ToGetAccountRolePermissionsZonesOutputWithContext(context.Background())
+}
+
+func (i GetAccountRolePermissionsZonesArgs) ToGetAccountRolePermissionsZonesOutputWithContext(ctx context.Context) GetAccountRolePermissionsZonesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolePermissionsZonesOutput)
+}
+
+type GetAccountRolePermissionsZonesOutput struct{ *pulumi.OutputState }
+
+func (GetAccountRolePermissionsZonesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolePermissionsZones)(nil)).Elem()
+}
+
+func (o GetAccountRolePermissionsZonesOutput) ToGetAccountRolePermissionsZonesOutput() GetAccountRolePermissionsZonesOutput {
+	return o
+}
+
+func (o GetAccountRolePermissionsZonesOutput) ToGetAccountRolePermissionsZonesOutputWithContext(ctx context.Context) GetAccountRolePermissionsZonesOutput {
+	return o
+}
+
+func (o GetAccountRolePermissionsZonesOutput) Read() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolePermissionsZones) bool { return v.Read }).(pulumi.BoolOutput)
+}
+
+func (o GetAccountRolePermissionsZonesOutput) Write() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolePermissionsZones) bool { return v.Write }).(pulumi.BoolOutput)
+}
+
+type GetAccountRolesResult struct {
+	// Description of role's permissions.
+	Description string `pulumi:"description"`
+	// Role identifier tag.
+	Id string `pulumi:"id"`
+	// Role name.
+	Name        string                           `pulumi:"name"`
+	Permissions GetAccountRolesResultPermissions `pulumi:"permissions"`
+}
+
+// GetAccountRolesResultInput is an input type that accepts GetAccountRolesResultArgs and GetAccountRolesResultOutput values.
+// You can construct a concrete instance of `GetAccountRolesResultInput` via:
+//
+//	GetAccountRolesResultArgs{...}
+type GetAccountRolesResultInput interface {
+	pulumi.Input
+
+	ToGetAccountRolesResultOutput() GetAccountRolesResultOutput
+	ToGetAccountRolesResultOutputWithContext(context.Context) GetAccountRolesResultOutput
+}
+
+type GetAccountRolesResultArgs struct {
+	// Description of role's permissions.
+	Description pulumi.StringInput `pulumi:"description"`
+	// Role identifier tag.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Role name.
+	Name        pulumi.StringInput                    `pulumi:"name"`
+	Permissions GetAccountRolesResultPermissionsInput `pulumi:"permissions"`
+}
+
+func (GetAccountRolesResultArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResult)(nil)).Elem()
+}
+
+func (i GetAccountRolesResultArgs) ToGetAccountRolesResultOutput() GetAccountRolesResultOutput {
+	return i.ToGetAccountRolesResultOutputWithContext(context.Background())
+}
+
+func (i GetAccountRolesResultArgs) ToGetAccountRolesResultOutputWithContext(ctx context.Context) GetAccountRolesResultOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultOutput)
+}
+
+// GetAccountRolesResultArrayInput is an input type that accepts GetAccountRolesResultArray and GetAccountRolesResultArrayOutput values.
+// You can construct a concrete instance of `GetAccountRolesResultArrayInput` via:
+//
+//	GetAccountRolesResultArray{ GetAccountRolesResultArgs{...} }
+type GetAccountRolesResultArrayInput interface {
+	pulumi.Input
+
+	ToGetAccountRolesResultArrayOutput() GetAccountRolesResultArrayOutput
+	ToGetAccountRolesResultArrayOutputWithContext(context.Context) GetAccountRolesResultArrayOutput
+}
+
+type GetAccountRolesResultArray []GetAccountRolesResultInput
+
+func (GetAccountRolesResultArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAccountRolesResult)(nil)).Elem()
+}
+
+func (i GetAccountRolesResultArray) ToGetAccountRolesResultArrayOutput() GetAccountRolesResultArrayOutput {
+	return i.ToGetAccountRolesResultArrayOutputWithContext(context.Background())
+}
+
+func (i GetAccountRolesResultArray) ToGetAccountRolesResultArrayOutputWithContext(ctx context.Context) GetAccountRolesResultArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultArrayOutput)
+}
+
+type GetAccountRolesResultOutput struct{ *pulumi.OutputState }
+
+func (GetAccountRolesResultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResult)(nil)).Elem()
+}
+
+func (o GetAccountRolesResultOutput) ToGetAccountRolesResultOutput() GetAccountRolesResultOutput {
+	return o
+}
+
+func (o GetAccountRolesResultOutput) ToGetAccountRolesResultOutputWithContext(ctx context.Context) GetAccountRolesResultOutput {
+	return o
+}
+
+// Description of role's permissions.
+func (o GetAccountRolesResultOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAccountRolesResult) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// Role identifier tag.
+func (o GetAccountRolesResultOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAccountRolesResult) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Role name.
+func (o GetAccountRolesResultOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAccountRolesResult) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetAccountRolesResultOutput) Permissions() GetAccountRolesResultPermissionsOutput {
+	return o.ApplyT(func(v GetAccountRolesResult) GetAccountRolesResultPermissions { return v.Permissions }).(GetAccountRolesResultPermissionsOutput)
+}
+
+type GetAccountRolesResultArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAccountRolesResultArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAccountRolesResult)(nil)).Elem()
+}
+
+func (o GetAccountRolesResultArrayOutput) ToGetAccountRolesResultArrayOutput() GetAccountRolesResultArrayOutput {
+	return o
+}
+
+func (o GetAccountRolesResultArrayOutput) ToGetAccountRolesResultArrayOutputWithContext(ctx context.Context) GetAccountRolesResultArrayOutput {
+	return o
+}
+
+func (o GetAccountRolesResultArrayOutput) Index(i pulumi.IntInput) GetAccountRolesResultOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAccountRolesResult {
+		return vs[0].([]GetAccountRolesResult)[vs[1].(int)]
+	}).(GetAccountRolesResultOutput)
+}
+
+type GetAccountRolesResultPermissions struct {
+	Analytics    GetAccountRolesResultPermissionsAnalytics    `pulumi:"analytics"`
+	Billing      GetAccountRolesResultPermissionsBilling      `pulumi:"billing"`
+	CachePurge   GetAccountRolesResultPermissionsCachePurge   `pulumi:"cachePurge"`
+	Dns          GetAccountRolesResultPermissionsDns          `pulumi:"dns"`
+	DnsRecords   GetAccountRolesResultPermissionsDnsRecords   `pulumi:"dnsRecords"`
+	Lb           GetAccountRolesResultPermissionsLb           `pulumi:"lb"`
+	Logs         GetAccountRolesResultPermissionsLogs         `pulumi:"logs"`
+	Organization GetAccountRolesResultPermissionsOrganization `pulumi:"organization"`
+	Ssl          GetAccountRolesResultPermissionsSsl          `pulumi:"ssl"`
+	Waf          GetAccountRolesResultPermissionsWaf          `pulumi:"waf"`
+	ZoneSettings GetAccountRolesResultPermissionsZoneSettings `pulumi:"zoneSettings"`
+	Zones        GetAccountRolesResultPermissionsZones        `pulumi:"zones"`
+}
+
+// GetAccountRolesResultPermissionsInput is an input type that accepts GetAccountRolesResultPermissionsArgs and GetAccountRolesResultPermissionsOutput values.
+// You can construct a concrete instance of `GetAccountRolesResultPermissionsInput` via:
+//
+//	GetAccountRolesResultPermissionsArgs{...}
+type GetAccountRolesResultPermissionsInput interface {
+	pulumi.Input
+
+	ToGetAccountRolesResultPermissionsOutput() GetAccountRolesResultPermissionsOutput
+	ToGetAccountRolesResultPermissionsOutputWithContext(context.Context) GetAccountRolesResultPermissionsOutput
+}
+
+type GetAccountRolesResultPermissionsArgs struct {
+	Analytics    GetAccountRolesResultPermissionsAnalyticsInput    `pulumi:"analytics"`
+	Billing      GetAccountRolesResultPermissionsBillingInput      `pulumi:"billing"`
+	CachePurge   GetAccountRolesResultPermissionsCachePurgeInput   `pulumi:"cachePurge"`
+	Dns          GetAccountRolesResultPermissionsDnsInput          `pulumi:"dns"`
+	DnsRecords   GetAccountRolesResultPermissionsDnsRecordsInput   `pulumi:"dnsRecords"`
+	Lb           GetAccountRolesResultPermissionsLbInput           `pulumi:"lb"`
+	Logs         GetAccountRolesResultPermissionsLogsInput         `pulumi:"logs"`
+	Organization GetAccountRolesResultPermissionsOrganizationInput `pulumi:"organization"`
+	Ssl          GetAccountRolesResultPermissionsSslInput          `pulumi:"ssl"`
+	Waf          GetAccountRolesResultPermissionsWafInput          `pulumi:"waf"`
+	ZoneSettings GetAccountRolesResultPermissionsZoneSettingsInput `pulumi:"zoneSettings"`
+	Zones        GetAccountRolesResultPermissionsZonesInput        `pulumi:"zones"`
+}
+
+func (GetAccountRolesResultPermissionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissions)(nil)).Elem()
+}
+
+func (i GetAccountRolesResultPermissionsArgs) ToGetAccountRolesResultPermissionsOutput() GetAccountRolesResultPermissionsOutput {
+	return i.ToGetAccountRolesResultPermissionsOutputWithContext(context.Background())
+}
+
+func (i GetAccountRolesResultPermissionsArgs) ToGetAccountRolesResultPermissionsOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsOutput)
+}
+
+type GetAccountRolesResultPermissionsOutput struct{ *pulumi.OutputState }
+
+func (GetAccountRolesResultPermissionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissions)(nil)).Elem()
+}
+
+func (o GetAccountRolesResultPermissionsOutput) ToGetAccountRolesResultPermissionsOutput() GetAccountRolesResultPermissionsOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsOutput) ToGetAccountRolesResultPermissionsOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsOutput) Analytics() GetAccountRolesResultPermissionsAnalyticsOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsAnalytics { return v.Analytics }).(GetAccountRolesResultPermissionsAnalyticsOutput)
+}
+
+func (o GetAccountRolesResultPermissionsOutput) Billing() GetAccountRolesResultPermissionsBillingOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsBilling { return v.Billing }).(GetAccountRolesResultPermissionsBillingOutput)
+}
+
+func (o GetAccountRolesResultPermissionsOutput) CachePurge() GetAccountRolesResultPermissionsCachePurgeOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsCachePurge {
+		return v.CachePurge
+	}).(GetAccountRolesResultPermissionsCachePurgeOutput)
+}
+
+func (o GetAccountRolesResultPermissionsOutput) Dns() GetAccountRolesResultPermissionsDnsOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsDns { return v.Dns }).(GetAccountRolesResultPermissionsDnsOutput)
+}
+
+func (o GetAccountRolesResultPermissionsOutput) DnsRecords() GetAccountRolesResultPermissionsDnsRecordsOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsDnsRecords {
+		return v.DnsRecords
+	}).(GetAccountRolesResultPermissionsDnsRecordsOutput)
+}
+
+func (o GetAccountRolesResultPermissionsOutput) Lb() GetAccountRolesResultPermissionsLbOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsLb { return v.Lb }).(GetAccountRolesResultPermissionsLbOutput)
+}
+
+func (o GetAccountRolesResultPermissionsOutput) Logs() GetAccountRolesResultPermissionsLogsOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsLogs { return v.Logs }).(GetAccountRolesResultPermissionsLogsOutput)
+}
+
+func (o GetAccountRolesResultPermissionsOutput) Organization() GetAccountRolesResultPermissionsOrganizationOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsOrganization {
+		return v.Organization
+	}).(GetAccountRolesResultPermissionsOrganizationOutput)
+}
+
+func (o GetAccountRolesResultPermissionsOutput) Ssl() GetAccountRolesResultPermissionsSslOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsSsl { return v.Ssl }).(GetAccountRolesResultPermissionsSslOutput)
+}
+
+func (o GetAccountRolesResultPermissionsOutput) Waf() GetAccountRolesResultPermissionsWafOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsWaf { return v.Waf }).(GetAccountRolesResultPermissionsWafOutput)
+}
+
+func (o GetAccountRolesResultPermissionsOutput) ZoneSettings() GetAccountRolesResultPermissionsZoneSettingsOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsZoneSettings {
+		return v.ZoneSettings
+	}).(GetAccountRolesResultPermissionsZoneSettingsOutput)
+}
+
+func (o GetAccountRolesResultPermissionsOutput) Zones() GetAccountRolesResultPermissionsZonesOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissions) GetAccountRolesResultPermissionsZones { return v.Zones }).(GetAccountRolesResultPermissionsZonesOutput)
+}
+
+type GetAccountRolesResultPermissionsAnalytics struct {
+	Read  bool `pulumi:"read"`
+	Write bool `pulumi:"write"`
+}
+
+// GetAccountRolesResultPermissionsAnalyticsInput is an input type that accepts GetAccountRolesResultPermissionsAnalyticsArgs and GetAccountRolesResultPermissionsAnalyticsOutput values.
+// You can construct a concrete instance of `GetAccountRolesResultPermissionsAnalyticsInput` via:
+//
+//	GetAccountRolesResultPermissionsAnalyticsArgs{...}
+type GetAccountRolesResultPermissionsAnalyticsInput interface {
+	pulumi.Input
+
+	ToGetAccountRolesResultPermissionsAnalyticsOutput() GetAccountRolesResultPermissionsAnalyticsOutput
+	ToGetAccountRolesResultPermissionsAnalyticsOutputWithContext(context.Context) GetAccountRolesResultPermissionsAnalyticsOutput
+}
+
+type GetAccountRolesResultPermissionsAnalyticsArgs struct {
+	Read  pulumi.BoolInput `pulumi:"read"`
+	Write pulumi.BoolInput `pulumi:"write"`
+}
+
+func (GetAccountRolesResultPermissionsAnalyticsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissionsAnalytics)(nil)).Elem()
+}
+
+func (i GetAccountRolesResultPermissionsAnalyticsArgs) ToGetAccountRolesResultPermissionsAnalyticsOutput() GetAccountRolesResultPermissionsAnalyticsOutput {
+	return i.ToGetAccountRolesResultPermissionsAnalyticsOutputWithContext(context.Background())
+}
+
+func (i GetAccountRolesResultPermissionsAnalyticsArgs) ToGetAccountRolesResultPermissionsAnalyticsOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsAnalyticsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsAnalyticsOutput)
+}
+
+type GetAccountRolesResultPermissionsAnalyticsOutput struct{ *pulumi.OutputState }
+
+func (GetAccountRolesResultPermissionsAnalyticsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissionsAnalytics)(nil)).Elem()
+}
+
+func (o GetAccountRolesResultPermissionsAnalyticsOutput) ToGetAccountRolesResultPermissionsAnalyticsOutput() GetAccountRolesResultPermissionsAnalyticsOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsAnalyticsOutput) ToGetAccountRolesResultPermissionsAnalyticsOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsAnalyticsOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsAnalyticsOutput) Read() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissionsAnalytics) bool { return v.Read }).(pulumi.BoolOutput)
+}
+
+func (o GetAccountRolesResultPermissionsAnalyticsOutput) Write() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissionsAnalytics) bool { return v.Write }).(pulumi.BoolOutput)
+}
+
+type GetAccountRolesResultPermissionsBilling struct {
+	Read  bool `pulumi:"read"`
+	Write bool `pulumi:"write"`
+}
+
+// GetAccountRolesResultPermissionsBillingInput is an input type that accepts GetAccountRolesResultPermissionsBillingArgs and GetAccountRolesResultPermissionsBillingOutput values.
+// You can construct a concrete instance of `GetAccountRolesResultPermissionsBillingInput` via:
+//
+//	GetAccountRolesResultPermissionsBillingArgs{...}
+type GetAccountRolesResultPermissionsBillingInput interface {
+	pulumi.Input
+
+	ToGetAccountRolesResultPermissionsBillingOutput() GetAccountRolesResultPermissionsBillingOutput
+	ToGetAccountRolesResultPermissionsBillingOutputWithContext(context.Context) GetAccountRolesResultPermissionsBillingOutput
+}
+
+type GetAccountRolesResultPermissionsBillingArgs struct {
+	Read  pulumi.BoolInput `pulumi:"read"`
+	Write pulumi.BoolInput `pulumi:"write"`
+}
+
+func (GetAccountRolesResultPermissionsBillingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissionsBilling)(nil)).Elem()
+}
+
+func (i GetAccountRolesResultPermissionsBillingArgs) ToGetAccountRolesResultPermissionsBillingOutput() GetAccountRolesResultPermissionsBillingOutput {
+	return i.ToGetAccountRolesResultPermissionsBillingOutputWithContext(context.Background())
+}
+
+func (i GetAccountRolesResultPermissionsBillingArgs) ToGetAccountRolesResultPermissionsBillingOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsBillingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsBillingOutput)
+}
+
+type GetAccountRolesResultPermissionsBillingOutput struct{ *pulumi.OutputState }
+
+func (GetAccountRolesResultPermissionsBillingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissionsBilling)(nil)).Elem()
+}
+
+func (o GetAccountRolesResultPermissionsBillingOutput) ToGetAccountRolesResultPermissionsBillingOutput() GetAccountRolesResultPermissionsBillingOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsBillingOutput) ToGetAccountRolesResultPermissionsBillingOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsBillingOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsBillingOutput) Read() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissionsBilling) bool { return v.Read }).(pulumi.BoolOutput)
+}
+
+func (o GetAccountRolesResultPermissionsBillingOutput) Write() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissionsBilling) bool { return v.Write }).(pulumi.BoolOutput)
+}
+
+type GetAccountRolesResultPermissionsCachePurge struct {
+	Read  bool `pulumi:"read"`
+	Write bool `pulumi:"write"`
+}
+
+// GetAccountRolesResultPermissionsCachePurgeInput is an input type that accepts GetAccountRolesResultPermissionsCachePurgeArgs and GetAccountRolesResultPermissionsCachePurgeOutput values.
+// You can construct a concrete instance of `GetAccountRolesResultPermissionsCachePurgeInput` via:
+//
+//	GetAccountRolesResultPermissionsCachePurgeArgs{...}
+type GetAccountRolesResultPermissionsCachePurgeInput interface {
+	pulumi.Input
+
+	ToGetAccountRolesResultPermissionsCachePurgeOutput() GetAccountRolesResultPermissionsCachePurgeOutput
+	ToGetAccountRolesResultPermissionsCachePurgeOutputWithContext(context.Context) GetAccountRolesResultPermissionsCachePurgeOutput
+}
+
+type GetAccountRolesResultPermissionsCachePurgeArgs struct {
+	Read  pulumi.BoolInput `pulumi:"read"`
+	Write pulumi.BoolInput `pulumi:"write"`
+}
+
+func (GetAccountRolesResultPermissionsCachePurgeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissionsCachePurge)(nil)).Elem()
+}
+
+func (i GetAccountRolesResultPermissionsCachePurgeArgs) ToGetAccountRolesResultPermissionsCachePurgeOutput() GetAccountRolesResultPermissionsCachePurgeOutput {
+	return i.ToGetAccountRolesResultPermissionsCachePurgeOutputWithContext(context.Background())
+}
+
+func (i GetAccountRolesResultPermissionsCachePurgeArgs) ToGetAccountRolesResultPermissionsCachePurgeOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsCachePurgeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsCachePurgeOutput)
+}
+
+type GetAccountRolesResultPermissionsCachePurgeOutput struct{ *pulumi.OutputState }
+
+func (GetAccountRolesResultPermissionsCachePurgeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissionsCachePurge)(nil)).Elem()
+}
+
+func (o GetAccountRolesResultPermissionsCachePurgeOutput) ToGetAccountRolesResultPermissionsCachePurgeOutput() GetAccountRolesResultPermissionsCachePurgeOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsCachePurgeOutput) ToGetAccountRolesResultPermissionsCachePurgeOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsCachePurgeOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsCachePurgeOutput) Read() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissionsCachePurge) bool { return v.Read }).(pulumi.BoolOutput)
+}
+
+func (o GetAccountRolesResultPermissionsCachePurgeOutput) Write() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissionsCachePurge) bool { return v.Write }).(pulumi.BoolOutput)
+}
+
+type GetAccountRolesResultPermissionsDns struct {
+	Read  bool `pulumi:"read"`
+	Write bool `pulumi:"write"`
+}
+
+// GetAccountRolesResultPermissionsDnsInput is an input type that accepts GetAccountRolesResultPermissionsDnsArgs and GetAccountRolesResultPermissionsDnsOutput values.
+// You can construct a concrete instance of `GetAccountRolesResultPermissionsDnsInput` via:
+//
+//	GetAccountRolesResultPermissionsDnsArgs{...}
+type GetAccountRolesResultPermissionsDnsInput interface {
+	pulumi.Input
+
+	ToGetAccountRolesResultPermissionsDnsOutput() GetAccountRolesResultPermissionsDnsOutput
+	ToGetAccountRolesResultPermissionsDnsOutputWithContext(context.Context) GetAccountRolesResultPermissionsDnsOutput
+}
+
+type GetAccountRolesResultPermissionsDnsArgs struct {
+	Read  pulumi.BoolInput `pulumi:"read"`
+	Write pulumi.BoolInput `pulumi:"write"`
+}
+
+func (GetAccountRolesResultPermissionsDnsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissionsDns)(nil)).Elem()
+}
+
+func (i GetAccountRolesResultPermissionsDnsArgs) ToGetAccountRolesResultPermissionsDnsOutput() GetAccountRolesResultPermissionsDnsOutput {
+	return i.ToGetAccountRolesResultPermissionsDnsOutputWithContext(context.Background())
+}
+
+func (i GetAccountRolesResultPermissionsDnsArgs) ToGetAccountRolesResultPermissionsDnsOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsDnsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsDnsOutput)
+}
+
+type GetAccountRolesResultPermissionsDnsOutput struct{ *pulumi.OutputState }
+
+func (GetAccountRolesResultPermissionsDnsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissionsDns)(nil)).Elem()
+}
+
+func (o GetAccountRolesResultPermissionsDnsOutput) ToGetAccountRolesResultPermissionsDnsOutput() GetAccountRolesResultPermissionsDnsOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsDnsOutput) ToGetAccountRolesResultPermissionsDnsOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsDnsOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsDnsOutput) Read() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissionsDns) bool { return v.Read }).(pulumi.BoolOutput)
+}
+
+func (o GetAccountRolesResultPermissionsDnsOutput) Write() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissionsDns) bool { return v.Write }).(pulumi.BoolOutput)
+}
+
+type GetAccountRolesResultPermissionsDnsRecords struct {
+	Read  bool `pulumi:"read"`
+	Write bool `pulumi:"write"`
+}
+
+// GetAccountRolesResultPermissionsDnsRecordsInput is an input type that accepts GetAccountRolesResultPermissionsDnsRecordsArgs and GetAccountRolesResultPermissionsDnsRecordsOutput values.
+// You can construct a concrete instance of `GetAccountRolesResultPermissionsDnsRecordsInput` via:
+//
+//	GetAccountRolesResultPermissionsDnsRecordsArgs{...}
+type GetAccountRolesResultPermissionsDnsRecordsInput interface {
+	pulumi.Input
+
+	ToGetAccountRolesResultPermissionsDnsRecordsOutput() GetAccountRolesResultPermissionsDnsRecordsOutput
+	ToGetAccountRolesResultPermissionsDnsRecordsOutputWithContext(context.Context) GetAccountRolesResultPermissionsDnsRecordsOutput
+}
+
+type GetAccountRolesResultPermissionsDnsRecordsArgs struct {
+	Read  pulumi.BoolInput `pulumi:"read"`
+	Write pulumi.BoolInput `pulumi:"write"`
+}
+
+func (GetAccountRolesResultPermissionsDnsRecordsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissionsDnsRecords)(nil)).Elem()
+}
+
+func (i GetAccountRolesResultPermissionsDnsRecordsArgs) ToGetAccountRolesResultPermissionsDnsRecordsOutput() GetAccountRolesResultPermissionsDnsRecordsOutput {
+	return i.ToGetAccountRolesResultPermissionsDnsRecordsOutputWithContext(context.Background())
+}
+
+func (i GetAccountRolesResultPermissionsDnsRecordsArgs) ToGetAccountRolesResultPermissionsDnsRecordsOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsDnsRecordsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsDnsRecordsOutput)
+}
+
+type GetAccountRolesResultPermissionsDnsRecordsOutput struct{ *pulumi.OutputState }
+
+func (GetAccountRolesResultPermissionsDnsRecordsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissionsDnsRecords)(nil)).Elem()
+}
+
+func (o GetAccountRolesResultPermissionsDnsRecordsOutput) ToGetAccountRolesResultPermissionsDnsRecordsOutput() GetAccountRolesResultPermissionsDnsRecordsOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsDnsRecordsOutput) ToGetAccountRolesResultPermissionsDnsRecordsOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsDnsRecordsOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsDnsRecordsOutput) Read() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissionsDnsRecords) bool { return v.Read }).(pulumi.BoolOutput)
+}
+
+func (o GetAccountRolesResultPermissionsDnsRecordsOutput) Write() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissionsDnsRecords) bool { return v.Write }).(pulumi.BoolOutput)
+}
+
+type GetAccountRolesResultPermissionsLb struct {
+	Read  bool `pulumi:"read"`
+	Write bool `pulumi:"write"`
+}
+
+// GetAccountRolesResultPermissionsLbInput is an input type that accepts GetAccountRolesResultPermissionsLbArgs and GetAccountRolesResultPermissionsLbOutput values.
+// You can construct a concrete instance of `GetAccountRolesResultPermissionsLbInput` via:
+//
+//	GetAccountRolesResultPermissionsLbArgs{...}
+type GetAccountRolesResultPermissionsLbInput interface {
+	pulumi.Input
+
+	ToGetAccountRolesResultPermissionsLbOutput() GetAccountRolesResultPermissionsLbOutput
+	ToGetAccountRolesResultPermissionsLbOutputWithContext(context.Context) GetAccountRolesResultPermissionsLbOutput
+}
+
+type GetAccountRolesResultPermissionsLbArgs struct {
+	Read  pulumi.BoolInput `pulumi:"read"`
+	Write pulumi.BoolInput `pulumi:"write"`
+}
+
+func (GetAccountRolesResultPermissionsLbArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissionsLb)(nil)).Elem()
+}
+
+func (i GetAccountRolesResultPermissionsLbArgs) ToGetAccountRolesResultPermissionsLbOutput() GetAccountRolesResultPermissionsLbOutput {
+	return i.ToGetAccountRolesResultPermissionsLbOutputWithContext(context.Background())
+}
+
+func (i GetAccountRolesResultPermissionsLbArgs) ToGetAccountRolesResultPermissionsLbOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsLbOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsLbOutput)
+}
+
+type GetAccountRolesResultPermissionsLbOutput struct{ *pulumi.OutputState }
+
+func (GetAccountRolesResultPermissionsLbOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissionsLb)(nil)).Elem()
+}
+
+func (o GetAccountRolesResultPermissionsLbOutput) ToGetAccountRolesResultPermissionsLbOutput() GetAccountRolesResultPermissionsLbOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsLbOutput) ToGetAccountRolesResultPermissionsLbOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsLbOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsLbOutput) Read() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissionsLb) bool { return v.Read }).(pulumi.BoolOutput)
+}
+
+func (o GetAccountRolesResultPermissionsLbOutput) Write() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissionsLb) bool { return v.Write }).(pulumi.BoolOutput)
+}
+
+type GetAccountRolesResultPermissionsLogs struct {
+	Read  bool `pulumi:"read"`
+	Write bool `pulumi:"write"`
+}
+
+// GetAccountRolesResultPermissionsLogsInput is an input type that accepts GetAccountRolesResultPermissionsLogsArgs and GetAccountRolesResultPermissionsLogsOutput values.
+// You can construct a concrete instance of `GetAccountRolesResultPermissionsLogsInput` via:
+//
+//	GetAccountRolesResultPermissionsLogsArgs{...}
+type GetAccountRolesResultPermissionsLogsInput interface {
+	pulumi.Input
+
+	ToGetAccountRolesResultPermissionsLogsOutput() GetAccountRolesResultPermissionsLogsOutput
+	ToGetAccountRolesResultPermissionsLogsOutputWithContext(context.Context) GetAccountRolesResultPermissionsLogsOutput
+}
+
+type GetAccountRolesResultPermissionsLogsArgs struct {
+	Read  pulumi.BoolInput `pulumi:"read"`
+	Write pulumi.BoolInput `pulumi:"write"`
+}
+
+func (GetAccountRolesResultPermissionsLogsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissionsLogs)(nil)).Elem()
+}
+
+func (i GetAccountRolesResultPermissionsLogsArgs) ToGetAccountRolesResultPermissionsLogsOutput() GetAccountRolesResultPermissionsLogsOutput {
+	return i.ToGetAccountRolesResultPermissionsLogsOutputWithContext(context.Background())
+}
+
+func (i GetAccountRolesResultPermissionsLogsArgs) ToGetAccountRolesResultPermissionsLogsOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsLogsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsLogsOutput)
+}
+
+type GetAccountRolesResultPermissionsLogsOutput struct{ *pulumi.OutputState }
+
+func (GetAccountRolesResultPermissionsLogsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissionsLogs)(nil)).Elem()
+}
+
+func (o GetAccountRolesResultPermissionsLogsOutput) ToGetAccountRolesResultPermissionsLogsOutput() GetAccountRolesResultPermissionsLogsOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsLogsOutput) ToGetAccountRolesResultPermissionsLogsOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsLogsOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsLogsOutput) Read() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissionsLogs) bool { return v.Read }).(pulumi.BoolOutput)
+}
+
+func (o GetAccountRolesResultPermissionsLogsOutput) Write() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissionsLogs) bool { return v.Write }).(pulumi.BoolOutput)
+}
+
+type GetAccountRolesResultPermissionsOrganization struct {
+	Read  bool `pulumi:"read"`
+	Write bool `pulumi:"write"`
+}
+
+// GetAccountRolesResultPermissionsOrganizationInput is an input type that accepts GetAccountRolesResultPermissionsOrganizationArgs and GetAccountRolesResultPermissionsOrganizationOutput values.
+// You can construct a concrete instance of `GetAccountRolesResultPermissionsOrganizationInput` via:
+//
+//	GetAccountRolesResultPermissionsOrganizationArgs{...}
+type GetAccountRolesResultPermissionsOrganizationInput interface {
+	pulumi.Input
+
+	ToGetAccountRolesResultPermissionsOrganizationOutput() GetAccountRolesResultPermissionsOrganizationOutput
+	ToGetAccountRolesResultPermissionsOrganizationOutputWithContext(context.Context) GetAccountRolesResultPermissionsOrganizationOutput
+}
+
+type GetAccountRolesResultPermissionsOrganizationArgs struct {
+	Read  pulumi.BoolInput `pulumi:"read"`
+	Write pulumi.BoolInput `pulumi:"write"`
+}
+
+func (GetAccountRolesResultPermissionsOrganizationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissionsOrganization)(nil)).Elem()
+}
+
+func (i GetAccountRolesResultPermissionsOrganizationArgs) ToGetAccountRolesResultPermissionsOrganizationOutput() GetAccountRolesResultPermissionsOrganizationOutput {
+	return i.ToGetAccountRolesResultPermissionsOrganizationOutputWithContext(context.Background())
+}
+
+func (i GetAccountRolesResultPermissionsOrganizationArgs) ToGetAccountRolesResultPermissionsOrganizationOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsOrganizationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsOrganizationOutput)
+}
+
+type GetAccountRolesResultPermissionsOrganizationOutput struct{ *pulumi.OutputState }
+
+func (GetAccountRolesResultPermissionsOrganizationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissionsOrganization)(nil)).Elem()
+}
+
+func (o GetAccountRolesResultPermissionsOrganizationOutput) ToGetAccountRolesResultPermissionsOrganizationOutput() GetAccountRolesResultPermissionsOrganizationOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsOrganizationOutput) ToGetAccountRolesResultPermissionsOrganizationOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsOrganizationOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsOrganizationOutput) Read() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissionsOrganization) bool { return v.Read }).(pulumi.BoolOutput)
+}
+
+func (o GetAccountRolesResultPermissionsOrganizationOutput) Write() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissionsOrganization) bool { return v.Write }).(pulumi.BoolOutput)
+}
+
+type GetAccountRolesResultPermissionsSsl struct {
+	Read  bool `pulumi:"read"`
+	Write bool `pulumi:"write"`
+}
+
+// GetAccountRolesResultPermissionsSslInput is an input type that accepts GetAccountRolesResultPermissionsSslArgs and GetAccountRolesResultPermissionsSslOutput values.
+// You can construct a concrete instance of `GetAccountRolesResultPermissionsSslInput` via:
+//
+//	GetAccountRolesResultPermissionsSslArgs{...}
+type GetAccountRolesResultPermissionsSslInput interface {
+	pulumi.Input
+
+	ToGetAccountRolesResultPermissionsSslOutput() GetAccountRolesResultPermissionsSslOutput
+	ToGetAccountRolesResultPermissionsSslOutputWithContext(context.Context) GetAccountRolesResultPermissionsSslOutput
+}
+
+type GetAccountRolesResultPermissionsSslArgs struct {
+	Read  pulumi.BoolInput `pulumi:"read"`
+	Write pulumi.BoolInput `pulumi:"write"`
+}
+
+func (GetAccountRolesResultPermissionsSslArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissionsSsl)(nil)).Elem()
+}
+
+func (i GetAccountRolesResultPermissionsSslArgs) ToGetAccountRolesResultPermissionsSslOutput() GetAccountRolesResultPermissionsSslOutput {
+	return i.ToGetAccountRolesResultPermissionsSslOutputWithContext(context.Background())
+}
+
+func (i GetAccountRolesResultPermissionsSslArgs) ToGetAccountRolesResultPermissionsSslOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsSslOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsSslOutput)
+}
+
+type GetAccountRolesResultPermissionsSslOutput struct{ *pulumi.OutputState }
+
+func (GetAccountRolesResultPermissionsSslOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissionsSsl)(nil)).Elem()
+}
+
+func (o GetAccountRolesResultPermissionsSslOutput) ToGetAccountRolesResultPermissionsSslOutput() GetAccountRolesResultPermissionsSslOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsSslOutput) ToGetAccountRolesResultPermissionsSslOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsSslOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsSslOutput) Read() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissionsSsl) bool { return v.Read }).(pulumi.BoolOutput)
+}
+
+func (o GetAccountRolesResultPermissionsSslOutput) Write() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissionsSsl) bool { return v.Write }).(pulumi.BoolOutput)
+}
+
+type GetAccountRolesResultPermissionsWaf struct {
+	Read  bool `pulumi:"read"`
+	Write bool `pulumi:"write"`
+}
+
+// GetAccountRolesResultPermissionsWafInput is an input type that accepts GetAccountRolesResultPermissionsWafArgs and GetAccountRolesResultPermissionsWafOutput values.
+// You can construct a concrete instance of `GetAccountRolesResultPermissionsWafInput` via:
+//
+//	GetAccountRolesResultPermissionsWafArgs{...}
+type GetAccountRolesResultPermissionsWafInput interface {
+	pulumi.Input
+
+	ToGetAccountRolesResultPermissionsWafOutput() GetAccountRolesResultPermissionsWafOutput
+	ToGetAccountRolesResultPermissionsWafOutputWithContext(context.Context) GetAccountRolesResultPermissionsWafOutput
+}
+
+type GetAccountRolesResultPermissionsWafArgs struct {
+	Read  pulumi.BoolInput `pulumi:"read"`
+	Write pulumi.BoolInput `pulumi:"write"`
+}
+
+func (GetAccountRolesResultPermissionsWafArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissionsWaf)(nil)).Elem()
+}
+
+func (i GetAccountRolesResultPermissionsWafArgs) ToGetAccountRolesResultPermissionsWafOutput() GetAccountRolesResultPermissionsWafOutput {
+	return i.ToGetAccountRolesResultPermissionsWafOutputWithContext(context.Background())
+}
+
+func (i GetAccountRolesResultPermissionsWafArgs) ToGetAccountRolesResultPermissionsWafOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsWafOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAccountRolesResultPermissionsWafOutput)
+}
+
+type GetAccountRolesResultPermissionsWafOutput struct{ *pulumi.OutputState }
+
+func (GetAccountRolesResultPermissionsWafOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAccountRolesResultPermissionsWaf)(nil)).Elem()
+}
+
+func (o GetAccountRolesResultPermissionsWafOutput) ToGetAccountRolesResultPermissionsWafOutput() GetAccountRolesResultPermissionsWafOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsWafOutput) ToGetAccountRolesResultPermissionsWafOutputWithContext(ctx context.Context) GetAccountRolesResultPermissionsWafOutput {
+	return o
+}
+
+func (o GetAccountRolesResultPermissionsWafOutput) Read() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissionsWaf) bool { return v.Read }).(pulumi.BoolOutput)
+}
+
+func (o GetAccountRolesResultPermissionsWafOutput) Write() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAccountRolesResultPermissionsWaf) bool { return v.Write }).(pulumi.BoolOutput)
+}
+
 type GetAccountRolesResultPermissionsZoneSettings struct {
 	Read  bool `pulumi:"read"`
 	Write bool `pulumi:"write"`
@@ -1662,7 +2676,7 @@ type GetAccountsResult struct {
 	LegacyFlags GetAccountsResultLegacyFlags `pulumi:"legacyFlags"`
 	// Parent container details
 	ManagedBy GetAccountsResultManagedBy `pulumi:"managedBy"`
-	// Account name
+	// Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes.
 	Name string `pulumi:"name"`
 	// Account settings
 	Settings GetAccountsResultSettings `pulumi:"settings"`
@@ -1690,7 +2704,7 @@ type GetAccountsResultArgs struct {
 	LegacyFlags GetAccountsResultLegacyFlagsInput `pulumi:"legacyFlags"`
 	// Parent container details
 	ManagedBy GetAccountsResultManagedByInput `pulumi:"managedBy"`
-	// Account name
+	// Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes.
 	Name pulumi.StringInput `pulumi:"name"`
 	// Account settings
 	Settings GetAccountsResultSettingsInput `pulumi:"settings"`
@@ -1769,7 +2783,7 @@ func (o GetAccountsResultOutput) ManagedBy() GetAccountsResultManagedByOutput {
 	return o.ApplyT(func(v GetAccountsResult) GetAccountsResultManagedBy { return v.ManagedBy }).(GetAccountsResultManagedByOutput)
 }
 
-// Account name
+// Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes.
 func (o GetAccountsResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsResult) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -4585,18 +5599,22 @@ type GetAiGatewaysResult struct {
 	FedrampMode string                        `pulumi:"fedrampMode"`
 	Guardrails  GetAiGatewaysResultGuardrails `pulumi:"guardrails"`
 	// Unique identifier of the AI Gateway within the account.
-	Id                string `pulumi:"id"`
+	Id string `pulumi:"id"`
+	// Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+	InternalId        string `pulumi:"internalId"`
 	IsDefault         bool   `pulumi:"isDefault"`
 	LogClassification bool   `pulumi:"logClassification"`
 	LogManagement     int    `pulumi:"logManagement"`
 	// Available values: "STOP*INSERTING", "DELETE*OLDEST".
-	LogManagementStrategy string                    `pulumi:"logManagementStrategy"`
-	Logpush               bool                      `pulumi:"logpush"`
-	LogpushPublicKey      string                    `pulumi:"logpushPublicKey"`
-	ModifiedAt            string                    `pulumi:"modifiedAt"`
-	Otels                 []GetAiGatewaysResultOtel `pulumi:"otels"`
-	RateLimitingInterval  int                       `pulumi:"rateLimitingInterval"`
-	RateLimitingLimit     int                       `pulumi:"rateLimitingLimit"`
+	LogManagementStrategy string `pulumi:"logManagementStrategy"`
+	Logpush               bool   `pulumi:"logpush"`
+	LogpushPublicKey      string `pulumi:"logpushPublicKey"`
+	ModifiedAt            string `pulumi:"modifiedAt"`
+	// Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+	MultiproviderEnabled bool                      `pulumi:"multiproviderEnabled"`
+	Otels                []GetAiGatewaysResultOtel `pulumi:"otels"`
+	RateLimitingInterval int                       `pulumi:"rateLimitingInterval"`
+	RateLimitingLimit    int                       `pulumi:"rateLimitingLimit"`
 	// Available values: "fixed", "sliding".
 	RateLimitingTechnique string `pulumi:"rateLimitingTechnique"`
 	// Backoff strategy for retry delays
@@ -4645,18 +5663,22 @@ type GetAiGatewaysResultArgs struct {
 	FedrampMode pulumi.StringInput                 `pulumi:"fedrampMode"`
 	Guardrails  GetAiGatewaysResultGuardrailsInput `pulumi:"guardrails"`
 	// Unique identifier of the AI Gateway within the account.
-	Id                pulumi.StringInput `pulumi:"id"`
+	Id pulumi.StringInput `pulumi:"id"`
+	// Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+	InternalId        pulumi.StringInput `pulumi:"internalId"`
 	IsDefault         pulumi.BoolInput   `pulumi:"isDefault"`
 	LogClassification pulumi.BoolInput   `pulumi:"logClassification"`
 	LogManagement     pulumi.IntInput    `pulumi:"logManagement"`
 	// Available values: "STOP*INSERTING", "DELETE*OLDEST".
-	LogManagementStrategy pulumi.StringInput                `pulumi:"logManagementStrategy"`
-	Logpush               pulumi.BoolInput                  `pulumi:"logpush"`
-	LogpushPublicKey      pulumi.StringInput                `pulumi:"logpushPublicKey"`
-	ModifiedAt            pulumi.StringInput                `pulumi:"modifiedAt"`
-	Otels                 GetAiGatewaysResultOtelArrayInput `pulumi:"otels"`
-	RateLimitingInterval  pulumi.IntInput                   `pulumi:"rateLimitingInterval"`
-	RateLimitingLimit     pulumi.IntInput                   `pulumi:"rateLimitingLimit"`
+	LogManagementStrategy pulumi.StringInput `pulumi:"logManagementStrategy"`
+	Logpush               pulumi.BoolInput   `pulumi:"logpush"`
+	LogpushPublicKey      pulumi.StringInput `pulumi:"logpushPublicKey"`
+	ModifiedAt            pulumi.StringInput `pulumi:"modifiedAt"`
+	// Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+	MultiproviderEnabled pulumi.BoolInput                  `pulumi:"multiproviderEnabled"`
+	Otels                GetAiGatewaysResultOtelArrayInput `pulumi:"otels"`
+	RateLimitingInterval pulumi.IntInput                   `pulumi:"rateLimitingInterval"`
+	RateLimitingLimit    pulumi.IntInput                   `pulumi:"rateLimitingLimit"`
 	// Available values: "fixed", "sliding".
 	RateLimitingTechnique pulumi.StringInput `pulumi:"rateLimitingTechnique"`
 	// Backoff strategy for retry delays
@@ -4778,6 +5800,11 @@ func (o GetAiGatewaysResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiGatewaysResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+func (o GetAiGatewaysResultOutput) InternalId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAiGatewaysResult) string { return v.InternalId }).(pulumi.StringOutput)
+}
+
 func (o GetAiGatewaysResultOutput) IsDefault() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAiGatewaysResult) bool { return v.IsDefault }).(pulumi.BoolOutput)
 }
@@ -4805,6 +5832,11 @@ func (o GetAiGatewaysResultOutput) LogpushPublicKey() pulumi.StringOutput {
 
 func (o GetAiGatewaysResultOutput) ModifiedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiGatewaysResult) string { return v.ModifiedAt }).(pulumi.StringOutput)
+}
+
+// Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+func (o GetAiGatewaysResultOutput) MultiproviderEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAiGatewaysResult) bool { return v.MultiproviderEnabled }).(pulumi.BoolOutput)
 }
 
 func (o GetAiGatewaysResultOutput) Otels() GetAiGatewaysResultOtelArrayOutput {
@@ -6542,7 +7574,9 @@ func (o GetAiSearchInstanceIndexMethodOutput) Vector() pulumi.BoolOutput {
 }
 
 type GetAiSearchInstanceIndexingOptions struct {
-	// Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+	// Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+	FileSummary bool `pulumi:"fileSummary"`
+	// Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
 	// Available values: "porter", "trigram".
 	KeywordTokenizer string `pulumi:"keywordTokenizer"`
 	// Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.
@@ -6561,7 +7595,9 @@ type GetAiSearchInstanceIndexingOptionsInput interface {
 }
 
 type GetAiSearchInstanceIndexingOptionsArgs struct {
-	// Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+	// Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+	FileSummary pulumi.BoolInput `pulumi:"fileSummary"`
+	// Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
 	// Available values: "porter", "trigram".
 	KeywordTokenizer pulumi.StringInput `pulumi:"keywordTokenizer"`
 	// Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.
@@ -6594,7 +7630,12 @@ func (o GetAiSearchInstanceIndexingOptionsOutput) ToGetAiSearchInstanceIndexingO
 	return o
 }
 
-// Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+// Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+func (o GetAiSearchInstanceIndexingOptionsOutput) FileSummary() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAiSearchInstanceIndexingOptions) bool { return v.FileSummary }).(pulumi.BoolOutput)
+}
+
+// Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
 // Available values: "porter", "trigram".
 func (o GetAiSearchInstanceIndexingOptionsOutput) KeywordTokenizer() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiSearchInstanceIndexingOptions) string { return v.KeywordTokenizer }).(pulumi.StringOutput)
@@ -7233,6 +8274,8 @@ func (o GetAiSearchInstanceRetrievalOptionsBoostByArrayOutput) Index(i pulumi.In
 }
 
 type GetAiSearchInstanceSourceParams struct {
+	// D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row's item key, `<id>.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+	D1 GetAiSearchInstanceSourceParamsD1 `pulumi:"d1"`
 	// List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
 	ExcludeItems []string `pulumi:"excludeItems"`
 	// List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it.
@@ -7254,6 +8297,8 @@ type GetAiSearchInstanceSourceParamsInput interface {
 }
 
 type GetAiSearchInstanceSourceParamsArgs struct {
+	// D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row's item key, `<id>.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+	D1 GetAiSearchInstanceSourceParamsD1Input `pulumi:"d1"`
 	// List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
 	ExcludeItems pulumi.StringArrayInput `pulumi:"excludeItems"`
 	// List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it.
@@ -7289,6 +8334,11 @@ func (o GetAiSearchInstanceSourceParamsOutput) ToGetAiSearchInstanceSourceParams
 	return o
 }
 
+// D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row's item key, `<id>.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+func (o GetAiSearchInstanceSourceParamsOutput) D1() GetAiSearchInstanceSourceParamsD1Output {
+	return o.ApplyT(func(v GetAiSearchInstanceSourceParams) GetAiSearchInstanceSourceParamsD1 { return v.D1 }).(GetAiSearchInstanceSourceParamsD1Output)
+}
+
 // List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
 func (o GetAiSearchInstanceSourceParamsOutput) ExcludeItems() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAiSearchInstanceSourceParams) []string { return v.ExcludeItems }).(pulumi.StringArrayOutput)
@@ -7309,6 +8359,70 @@ func (o GetAiSearchInstanceSourceParamsOutput) R2Jurisdiction() pulumi.StringOut
 
 func (o GetAiSearchInstanceSourceParamsOutput) WebCrawler() GetAiSearchInstanceSourceParamsWebCrawlerOutput {
 	return o.ApplyT(func(v GetAiSearchInstanceSourceParams) GetAiSearchInstanceSourceParamsWebCrawler { return v.WebCrawler }).(GetAiSearchInstanceSourceParamsWebCrawlerOutput)
+}
+
+type GetAiSearchInstanceSourceParamsD1 struct {
+	// Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+	Query string `pulumi:"query"`
+	// How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content*only renders the title and content (labelled fields only when there is no content); key*value renders every column as name: value; json renders every column as a JSON object.
+	// Available values: "labelled", "content*only", "key*value", "json".
+	Template string `pulumi:"template"`
+}
+
+// GetAiSearchInstanceSourceParamsD1Input is an input type that accepts GetAiSearchInstanceSourceParamsD1Args and GetAiSearchInstanceSourceParamsD1Output values.
+// You can construct a concrete instance of `GetAiSearchInstanceSourceParamsD1Input` via:
+//
+//	GetAiSearchInstanceSourceParamsD1Args{...}
+type GetAiSearchInstanceSourceParamsD1Input interface {
+	pulumi.Input
+
+	ToGetAiSearchInstanceSourceParamsD1Output() GetAiSearchInstanceSourceParamsD1Output
+	ToGetAiSearchInstanceSourceParamsD1OutputWithContext(context.Context) GetAiSearchInstanceSourceParamsD1Output
+}
+
+type GetAiSearchInstanceSourceParamsD1Args struct {
+	// Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+	Query pulumi.StringInput `pulumi:"query"`
+	// How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content*only renders the title and content (labelled fields only when there is no content); key*value renders every column as name: value; json renders every column as a JSON object.
+	// Available values: "labelled", "content*only", "key*value", "json".
+	Template pulumi.StringInput `pulumi:"template"`
+}
+
+func (GetAiSearchInstanceSourceParamsD1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAiSearchInstanceSourceParamsD1)(nil)).Elem()
+}
+
+func (i GetAiSearchInstanceSourceParamsD1Args) ToGetAiSearchInstanceSourceParamsD1Output() GetAiSearchInstanceSourceParamsD1Output {
+	return i.ToGetAiSearchInstanceSourceParamsD1OutputWithContext(context.Background())
+}
+
+func (i GetAiSearchInstanceSourceParamsD1Args) ToGetAiSearchInstanceSourceParamsD1OutputWithContext(ctx context.Context) GetAiSearchInstanceSourceParamsD1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAiSearchInstanceSourceParamsD1Output)
+}
+
+type GetAiSearchInstanceSourceParamsD1Output struct{ *pulumi.OutputState }
+
+func (GetAiSearchInstanceSourceParamsD1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAiSearchInstanceSourceParamsD1)(nil)).Elem()
+}
+
+func (o GetAiSearchInstanceSourceParamsD1Output) ToGetAiSearchInstanceSourceParamsD1Output() GetAiSearchInstanceSourceParamsD1Output {
+	return o
+}
+
+func (o GetAiSearchInstanceSourceParamsD1Output) ToGetAiSearchInstanceSourceParamsD1OutputWithContext(ctx context.Context) GetAiSearchInstanceSourceParamsD1Output {
+	return o
+}
+
+// Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+func (o GetAiSearchInstanceSourceParamsD1Output) Query() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAiSearchInstanceSourceParamsD1) string { return v.Query }).(pulumi.StringOutput)
+}
+
+// How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content*only renders the title and content (labelled fields only when there is no content); key*value renders every column as name: value; json renders every column as a JSON object.
+// Available values: "labelled", "content*only", "key*value", "json".
+func (o GetAiSearchInstanceSourceParamsD1Output) Template() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAiSearchInstanceSourceParamsD1) string { return v.Template }).(pulumi.StringOutput)
 }
 
 type GetAiSearchInstanceSourceParamsWebCrawler struct {
@@ -7486,6 +8600,9 @@ func (o GetAiSearchInstanceSourceParamsWebCrawlerDiscoverOptionsOutput) Source()
 }
 
 type GetAiSearchInstanceSourceParamsWebCrawlerParseOptions struct {
+	// Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `useBrowserRendering` is false.
+	// Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+	BrowserRenderingWaitUntil string `pulumi:"browserRenderingWaitUntil"`
 	// List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.
 	ContentSelectors []GetAiSearchInstanceSourceParamsWebCrawlerParseOptionsContentSelector `pulumi:"contentSelectors"`
 	// Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF.
@@ -7508,6 +8625,9 @@ type GetAiSearchInstanceSourceParamsWebCrawlerParseOptionsInput interface {
 }
 
 type GetAiSearchInstanceSourceParamsWebCrawlerParseOptionsArgs struct {
+	// Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `useBrowserRendering` is false.
+	// Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+	BrowserRenderingWaitUntil pulumi.StringInput `pulumi:"browserRenderingWaitUntil"`
 	// List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.
 	ContentSelectors GetAiSearchInstanceSourceParamsWebCrawlerParseOptionsContentSelectorArrayInput `pulumi:"contentSelectors"`
 	// Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF.
@@ -7542,6 +8662,14 @@ func (o GetAiSearchInstanceSourceParamsWebCrawlerParseOptionsOutput) ToGetAiSear
 
 func (o GetAiSearchInstanceSourceParamsWebCrawlerParseOptionsOutput) ToGetAiSearchInstanceSourceParamsWebCrawlerParseOptionsOutputWithContext(ctx context.Context) GetAiSearchInstanceSourceParamsWebCrawlerParseOptionsOutput {
 	return o
+}
+
+// Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `useBrowserRendering` is false.
+// Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+func (o GetAiSearchInstanceSourceParamsWebCrawlerParseOptionsOutput) BrowserRenderingWaitUntil() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAiSearchInstanceSourceParamsWebCrawlerParseOptions) string {
+		return v.BrowserRenderingWaitUntil
+	}).(pulumi.StringOutput)
 }
 
 // List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.
@@ -7718,15 +8846,24 @@ type GetAiSearchInstancesResult struct {
 	Source               string                                         `pulumi:"source"`
 	SourceParams         GetAiSearchInstancesResultSourceParams         `pulumi:"sourceParams"`
 	Status               string                                         `pulumi:"status"`
-	Summarization        bool                                           `pulumi:"summarization"`
-	SummarizationModel   string                                         `pulumi:"summarizationModel"`
+	// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
+	Summarization bool `pulumi:"summarization"`
+	// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
+	SummarizationModel string `pulumi:"summarizationModel"`
 	// Available values: 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400.
-	SyncInterval                   float64 `pulumi:"syncInterval"`
-	SystemPromptAisearch           string  `pulumi:"systemPromptAisearch"`
-	SystemPromptIndexSummarization string  `pulumi:"systemPromptIndexSummarization"`
-	SystemPromptRewriteQuery       string  `pulumi:"systemPromptRewriteQuery"`
-	TokenId                        string  `pulumi:"tokenId"`
-	// Available values: "r2", "web-crawler".
+	SyncInterval         float64 `pulumi:"syncInterval"`
+	SystemPromptAisearch string  `pulumi:"systemPromptAisearch"`
+	// Deprecated and has no effect. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
+	SystemPromptIndexSummarization string `pulumi:"systemPromptIndexSummarization"`
+	SystemPromptRewriteQuery       string `pulumi:"systemPromptRewriteQuery"`
+	TokenId                        string `pulumi:"tokenId"`
+	// Available values: "r2", "web-crawler", "d1".
 	Type string `pulumi:"type"`
 }
 
@@ -7782,15 +8919,24 @@ type GetAiSearchInstancesResultArgs struct {
 	Source               pulumi.StringInput                                  `pulumi:"source"`
 	SourceParams         GetAiSearchInstancesResultSourceParamsInput         `pulumi:"sourceParams"`
 	Status               pulumi.StringInput                                  `pulumi:"status"`
-	Summarization        pulumi.BoolInput                                    `pulumi:"summarization"`
-	SummarizationModel   pulumi.StringInput                                  `pulumi:"summarizationModel"`
+	// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
+	Summarization pulumi.BoolInput `pulumi:"summarization"`
+	// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
+	SummarizationModel pulumi.StringInput `pulumi:"summarizationModel"`
 	// Available values: 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400.
-	SyncInterval                   pulumi.Float64Input `pulumi:"syncInterval"`
-	SystemPromptAisearch           pulumi.StringInput  `pulumi:"systemPromptAisearch"`
-	SystemPromptIndexSummarization pulumi.StringInput  `pulumi:"systemPromptIndexSummarization"`
-	SystemPromptRewriteQuery       pulumi.StringInput  `pulumi:"systemPromptRewriteQuery"`
-	TokenId                        pulumi.StringInput  `pulumi:"tokenId"`
-	// Available values: "r2", "web-crawler".
+	SyncInterval         pulumi.Float64Input `pulumi:"syncInterval"`
+	SystemPromptAisearch pulumi.StringInput  `pulumi:"systemPromptAisearch"`
+	// Deprecated and has no effect. Use indexing*options.file*summary instead.
+	//
+	// Deprecated: This attribute is deprecated.
+	SystemPromptIndexSummarization pulumi.StringInput `pulumi:"systemPromptIndexSummarization"`
+	SystemPromptRewriteQuery       pulumi.StringInput `pulumi:"systemPromptRewriteQuery"`
+	TokenId                        pulumi.StringInput `pulumi:"tokenId"`
+	// Available values: "r2", "web-crawler", "d1".
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -8002,10 +9148,16 @@ func (o GetAiSearchInstancesResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiSearchInstancesResult) string { return v.Status }).(pulumi.StringOutput)
 }
 
+// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+//
+// Deprecated: This attribute is deprecated.
 func (o GetAiSearchInstancesResultOutput) Summarization() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAiSearchInstancesResult) bool { return v.Summarization }).(pulumi.BoolOutput)
 }
 
+// Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+//
+// Deprecated: This attribute is deprecated.
 func (o GetAiSearchInstancesResultOutput) SummarizationModel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiSearchInstancesResult) string { return v.SummarizationModel }).(pulumi.StringOutput)
 }
@@ -8019,6 +9171,9 @@ func (o GetAiSearchInstancesResultOutput) SystemPromptAisearch() pulumi.StringOu
 	return o.ApplyT(func(v GetAiSearchInstancesResult) string { return v.SystemPromptAisearch }).(pulumi.StringOutput)
 }
 
+// Deprecated and has no effect. Use indexing*options.file*summary instead.
+//
+// Deprecated: This attribute is deprecated.
 func (o GetAiSearchInstancesResultOutput) SystemPromptIndexSummarization() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiSearchInstancesResult) string { return v.SystemPromptIndexSummarization }).(pulumi.StringOutput)
 }
@@ -8031,7 +9186,7 @@ func (o GetAiSearchInstancesResultOutput) TokenId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiSearchInstancesResult) string { return v.TokenId }).(pulumi.StringOutput)
 }
 
-// Available values: "r2", "web-crawler".
+// Available values: "r2", "web-crawler", "d1".
 func (o GetAiSearchInstancesResultOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAiSearchInstancesResult) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -8215,6 +9370,8 @@ func (o GetAiSearchInstancesResultIndexMethodOutput) Vector() pulumi.BoolOutput 
 }
 
 type GetAiSearchInstancesResultIndexingOptions struct {
+	// Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+	FileSummary bool `pulumi:"fileSummary"`
 	// Available values: "porter", "trigram".
 	KeywordTokenizer string `pulumi:"keywordTokenizer"`
 	UseOcr           bool   `pulumi:"useOcr"`
@@ -8232,6 +9389,8 @@ type GetAiSearchInstancesResultIndexingOptionsInput interface {
 }
 
 type GetAiSearchInstancesResultIndexingOptionsArgs struct {
+	// Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+	FileSummary pulumi.BoolInput `pulumi:"fileSummary"`
 	// Available values: "porter", "trigram".
 	KeywordTokenizer pulumi.StringInput `pulumi:"keywordTokenizer"`
 	UseOcr           pulumi.BoolInput   `pulumi:"useOcr"`
@@ -8261,6 +9420,11 @@ func (o GetAiSearchInstancesResultIndexingOptionsOutput) ToGetAiSearchInstancesR
 
 func (o GetAiSearchInstancesResultIndexingOptionsOutput) ToGetAiSearchInstancesResultIndexingOptionsOutputWithContext(ctx context.Context) GetAiSearchInstancesResultIndexingOptionsOutput {
 	return o
+}
+
+// Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+func (o GetAiSearchInstancesResultIndexingOptionsOutput) FileSummary() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAiSearchInstancesResultIndexingOptions) bool { return v.FileSummary }).(pulumi.BoolOutput)
 }
 
 // Available values: "porter", "trigram".
@@ -8882,6 +10046,8 @@ func (o GetAiSearchInstancesResultRetrievalOptionsBoostByArrayOutput) Index(i pu
 }
 
 type GetAiSearchInstancesResultSourceParams struct {
+	// D1 source configuration of a d1 instance.
+	D1             GetAiSearchInstancesResultSourceParamsD1         `pulumi:"d1"`
 	ExcludeItems   []string                                         `pulumi:"excludeItems"`
 	IncludeItems   []string                                         `pulumi:"includeItems"`
 	Prefix         string                                           `pulumi:"prefix"`
@@ -8901,6 +10067,8 @@ type GetAiSearchInstancesResultSourceParamsInput interface {
 }
 
 type GetAiSearchInstancesResultSourceParamsArgs struct {
+	// D1 source configuration of a d1 instance.
+	D1             GetAiSearchInstancesResultSourceParamsD1Input         `pulumi:"d1"`
 	ExcludeItems   pulumi.StringArrayInput                               `pulumi:"excludeItems"`
 	IncludeItems   pulumi.StringArrayInput                               `pulumi:"includeItems"`
 	Prefix         pulumi.StringInput                                    `pulumi:"prefix"`
@@ -8934,6 +10102,11 @@ func (o GetAiSearchInstancesResultSourceParamsOutput) ToGetAiSearchInstancesResu
 	return o
 }
 
+// D1 source configuration of a d1 instance.
+func (o GetAiSearchInstancesResultSourceParamsOutput) D1() GetAiSearchInstancesResultSourceParamsD1Output {
+	return o.ApplyT(func(v GetAiSearchInstancesResultSourceParams) GetAiSearchInstancesResultSourceParamsD1 { return v.D1 }).(GetAiSearchInstancesResultSourceParamsD1Output)
+}
+
 func (o GetAiSearchInstancesResultSourceParamsOutput) ExcludeItems() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAiSearchInstancesResultSourceParams) []string { return v.ExcludeItems }).(pulumi.StringArrayOutput)
 }
@@ -8954,6 +10127,67 @@ func (o GetAiSearchInstancesResultSourceParamsOutput) WebCrawler() GetAiSearchIn
 	return o.ApplyT(func(v GetAiSearchInstancesResultSourceParams) GetAiSearchInstancesResultSourceParamsWebCrawler {
 		return v.WebCrawler
 	}).(GetAiSearchInstancesResultSourceParamsWebCrawlerOutput)
+}
+
+type GetAiSearchInstancesResultSourceParamsD1 struct {
+	// Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+	Query string `pulumi:"query"`
+	// How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content*only renders the title and content (labelled fields only when there is no content); key*value renders every column as name: value; json renders every column as a JSON object.
+	Template string `pulumi:"template"`
+}
+
+// GetAiSearchInstancesResultSourceParamsD1Input is an input type that accepts GetAiSearchInstancesResultSourceParamsD1Args and GetAiSearchInstancesResultSourceParamsD1Output values.
+// You can construct a concrete instance of `GetAiSearchInstancesResultSourceParamsD1Input` via:
+//
+//	GetAiSearchInstancesResultSourceParamsD1Args{...}
+type GetAiSearchInstancesResultSourceParamsD1Input interface {
+	pulumi.Input
+
+	ToGetAiSearchInstancesResultSourceParamsD1Output() GetAiSearchInstancesResultSourceParamsD1Output
+	ToGetAiSearchInstancesResultSourceParamsD1OutputWithContext(context.Context) GetAiSearchInstancesResultSourceParamsD1Output
+}
+
+type GetAiSearchInstancesResultSourceParamsD1Args struct {
+	// Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+	Query pulumi.StringInput `pulumi:"query"`
+	// How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content*only renders the title and content (labelled fields only when there is no content); key*value renders every column as name: value; json renders every column as a JSON object.
+	Template pulumi.StringInput `pulumi:"template"`
+}
+
+func (GetAiSearchInstancesResultSourceParamsD1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAiSearchInstancesResultSourceParamsD1)(nil)).Elem()
+}
+
+func (i GetAiSearchInstancesResultSourceParamsD1Args) ToGetAiSearchInstancesResultSourceParamsD1Output() GetAiSearchInstancesResultSourceParamsD1Output {
+	return i.ToGetAiSearchInstancesResultSourceParamsD1OutputWithContext(context.Background())
+}
+
+func (i GetAiSearchInstancesResultSourceParamsD1Args) ToGetAiSearchInstancesResultSourceParamsD1OutputWithContext(ctx context.Context) GetAiSearchInstancesResultSourceParamsD1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAiSearchInstancesResultSourceParamsD1Output)
+}
+
+type GetAiSearchInstancesResultSourceParamsD1Output struct{ *pulumi.OutputState }
+
+func (GetAiSearchInstancesResultSourceParamsD1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAiSearchInstancesResultSourceParamsD1)(nil)).Elem()
+}
+
+func (o GetAiSearchInstancesResultSourceParamsD1Output) ToGetAiSearchInstancesResultSourceParamsD1Output() GetAiSearchInstancesResultSourceParamsD1Output {
+	return o
+}
+
+func (o GetAiSearchInstancesResultSourceParamsD1Output) ToGetAiSearchInstancesResultSourceParamsD1OutputWithContext(ctx context.Context) GetAiSearchInstancesResultSourceParamsD1Output {
+	return o
+}
+
+// Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+func (o GetAiSearchInstancesResultSourceParamsD1Output) Query() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAiSearchInstancesResultSourceParamsD1) string { return v.Query }).(pulumi.StringOutput)
+}
+
+// How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content*only renders the title and content (labelled fields only when there is no content); key*value renders every column as name: value; json renders every column as a JSON object.
+func (o GetAiSearchInstancesResultSourceParamsD1Output) Template() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAiSearchInstancesResultSourceParamsD1) string { return v.Template }).(pulumi.StringOutput)
 }
 
 type GetAiSearchInstancesResultSourceParamsWebCrawler struct {
@@ -9114,11 +10348,13 @@ func (o GetAiSearchInstancesResultSourceParamsWebCrawlerDiscoverOptionsOutput) S
 }
 
 type GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptions struct {
-	ContentSelectors    []GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsContentSelector `pulumi:"contentSelectors"`
-	IncludeHeaders      map[string]string                                                             `pulumi:"includeHeaders"`
-	IncludeImages       bool                                                                          `pulumi:"includeImages"`
-	SpecificSitemaps    []string                                                                      `pulumi:"specificSitemaps"`
-	UseBrowserRendering bool                                                                          `pulumi:"useBrowserRendering"`
+	// Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+	BrowserRenderingWaitUntil string                                                                        `pulumi:"browserRenderingWaitUntil"`
+	ContentSelectors          []GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsContentSelector `pulumi:"contentSelectors"`
+	IncludeHeaders            map[string]string                                                             `pulumi:"includeHeaders"`
+	IncludeImages             bool                                                                          `pulumi:"includeImages"`
+	SpecificSitemaps          []string                                                                      `pulumi:"specificSitemaps"`
+	UseBrowserRendering       bool                                                                          `pulumi:"useBrowserRendering"`
 }
 
 // GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsInput is an input type that accepts GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsArgs and GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsOutput values.
@@ -9133,11 +10369,13 @@ type GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsInput interface
 }
 
 type GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsArgs struct {
-	ContentSelectors    GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsContentSelectorArrayInput `pulumi:"contentSelectors"`
-	IncludeHeaders      pulumi.StringMapInput                                                                 `pulumi:"includeHeaders"`
-	IncludeImages       pulumi.BoolInput                                                                      `pulumi:"includeImages"`
-	SpecificSitemaps    pulumi.StringArrayInput                                                               `pulumi:"specificSitemaps"`
-	UseBrowserRendering pulumi.BoolInput                                                                      `pulumi:"useBrowserRendering"`
+	// Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+	BrowserRenderingWaitUntil pulumi.StringInput                                                                    `pulumi:"browserRenderingWaitUntil"`
+	ContentSelectors          GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsContentSelectorArrayInput `pulumi:"contentSelectors"`
+	IncludeHeaders            pulumi.StringMapInput                                                                 `pulumi:"includeHeaders"`
+	IncludeImages             pulumi.BoolInput                                                                      `pulumi:"includeImages"`
+	SpecificSitemaps          pulumi.StringArrayInput                                                               `pulumi:"specificSitemaps"`
+	UseBrowserRendering       pulumi.BoolInput                                                                      `pulumi:"useBrowserRendering"`
 }
 
 func (GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsArgs) ElementType() reflect.Type {
@@ -9164,6 +10402,13 @@ func (o GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsOutput) ToGe
 
 func (o GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsOutput) ToGetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsOutputWithContext(ctx context.Context) GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsOutput {
 	return o
+}
+
+// Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+func (o GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsOutput) BrowserRenderingWaitUntil() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptions) string {
+		return v.BrowserRenderingWaitUntil
+	}).(pulumi.StringOutput)
 }
 
 func (o GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsOutput) ContentSelectors() GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsContentSelectorArrayOutput {
@@ -24305,6 +25550,8 @@ func (o GetCustomSslsResultKeylessServerTunnelOutput) VnetId() pulumi.StringOutp
 }
 
 type GetD1DatabaseFilter struct {
+	// Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+	Fields []string `pulumi:"fields"`
 	// a database name to search for.
 	Name *string `pulumi:"name"`
 }
@@ -24321,6 +25568,8 @@ type GetD1DatabaseFilterInput interface {
 }
 
 type GetD1DatabaseFilterArgs struct {
+	// Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+	Fields pulumi.StringArrayInput `pulumi:"fields"`
 	// a database name to search for.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 }
@@ -24402,6 +25651,11 @@ func (o GetD1DatabaseFilterOutput) ToGetD1DatabaseFilterPtrOutputWithContext(ctx
 	}).(GetD1DatabaseFilterPtrOutput)
 }
 
+// Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+func (o GetD1DatabaseFilterOutput) Fields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetD1DatabaseFilter) []string { return v.Fields }).(pulumi.StringArrayOutput)
+}
+
 // a database name to search for.
 func (o GetD1DatabaseFilterOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetD1DatabaseFilter) *string { return v.Name }).(pulumi.StringPtrOutput)
@@ -24429,6 +25683,16 @@ func (o GetD1DatabaseFilterPtrOutput) Elem() GetD1DatabaseFilterOutput {
 		var ret GetD1DatabaseFilter
 		return ret
 	}).(GetD1DatabaseFilterOutput)
+}
+
+// Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+func (o GetD1DatabaseFilterPtrOutput) Fields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GetD1DatabaseFilter) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Fields
+	}).(pulumi.StringArrayOutput)
 }
 
 // a database name to search for.
@@ -24499,6 +25763,8 @@ func (o GetD1DatabaseReadReplicationOutput) Mode() pulumi.StringOutput {
 type GetD1DatabasesResult struct {
 	// Specifies the timestamp the resource was created as an ISO8601 string.
 	CreatedAt string `pulumi:"createdAt"`
+	// The D1 database's size, in bytes.
+	FileSize float64 `pulumi:"fileSize"`
 	// D1 database identifier (UUID).
 	Id string `pulumi:"id"`
 	// Specify the location to restrict the D1 database to run and store data. If this option is present, the location hint is ignored.
@@ -24506,6 +25772,13 @@ type GetD1DatabasesResult struct {
 	Jurisdiction string `pulumi:"jurisdiction"`
 	// D1 database name.
 	Name string `pulumi:"name"`
+	// The number of tables in the D1 database. This count is no longer accurate and should not be relied upon.
+	//
+	// Deprecated: This attribute is deprecated.
+	NumTables float64 `pulumi:"numTables"`
+	// Number of current index recommendations for the database. To list them, use
+	// `GET /accounts/{account_id}/d1/insights/recommendations?database_id={database_id}`.
+	RecommendationCount int `pulumi:"recommendationCount"`
 	// D1 database identifier (UUID).
 	Uuid    string `pulumi:"uuid"`
 	Version string `pulumi:"version"`
@@ -24525,6 +25798,8 @@ type GetD1DatabasesResultInput interface {
 type GetD1DatabasesResultArgs struct {
 	// Specifies the timestamp the resource was created as an ISO8601 string.
 	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	// The D1 database's size, in bytes.
+	FileSize pulumi.Float64Input `pulumi:"fileSize"`
 	// D1 database identifier (UUID).
 	Id pulumi.StringInput `pulumi:"id"`
 	// Specify the location to restrict the D1 database to run and store data. If this option is present, the location hint is ignored.
@@ -24532,6 +25807,13 @@ type GetD1DatabasesResultArgs struct {
 	Jurisdiction pulumi.StringInput `pulumi:"jurisdiction"`
 	// D1 database name.
 	Name pulumi.StringInput `pulumi:"name"`
+	// The number of tables in the D1 database. This count is no longer accurate and should not be relied upon.
+	//
+	// Deprecated: This attribute is deprecated.
+	NumTables pulumi.Float64Input `pulumi:"numTables"`
+	// Number of current index recommendations for the database. To list them, use
+	// `GET /accounts/{account_id}/d1/insights/recommendations?database_id={database_id}`.
+	RecommendationCount pulumi.IntInput `pulumi:"recommendationCount"`
 	// D1 database identifier (UUID).
 	Uuid    pulumi.StringInput `pulumi:"uuid"`
 	Version pulumi.StringInput `pulumi:"version"`
@@ -24593,6 +25875,11 @@ func (o GetD1DatabasesResultOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetD1DatabasesResult) string { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
+// The D1 database's size, in bytes.
+func (o GetD1DatabasesResultOutput) FileSize() pulumi.Float64Output {
+	return o.ApplyT(func(v GetD1DatabasesResult) float64 { return v.FileSize }).(pulumi.Float64Output)
+}
+
 // D1 database identifier (UUID).
 func (o GetD1DatabasesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetD1DatabasesResult) string { return v.Id }).(pulumi.StringOutput)
@@ -24607,6 +25894,19 @@ func (o GetD1DatabasesResultOutput) Jurisdiction() pulumi.StringOutput {
 // D1 database name.
 func (o GetD1DatabasesResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetD1DatabasesResult) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The number of tables in the D1 database. This count is no longer accurate and should not be relied upon.
+//
+// Deprecated: This attribute is deprecated.
+func (o GetD1DatabasesResultOutput) NumTables() pulumi.Float64Output {
+	return o.ApplyT(func(v GetD1DatabasesResult) float64 { return v.NumTables }).(pulumi.Float64Output)
+}
+
+// Number of current index recommendations for the database. To list them, use
+// `GET /accounts/{account_id}/d1/insights/recommendations?database_id={database_id}`.
+func (o GetD1DatabasesResultOutput) RecommendationCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetD1DatabasesResult) int { return v.RecommendationCount }).(pulumi.IntOutput)
 }
 
 // D1 database identifier (UUID).
@@ -25525,6 +26825,8 @@ func (o GetDnsRecordDataOutput) Weight() pulumi.Float64Output {
 type GetDnsRecordFilter struct {
 	Comment *GetDnsRecordFilterComment `pulumi:"comment"`
 	Content *GetDnsRecordFilterContent `pulumi:"content"`
+	// Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prevCursor`.
+	Cursor *string `pulumi:"cursor"`
 	// Direction to order DNS records in.
 	// Available values: "asc", "desc".
 	Direction string `pulumi:"direction"`
@@ -25533,8 +26835,10 @@ type GetDnsRecordFilter struct {
 	Match string                  `pulumi:"match"`
 	Name  *GetDnsRecordFilterName `pulumi:"name"`
 	// Field to order DNS records by.
-	// Available values: "type", "name", "content", "ttl", "proxied".
+	// Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
 	Order string `pulumi:"order"`
+	// Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+	PrevCursor *string `pulumi:"prevCursor"`
 	// Whether the record is receiving the performance and security benefits of Cloudflare.
 	Proxied bool `pulumi:"proxied"`
 	// Allows searching in multiple properties of a DNS record simultaneously. This parameter is intended for human users, not automation. Its exact behavior is intentionally left unspecified and is subject to change in the future. This parameter works independently of the `match` setting. For automated searches, please use the other available parameters.
@@ -25544,7 +26848,7 @@ type GetDnsRecordFilter struct {
 	// Returns NS records that shadow the given name, searching at the name itself and each of its ancestor names within the zone, excluding the zone apex. The value must be a subdomain of the zone; the zone apex is not accepted. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
 	ShadowingName *string                `pulumi:"shadowingName"`
 	Tag           *GetDnsRecordFilterTag `pulumi:"tag"`
-	// Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+	// Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
 	// Available values: "any", "all".
 	TagMatch string `pulumi:"tagMatch"`
 	// Record type.
@@ -25566,6 +26870,8 @@ type GetDnsRecordFilterInput interface {
 type GetDnsRecordFilterArgs struct {
 	Comment GetDnsRecordFilterCommentPtrInput `pulumi:"comment"`
 	Content GetDnsRecordFilterContentPtrInput `pulumi:"content"`
+	// Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prevCursor`.
+	Cursor pulumi.StringPtrInput `pulumi:"cursor"`
 	// Direction to order DNS records in.
 	// Available values: "asc", "desc".
 	Direction pulumi.StringInput `pulumi:"direction"`
@@ -25574,8 +26880,10 @@ type GetDnsRecordFilterArgs struct {
 	Match pulumi.StringInput             `pulumi:"match"`
 	Name  GetDnsRecordFilterNamePtrInput `pulumi:"name"`
 	// Field to order DNS records by.
-	// Available values: "type", "name", "content", "ttl", "proxied".
+	// Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
 	Order pulumi.StringInput `pulumi:"order"`
+	// Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+	PrevCursor pulumi.StringPtrInput `pulumi:"prevCursor"`
 	// Whether the record is receiving the performance and security benefits of Cloudflare.
 	Proxied pulumi.BoolInput `pulumi:"proxied"`
 	// Allows searching in multiple properties of a DNS record simultaneously. This parameter is intended for human users, not automation. Its exact behavior is intentionally left unspecified and is subject to change in the future. This parameter works independently of the `match` setting. For automated searches, please use the other available parameters.
@@ -25585,7 +26893,7 @@ type GetDnsRecordFilterArgs struct {
 	// Returns NS records that shadow the given name, searching at the name itself and each of its ancestor names within the zone, excluding the zone apex. The value must be a subdomain of the zone; the zone apex is not accepted. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
 	ShadowingName pulumi.StringPtrInput         `pulumi:"shadowingName"`
 	Tag           GetDnsRecordFilterTagPtrInput `pulumi:"tag"`
-	// Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+	// Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
 	// Available values: "any", "all".
 	TagMatch pulumi.StringInput `pulumi:"tagMatch"`
 	// Record type.
@@ -25678,6 +26986,11 @@ func (o GetDnsRecordFilterOutput) Content() GetDnsRecordFilterContentPtrOutput {
 	return o.ApplyT(func(v GetDnsRecordFilter) *GetDnsRecordFilterContent { return v.Content }).(GetDnsRecordFilterContentPtrOutput)
 }
 
+// Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prevCursor`.
+func (o GetDnsRecordFilterOutput) Cursor() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDnsRecordFilter) *string { return v.Cursor }).(pulumi.StringPtrOutput)
+}
+
 // Direction to order DNS records in.
 // Available values: "asc", "desc".
 func (o GetDnsRecordFilterOutput) Direction() pulumi.StringOutput {
@@ -25695,9 +27008,14 @@ func (o GetDnsRecordFilterOutput) Name() GetDnsRecordFilterNamePtrOutput {
 }
 
 // Field to order DNS records by.
-// Available values: "type", "name", "content", "ttl", "proxied".
+// Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
 func (o GetDnsRecordFilterOutput) Order() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDnsRecordFilter) string { return v.Order }).(pulumi.StringOutput)
+}
+
+// Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+func (o GetDnsRecordFilterOutput) PrevCursor() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDnsRecordFilter) *string { return v.PrevCursor }).(pulumi.StringPtrOutput)
 }
 
 // Whether the record is receiving the performance and security benefits of Cloudflare.
@@ -25724,7 +27042,7 @@ func (o GetDnsRecordFilterOutput) Tag() GetDnsRecordFilterTagPtrOutput {
 	return o.ApplyT(func(v GetDnsRecordFilter) *GetDnsRecordFilterTag { return v.Tag }).(GetDnsRecordFilterTagPtrOutput)
 }
 
-// Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+// Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
 // Available values: "any", "all".
 func (o GetDnsRecordFilterOutput) TagMatch() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDnsRecordFilter) string { return v.TagMatch }).(pulumi.StringOutput)
@@ -25778,6 +27096,16 @@ func (o GetDnsRecordFilterPtrOutput) Content() GetDnsRecordFilterContentPtrOutpu
 	}).(GetDnsRecordFilterContentPtrOutput)
 }
 
+// Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prevCursor`.
+func (o GetDnsRecordFilterPtrOutput) Cursor() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDnsRecordFilter) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Cursor
+	}).(pulumi.StringPtrOutput)
+}
+
 // Direction to order DNS records in.
 // Available values: "asc", "desc".
 func (o GetDnsRecordFilterPtrOutput) Direction() pulumi.StringPtrOutput {
@@ -25810,13 +27138,23 @@ func (o GetDnsRecordFilterPtrOutput) Name() GetDnsRecordFilterNamePtrOutput {
 }
 
 // Field to order DNS records by.
-// Available values: "type", "name", "content", "ttl", "proxied".
+// Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
 func (o GetDnsRecordFilterPtrOutput) Order() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GetDnsRecordFilter) *string {
 		if v == nil {
 			return nil
 		}
 		return &v.Order
+	}).(pulumi.StringPtrOutput)
+}
+
+// Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+func (o GetDnsRecordFilterPtrOutput) PrevCursor() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDnsRecordFilter) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PrevCursor
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -25869,7 +27207,7 @@ func (o GetDnsRecordFilterPtrOutput) Tag() GetDnsRecordFilterTagPtrOutput {
 	}).(GetDnsRecordFilterTagPtrOutput)
 }
 
-// Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+// Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
 // Available values: "any", "all".
 func (o GetDnsRecordFilterPtrOutput) TagMatch() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GetDnsRecordFilter) *string {
@@ -29712,7 +31050,7 @@ func (o GetEmailRoutingRuleFilterPtrOutput) Enabled() pulumi.BoolPtrOutput {
 }
 
 type GetEmailRoutingRuleMatcher struct {
-	// Field for type matcher.
+	// Field for type matcher. Required for `literal` matchers, and must be `to`.
 	// Available values: "to".
 	Field string `pulumi:"field"`
 	// Type of matcher.
@@ -29734,7 +31072,7 @@ type GetEmailRoutingRuleMatcherInput interface {
 }
 
 type GetEmailRoutingRuleMatcherArgs struct {
-	// Field for type matcher.
+	// Field for type matcher. Required for `literal` matchers, and must be `to`.
 	// Available values: "to".
 	Field pulumi.StringInput `pulumi:"field"`
 	// Type of matcher.
@@ -29795,7 +31133,7 @@ func (o GetEmailRoutingRuleMatcherOutput) ToGetEmailRoutingRuleMatcherOutputWith
 	return o
 }
 
-// Field for type matcher.
+// Field for type matcher. Required for `literal` matchers, and must be `to`.
 // Available values: "to".
 func (o GetEmailRoutingRuleMatcherOutput) Field() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEmailRoutingRuleMatcher) string { return v.Field }).(pulumi.StringOutput)
@@ -29839,7 +31177,7 @@ type GetEmailRoutingRulesResult struct {
 	Enabled bool `pulumi:"enabled"`
 	// Routing rule identifier.
 	Id string `pulumi:"id"`
-	// Matching patterns to forward to your actions.
+	// Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
 	Matchers []GetEmailRoutingRulesResultMatcher `pulumi:"matchers"`
 	// Routing rule name.
 	Name string `pulumi:"name"`
@@ -29869,7 +31207,7 @@ type GetEmailRoutingRulesResultArgs struct {
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 	// Routing rule identifier.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Matching patterns to forward to your actions.
+	// Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
 	Matchers GetEmailRoutingRulesResultMatcherArrayInput `pulumi:"matchers"`
 	// Routing rule name.
 	Name pulumi.StringInput `pulumi:"name"`
@@ -29947,7 +31285,7 @@ func (o GetEmailRoutingRulesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEmailRoutingRulesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Matching patterns to forward to your actions.
+// Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
 func (o GetEmailRoutingRulesResultOutput) Matchers() GetEmailRoutingRulesResultMatcherArrayOutput {
 	return o.ApplyT(func(v GetEmailRoutingRulesResult) []GetEmailRoutingRulesResultMatcher { return v.Matchers }).(GetEmailRoutingRulesResultMatcherArrayOutput)
 }
@@ -30099,7 +31437,7 @@ func (o GetEmailRoutingRulesResultActionArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetEmailRoutingRulesResultMatcher struct {
-	// Field for type matcher.
+	// Field for type matcher. Required for `literal` matchers, and must be `to`.
 	// Available values: "to".
 	Field string `pulumi:"field"`
 	// Type of matcher.
@@ -30121,7 +31459,7 @@ type GetEmailRoutingRulesResultMatcherInput interface {
 }
 
 type GetEmailRoutingRulesResultMatcherArgs struct {
-	// Field for type matcher.
+	// Field for type matcher. Required for `literal` matchers, and must be `to`.
 	// Available values: "to".
 	Field pulumi.StringInput `pulumi:"field"`
 	// Type of matcher.
@@ -30182,7 +31520,7 @@ func (o GetEmailRoutingRulesResultMatcherOutput) ToGetEmailRoutingRulesResultMat
 	return o
 }
 
-// Field for type matcher.
+// Field for type matcher. Required for `literal` matchers, and must be `to`.
 // Available values: "to".
 func (o GetEmailRoutingRulesResultMatcherOutput) Field() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEmailRoutingRulesResultMatcher) string { return v.Field }).(pulumi.StringOutput)
@@ -44245,6 +45583,8 @@ type GetLogpushJobsResult struct {
 	Dataset string `pulumi:"dataset"`
 	// Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included.
 	DestinationConf string `pulumi:"destinationConf"`
+	// Sanitized destination descriptor with credentials removed.
+	DestinationName string `pulumi:"destinationName"`
 	// Flag that indicates if the job is enabled.
 	Enabled bool `pulumi:"enabled"`
 	// If not null, the job is currently failing. Failures are usually. repetitive (example: no permissions to write to destination bucket). Only the last failure is recorded. On successful execution of a job the error*message and last*error are set to null.
@@ -44298,6 +45638,8 @@ type GetLogpushJobsResultArgs struct {
 	Dataset pulumi.StringInput `pulumi:"dataset"`
 	// Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included.
 	DestinationConf pulumi.StringInput `pulumi:"destinationConf"`
+	// Sanitized destination descriptor with credentials removed.
+	DestinationName pulumi.StringInput `pulumi:"destinationName"`
 	// Flag that indicates if the job is enabled.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 	// If not null, the job is currently failing. Failures are usually. repetitive (example: no permissions to write to destination bucket). Only the last failure is recorded. On successful execution of a job the error*message and last*error are set to null.
@@ -44394,6 +45736,11 @@ func (o GetLogpushJobsResultOutput) Dataset() pulumi.StringOutput {
 // Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included.
 func (o GetLogpushJobsResultOutput) DestinationConf() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogpushJobsResult) string { return v.DestinationConf }).(pulumi.StringOutput)
+}
+
+// Sanitized destination descriptor with credentials removed.
+func (o GetLogpushJobsResultOutput) DestinationName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLogpushJobsResult) string { return v.DestinationName }).(pulumi.StringOutput)
 }
 
 // Flag that indicates if the job is enabled.
@@ -51182,8 +52529,8 @@ func (o GetNelSettingValueOutput) Enabled() pulumi.BoolOutput {
 type GetNotificationPoliciesResult struct {
 	// Optional specification of how often to re-alert from the same incident, not support on all alert types.
 	AlertInterval string `pulumi:"alertInterval"`
-	// Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values.
-	// Available values: "abuse*report*alert", "access*custom*certificate*expiration*type", "advanced*ddos*attack*l4*alert", "advanced*ddos*attack*l7*alert", "advanced*http*alert*error", "bgp*hijack*notification", "billing*usage*alert", "block*notification*block*removed", "block*notification*new*block", "block*notification*review*rejected", "bot*traffic*basic*alert", "brand*protection*alert", "brand*protection*digest", "clickhouse*alert*fw*anomaly", "clickhouse*alert*fw*ent*anomaly", "cloudforce*one*request*notification", "cni*maintenance*notification", "custom*analytics", "custom*bot*detection*alert", "custom*ssl*certificate*event*type", "dedicated*ssl*certificate*event*type", "device*connectivity*anomaly*alert", "dos*attack*l4", "dos*attack*l7", "expiring*service*token*alert", "failing*logpush*job*disabled*alert", "fbm*auto*advertisement", "fbm*dosd*attack", "fbm*volumetric*attack", "health*check*status*notification", "hostname*aop*custom*certificate*expiration*type", "http*alert*edge*error", "http*alert*origin*error", "image*notification", "image*resizing*notification", "incident*alert", "load*balancing*health*alert", "load*balancing*pool*enablement*alert", "logo*match*alert", "magic*tunnel*health*check*event", "magic*wan*tunnel*health", "maintenance*event*notification", "mtls*certificate*store*certificate*expiration*type", "pages*event*alert", "radar*notification", "real*origin*monitoring", "scriptmonitor*alert*new*code*change*detections", "scriptmonitor*alert*new*hosts", "scriptmonitor*alert*new*malicious*hosts", "scriptmonitor*alert*new*malicious*scripts", "scriptmonitor*alert*new*malicious*url", "scriptmonitor*alert*new*max*length*resource*url", "scriptmonitor*alert*new*resources", "secondary*dns*all*primaries*failing", "secondary*dns*primaries*failing", "secondary*dns*warning", "secondary*dns*zone*successfully*updated", "secondary*dns*zone*validation*warning", "security*insights*alert", "sentinel*alert", "stream*live*notifications", "synthetic*test*latency*alert", "synthetic*test*low*availability*alert", "traffic*anomalies*alert", "tunnel*health*event", "tunnel*update*event", "universal*ssl*event*type", "web*analytics*metrics*update", "zone*aop*custom*certificate*expiration*type".
+	// Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values. This enum lists every alert type, not the ones a given account can create, since some types depend on entitlements or account type. To get the alert types an account can create, call `GET /accounts/{account_id}/alerting/v3/available_alerts`.
+	// Available values: "abuse*report*alert", "access*custom*certificate*expiration*type", "advanced*ddos*attack*l4*alert", "advanced*ddos*attack*l7*alert", "advanced*http*alert*error", "attack*lifecycle", "bgp*advertisement*change", "bgp*hijack*notification", "billing*budget*alert", "billing*usage*alert", "block*notification*block*removed", "block*notification*new*block", "block*notification*review*rejected", "bot*traffic*basic*alert", "brand*protection*alert", "brand*protection*digest", "casb*weekly*digest", "clickhouse*alert*fw*anomaly", "clickhouse*alert*fw*ent*anomaly", "closed*port*scan*alert", "cloudforce*one*request*notification", "cmd*managed*defense*notification", "cni*maintenance*notification", "containers*security*alert", "custom*analytics", "custom*bot*detection*alert", "custom*ssl*certificate*event*type", "dedicated*ssl*certificate*event*type", "device*connectivity*anomaly*alert", "dex*device*connectivity*alert", "dex*synthetic*test*availability*alert", "dex*synthetic*test*latency*alert", "dos*attack*l4", "dos*attack*l7", "executive*communications", "expiring*service*token*alert", "failing*logpush*job*disabled*alert", "fbm*auto*advertisement", "fbm*dosd*attack", "fbm*volumetric*attack", "health*check*status*notification", "hostname*aop*custom*certificate*expiration*type", "http*alert*edge*error", "http*alert*origin*error", "image*notification", "image*resizing*notification", "incident*alert", "leaked*service*token*alert", "load*balancing*health*alert", "load*balancing*pool*enablement*alert", "log*explorer*ingest*rate*limit", "log*explorer*scheduled*query*results*alert", "logo*match*alert", "magic*endpoint*healthcheck*alert", "magic*tunnel*health*check*event", "magic*wan*tunnel*health", "maintenance*event*notification", "mtls*certificate*store*certificate*expiration*type", "open*port*scan*alert", "pages*event*alert", "radar*notification", "real*origin*monitoring", "scriptmonitor*alert*new*code*change*detections", "scriptmonitor*alert*new*hosts", "scriptmonitor*alert*new*malicious*hosts", "scriptmonitor*alert*new*malicious*scripts", "scriptmonitor*alert*new*malicious*url", "scriptmonitor*alert*new*max*length*resource*url", "scriptmonitor*alert*new*resources", "secondary*dns*all*primaries*failing", "secondary*dns*primaries*failing", "secondary*dns*warning", "secondary*dns*zone*successfully*updated", "secondary*dns*zone*validation*warning", "security*insights*alert", "sentinel*alert", "stakeout*credential*leak*alert", "stakeout*saved*query*daily*digest*alert", "stakeout*saved*query*immediate*alert", "stream*live*notifications", "synthetic*test*latency*alert", "synthetic*test*low*availability*alert", "traffic*anomalies*alert", "tunnel*health*event", "tunnel*update*event", "universal*ssl*event*type", "web*analytics*metrics*update", "workers*for*platforms*security*alert", "workers*observability*alert", "workers*observability*real*time*issue", "zone*aop*custom*certificate*expiration_type".
 	AlertType string `pulumi:"alertType"`
 	Created   string `pulumi:"created"`
 	// Optional description for the Notification policy.
@@ -51215,8 +52562,8 @@ type GetNotificationPoliciesResultInput interface {
 type GetNotificationPoliciesResultArgs struct {
 	// Optional specification of how often to re-alert from the same incident, not support on all alert types.
 	AlertInterval pulumi.StringInput `pulumi:"alertInterval"`
-	// Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values.
-	// Available values: "abuse*report*alert", "access*custom*certificate*expiration*type", "advanced*ddos*attack*l4*alert", "advanced*ddos*attack*l7*alert", "advanced*http*alert*error", "bgp*hijack*notification", "billing*usage*alert", "block*notification*block*removed", "block*notification*new*block", "block*notification*review*rejected", "bot*traffic*basic*alert", "brand*protection*alert", "brand*protection*digest", "clickhouse*alert*fw*anomaly", "clickhouse*alert*fw*ent*anomaly", "cloudforce*one*request*notification", "cni*maintenance*notification", "custom*analytics", "custom*bot*detection*alert", "custom*ssl*certificate*event*type", "dedicated*ssl*certificate*event*type", "device*connectivity*anomaly*alert", "dos*attack*l4", "dos*attack*l7", "expiring*service*token*alert", "failing*logpush*job*disabled*alert", "fbm*auto*advertisement", "fbm*dosd*attack", "fbm*volumetric*attack", "health*check*status*notification", "hostname*aop*custom*certificate*expiration*type", "http*alert*edge*error", "http*alert*origin*error", "image*notification", "image*resizing*notification", "incident*alert", "load*balancing*health*alert", "load*balancing*pool*enablement*alert", "logo*match*alert", "magic*tunnel*health*check*event", "magic*wan*tunnel*health", "maintenance*event*notification", "mtls*certificate*store*certificate*expiration*type", "pages*event*alert", "radar*notification", "real*origin*monitoring", "scriptmonitor*alert*new*code*change*detections", "scriptmonitor*alert*new*hosts", "scriptmonitor*alert*new*malicious*hosts", "scriptmonitor*alert*new*malicious*scripts", "scriptmonitor*alert*new*malicious*url", "scriptmonitor*alert*new*max*length*resource*url", "scriptmonitor*alert*new*resources", "secondary*dns*all*primaries*failing", "secondary*dns*primaries*failing", "secondary*dns*warning", "secondary*dns*zone*successfully*updated", "secondary*dns*zone*validation*warning", "security*insights*alert", "sentinel*alert", "stream*live*notifications", "synthetic*test*latency*alert", "synthetic*test*low*availability*alert", "traffic*anomalies*alert", "tunnel*health*event", "tunnel*update*event", "universal*ssl*event*type", "web*analytics*metrics*update", "zone*aop*custom*certificate*expiration*type".
+	// Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values. This enum lists every alert type, not the ones a given account can create, since some types depend on entitlements or account type. To get the alert types an account can create, call `GET /accounts/{account_id}/alerting/v3/available_alerts`.
+	// Available values: "abuse*report*alert", "access*custom*certificate*expiration*type", "advanced*ddos*attack*l4*alert", "advanced*ddos*attack*l7*alert", "advanced*http*alert*error", "attack*lifecycle", "bgp*advertisement*change", "bgp*hijack*notification", "billing*budget*alert", "billing*usage*alert", "block*notification*block*removed", "block*notification*new*block", "block*notification*review*rejected", "bot*traffic*basic*alert", "brand*protection*alert", "brand*protection*digest", "casb*weekly*digest", "clickhouse*alert*fw*anomaly", "clickhouse*alert*fw*ent*anomaly", "closed*port*scan*alert", "cloudforce*one*request*notification", "cmd*managed*defense*notification", "cni*maintenance*notification", "containers*security*alert", "custom*analytics", "custom*bot*detection*alert", "custom*ssl*certificate*event*type", "dedicated*ssl*certificate*event*type", "device*connectivity*anomaly*alert", "dex*device*connectivity*alert", "dex*synthetic*test*availability*alert", "dex*synthetic*test*latency*alert", "dos*attack*l4", "dos*attack*l7", "executive*communications", "expiring*service*token*alert", "failing*logpush*job*disabled*alert", "fbm*auto*advertisement", "fbm*dosd*attack", "fbm*volumetric*attack", "health*check*status*notification", "hostname*aop*custom*certificate*expiration*type", "http*alert*edge*error", "http*alert*origin*error", "image*notification", "image*resizing*notification", "incident*alert", "leaked*service*token*alert", "load*balancing*health*alert", "load*balancing*pool*enablement*alert", "log*explorer*ingest*rate*limit", "log*explorer*scheduled*query*results*alert", "logo*match*alert", "magic*endpoint*healthcheck*alert", "magic*tunnel*health*check*event", "magic*wan*tunnel*health", "maintenance*event*notification", "mtls*certificate*store*certificate*expiration*type", "open*port*scan*alert", "pages*event*alert", "radar*notification", "real*origin*monitoring", "scriptmonitor*alert*new*code*change*detections", "scriptmonitor*alert*new*hosts", "scriptmonitor*alert*new*malicious*hosts", "scriptmonitor*alert*new*malicious*scripts", "scriptmonitor*alert*new*malicious*url", "scriptmonitor*alert*new*max*length*resource*url", "scriptmonitor*alert*new*resources", "secondary*dns*all*primaries*failing", "secondary*dns*primaries*failing", "secondary*dns*warning", "secondary*dns*zone*successfully*updated", "secondary*dns*zone*validation*warning", "security*insights*alert", "sentinel*alert", "stakeout*credential*leak*alert", "stakeout*saved*query*daily*digest*alert", "stakeout*saved*query*immediate*alert", "stream*live*notifications", "synthetic*test*latency*alert", "synthetic*test*low*availability*alert", "traffic*anomalies*alert", "tunnel*health*event", "tunnel*update*event", "universal*ssl*event*type", "web*analytics*metrics*update", "workers*for*platforms*security*alert", "workers*observability*alert", "workers*observability*real*time*issue", "zone*aop*custom*certificate*expiration_type".
 	AlertType pulumi.StringInput `pulumi:"alertType"`
 	Created   pulumi.StringInput `pulumi:"created"`
 	// Optional description for the Notification policy.
@@ -51290,8 +52637,8 @@ func (o GetNotificationPoliciesResultOutput) AlertInterval() pulumi.StringOutput
 	return o.ApplyT(func(v GetNotificationPoliciesResult) string { return v.AlertInterval }).(pulumi.StringOutput)
 }
 
-// Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values.
-// Available values: "abuse*report*alert", "access*custom*certificate*expiration*type", "advanced*ddos*attack*l4*alert", "advanced*ddos*attack*l7*alert", "advanced*http*alert*error", "bgp*hijack*notification", "billing*usage*alert", "block*notification*block*removed", "block*notification*new*block", "block*notification*review*rejected", "bot*traffic*basic*alert", "brand*protection*alert", "brand*protection*digest", "clickhouse*alert*fw*anomaly", "clickhouse*alert*fw*ent*anomaly", "cloudforce*one*request*notification", "cni*maintenance*notification", "custom*analytics", "custom*bot*detection*alert", "custom*ssl*certificate*event*type", "dedicated*ssl*certificate*event*type", "device*connectivity*anomaly*alert", "dos*attack*l4", "dos*attack*l7", "expiring*service*token*alert", "failing*logpush*job*disabled*alert", "fbm*auto*advertisement", "fbm*dosd*attack", "fbm*volumetric*attack", "health*check*status*notification", "hostname*aop*custom*certificate*expiration*type", "http*alert*edge*error", "http*alert*origin*error", "image*notification", "image*resizing*notification", "incident*alert", "load*balancing*health*alert", "load*balancing*pool*enablement*alert", "logo*match*alert", "magic*tunnel*health*check*event", "magic*wan*tunnel*health", "maintenance*event*notification", "mtls*certificate*store*certificate*expiration*type", "pages*event*alert", "radar*notification", "real*origin*monitoring", "scriptmonitor*alert*new*code*change*detections", "scriptmonitor*alert*new*hosts", "scriptmonitor*alert*new*malicious*hosts", "scriptmonitor*alert*new*malicious*scripts", "scriptmonitor*alert*new*malicious*url", "scriptmonitor*alert*new*max*length*resource*url", "scriptmonitor*alert*new*resources", "secondary*dns*all*primaries*failing", "secondary*dns*primaries*failing", "secondary*dns*warning", "secondary*dns*zone*successfully*updated", "secondary*dns*zone*validation*warning", "security*insights*alert", "sentinel*alert", "stream*live*notifications", "synthetic*test*latency*alert", "synthetic*test*low*availability*alert", "traffic*anomalies*alert", "tunnel*health*event", "tunnel*update*event", "universal*ssl*event*type", "web*analytics*metrics*update", "zone*aop*custom*certificate*expiration*type".
+// Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values. This enum lists every alert type, not the ones a given account can create, since some types depend on entitlements or account type. To get the alert types an account can create, call `GET /accounts/{account_id}/alerting/v3/available_alerts`.
+// Available values: "abuse*report*alert", "access*custom*certificate*expiration*type", "advanced*ddos*attack*l4*alert", "advanced*ddos*attack*l7*alert", "advanced*http*alert*error", "attack*lifecycle", "bgp*advertisement*change", "bgp*hijack*notification", "billing*budget*alert", "billing*usage*alert", "block*notification*block*removed", "block*notification*new*block", "block*notification*review*rejected", "bot*traffic*basic*alert", "brand*protection*alert", "brand*protection*digest", "casb*weekly*digest", "clickhouse*alert*fw*anomaly", "clickhouse*alert*fw*ent*anomaly", "closed*port*scan*alert", "cloudforce*one*request*notification", "cmd*managed*defense*notification", "cni*maintenance*notification", "containers*security*alert", "custom*analytics", "custom*bot*detection*alert", "custom*ssl*certificate*event*type", "dedicated*ssl*certificate*event*type", "device*connectivity*anomaly*alert", "dex*device*connectivity*alert", "dex*synthetic*test*availability*alert", "dex*synthetic*test*latency*alert", "dos*attack*l4", "dos*attack*l7", "executive*communications", "expiring*service*token*alert", "failing*logpush*job*disabled*alert", "fbm*auto*advertisement", "fbm*dosd*attack", "fbm*volumetric*attack", "health*check*status*notification", "hostname*aop*custom*certificate*expiration*type", "http*alert*edge*error", "http*alert*origin*error", "image*notification", "image*resizing*notification", "incident*alert", "leaked*service*token*alert", "load*balancing*health*alert", "load*balancing*pool*enablement*alert", "log*explorer*ingest*rate*limit", "log*explorer*scheduled*query*results*alert", "logo*match*alert", "magic*endpoint*healthcheck*alert", "magic*tunnel*health*check*event", "magic*wan*tunnel*health", "maintenance*event*notification", "mtls*certificate*store*certificate*expiration*type", "open*port*scan*alert", "pages*event*alert", "radar*notification", "real*origin*monitoring", "scriptmonitor*alert*new*code*change*detections", "scriptmonitor*alert*new*hosts", "scriptmonitor*alert*new*malicious*hosts", "scriptmonitor*alert*new*malicious*scripts", "scriptmonitor*alert*new*malicious*url", "scriptmonitor*alert*new*max*length*resource*url", "scriptmonitor*alert*new*resources", "secondary*dns*all*primaries*failing", "secondary*dns*primaries*failing", "secondary*dns*warning", "secondary*dns*zone*successfully*updated", "secondary*dns*zone*validation*warning", "security*insights*alert", "sentinel*alert", "stakeout*credential*leak*alert", "stakeout*saved*query*daily*digest*alert", "stakeout*saved*query*immediate*alert", "stream*live*notifications", "synthetic*test*latency*alert", "synthetic*test*low*availability*alert", "traffic*anomalies*alert", "tunnel*health*event", "tunnel*update*event", "universal*ssl*event*type", "web*analytics*metrics*update", "workers*for*platforms*security*alert", "workers*observability*alert", "workers*observability*real*time*issue", "zone*aop*custom*certificate*expiration_type".
 func (o GetNotificationPoliciesResultOutput) AlertType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNotificationPoliciesResult) string { return v.AlertType }).(pulumi.StringOutput)
 }
@@ -51367,8 +52714,18 @@ type GetNotificationPoliciesResultFilters struct {
 	AirportCodes []string `pulumi:"airportCodes"`
 	// Usage depends on specific alert type
 	AlertTriggerPreferences []string `pulumi:"alertTriggerPreferences"`
+	// Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+	AlertTriggerPreferencesLongWindows []string `pulumi:"alertTriggerPreferencesLongWindows"`
+	// Usage depends on specific alert type. Takes at most one value, a number as a string.
+	AlertTriggerPreferencesMinimumThresholds []string `pulumi:"alertTriggerPreferencesMinimumThresholds"`
+	// Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `<` unless alert*trigger*preferences is threshold.
+	AlertTriggerPreferencesOperators []string `pulumi:"alertTriggerPreferencesOperators"`
+	// Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+	AlertTriggerPreferencesShortWindows []string `pulumi:"alertTriggerPreferencesShortWindows"`
 	// Usage depends on specific alert type
 	AlertTriggerPreferencesValues []string `pulumi:"alertTriggerPreferencesValues"`
+	// Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+	CheckIds []string `pulumi:"checkIds"`
 	// Used for configuring load*balancing*pool*enablement*alert
 	Enableds []string `pulumi:"enableds"`
 	// Used for configuring pages*event*alert
@@ -51379,6 +52736,8 @@ type GetNotificationPoliciesResultFilters struct {
 	EventTypes []string `pulumi:"eventTypes"`
 	// Used for configuring pages*event*alert
 	Events []string `pulumi:"events"`
+	// Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum.
+	ExecutionIntervals []string `pulumi:"executionIntervals"`
 	// Usage depends on specific alert type
 	GroupBies []string `pulumi:"groupBies"`
 	// Used for configuring health*check*status_notification
@@ -51411,6 +52770,8 @@ type GetNotificationPoliciesResultFilters struct {
 	ProjectIds []string `pulumi:"projectIds"`
 	// Used for configuring advanced*ddos*attack*l4*alert
 	Protocols []string `pulumi:"protocols"`
+	// Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+	QueryIds []string `pulumi:"queryIds"`
 	// Usage depends on specific alert type
 	QueryTags []string `pulumi:"queryTags"`
 	// Used for configuring advanced*ddos*attack*l7*alert
@@ -51421,6 +52782,8 @@ type GetNotificationPoliciesResultFilters struct {
 	Services []string `pulumi:"services"`
 	// Usage depends on specific alert type
 	Slos []string `pulumi:"slos"`
+	// Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+	Sources []string `pulumi:"sources"`
 	// Used for configuring health*check*status_notification
 	Statuses []string `pulumi:"statuses"`
 	// Used for configuring advanced*ddos*attack*l7*alert
@@ -51431,6 +52794,8 @@ type GetNotificationPoliciesResultFilters struct {
 	TargetZoneNames []string `pulumi:"targetZoneNames"`
 	// Access service token IDs to include for expiring*service*token_alert. Omit this property to include all current and future service tokens.
 	TokenIds []string `pulumi:"tokenIds"`
+	// Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+	TotalSpendDollars []string `pulumi:"totalSpendDollars"`
 	// Used for configuring traffic*anomalies*alert
 	TrafficExclusions []string `pulumi:"trafficExclusions"`
 	// Used for configuring tunnel*health*event
@@ -51469,8 +52834,18 @@ type GetNotificationPoliciesResultFiltersArgs struct {
 	AirportCodes pulumi.StringArrayInput `pulumi:"airportCodes"`
 	// Usage depends on specific alert type
 	AlertTriggerPreferences pulumi.StringArrayInput `pulumi:"alertTriggerPreferences"`
+	// Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+	AlertTriggerPreferencesLongWindows pulumi.StringArrayInput `pulumi:"alertTriggerPreferencesLongWindows"`
+	// Usage depends on specific alert type. Takes at most one value, a number as a string.
+	AlertTriggerPreferencesMinimumThresholds pulumi.StringArrayInput `pulumi:"alertTriggerPreferencesMinimumThresholds"`
+	// Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `<` unless alert*trigger*preferences is threshold.
+	AlertTriggerPreferencesOperators pulumi.StringArrayInput `pulumi:"alertTriggerPreferencesOperators"`
+	// Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+	AlertTriggerPreferencesShortWindows pulumi.StringArrayInput `pulumi:"alertTriggerPreferencesShortWindows"`
 	// Usage depends on specific alert type
 	AlertTriggerPreferencesValues pulumi.StringArrayInput `pulumi:"alertTriggerPreferencesValues"`
+	// Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+	CheckIds pulumi.StringArrayInput `pulumi:"checkIds"`
 	// Used for configuring load*balancing*pool*enablement*alert
 	Enableds pulumi.StringArrayInput `pulumi:"enableds"`
 	// Used for configuring pages*event*alert
@@ -51481,6 +52856,8 @@ type GetNotificationPoliciesResultFiltersArgs struct {
 	EventTypes pulumi.StringArrayInput `pulumi:"eventTypes"`
 	// Used for configuring pages*event*alert
 	Events pulumi.StringArrayInput `pulumi:"events"`
+	// Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum.
+	ExecutionIntervals pulumi.StringArrayInput `pulumi:"executionIntervals"`
 	// Usage depends on specific alert type
 	GroupBies pulumi.StringArrayInput `pulumi:"groupBies"`
 	// Used for configuring health*check*status_notification
@@ -51513,6 +52890,8 @@ type GetNotificationPoliciesResultFiltersArgs struct {
 	ProjectIds pulumi.StringArrayInput `pulumi:"projectIds"`
 	// Used for configuring advanced*ddos*attack*l4*alert
 	Protocols pulumi.StringArrayInput `pulumi:"protocols"`
+	// Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+	QueryIds pulumi.StringArrayInput `pulumi:"queryIds"`
 	// Usage depends on specific alert type
 	QueryTags pulumi.StringArrayInput `pulumi:"queryTags"`
 	// Used for configuring advanced*ddos*attack*l7*alert
@@ -51523,6 +52902,8 @@ type GetNotificationPoliciesResultFiltersArgs struct {
 	Services pulumi.StringArrayInput `pulumi:"services"`
 	// Usage depends on specific alert type
 	Slos pulumi.StringArrayInput `pulumi:"slos"`
+	// Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+	Sources pulumi.StringArrayInput `pulumi:"sources"`
 	// Used for configuring health*check*status_notification
 	Statuses pulumi.StringArrayInput `pulumi:"statuses"`
 	// Used for configuring advanced*ddos*attack*l7*alert
@@ -51533,6 +52914,8 @@ type GetNotificationPoliciesResultFiltersArgs struct {
 	TargetZoneNames pulumi.StringArrayInput `pulumi:"targetZoneNames"`
 	// Access service token IDs to include for expiring*service*token_alert. Omit this property to include all current and future service tokens.
 	TokenIds pulumi.StringArrayInput `pulumi:"tokenIds"`
+	// Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+	TotalSpendDollars pulumi.StringArrayInput `pulumi:"totalSpendDollars"`
 	// Used for configuring traffic*anomalies*alert
 	TrafficExclusions pulumi.StringArrayInput `pulumi:"trafficExclusions"`
 	// Used for configuring tunnel*health*event
@@ -51603,9 +52986,36 @@ func (o GetNotificationPoliciesResultFiltersOutput) AlertTriggerPreferences() pu
 	return o.ApplyT(func(v GetNotificationPoliciesResultFilters) []string { return v.AlertTriggerPreferences }).(pulumi.StringArrayOutput)
 }
 
+// Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+func (o GetNotificationPoliciesResultFiltersOutput) AlertTriggerPreferencesLongWindows() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNotificationPoliciesResultFilters) []string { return v.AlertTriggerPreferencesLongWindows }).(pulumi.StringArrayOutput)
+}
+
+// Usage depends on specific alert type. Takes at most one value, a number as a string.
+func (o GetNotificationPoliciesResultFiltersOutput) AlertTriggerPreferencesMinimumThresholds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNotificationPoliciesResultFilters) []string {
+		return v.AlertTriggerPreferencesMinimumThresholds
+	}).(pulumi.StringArrayOutput)
+}
+
+// Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `<` unless alert*trigger*preferences is threshold.
+func (o GetNotificationPoliciesResultFiltersOutput) AlertTriggerPreferencesOperators() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNotificationPoliciesResultFilters) []string { return v.AlertTriggerPreferencesOperators }).(pulumi.StringArrayOutput)
+}
+
+// Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+func (o GetNotificationPoliciesResultFiltersOutput) AlertTriggerPreferencesShortWindows() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNotificationPoliciesResultFilters) []string { return v.AlertTriggerPreferencesShortWindows }).(pulumi.StringArrayOutput)
+}
+
 // Usage depends on specific alert type
 func (o GetNotificationPoliciesResultFiltersOutput) AlertTriggerPreferencesValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNotificationPoliciesResultFilters) []string { return v.AlertTriggerPreferencesValues }).(pulumi.StringArrayOutput)
+}
+
+// Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+func (o GetNotificationPoliciesResultFiltersOutput) CheckIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNotificationPoliciesResultFilters) []string { return v.CheckIds }).(pulumi.StringArrayOutput)
 }
 
 // Used for configuring load*balancing*pool*enablement*alert
@@ -51631,6 +53041,11 @@ func (o GetNotificationPoliciesResultFiltersOutput) EventTypes() pulumi.StringAr
 // Used for configuring pages*event*alert
 func (o GetNotificationPoliciesResultFiltersOutput) Events() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNotificationPoliciesResultFilters) []string { return v.Events }).(pulumi.StringArrayOutput)
+}
+
+// Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum.
+func (o GetNotificationPoliciesResultFiltersOutput) ExecutionIntervals() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNotificationPoliciesResultFilters) []string { return v.ExecutionIntervals }).(pulumi.StringArrayOutput)
 }
 
 // Usage depends on specific alert type
@@ -51713,6 +53128,11 @@ func (o GetNotificationPoliciesResultFiltersOutput) Protocols() pulumi.StringArr
 	return o.ApplyT(func(v GetNotificationPoliciesResultFilters) []string { return v.Protocols }).(pulumi.StringArrayOutput)
 }
 
+// Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+func (o GetNotificationPoliciesResultFiltersOutput) QueryIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNotificationPoliciesResultFilters) []string { return v.QueryIds }).(pulumi.StringArrayOutput)
+}
+
 // Usage depends on specific alert type
 func (o GetNotificationPoliciesResultFiltersOutput) QueryTags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNotificationPoliciesResultFilters) []string { return v.QueryTags }).(pulumi.StringArrayOutput)
@@ -51738,6 +53158,11 @@ func (o GetNotificationPoliciesResultFiltersOutput) Slos() pulumi.StringArrayOut
 	return o.ApplyT(func(v GetNotificationPoliciesResultFilters) []string { return v.Slos }).(pulumi.StringArrayOutput)
 }
 
+// Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+func (o GetNotificationPoliciesResultFiltersOutput) Sources() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNotificationPoliciesResultFilters) []string { return v.Sources }).(pulumi.StringArrayOutput)
+}
+
 // Used for configuring health*check*status_notification
 func (o GetNotificationPoliciesResultFiltersOutput) Statuses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNotificationPoliciesResultFilters) []string { return v.Statuses }).(pulumi.StringArrayOutput)
@@ -51761,6 +53186,11 @@ func (o GetNotificationPoliciesResultFiltersOutput) TargetZoneNames() pulumi.Str
 // Access service token IDs to include for expiring*service*token_alert. Omit this property to include all current and future service tokens.
 func (o GetNotificationPoliciesResultFiltersOutput) TokenIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNotificationPoliciesResultFilters) []string { return v.TokenIds }).(pulumi.StringArrayOutput)
+}
+
+// Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+func (o GetNotificationPoliciesResultFiltersOutput) TotalSpendDollars() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNotificationPoliciesResultFilters) []string { return v.TotalSpendDollars }).(pulumi.StringArrayOutput)
 }
 
 // Used for configuring traffic*anomalies*alert
@@ -52164,8 +53594,18 @@ type GetNotificationPolicyFilters struct {
 	AirportCodes []string `pulumi:"airportCodes"`
 	// Usage depends on specific alert type
 	AlertTriggerPreferences []string `pulumi:"alertTriggerPreferences"`
+	// Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+	AlertTriggerPreferencesLongWindows []string `pulumi:"alertTriggerPreferencesLongWindows"`
+	// Usage depends on specific alert type. Takes at most one value, a number as a string.
+	AlertTriggerPreferencesMinimumThresholds []string `pulumi:"alertTriggerPreferencesMinimumThresholds"`
+	// Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `<` unless alert*trigger*preferences is threshold.
+	AlertTriggerPreferencesOperators []string `pulumi:"alertTriggerPreferencesOperators"`
+	// Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+	AlertTriggerPreferencesShortWindows []string `pulumi:"alertTriggerPreferencesShortWindows"`
 	// Usage depends on specific alert type
 	AlertTriggerPreferencesValues []string `pulumi:"alertTriggerPreferencesValues"`
+	// Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+	CheckIds []string `pulumi:"checkIds"`
 	// Used for configuring load*balancing*pool*enablement*alert
 	Enableds []string `pulumi:"enableds"`
 	// Used for configuring pages*event*alert
@@ -52176,6 +53616,8 @@ type GetNotificationPolicyFilters struct {
 	EventTypes []string `pulumi:"eventTypes"`
 	// Used for configuring pages*event*alert
 	Events []string `pulumi:"events"`
+	// Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum.
+	ExecutionIntervals []string `pulumi:"executionIntervals"`
 	// Usage depends on specific alert type
 	GroupBies []string `pulumi:"groupBies"`
 	// Used for configuring health*check*status_notification
@@ -52208,6 +53650,8 @@ type GetNotificationPolicyFilters struct {
 	ProjectIds []string `pulumi:"projectIds"`
 	// Used for configuring advanced*ddos*attack*l4*alert
 	Protocols []string `pulumi:"protocols"`
+	// Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+	QueryIds []string `pulumi:"queryIds"`
 	// Usage depends on specific alert type
 	QueryTags []string `pulumi:"queryTags"`
 	// Used for configuring advanced*ddos*attack*l7*alert
@@ -52218,6 +53662,8 @@ type GetNotificationPolicyFilters struct {
 	Services []string `pulumi:"services"`
 	// Usage depends on specific alert type
 	Slos []string `pulumi:"slos"`
+	// Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+	Sources []string `pulumi:"sources"`
 	// Used for configuring health*check*status_notification
 	Statuses []string `pulumi:"statuses"`
 	// Used for configuring advanced*ddos*attack*l7*alert
@@ -52228,6 +53674,8 @@ type GetNotificationPolicyFilters struct {
 	TargetZoneNames []string `pulumi:"targetZoneNames"`
 	// Access service token IDs to include for expiring*service*token_alert. Omit this property to include all current and future service tokens.
 	TokenIds []string `pulumi:"tokenIds"`
+	// Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+	TotalSpendDollars []string `pulumi:"totalSpendDollars"`
 	// Used for configuring traffic*anomalies*alert
 	TrafficExclusions []string `pulumi:"trafficExclusions"`
 	// Used for configuring tunnel*health*event
@@ -52266,8 +53714,18 @@ type GetNotificationPolicyFiltersArgs struct {
 	AirportCodes pulumi.StringArrayInput `pulumi:"airportCodes"`
 	// Usage depends on specific alert type
 	AlertTriggerPreferences pulumi.StringArrayInput `pulumi:"alertTriggerPreferences"`
+	// Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+	AlertTriggerPreferencesLongWindows pulumi.StringArrayInput `pulumi:"alertTriggerPreferencesLongWindows"`
+	// Usage depends on specific alert type. Takes at most one value, a number as a string.
+	AlertTriggerPreferencesMinimumThresholds pulumi.StringArrayInput `pulumi:"alertTriggerPreferencesMinimumThresholds"`
+	// Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `<` unless alert*trigger*preferences is threshold.
+	AlertTriggerPreferencesOperators pulumi.StringArrayInput `pulumi:"alertTriggerPreferencesOperators"`
+	// Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+	AlertTriggerPreferencesShortWindows pulumi.StringArrayInput `pulumi:"alertTriggerPreferencesShortWindows"`
 	// Usage depends on specific alert type
 	AlertTriggerPreferencesValues pulumi.StringArrayInput `pulumi:"alertTriggerPreferencesValues"`
+	// Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+	CheckIds pulumi.StringArrayInput `pulumi:"checkIds"`
 	// Used for configuring load*balancing*pool*enablement*alert
 	Enableds pulumi.StringArrayInput `pulumi:"enableds"`
 	// Used for configuring pages*event*alert
@@ -52278,6 +53736,8 @@ type GetNotificationPolicyFiltersArgs struct {
 	EventTypes pulumi.StringArrayInput `pulumi:"eventTypes"`
 	// Used for configuring pages*event*alert
 	Events pulumi.StringArrayInput `pulumi:"events"`
+	// Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum.
+	ExecutionIntervals pulumi.StringArrayInput `pulumi:"executionIntervals"`
 	// Usage depends on specific alert type
 	GroupBies pulumi.StringArrayInput `pulumi:"groupBies"`
 	// Used for configuring health*check*status_notification
@@ -52310,6 +53770,8 @@ type GetNotificationPolicyFiltersArgs struct {
 	ProjectIds pulumi.StringArrayInput `pulumi:"projectIds"`
 	// Used for configuring advanced*ddos*attack*l4*alert
 	Protocols pulumi.StringArrayInput `pulumi:"protocols"`
+	// Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+	QueryIds pulumi.StringArrayInput `pulumi:"queryIds"`
 	// Usage depends on specific alert type
 	QueryTags pulumi.StringArrayInput `pulumi:"queryTags"`
 	// Used for configuring advanced*ddos*attack*l7*alert
@@ -52320,6 +53782,8 @@ type GetNotificationPolicyFiltersArgs struct {
 	Services pulumi.StringArrayInput `pulumi:"services"`
 	// Usage depends on specific alert type
 	Slos pulumi.StringArrayInput `pulumi:"slos"`
+	// Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+	Sources pulumi.StringArrayInput `pulumi:"sources"`
 	// Used for configuring health*check*status_notification
 	Statuses pulumi.StringArrayInput `pulumi:"statuses"`
 	// Used for configuring advanced*ddos*attack*l7*alert
@@ -52330,6 +53794,8 @@ type GetNotificationPolicyFiltersArgs struct {
 	TargetZoneNames pulumi.StringArrayInput `pulumi:"targetZoneNames"`
 	// Access service token IDs to include for expiring*service*token_alert. Omit this property to include all current and future service tokens.
 	TokenIds pulumi.StringArrayInput `pulumi:"tokenIds"`
+	// Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+	TotalSpendDollars pulumi.StringArrayInput `pulumi:"totalSpendDollars"`
 	// Used for configuring traffic*anomalies*alert
 	TrafficExclusions pulumi.StringArrayInput `pulumi:"trafficExclusions"`
 	// Used for configuring tunnel*health*event
@@ -52400,9 +53866,34 @@ func (o GetNotificationPolicyFiltersOutput) AlertTriggerPreferences() pulumi.Str
 	return o.ApplyT(func(v GetNotificationPolicyFilters) []string { return v.AlertTriggerPreferences }).(pulumi.StringArrayOutput)
 }
 
+// Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+func (o GetNotificationPolicyFiltersOutput) AlertTriggerPreferencesLongWindows() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNotificationPolicyFilters) []string { return v.AlertTriggerPreferencesLongWindows }).(pulumi.StringArrayOutput)
+}
+
+// Usage depends on specific alert type. Takes at most one value, a number as a string.
+func (o GetNotificationPolicyFiltersOutput) AlertTriggerPreferencesMinimumThresholds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNotificationPolicyFilters) []string { return v.AlertTriggerPreferencesMinimumThresholds }).(pulumi.StringArrayOutput)
+}
+
+// Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `<` unless alert*trigger*preferences is threshold.
+func (o GetNotificationPolicyFiltersOutput) AlertTriggerPreferencesOperators() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNotificationPolicyFilters) []string { return v.AlertTriggerPreferencesOperators }).(pulumi.StringArrayOutput)
+}
+
+// Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+func (o GetNotificationPolicyFiltersOutput) AlertTriggerPreferencesShortWindows() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNotificationPolicyFilters) []string { return v.AlertTriggerPreferencesShortWindows }).(pulumi.StringArrayOutput)
+}
+
 // Usage depends on specific alert type
 func (o GetNotificationPolicyFiltersOutput) AlertTriggerPreferencesValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNotificationPolicyFilters) []string { return v.AlertTriggerPreferencesValues }).(pulumi.StringArrayOutput)
+}
+
+// Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+func (o GetNotificationPolicyFiltersOutput) CheckIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNotificationPolicyFilters) []string { return v.CheckIds }).(pulumi.StringArrayOutput)
 }
 
 // Used for configuring load*balancing*pool*enablement*alert
@@ -52428,6 +53919,11 @@ func (o GetNotificationPolicyFiltersOutput) EventTypes() pulumi.StringArrayOutpu
 // Used for configuring pages*event*alert
 func (o GetNotificationPolicyFiltersOutput) Events() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNotificationPolicyFilters) []string { return v.Events }).(pulumi.StringArrayOutput)
+}
+
+// Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum.
+func (o GetNotificationPolicyFiltersOutput) ExecutionIntervals() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNotificationPolicyFilters) []string { return v.ExecutionIntervals }).(pulumi.StringArrayOutput)
 }
 
 // Usage depends on specific alert type
@@ -52510,6 +54006,11 @@ func (o GetNotificationPolicyFiltersOutput) Protocols() pulumi.StringArrayOutput
 	return o.ApplyT(func(v GetNotificationPolicyFilters) []string { return v.Protocols }).(pulumi.StringArrayOutput)
 }
 
+// Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+func (o GetNotificationPolicyFiltersOutput) QueryIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNotificationPolicyFilters) []string { return v.QueryIds }).(pulumi.StringArrayOutput)
+}
+
 // Usage depends on specific alert type
 func (o GetNotificationPolicyFiltersOutput) QueryTags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNotificationPolicyFilters) []string { return v.QueryTags }).(pulumi.StringArrayOutput)
@@ -52535,6 +54036,11 @@ func (o GetNotificationPolicyFiltersOutput) Slos() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNotificationPolicyFilters) []string { return v.Slos }).(pulumi.StringArrayOutput)
 }
 
+// Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+func (o GetNotificationPolicyFiltersOutput) Sources() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNotificationPolicyFilters) []string { return v.Sources }).(pulumi.StringArrayOutput)
+}
+
 // Used for configuring health*check*status_notification
 func (o GetNotificationPolicyFiltersOutput) Statuses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNotificationPolicyFilters) []string { return v.Statuses }).(pulumi.StringArrayOutput)
@@ -52558,6 +54064,11 @@ func (o GetNotificationPolicyFiltersOutput) TargetZoneNames() pulumi.StringArray
 // Access service token IDs to include for expiring*service*token_alert. Omit this property to include all current and future service tokens.
 func (o GetNotificationPolicyFiltersOutput) TokenIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNotificationPolicyFilters) []string { return v.TokenIds }).(pulumi.StringArrayOutput)
+}
+
+// Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+func (o GetNotificationPolicyFiltersOutput) TotalSpendDollars() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNotificationPolicyFilters) []string { return v.TotalSpendDollars }).(pulumi.StringArrayOutput)
 }
 
 // Used for configuring traffic*anomalies*alert
@@ -55419,7 +56930,7 @@ func (o GetOrganizationsNamePtrOutput) StartsWith() pulumi.StringPtrOutput {
 type GetOrganizationsParent struct {
 	// Filter the list of organizations to the ones that are a sub-organization
 	// of the specified organization.
-	Id string `pulumi:"id"`
+	Id *string `pulumi:"id"`
 }
 
 // GetOrganizationsParentInput is an input type that accepts GetOrganizationsParentArgs and GetOrganizationsParentOutput values.
@@ -55436,7 +56947,7 @@ type GetOrganizationsParentInput interface {
 type GetOrganizationsParentArgs struct {
 	// Filter the list of organizations to the ones that are a sub-organization
 	// of the specified organization.
-	Id pulumi.StringInput `pulumi:"id"`
+	Id pulumi.StringPtrInput `pulumi:"id"`
 }
 
 func (GetOrganizationsParentArgs) ElementType() reflect.Type {
@@ -55518,8 +57029,8 @@ func (o GetOrganizationsParentOutput) ToGetOrganizationsParentPtrOutputWithConte
 
 // Filter the list of organizations to the ones that are a sub-organization
 // of the specified organization.
-func (o GetOrganizationsParentOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrganizationsParent) string { return v.Id }).(pulumi.StringOutput)
+func (o GetOrganizationsParentOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetOrganizationsParent) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
 type GetOrganizationsParentPtrOutput struct{ *pulumi.OutputState }
@@ -55553,7 +57064,7 @@ func (o GetOrganizationsParentPtrOutput) Id() pulumi.StringPtrOutput {
 		if v == nil {
 			return nil
 		}
-		return &v.Id
+		return v.Id
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -55921,2341 +57432,24 @@ func (o GetOrganizationsResultParentOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationsResultParent) string { return v.Name }).(pulumi.StringOutput)
 }
 
-type GetOrganizationsResultProfile struct {
-	BusinessAddress  string `pulumi:"businessAddress"`
-	BusinessEmail    string `pulumi:"businessEmail"`
-	BusinessName     string `pulumi:"businessName"`
-	BusinessPhone    string `pulumi:"businessPhone"`
-	ExternalMetadata string `pulumi:"externalMetadata"`
-}
-
-// GetOrganizationsResultProfileInput is an input type that accepts GetOrganizationsResultProfileArgs and GetOrganizationsResultProfileOutput values.
-// You can construct a concrete instance of `GetOrganizationsResultProfileInput` via:
-//
-//	GetOrganizationsResultProfileArgs{...}
-type GetOrganizationsResultProfileInput interface {
-	pulumi.Input
-
-	ToGetOrganizationsResultProfileOutput() GetOrganizationsResultProfileOutput
-	ToGetOrganizationsResultProfileOutputWithContext(context.Context) GetOrganizationsResultProfileOutput
-}
-
-type GetOrganizationsResultProfileArgs struct {
-	BusinessAddress  pulumi.StringInput `pulumi:"businessAddress"`
-	BusinessEmail    pulumi.StringInput `pulumi:"businessEmail"`
-	BusinessName     pulumi.StringInput `pulumi:"businessName"`
-	BusinessPhone    pulumi.StringInput `pulumi:"businessPhone"`
-	ExternalMetadata pulumi.StringInput `pulumi:"externalMetadata"`
-}
-
-func (GetOrganizationsResultProfileArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOrganizationsResultProfile)(nil)).Elem()
-}
-
-func (i GetOrganizationsResultProfileArgs) ToGetOrganizationsResultProfileOutput() GetOrganizationsResultProfileOutput {
-	return i.ToGetOrganizationsResultProfileOutputWithContext(context.Background())
-}
-
-func (i GetOrganizationsResultProfileArgs) ToGetOrganizationsResultProfileOutputWithContext(ctx context.Context) GetOrganizationsResultProfileOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationsResultProfileOutput)
-}
-
-type GetOrganizationsResultProfileOutput struct{ *pulumi.OutputState }
-
-func (GetOrganizationsResultProfileOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOrganizationsResultProfile)(nil)).Elem()
-}
-
-func (o GetOrganizationsResultProfileOutput) ToGetOrganizationsResultProfileOutput() GetOrganizationsResultProfileOutput {
-	return o
-}
-
-func (o GetOrganizationsResultProfileOutput) ToGetOrganizationsResultProfileOutputWithContext(ctx context.Context) GetOrganizationsResultProfileOutput {
-	return o
-}
-
-func (o GetOrganizationsResultProfileOutput) BusinessAddress() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrganizationsResultProfile) string { return v.BusinessAddress }).(pulumi.StringOutput)
-}
-
-func (o GetOrganizationsResultProfileOutput) BusinessEmail() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrganizationsResultProfile) string { return v.BusinessEmail }).(pulumi.StringOutput)
-}
-
-func (o GetOrganizationsResultProfileOutput) BusinessName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrganizationsResultProfile) string { return v.BusinessName }).(pulumi.StringOutput)
-}
-
-func (o GetOrganizationsResultProfileOutput) BusinessPhone() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrganizationsResultProfile) string { return v.BusinessPhone }).(pulumi.StringOutput)
-}
-
-func (o GetOrganizationsResultProfileOutput) ExternalMetadata() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOrganizationsResultProfile) string { return v.ExternalMetadata }).(pulumi.StringOutput)
-}
-
-type GetOriginCaCertificateFilter struct {
-	// Identifier.
-	ZoneId string `pulumi:"zoneId"`
-}
-
-// GetOriginCaCertificateFilterInput is an input type that accepts GetOriginCaCertificateFilterArgs and GetOriginCaCertificateFilterOutput values.
-// You can construct a concrete instance of `GetOriginCaCertificateFilterInput` via:
-//
-//	GetOriginCaCertificateFilterArgs{...}
-type GetOriginCaCertificateFilterInput interface {
-	pulumi.Input
-
-	ToGetOriginCaCertificateFilterOutput() GetOriginCaCertificateFilterOutput
-	ToGetOriginCaCertificateFilterOutputWithContext(context.Context) GetOriginCaCertificateFilterOutput
-}
-
-type GetOriginCaCertificateFilterArgs struct {
-	// Identifier.
-	ZoneId pulumi.StringInput `pulumi:"zoneId"`
-}
-
-func (GetOriginCaCertificateFilterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOriginCaCertificateFilter)(nil)).Elem()
-}
-
-func (i GetOriginCaCertificateFilterArgs) ToGetOriginCaCertificateFilterOutput() GetOriginCaCertificateFilterOutput {
-	return i.ToGetOriginCaCertificateFilterOutputWithContext(context.Background())
-}
-
-func (i GetOriginCaCertificateFilterArgs) ToGetOriginCaCertificateFilterOutputWithContext(ctx context.Context) GetOriginCaCertificateFilterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOriginCaCertificateFilterOutput)
-}
-
-func (i GetOriginCaCertificateFilterArgs) ToGetOriginCaCertificateFilterPtrOutput() GetOriginCaCertificateFilterPtrOutput {
-	return i.ToGetOriginCaCertificateFilterPtrOutputWithContext(context.Background())
-}
-
-func (i GetOriginCaCertificateFilterArgs) ToGetOriginCaCertificateFilterPtrOutputWithContext(ctx context.Context) GetOriginCaCertificateFilterPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOriginCaCertificateFilterOutput).ToGetOriginCaCertificateFilterPtrOutputWithContext(ctx)
-}
-
-// GetOriginCaCertificateFilterPtrInput is an input type that accepts GetOriginCaCertificateFilterArgs, GetOriginCaCertificateFilterPtr and GetOriginCaCertificateFilterPtrOutput values.
-// You can construct a concrete instance of `GetOriginCaCertificateFilterPtrInput` via:
-//
-//	        GetOriginCaCertificateFilterArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetOriginCaCertificateFilterPtrInput interface {
-	pulumi.Input
-
-	ToGetOriginCaCertificateFilterPtrOutput() GetOriginCaCertificateFilterPtrOutput
-	ToGetOriginCaCertificateFilterPtrOutputWithContext(context.Context) GetOriginCaCertificateFilterPtrOutput
-}
-
-type getOriginCaCertificateFilterPtrType GetOriginCaCertificateFilterArgs
-
-func GetOriginCaCertificateFilterPtr(v *GetOriginCaCertificateFilterArgs) GetOriginCaCertificateFilterPtrInput {
-	return (*getOriginCaCertificateFilterPtrType)(v)
-}
-
-func (*getOriginCaCertificateFilterPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetOriginCaCertificateFilter)(nil)).Elem()
-}
-
-func (i *getOriginCaCertificateFilterPtrType) ToGetOriginCaCertificateFilterPtrOutput() GetOriginCaCertificateFilterPtrOutput {
-	return i.ToGetOriginCaCertificateFilterPtrOutputWithContext(context.Background())
-}
-
-func (i *getOriginCaCertificateFilterPtrType) ToGetOriginCaCertificateFilterPtrOutputWithContext(ctx context.Context) GetOriginCaCertificateFilterPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOriginCaCertificateFilterPtrOutput)
-}
-
-type GetOriginCaCertificateFilterOutput struct{ *pulumi.OutputState }
-
-func (GetOriginCaCertificateFilterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOriginCaCertificateFilter)(nil)).Elem()
-}
-
-func (o GetOriginCaCertificateFilterOutput) ToGetOriginCaCertificateFilterOutput() GetOriginCaCertificateFilterOutput {
-	return o
-}
-
-func (o GetOriginCaCertificateFilterOutput) ToGetOriginCaCertificateFilterOutputWithContext(ctx context.Context) GetOriginCaCertificateFilterOutput {
-	return o
-}
-
-func (o GetOriginCaCertificateFilterOutput) ToGetOriginCaCertificateFilterPtrOutput() GetOriginCaCertificateFilterPtrOutput {
-	return o.ToGetOriginCaCertificateFilterPtrOutputWithContext(context.Background())
-}
-
-func (o GetOriginCaCertificateFilterOutput) ToGetOriginCaCertificateFilterPtrOutputWithContext(ctx context.Context) GetOriginCaCertificateFilterPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetOriginCaCertificateFilter) *GetOriginCaCertificateFilter {
-		return &v
-	}).(GetOriginCaCertificateFilterPtrOutput)
-}
-
-// Identifier.
-func (o GetOriginCaCertificateFilterOutput) ZoneId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOriginCaCertificateFilter) string { return v.ZoneId }).(pulumi.StringOutput)
-}
-
-type GetOriginCaCertificateFilterPtrOutput struct{ *pulumi.OutputState }
-
-func (GetOriginCaCertificateFilterPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetOriginCaCertificateFilter)(nil)).Elem()
-}
-
-func (o GetOriginCaCertificateFilterPtrOutput) ToGetOriginCaCertificateFilterPtrOutput() GetOriginCaCertificateFilterPtrOutput {
-	return o
-}
-
-func (o GetOriginCaCertificateFilterPtrOutput) ToGetOriginCaCertificateFilterPtrOutputWithContext(ctx context.Context) GetOriginCaCertificateFilterPtrOutput {
-	return o
-}
-
-func (o GetOriginCaCertificateFilterPtrOutput) Elem() GetOriginCaCertificateFilterOutput {
-	return o.ApplyT(func(v *GetOriginCaCertificateFilter) GetOriginCaCertificateFilter {
-		if v != nil {
-			return *v
-		}
-		var ret GetOriginCaCertificateFilter
-		return ret
-	}).(GetOriginCaCertificateFilterOutput)
-}
-
-// Identifier.
-func (o GetOriginCaCertificateFilterPtrOutput) ZoneId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetOriginCaCertificateFilter) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.ZoneId
-	}).(pulumi.StringPtrOutput)
-}
-
-type GetOriginCaCertificatesResult struct {
-	// The Origin CA certificate. Will be newline-encoded.
-	Certificate string `pulumi:"certificate"`
-	// The Certificate Signing Request (CSR). Must be newline-encoded.
-	Csr string `pulumi:"csr"`
-	// When the certificate will expire.
-	ExpiresOn string `pulumi:"expiresOn"`
-	// Array of hostnames or wildcard names bound to the certificate.
-	// Hostnames must be fully qualified domain names (FQDNs) belonging to zones on your account (e.g., `example.com` or `sub.example.com`). Wildcards are supported only as a `*.` prefix for a single level (e.g., `*.example.com`). Double wildcards (`*.*.example.com`) and interior wildcards (`foo.*.example.com`) are not allowed. The wildcard suffix must be a multi-label domain (`*.example.com` is valid, but `*.com` is not). Unicode/IDN hostnames are accepted and automatically converted to punycode.
-	Hostnames []string `pulumi:"hostnames"`
-	// The x509 serial number of the Origin CA certificate.
-	Id string `pulumi:"id"`
-	// Signature type desired on certificate ("origin-rsa" (rsa), "origin-ecc" (ecdsa), or "keyless-certificate" (for Keyless SSL servers).
-	// Available values: "origin-rsa", "origin-ecc", "keyless-certificate".
-	RequestType string `pulumi:"requestType"`
-	// The number of days for which the certificate was requested to be valid. Only returned in the Create Certificate response, where it echoes the requested value. Not returned when getting or listing certificates.
-	// Available values: 7, 30, 90, 365, 730, 1095, 5475.
-	RequestedValidity float64 `pulumi:"requestedValidity"`
-	// When the certificate was revoked.
-	RevokedAt string `pulumi:"revokedAt"`
-}
-
-// GetOriginCaCertificatesResultInput is an input type that accepts GetOriginCaCertificatesResultArgs and GetOriginCaCertificatesResultOutput values.
-// You can construct a concrete instance of `GetOriginCaCertificatesResultInput` via:
-//
-//	GetOriginCaCertificatesResultArgs{...}
-type GetOriginCaCertificatesResultInput interface {
-	pulumi.Input
-
-	ToGetOriginCaCertificatesResultOutput() GetOriginCaCertificatesResultOutput
-	ToGetOriginCaCertificatesResultOutputWithContext(context.Context) GetOriginCaCertificatesResultOutput
-}
-
-type GetOriginCaCertificatesResultArgs struct {
-	// The Origin CA certificate. Will be newline-encoded.
-	Certificate pulumi.StringInput `pulumi:"certificate"`
-	// The Certificate Signing Request (CSR). Must be newline-encoded.
-	Csr pulumi.StringInput `pulumi:"csr"`
-	// When the certificate will expire.
-	ExpiresOn pulumi.StringInput `pulumi:"expiresOn"`
-	// Array of hostnames or wildcard names bound to the certificate.
-	// Hostnames must be fully qualified domain names (FQDNs) belonging to zones on your account (e.g., `example.com` or `sub.example.com`). Wildcards are supported only as a `*.` prefix for a single level (e.g., `*.example.com`). Double wildcards (`*.*.example.com`) and interior wildcards (`foo.*.example.com`) are not allowed. The wildcard suffix must be a multi-label domain (`*.example.com` is valid, but `*.com` is not). Unicode/IDN hostnames are accepted and automatically converted to punycode.
-	Hostnames pulumi.StringArrayInput `pulumi:"hostnames"`
-	// The x509 serial number of the Origin CA certificate.
-	Id pulumi.StringInput `pulumi:"id"`
-	// Signature type desired on certificate ("origin-rsa" (rsa), "origin-ecc" (ecdsa), or "keyless-certificate" (for Keyless SSL servers).
-	// Available values: "origin-rsa", "origin-ecc", "keyless-certificate".
-	RequestType pulumi.StringInput `pulumi:"requestType"`
-	// The number of days for which the certificate was requested to be valid. Only returned in the Create Certificate response, where it echoes the requested value. Not returned when getting or listing certificates.
-	// Available values: 7, 30, 90, 365, 730, 1095, 5475.
-	RequestedValidity pulumi.Float64Input `pulumi:"requestedValidity"`
-	// When the certificate was revoked.
-	RevokedAt pulumi.StringInput `pulumi:"revokedAt"`
-}
-
-func (GetOriginCaCertificatesResultArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOriginCaCertificatesResult)(nil)).Elem()
-}
-
-func (i GetOriginCaCertificatesResultArgs) ToGetOriginCaCertificatesResultOutput() GetOriginCaCertificatesResultOutput {
-	return i.ToGetOriginCaCertificatesResultOutputWithContext(context.Background())
-}
-
-func (i GetOriginCaCertificatesResultArgs) ToGetOriginCaCertificatesResultOutputWithContext(ctx context.Context) GetOriginCaCertificatesResultOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOriginCaCertificatesResultOutput)
-}
-
-// GetOriginCaCertificatesResultArrayInput is an input type that accepts GetOriginCaCertificatesResultArray and GetOriginCaCertificatesResultArrayOutput values.
-// You can construct a concrete instance of `GetOriginCaCertificatesResultArrayInput` via:
-//
-//	GetOriginCaCertificatesResultArray{ GetOriginCaCertificatesResultArgs{...} }
-type GetOriginCaCertificatesResultArrayInput interface {
-	pulumi.Input
-
-	ToGetOriginCaCertificatesResultArrayOutput() GetOriginCaCertificatesResultArrayOutput
-	ToGetOriginCaCertificatesResultArrayOutputWithContext(context.Context) GetOriginCaCertificatesResultArrayOutput
-}
-
-type GetOriginCaCertificatesResultArray []GetOriginCaCertificatesResultInput
-
-func (GetOriginCaCertificatesResultArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOriginCaCertificatesResult)(nil)).Elem()
-}
-
-func (i GetOriginCaCertificatesResultArray) ToGetOriginCaCertificatesResultArrayOutput() GetOriginCaCertificatesResultArrayOutput {
-	return i.ToGetOriginCaCertificatesResultArrayOutputWithContext(context.Background())
-}
-
-func (i GetOriginCaCertificatesResultArray) ToGetOriginCaCertificatesResultArrayOutputWithContext(ctx context.Context) GetOriginCaCertificatesResultArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOriginCaCertificatesResultArrayOutput)
-}
-
-type GetOriginCaCertificatesResultOutput struct{ *pulumi.OutputState }
-
-func (GetOriginCaCertificatesResultOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOriginCaCertificatesResult)(nil)).Elem()
-}
-
-func (o GetOriginCaCertificatesResultOutput) ToGetOriginCaCertificatesResultOutput() GetOriginCaCertificatesResultOutput {
-	return o
-}
-
-func (o GetOriginCaCertificatesResultOutput) ToGetOriginCaCertificatesResultOutputWithContext(ctx context.Context) GetOriginCaCertificatesResultOutput {
-	return o
-}
-
-// The Origin CA certificate. Will be newline-encoded.
-func (o GetOriginCaCertificatesResultOutput) Certificate() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOriginCaCertificatesResult) string { return v.Certificate }).(pulumi.StringOutput)
-}
-
-// The Certificate Signing Request (CSR). Must be newline-encoded.
-func (o GetOriginCaCertificatesResultOutput) Csr() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOriginCaCertificatesResult) string { return v.Csr }).(pulumi.StringOutput)
-}
-
-// When the certificate will expire.
-func (o GetOriginCaCertificatesResultOutput) ExpiresOn() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOriginCaCertificatesResult) string { return v.ExpiresOn }).(pulumi.StringOutput)
-}
-
-// Array of hostnames or wildcard names bound to the certificate.
-// Hostnames must be fully qualified domain names (FQDNs) belonging to zones on your account (e.g., `example.com` or `sub.example.com`). Wildcards are supported only as a `*.` prefix for a single level (e.g., `*.example.com`). Double wildcards (`*.*.example.com`) and interior wildcards (`foo.*.example.com`) are not allowed. The wildcard suffix must be a multi-label domain (`*.example.com` is valid, but `*.com` is not). Unicode/IDN hostnames are accepted and automatically converted to punycode.
-func (o GetOriginCaCertificatesResultOutput) Hostnames() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetOriginCaCertificatesResult) []string { return v.Hostnames }).(pulumi.StringArrayOutput)
-}
-
-// The x509 serial number of the Origin CA certificate.
-func (o GetOriginCaCertificatesResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOriginCaCertificatesResult) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// Signature type desired on certificate ("origin-rsa" (rsa), "origin-ecc" (ecdsa), or "keyless-certificate" (for Keyless SSL servers).
-// Available values: "origin-rsa", "origin-ecc", "keyless-certificate".
-func (o GetOriginCaCertificatesResultOutput) RequestType() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOriginCaCertificatesResult) string { return v.RequestType }).(pulumi.StringOutput)
-}
-
-// The number of days for which the certificate was requested to be valid. Only returned in the Create Certificate response, where it echoes the requested value. Not returned when getting or listing certificates.
-// Available values: 7, 30, 90, 365, 730, 1095, 5475.
-func (o GetOriginCaCertificatesResultOutput) RequestedValidity() pulumi.Float64Output {
-	return o.ApplyT(func(v GetOriginCaCertificatesResult) float64 { return v.RequestedValidity }).(pulumi.Float64Output)
-}
-
-// When the certificate was revoked.
-func (o GetOriginCaCertificatesResultOutput) RevokedAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOriginCaCertificatesResult) string { return v.RevokedAt }).(pulumi.StringOutput)
-}
-
-type GetOriginCaCertificatesResultArrayOutput struct{ *pulumi.OutputState }
-
-func (GetOriginCaCertificatesResultArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOriginCaCertificatesResult)(nil)).Elem()
-}
-
-func (o GetOriginCaCertificatesResultArrayOutput) ToGetOriginCaCertificatesResultArrayOutput() GetOriginCaCertificatesResultArrayOutput {
-	return o
-}
-
-func (o GetOriginCaCertificatesResultArrayOutput) ToGetOriginCaCertificatesResultArrayOutputWithContext(ctx context.Context) GetOriginCaCertificatesResultArrayOutput {
-	return o
-}
-
-func (o GetOriginCaCertificatesResultArrayOutput) Index(i pulumi.IntInput) GetOriginCaCertificatesResultOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOriginCaCertificatesResult {
-		return vs[0].([]GetOriginCaCertificatesResult)[vs[1].(int)]
-	}).(GetOriginCaCertificatesResultOutput)
-}
-
-type GetOriginCloudRegionsResult struct {
-	// The origin IP address (IPv4 or IPv6). Normalized to canonical form (RFC 5952 for IPv6).
-	Id string `pulumi:"id"`
-	// Time this mapping was last modified.
-	ModifiedOn string `pulumi:"modifiedOn"`
-	// The origin IP address (IPv4 or IPv6). Normalized to canonical form (RFC 5952 for IPv6).
-	OriginIp string `pulumi:"originIp"`
-	// Cloud vendor region identifier.
-	Region string `pulumi:"region"`
-	// Cloud vendor hosting the origin.
-	// Available values: "aws", "azure", "gcp", "oci".
-	Vendor string `pulumi:"vendor"`
-}
-
-// GetOriginCloudRegionsResultInput is an input type that accepts GetOriginCloudRegionsResultArgs and GetOriginCloudRegionsResultOutput values.
-// You can construct a concrete instance of `GetOriginCloudRegionsResultInput` via:
-//
-//	GetOriginCloudRegionsResultArgs{...}
-type GetOriginCloudRegionsResultInput interface {
-	pulumi.Input
-
-	ToGetOriginCloudRegionsResultOutput() GetOriginCloudRegionsResultOutput
-	ToGetOriginCloudRegionsResultOutputWithContext(context.Context) GetOriginCloudRegionsResultOutput
-}
-
-type GetOriginCloudRegionsResultArgs struct {
-	// The origin IP address (IPv4 or IPv6). Normalized to canonical form (RFC 5952 for IPv6).
-	Id pulumi.StringInput `pulumi:"id"`
-	// Time this mapping was last modified.
-	ModifiedOn pulumi.StringInput `pulumi:"modifiedOn"`
-	// The origin IP address (IPv4 or IPv6). Normalized to canonical form (RFC 5952 for IPv6).
-	OriginIp pulumi.StringInput `pulumi:"originIp"`
-	// Cloud vendor region identifier.
-	Region pulumi.StringInput `pulumi:"region"`
-	// Cloud vendor hosting the origin.
-	// Available values: "aws", "azure", "gcp", "oci".
-	Vendor pulumi.StringInput `pulumi:"vendor"`
-}
-
-func (GetOriginCloudRegionsResultArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOriginCloudRegionsResult)(nil)).Elem()
-}
-
-func (i GetOriginCloudRegionsResultArgs) ToGetOriginCloudRegionsResultOutput() GetOriginCloudRegionsResultOutput {
-	return i.ToGetOriginCloudRegionsResultOutputWithContext(context.Background())
-}
-
-func (i GetOriginCloudRegionsResultArgs) ToGetOriginCloudRegionsResultOutputWithContext(ctx context.Context) GetOriginCloudRegionsResultOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOriginCloudRegionsResultOutput)
-}
-
-// GetOriginCloudRegionsResultArrayInput is an input type that accepts GetOriginCloudRegionsResultArray and GetOriginCloudRegionsResultArrayOutput values.
-// You can construct a concrete instance of `GetOriginCloudRegionsResultArrayInput` via:
-//
-//	GetOriginCloudRegionsResultArray{ GetOriginCloudRegionsResultArgs{...} }
-type GetOriginCloudRegionsResultArrayInput interface {
-	pulumi.Input
-
-	ToGetOriginCloudRegionsResultArrayOutput() GetOriginCloudRegionsResultArrayOutput
-	ToGetOriginCloudRegionsResultArrayOutputWithContext(context.Context) GetOriginCloudRegionsResultArrayOutput
-}
-
-type GetOriginCloudRegionsResultArray []GetOriginCloudRegionsResultInput
-
-func (GetOriginCloudRegionsResultArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOriginCloudRegionsResult)(nil)).Elem()
-}
-
-func (i GetOriginCloudRegionsResultArray) ToGetOriginCloudRegionsResultArrayOutput() GetOriginCloudRegionsResultArrayOutput {
-	return i.ToGetOriginCloudRegionsResultArrayOutputWithContext(context.Background())
-}
-
-func (i GetOriginCloudRegionsResultArray) ToGetOriginCloudRegionsResultArrayOutputWithContext(ctx context.Context) GetOriginCloudRegionsResultArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOriginCloudRegionsResultArrayOutput)
-}
-
-type GetOriginCloudRegionsResultOutput struct{ *pulumi.OutputState }
-
-func (GetOriginCloudRegionsResultOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOriginCloudRegionsResult)(nil)).Elem()
-}
-
-func (o GetOriginCloudRegionsResultOutput) ToGetOriginCloudRegionsResultOutput() GetOriginCloudRegionsResultOutput {
-	return o
-}
-
-func (o GetOriginCloudRegionsResultOutput) ToGetOriginCloudRegionsResultOutputWithContext(ctx context.Context) GetOriginCloudRegionsResultOutput {
-	return o
-}
-
-// The origin IP address (IPv4 or IPv6). Normalized to canonical form (RFC 5952 for IPv6).
-func (o GetOriginCloudRegionsResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOriginCloudRegionsResult) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// Time this mapping was last modified.
-func (o GetOriginCloudRegionsResultOutput) ModifiedOn() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOriginCloudRegionsResult) string { return v.ModifiedOn }).(pulumi.StringOutput)
-}
-
-// The origin IP address (IPv4 or IPv6). Normalized to canonical form (RFC 5952 for IPv6).
-func (o GetOriginCloudRegionsResultOutput) OriginIp() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOriginCloudRegionsResult) string { return v.OriginIp }).(pulumi.StringOutput)
-}
-
-// Cloud vendor region identifier.
-func (o GetOriginCloudRegionsResultOutput) Region() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOriginCloudRegionsResult) string { return v.Region }).(pulumi.StringOutput)
-}
-
-// Cloud vendor hosting the origin.
-// Available values: "aws", "azure", "gcp", "oci".
-func (o GetOriginCloudRegionsResultOutput) Vendor() pulumi.StringOutput {
-	return o.ApplyT(func(v GetOriginCloudRegionsResult) string { return v.Vendor }).(pulumi.StringOutput)
-}
-
-type GetOriginCloudRegionsResultArrayOutput struct{ *pulumi.OutputState }
-
-func (GetOriginCloudRegionsResultArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetOriginCloudRegionsResult)(nil)).Elem()
-}
-
-func (o GetOriginCloudRegionsResultArrayOutput) ToGetOriginCloudRegionsResultArrayOutput() GetOriginCloudRegionsResultArrayOutput {
-	return o
-}
-
-func (o GetOriginCloudRegionsResultArrayOutput) ToGetOriginCloudRegionsResultArrayOutputWithContext(ctx context.Context) GetOriginCloudRegionsResultArrayOutput {
-	return o
-}
-
-func (o GetOriginCloudRegionsResultArrayOutput) Index(i pulumi.IntInput) GetOriginCloudRegionsResultOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOriginCloudRegionsResult {
-		return vs[0].([]GetOriginCloudRegionsResult)[vs[1].(int)]
-	}).(GetOriginCloudRegionsResultOutput)
-}
-
-type GetPageShieldConnectionsListResult struct {
-	AddedAt                 string `pulumi:"addedAt"`
-	DomainReportedMalicious bool   `pulumi:"domainReportedMalicious"`
-	FirstPageUrl            string `pulumi:"firstPageUrl"`
-	FirstSeenAt             string `pulumi:"firstSeenAt"`
-	Host                    string `pulumi:"host"`
-	// Identifier
-	Id                        string   `pulumi:"id"`
-	LastSeenAt                string   `pulumi:"lastSeenAt"`
-	MaliciousDomainCategories []string `pulumi:"maliciousDomainCategories"`
-	MaliciousUrlCategories    []string `pulumi:"maliciousUrlCategories"`
-	PageUrls                  []string `pulumi:"pageUrls"`
-	Url                       string   `pulumi:"url"`
-	UrlContainsCdnCgiPath     bool     `pulumi:"urlContainsCdnCgiPath"`
-	UrlReportedMalicious      bool     `pulumi:"urlReportedMalicious"`
-}
-
-// GetPageShieldConnectionsListResultInput is an input type that accepts GetPageShieldConnectionsListResultArgs and GetPageShieldConnectionsListResultOutput values.
-// You can construct a concrete instance of `GetPageShieldConnectionsListResultInput` via:
-//
-//	GetPageShieldConnectionsListResultArgs{...}
-type GetPageShieldConnectionsListResultInput interface {
-	pulumi.Input
-
-	ToGetPageShieldConnectionsListResultOutput() GetPageShieldConnectionsListResultOutput
-	ToGetPageShieldConnectionsListResultOutputWithContext(context.Context) GetPageShieldConnectionsListResultOutput
-}
-
-type GetPageShieldConnectionsListResultArgs struct {
-	AddedAt                 pulumi.StringInput `pulumi:"addedAt"`
-	DomainReportedMalicious pulumi.BoolInput   `pulumi:"domainReportedMalicious"`
-	FirstPageUrl            pulumi.StringInput `pulumi:"firstPageUrl"`
-	FirstSeenAt             pulumi.StringInput `pulumi:"firstSeenAt"`
-	Host                    pulumi.StringInput `pulumi:"host"`
-	// Identifier
-	Id                        pulumi.StringInput      `pulumi:"id"`
-	LastSeenAt                pulumi.StringInput      `pulumi:"lastSeenAt"`
-	MaliciousDomainCategories pulumi.StringArrayInput `pulumi:"maliciousDomainCategories"`
-	MaliciousUrlCategories    pulumi.StringArrayInput `pulumi:"maliciousUrlCategories"`
-	PageUrls                  pulumi.StringArrayInput `pulumi:"pageUrls"`
-	Url                       pulumi.StringInput      `pulumi:"url"`
-	UrlContainsCdnCgiPath     pulumi.BoolInput        `pulumi:"urlContainsCdnCgiPath"`
-	UrlReportedMalicious      pulumi.BoolInput        `pulumi:"urlReportedMalicious"`
-}
-
-func (GetPageShieldConnectionsListResultArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPageShieldConnectionsListResult)(nil)).Elem()
-}
-
-func (i GetPageShieldConnectionsListResultArgs) ToGetPageShieldConnectionsListResultOutput() GetPageShieldConnectionsListResultOutput {
-	return i.ToGetPageShieldConnectionsListResultOutputWithContext(context.Background())
-}
-
-func (i GetPageShieldConnectionsListResultArgs) ToGetPageShieldConnectionsListResultOutputWithContext(ctx context.Context) GetPageShieldConnectionsListResultOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetPageShieldConnectionsListResultOutput)
-}
-
-// GetPageShieldConnectionsListResultArrayInput is an input type that accepts GetPageShieldConnectionsListResultArray and GetPageShieldConnectionsListResultArrayOutput values.
-// You can construct a concrete instance of `GetPageShieldConnectionsListResultArrayInput` via:
-//
-//	GetPageShieldConnectionsListResultArray{ GetPageShieldConnectionsListResultArgs{...} }
-type GetPageShieldConnectionsListResultArrayInput interface {
-	pulumi.Input
-
-	ToGetPageShieldConnectionsListResultArrayOutput() GetPageShieldConnectionsListResultArrayOutput
-	ToGetPageShieldConnectionsListResultArrayOutputWithContext(context.Context) GetPageShieldConnectionsListResultArrayOutput
-}
-
-type GetPageShieldConnectionsListResultArray []GetPageShieldConnectionsListResultInput
-
-func (GetPageShieldConnectionsListResultArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetPageShieldConnectionsListResult)(nil)).Elem()
-}
-
-func (i GetPageShieldConnectionsListResultArray) ToGetPageShieldConnectionsListResultArrayOutput() GetPageShieldConnectionsListResultArrayOutput {
-	return i.ToGetPageShieldConnectionsListResultArrayOutputWithContext(context.Background())
-}
-
-func (i GetPageShieldConnectionsListResultArray) ToGetPageShieldConnectionsListResultArrayOutputWithContext(ctx context.Context) GetPageShieldConnectionsListResultArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetPageShieldConnectionsListResultArrayOutput)
-}
-
-type GetPageShieldConnectionsListResultOutput struct{ *pulumi.OutputState }
-
-func (GetPageShieldConnectionsListResultOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPageShieldConnectionsListResult)(nil)).Elem()
-}
-
-func (o GetPageShieldConnectionsListResultOutput) ToGetPageShieldConnectionsListResultOutput() GetPageShieldConnectionsListResultOutput {
-	return o
-}
-
-func (o GetPageShieldConnectionsListResultOutput) ToGetPageShieldConnectionsListResultOutputWithContext(ctx context.Context) GetPageShieldConnectionsListResultOutput {
-	return o
-}
-
-func (o GetPageShieldConnectionsListResultOutput) AddedAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldConnectionsListResult) string { return v.AddedAt }).(pulumi.StringOutput)
-}
-
-func (o GetPageShieldConnectionsListResultOutput) DomainReportedMalicious() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetPageShieldConnectionsListResult) bool { return v.DomainReportedMalicious }).(pulumi.BoolOutput)
-}
-
-func (o GetPageShieldConnectionsListResultOutput) FirstPageUrl() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldConnectionsListResult) string { return v.FirstPageUrl }).(pulumi.StringOutput)
-}
-
-func (o GetPageShieldConnectionsListResultOutput) FirstSeenAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldConnectionsListResult) string { return v.FirstSeenAt }).(pulumi.StringOutput)
-}
-
-func (o GetPageShieldConnectionsListResultOutput) Host() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldConnectionsListResult) string { return v.Host }).(pulumi.StringOutput)
-}
-
-// Identifier
-func (o GetPageShieldConnectionsListResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldConnectionsListResult) string { return v.Id }).(pulumi.StringOutput)
-}
-
-func (o GetPageShieldConnectionsListResultOutput) LastSeenAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldConnectionsListResult) string { return v.LastSeenAt }).(pulumi.StringOutput)
-}
-
-func (o GetPageShieldConnectionsListResultOutput) MaliciousDomainCategories() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetPageShieldConnectionsListResult) []string { return v.MaliciousDomainCategories }).(pulumi.StringArrayOutput)
-}
-
-func (o GetPageShieldConnectionsListResultOutput) MaliciousUrlCategories() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetPageShieldConnectionsListResult) []string { return v.MaliciousUrlCategories }).(pulumi.StringArrayOutput)
-}
-
-func (o GetPageShieldConnectionsListResultOutput) PageUrls() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetPageShieldConnectionsListResult) []string { return v.PageUrls }).(pulumi.StringArrayOutput)
-}
-
-func (o GetPageShieldConnectionsListResultOutput) Url() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldConnectionsListResult) string { return v.Url }).(pulumi.StringOutput)
-}
-
-func (o GetPageShieldConnectionsListResultOutput) UrlContainsCdnCgiPath() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetPageShieldConnectionsListResult) bool { return v.UrlContainsCdnCgiPath }).(pulumi.BoolOutput)
-}
-
-func (o GetPageShieldConnectionsListResultOutput) UrlReportedMalicious() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetPageShieldConnectionsListResult) bool { return v.UrlReportedMalicious }).(pulumi.BoolOutput)
-}
-
-type GetPageShieldConnectionsListResultArrayOutput struct{ *pulumi.OutputState }
-
-func (GetPageShieldConnectionsListResultArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetPageShieldConnectionsListResult)(nil)).Elem()
-}
-
-func (o GetPageShieldConnectionsListResultArrayOutput) ToGetPageShieldConnectionsListResultArrayOutput() GetPageShieldConnectionsListResultArrayOutput {
-	return o
-}
-
-func (o GetPageShieldConnectionsListResultArrayOutput) ToGetPageShieldConnectionsListResultArrayOutputWithContext(ctx context.Context) GetPageShieldConnectionsListResultArrayOutput {
-	return o
-}
-
-func (o GetPageShieldConnectionsListResultArrayOutput) Index(i pulumi.IntInput) GetPageShieldConnectionsListResultOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPageShieldConnectionsListResult {
-		return vs[0].([]GetPageShieldConnectionsListResult)[vs[1].(int)]
-	}).(GetPageShieldConnectionsListResultOutput)
-}
-
-type GetPageShieldCookiesListResult struct {
-	DomainAttribute   string `pulumi:"domainAttribute"`
-	ExpiresAttribute  string `pulumi:"expiresAttribute"`
-	FirstSeenAt       string `pulumi:"firstSeenAt"`
-	Host              string `pulumi:"host"`
-	HttpOnlyAttribute bool   `pulumi:"httpOnlyAttribute"`
-	// Identifier
-	Id              string   `pulumi:"id"`
-	LastSeenAt      string   `pulumi:"lastSeenAt"`
-	MaxAgeAttribute int      `pulumi:"maxAgeAttribute"`
-	Name            string   `pulumi:"name"`
-	PageUrls        []string `pulumi:"pageUrls"`
-	PathAttribute   string   `pulumi:"pathAttribute"`
-	// Available values: "lax", "strict", "none".
-	SameSiteAttribute string `pulumi:"sameSiteAttribute"`
-	SecureAttribute   bool   `pulumi:"secureAttribute"`
-	// Available values: "firstParty", "unknown".
-	Type string `pulumi:"type"`
-}
-
-// GetPageShieldCookiesListResultInput is an input type that accepts GetPageShieldCookiesListResultArgs and GetPageShieldCookiesListResultOutput values.
-// You can construct a concrete instance of `GetPageShieldCookiesListResultInput` via:
-//
-//	GetPageShieldCookiesListResultArgs{...}
-type GetPageShieldCookiesListResultInput interface {
-	pulumi.Input
-
-	ToGetPageShieldCookiesListResultOutput() GetPageShieldCookiesListResultOutput
-	ToGetPageShieldCookiesListResultOutputWithContext(context.Context) GetPageShieldCookiesListResultOutput
-}
-
-type GetPageShieldCookiesListResultArgs struct {
-	DomainAttribute   pulumi.StringInput `pulumi:"domainAttribute"`
-	ExpiresAttribute  pulumi.StringInput `pulumi:"expiresAttribute"`
-	FirstSeenAt       pulumi.StringInput `pulumi:"firstSeenAt"`
-	Host              pulumi.StringInput `pulumi:"host"`
-	HttpOnlyAttribute pulumi.BoolInput   `pulumi:"httpOnlyAttribute"`
-	// Identifier
-	Id              pulumi.StringInput      `pulumi:"id"`
-	LastSeenAt      pulumi.StringInput      `pulumi:"lastSeenAt"`
-	MaxAgeAttribute pulumi.IntInput         `pulumi:"maxAgeAttribute"`
-	Name            pulumi.StringInput      `pulumi:"name"`
-	PageUrls        pulumi.StringArrayInput `pulumi:"pageUrls"`
-	PathAttribute   pulumi.StringInput      `pulumi:"pathAttribute"`
-	// Available values: "lax", "strict", "none".
-	SameSiteAttribute pulumi.StringInput `pulumi:"sameSiteAttribute"`
-	SecureAttribute   pulumi.BoolInput   `pulumi:"secureAttribute"`
-	// Available values: "firstParty", "unknown".
-	Type pulumi.StringInput `pulumi:"type"`
-}
-
-func (GetPageShieldCookiesListResultArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPageShieldCookiesListResult)(nil)).Elem()
-}
-
-func (i GetPageShieldCookiesListResultArgs) ToGetPageShieldCookiesListResultOutput() GetPageShieldCookiesListResultOutput {
-	return i.ToGetPageShieldCookiesListResultOutputWithContext(context.Background())
-}
-
-func (i GetPageShieldCookiesListResultArgs) ToGetPageShieldCookiesListResultOutputWithContext(ctx context.Context) GetPageShieldCookiesListResultOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetPageShieldCookiesListResultOutput)
-}
-
-// GetPageShieldCookiesListResultArrayInput is an input type that accepts GetPageShieldCookiesListResultArray and GetPageShieldCookiesListResultArrayOutput values.
-// You can construct a concrete instance of `GetPageShieldCookiesListResultArrayInput` via:
-//
-//	GetPageShieldCookiesListResultArray{ GetPageShieldCookiesListResultArgs{...} }
-type GetPageShieldCookiesListResultArrayInput interface {
-	pulumi.Input
-
-	ToGetPageShieldCookiesListResultArrayOutput() GetPageShieldCookiesListResultArrayOutput
-	ToGetPageShieldCookiesListResultArrayOutputWithContext(context.Context) GetPageShieldCookiesListResultArrayOutput
-}
-
-type GetPageShieldCookiesListResultArray []GetPageShieldCookiesListResultInput
-
-func (GetPageShieldCookiesListResultArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetPageShieldCookiesListResult)(nil)).Elem()
-}
-
-func (i GetPageShieldCookiesListResultArray) ToGetPageShieldCookiesListResultArrayOutput() GetPageShieldCookiesListResultArrayOutput {
-	return i.ToGetPageShieldCookiesListResultArrayOutputWithContext(context.Background())
-}
-
-func (i GetPageShieldCookiesListResultArray) ToGetPageShieldCookiesListResultArrayOutputWithContext(ctx context.Context) GetPageShieldCookiesListResultArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetPageShieldCookiesListResultArrayOutput)
-}
-
-type GetPageShieldCookiesListResultOutput struct{ *pulumi.OutputState }
-
-func (GetPageShieldCookiesListResultOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPageShieldCookiesListResult)(nil)).Elem()
-}
-
-func (o GetPageShieldCookiesListResultOutput) ToGetPageShieldCookiesListResultOutput() GetPageShieldCookiesListResultOutput {
-	return o
-}
-
-func (o GetPageShieldCookiesListResultOutput) ToGetPageShieldCookiesListResultOutputWithContext(ctx context.Context) GetPageShieldCookiesListResultOutput {
-	return o
-}
-
-func (o GetPageShieldCookiesListResultOutput) DomainAttribute() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldCookiesListResult) string { return v.DomainAttribute }).(pulumi.StringOutput)
-}
-
-func (o GetPageShieldCookiesListResultOutput) ExpiresAttribute() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldCookiesListResult) string { return v.ExpiresAttribute }).(pulumi.StringOutput)
-}
-
-func (o GetPageShieldCookiesListResultOutput) FirstSeenAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldCookiesListResult) string { return v.FirstSeenAt }).(pulumi.StringOutput)
-}
-
-func (o GetPageShieldCookiesListResultOutput) Host() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldCookiesListResult) string { return v.Host }).(pulumi.StringOutput)
-}
-
-func (o GetPageShieldCookiesListResultOutput) HttpOnlyAttribute() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetPageShieldCookiesListResult) bool { return v.HttpOnlyAttribute }).(pulumi.BoolOutput)
-}
-
-// Identifier
-func (o GetPageShieldCookiesListResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldCookiesListResult) string { return v.Id }).(pulumi.StringOutput)
-}
-
-func (o GetPageShieldCookiesListResultOutput) LastSeenAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldCookiesListResult) string { return v.LastSeenAt }).(pulumi.StringOutput)
-}
-
-func (o GetPageShieldCookiesListResultOutput) MaxAgeAttribute() pulumi.IntOutput {
-	return o.ApplyT(func(v GetPageShieldCookiesListResult) int { return v.MaxAgeAttribute }).(pulumi.IntOutput)
-}
-
-func (o GetPageShieldCookiesListResultOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldCookiesListResult) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetPageShieldCookiesListResultOutput) PageUrls() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetPageShieldCookiesListResult) []string { return v.PageUrls }).(pulumi.StringArrayOutput)
-}
-
-func (o GetPageShieldCookiesListResultOutput) PathAttribute() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldCookiesListResult) string { return v.PathAttribute }).(pulumi.StringOutput)
-}
-
-// Available values: "lax", "strict", "none".
-func (o GetPageShieldCookiesListResultOutput) SameSiteAttribute() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldCookiesListResult) string { return v.SameSiteAttribute }).(pulumi.StringOutput)
-}
-
-func (o GetPageShieldCookiesListResultOutput) SecureAttribute() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetPageShieldCookiesListResult) bool { return v.SecureAttribute }).(pulumi.BoolOutput)
-}
-
-// Available values: "firstParty", "unknown".
-func (o GetPageShieldCookiesListResultOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldCookiesListResult) string { return v.Type }).(pulumi.StringOutput)
-}
-
-type GetPageShieldCookiesListResultArrayOutput struct{ *pulumi.OutputState }
-
-func (GetPageShieldCookiesListResultArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetPageShieldCookiesListResult)(nil)).Elem()
-}
-
-func (o GetPageShieldCookiesListResultArrayOutput) ToGetPageShieldCookiesListResultArrayOutput() GetPageShieldCookiesListResultArrayOutput {
-	return o
-}
-
-func (o GetPageShieldCookiesListResultArrayOutput) ToGetPageShieldCookiesListResultArrayOutputWithContext(ctx context.Context) GetPageShieldCookiesListResultArrayOutput {
-	return o
-}
-
-func (o GetPageShieldCookiesListResultArrayOutput) Index(i pulumi.IntInput) GetPageShieldCookiesListResultOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPageShieldCookiesListResult {
-		return vs[0].([]GetPageShieldCookiesListResult)[vs[1].(int)]
-	}).(GetPageShieldCookiesListResultOutput)
-}
-
-type GetPageShieldPoliciesResult struct {
-	// The action to take if the expression matches
-	// Available values: "allow", "log", "add*reporting*directives".
-	Action string `pulumi:"action"`
-	// A description for the policy
-	Description string `pulumi:"description"`
-	// Whether the policy is enabled
-	Enabled bool `pulumi:"enabled"`
-	// The expression which must match for the policy to be applied, using the Cloudflare Firewall rule expression syntax
-	Expression string `pulumi:"expression"`
-	// Identifier
-	Id string `pulumi:"id"`
-	// The policy which will be applied
-	Value string `pulumi:"value"`
-}
-
-// GetPageShieldPoliciesResultInput is an input type that accepts GetPageShieldPoliciesResultArgs and GetPageShieldPoliciesResultOutput values.
-// You can construct a concrete instance of `GetPageShieldPoliciesResultInput` via:
-//
-//	GetPageShieldPoliciesResultArgs{...}
-type GetPageShieldPoliciesResultInput interface {
-	pulumi.Input
-
-	ToGetPageShieldPoliciesResultOutput() GetPageShieldPoliciesResultOutput
-	ToGetPageShieldPoliciesResultOutputWithContext(context.Context) GetPageShieldPoliciesResultOutput
-}
-
-type GetPageShieldPoliciesResultArgs struct {
-	// The action to take if the expression matches
-	// Available values: "allow", "log", "add*reporting*directives".
-	Action pulumi.StringInput `pulumi:"action"`
-	// A description for the policy
-	Description pulumi.StringInput `pulumi:"description"`
-	// Whether the policy is enabled
-	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// The expression which must match for the policy to be applied, using the Cloudflare Firewall rule expression syntax
-	Expression pulumi.StringInput `pulumi:"expression"`
-	// Identifier
-	Id pulumi.StringInput `pulumi:"id"`
-	// The policy which will be applied
-	Value pulumi.StringInput `pulumi:"value"`
-}
-
-func (GetPageShieldPoliciesResultArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPageShieldPoliciesResult)(nil)).Elem()
-}
-
-func (i GetPageShieldPoliciesResultArgs) ToGetPageShieldPoliciesResultOutput() GetPageShieldPoliciesResultOutput {
-	return i.ToGetPageShieldPoliciesResultOutputWithContext(context.Background())
-}
-
-func (i GetPageShieldPoliciesResultArgs) ToGetPageShieldPoliciesResultOutputWithContext(ctx context.Context) GetPageShieldPoliciesResultOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetPageShieldPoliciesResultOutput)
-}
-
-// GetPageShieldPoliciesResultArrayInput is an input type that accepts GetPageShieldPoliciesResultArray and GetPageShieldPoliciesResultArrayOutput values.
-// You can construct a concrete instance of `GetPageShieldPoliciesResultArrayInput` via:
-//
-//	GetPageShieldPoliciesResultArray{ GetPageShieldPoliciesResultArgs{...} }
-type GetPageShieldPoliciesResultArrayInput interface {
-	pulumi.Input
-
-	ToGetPageShieldPoliciesResultArrayOutput() GetPageShieldPoliciesResultArrayOutput
-	ToGetPageShieldPoliciesResultArrayOutputWithContext(context.Context) GetPageShieldPoliciesResultArrayOutput
-}
-
-type GetPageShieldPoliciesResultArray []GetPageShieldPoliciesResultInput
-
-func (GetPageShieldPoliciesResultArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetPageShieldPoliciesResult)(nil)).Elem()
-}
-
-func (i GetPageShieldPoliciesResultArray) ToGetPageShieldPoliciesResultArrayOutput() GetPageShieldPoliciesResultArrayOutput {
-	return i.ToGetPageShieldPoliciesResultArrayOutputWithContext(context.Background())
-}
-
-func (i GetPageShieldPoliciesResultArray) ToGetPageShieldPoliciesResultArrayOutputWithContext(ctx context.Context) GetPageShieldPoliciesResultArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetPageShieldPoliciesResultArrayOutput)
-}
-
-type GetPageShieldPoliciesResultOutput struct{ *pulumi.OutputState }
-
-func (GetPageShieldPoliciesResultOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPageShieldPoliciesResult)(nil)).Elem()
-}
-
-func (o GetPageShieldPoliciesResultOutput) ToGetPageShieldPoliciesResultOutput() GetPageShieldPoliciesResultOutput {
-	return o
-}
-
-func (o GetPageShieldPoliciesResultOutput) ToGetPageShieldPoliciesResultOutputWithContext(ctx context.Context) GetPageShieldPoliciesResultOutput {
-	return o
-}
-
-// The action to take if the expression matches
-// Available values: "allow", "log", "add*reporting*directives".
-func (o GetPageShieldPoliciesResultOutput) Action() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldPoliciesResult) string { return v.Action }).(pulumi.StringOutput)
-}
-
-// A description for the policy
-func (o GetPageShieldPoliciesResultOutput) Description() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldPoliciesResult) string { return v.Description }).(pulumi.StringOutput)
-}
-
-// Whether the policy is enabled
-func (o GetPageShieldPoliciesResultOutput) Enabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetPageShieldPoliciesResult) bool { return v.Enabled }).(pulumi.BoolOutput)
-}
-
-// The expression which must match for the policy to be applied, using the Cloudflare Firewall rule expression syntax
-func (o GetPageShieldPoliciesResultOutput) Expression() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldPoliciesResult) string { return v.Expression }).(pulumi.StringOutput)
-}
-
-// Identifier
-func (o GetPageShieldPoliciesResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldPoliciesResult) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// The policy which will be applied
-func (o GetPageShieldPoliciesResultOutput) Value() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldPoliciesResult) string { return v.Value }).(pulumi.StringOutput)
-}
-
-type GetPageShieldPoliciesResultArrayOutput struct{ *pulumi.OutputState }
-
-func (GetPageShieldPoliciesResultArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetPageShieldPoliciesResult)(nil)).Elem()
-}
-
-func (o GetPageShieldPoliciesResultArrayOutput) ToGetPageShieldPoliciesResultArrayOutput() GetPageShieldPoliciesResultArrayOutput {
-	return o
-}
-
-func (o GetPageShieldPoliciesResultArrayOutput) ToGetPageShieldPoliciesResultArrayOutputWithContext(ctx context.Context) GetPageShieldPoliciesResultArrayOutput {
-	return o
-}
-
-func (o GetPageShieldPoliciesResultArrayOutput) Index(i pulumi.IntInput) GetPageShieldPoliciesResultOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPageShieldPoliciesResult {
-		return vs[0].([]GetPageShieldPoliciesResult)[vs[1].(int)]
-	}).(GetPageShieldPoliciesResultOutput)
-}
-
-type GetPageShieldScriptsListResult struct {
-	AddedAt string `pulumi:"addedAt"`
-	// The cryptomining score of the JavaScript content.
-	CryptominingScore int `pulumi:"cryptominingScore"`
-	// The dataflow score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
-	//
-	// Deprecated: This attribute is deprecated.
-	DataflowScore           int  `pulumi:"dataflowScore"`
-	DomainReportedMalicious bool `pulumi:"domainReportedMalicious"`
-	// The timestamp of when the script was last fetched.
-	FetchedAt    string `pulumi:"fetchedAt"`
-	FirstPageUrl string `pulumi:"firstPageUrl"`
-	FirstSeenAt  string `pulumi:"firstSeenAt"`
-	// The computed hash of the analyzed script.
-	Hash string `pulumi:"hash"`
-	Host string `pulumi:"host"`
-	// Identifier
-	Id string `pulumi:"id"`
-	// The integrity score of the JavaScript content.
-	JsIntegrityScore int    `pulumi:"jsIntegrityScore"`
-	LastSeenAt       string `pulumi:"lastSeenAt"`
-	// The magecart score of the JavaScript content.
-	MagecartScore             int      `pulumi:"magecartScore"`
-	MaliciousDomainCategories []string `pulumi:"maliciousDomainCategories"`
-	MaliciousUrlCategories    []string `pulumi:"maliciousUrlCategories"`
-	// The malware score of the JavaScript content.
-	MalwareScore int `pulumi:"malwareScore"`
-	// The obfuscation score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
-	//
-	// Deprecated: This attribute is deprecated.
-	ObfuscationScore      int      `pulumi:"obfuscationScore"`
-	PageUrls              []string `pulumi:"pageUrls"`
-	Url                   string   `pulumi:"url"`
-	UrlContainsCdnCgiPath bool     `pulumi:"urlContainsCdnCgiPath"`
-	UrlReportedMalicious  bool     `pulumi:"urlReportedMalicious"`
-}
-
-// GetPageShieldScriptsListResultInput is an input type that accepts GetPageShieldScriptsListResultArgs and GetPageShieldScriptsListResultOutput values.
-// You can construct a concrete instance of `GetPageShieldScriptsListResultInput` via:
-//
-//	GetPageShieldScriptsListResultArgs{...}
-type GetPageShieldScriptsListResultInput interface {
-	pulumi.Input
-
-	ToGetPageShieldScriptsListResultOutput() GetPageShieldScriptsListResultOutput
-	ToGetPageShieldScriptsListResultOutputWithContext(context.Context) GetPageShieldScriptsListResultOutput
-}
-
-type GetPageShieldScriptsListResultArgs struct {
-	AddedAt pulumi.StringInput `pulumi:"addedAt"`
-	// The cryptomining score of the JavaScript content.
-	CryptominingScore pulumi.IntInput `pulumi:"cryptominingScore"`
-	// The dataflow score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
-	//
-	// Deprecated: This attribute is deprecated.
-	DataflowScore           pulumi.IntInput  `pulumi:"dataflowScore"`
-	DomainReportedMalicious pulumi.BoolInput `pulumi:"domainReportedMalicious"`
-	// The timestamp of when the script was last fetched.
-	FetchedAt    pulumi.StringInput `pulumi:"fetchedAt"`
-	FirstPageUrl pulumi.StringInput `pulumi:"firstPageUrl"`
-	FirstSeenAt  pulumi.StringInput `pulumi:"firstSeenAt"`
-	// The computed hash of the analyzed script.
-	Hash pulumi.StringInput `pulumi:"hash"`
-	Host pulumi.StringInput `pulumi:"host"`
-	// Identifier
-	Id pulumi.StringInput `pulumi:"id"`
-	// The integrity score of the JavaScript content.
-	JsIntegrityScore pulumi.IntInput    `pulumi:"jsIntegrityScore"`
-	LastSeenAt       pulumi.StringInput `pulumi:"lastSeenAt"`
-	// The magecart score of the JavaScript content.
-	MagecartScore             pulumi.IntInput         `pulumi:"magecartScore"`
-	MaliciousDomainCategories pulumi.StringArrayInput `pulumi:"maliciousDomainCategories"`
-	MaliciousUrlCategories    pulumi.StringArrayInput `pulumi:"maliciousUrlCategories"`
-	// The malware score of the JavaScript content.
-	MalwareScore pulumi.IntInput `pulumi:"malwareScore"`
-	// The obfuscation score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
-	//
-	// Deprecated: This attribute is deprecated.
-	ObfuscationScore      pulumi.IntInput         `pulumi:"obfuscationScore"`
-	PageUrls              pulumi.StringArrayInput `pulumi:"pageUrls"`
-	Url                   pulumi.StringInput      `pulumi:"url"`
-	UrlContainsCdnCgiPath pulumi.BoolInput        `pulumi:"urlContainsCdnCgiPath"`
-	UrlReportedMalicious  pulumi.BoolInput        `pulumi:"urlReportedMalicious"`
-}
-
-func (GetPageShieldScriptsListResultArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPageShieldScriptsListResult)(nil)).Elem()
-}
-
-func (i GetPageShieldScriptsListResultArgs) ToGetPageShieldScriptsListResultOutput() GetPageShieldScriptsListResultOutput {
-	return i.ToGetPageShieldScriptsListResultOutputWithContext(context.Background())
-}
-
-func (i GetPageShieldScriptsListResultArgs) ToGetPageShieldScriptsListResultOutputWithContext(ctx context.Context) GetPageShieldScriptsListResultOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetPageShieldScriptsListResultOutput)
-}
-
-// GetPageShieldScriptsListResultArrayInput is an input type that accepts GetPageShieldScriptsListResultArray and GetPageShieldScriptsListResultArrayOutput values.
-// You can construct a concrete instance of `GetPageShieldScriptsListResultArrayInput` via:
-//
-//	GetPageShieldScriptsListResultArray{ GetPageShieldScriptsListResultArgs{...} }
-type GetPageShieldScriptsListResultArrayInput interface {
-	pulumi.Input
-
-	ToGetPageShieldScriptsListResultArrayOutput() GetPageShieldScriptsListResultArrayOutput
-	ToGetPageShieldScriptsListResultArrayOutputWithContext(context.Context) GetPageShieldScriptsListResultArrayOutput
-}
-
-type GetPageShieldScriptsListResultArray []GetPageShieldScriptsListResultInput
-
-func (GetPageShieldScriptsListResultArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetPageShieldScriptsListResult)(nil)).Elem()
-}
-
-func (i GetPageShieldScriptsListResultArray) ToGetPageShieldScriptsListResultArrayOutput() GetPageShieldScriptsListResultArrayOutput {
-	return i.ToGetPageShieldScriptsListResultArrayOutputWithContext(context.Background())
-}
-
-func (i GetPageShieldScriptsListResultArray) ToGetPageShieldScriptsListResultArrayOutputWithContext(ctx context.Context) GetPageShieldScriptsListResultArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetPageShieldScriptsListResultArrayOutput)
-}
-
-type GetPageShieldScriptsListResultOutput struct{ *pulumi.OutputState }
-
-func (GetPageShieldScriptsListResultOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPageShieldScriptsListResult)(nil)).Elem()
-}
-
-func (o GetPageShieldScriptsListResultOutput) ToGetPageShieldScriptsListResultOutput() GetPageShieldScriptsListResultOutput {
-	return o
-}
-
-func (o GetPageShieldScriptsListResultOutput) ToGetPageShieldScriptsListResultOutputWithContext(ctx context.Context) GetPageShieldScriptsListResultOutput {
-	return o
-}
-
-func (o GetPageShieldScriptsListResultOutput) AddedAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) string { return v.AddedAt }).(pulumi.StringOutput)
-}
-
-// The cryptomining score of the JavaScript content.
-func (o GetPageShieldScriptsListResultOutput) CryptominingScore() pulumi.IntOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) int { return v.CryptominingScore }).(pulumi.IntOutput)
-}
-
-// The dataflow score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
-//
-// Deprecated: This attribute is deprecated.
-func (o GetPageShieldScriptsListResultOutput) DataflowScore() pulumi.IntOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) int { return v.DataflowScore }).(pulumi.IntOutput)
-}
-
-func (o GetPageShieldScriptsListResultOutput) DomainReportedMalicious() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) bool { return v.DomainReportedMalicious }).(pulumi.BoolOutput)
-}
-
-// The timestamp of when the script was last fetched.
-func (o GetPageShieldScriptsListResultOutput) FetchedAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) string { return v.FetchedAt }).(pulumi.StringOutput)
-}
-
-func (o GetPageShieldScriptsListResultOutput) FirstPageUrl() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) string { return v.FirstPageUrl }).(pulumi.StringOutput)
-}
-
-func (o GetPageShieldScriptsListResultOutput) FirstSeenAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) string { return v.FirstSeenAt }).(pulumi.StringOutput)
-}
-
-// The computed hash of the analyzed script.
-func (o GetPageShieldScriptsListResultOutput) Hash() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) string { return v.Hash }).(pulumi.StringOutput)
-}
-
-func (o GetPageShieldScriptsListResultOutput) Host() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) string { return v.Host }).(pulumi.StringOutput)
-}
-
-// Identifier
-func (o GetPageShieldScriptsListResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// The integrity score of the JavaScript content.
-func (o GetPageShieldScriptsListResultOutput) JsIntegrityScore() pulumi.IntOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) int { return v.JsIntegrityScore }).(pulumi.IntOutput)
-}
-
-func (o GetPageShieldScriptsListResultOutput) LastSeenAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) string { return v.LastSeenAt }).(pulumi.StringOutput)
-}
-
-// The magecart score of the JavaScript content.
-func (o GetPageShieldScriptsListResultOutput) MagecartScore() pulumi.IntOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) int { return v.MagecartScore }).(pulumi.IntOutput)
-}
-
-func (o GetPageShieldScriptsListResultOutput) MaliciousDomainCategories() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) []string { return v.MaliciousDomainCategories }).(pulumi.StringArrayOutput)
-}
-
-func (o GetPageShieldScriptsListResultOutput) MaliciousUrlCategories() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) []string { return v.MaliciousUrlCategories }).(pulumi.StringArrayOutput)
-}
-
-// The malware score of the JavaScript content.
-func (o GetPageShieldScriptsListResultOutput) MalwareScore() pulumi.IntOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) int { return v.MalwareScore }).(pulumi.IntOutput)
-}
-
-// The obfuscation score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
-//
-// Deprecated: This attribute is deprecated.
-func (o GetPageShieldScriptsListResultOutput) ObfuscationScore() pulumi.IntOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) int { return v.ObfuscationScore }).(pulumi.IntOutput)
-}
-
-func (o GetPageShieldScriptsListResultOutput) PageUrls() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) []string { return v.PageUrls }).(pulumi.StringArrayOutput)
-}
-
-func (o GetPageShieldScriptsListResultOutput) Url() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) string { return v.Url }).(pulumi.StringOutput)
-}
-
-func (o GetPageShieldScriptsListResultOutput) UrlContainsCdnCgiPath() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) bool { return v.UrlContainsCdnCgiPath }).(pulumi.BoolOutput)
-}
-
-func (o GetPageShieldScriptsListResultOutput) UrlReportedMalicious() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsListResult) bool { return v.UrlReportedMalicious }).(pulumi.BoolOutput)
-}
-
-type GetPageShieldScriptsListResultArrayOutput struct{ *pulumi.OutputState }
-
-func (GetPageShieldScriptsListResultArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetPageShieldScriptsListResult)(nil)).Elem()
-}
-
-func (o GetPageShieldScriptsListResultArrayOutput) ToGetPageShieldScriptsListResultArrayOutput() GetPageShieldScriptsListResultArrayOutput {
-	return o
-}
-
-func (o GetPageShieldScriptsListResultArrayOutput) ToGetPageShieldScriptsListResultArrayOutputWithContext(ctx context.Context) GetPageShieldScriptsListResultArrayOutput {
-	return o
-}
-
-func (o GetPageShieldScriptsListResultArrayOutput) Index(i pulumi.IntInput) GetPageShieldScriptsListResultOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPageShieldScriptsListResult {
-		return vs[0].([]GetPageShieldScriptsListResult)[vs[1].(int)]
-	}).(GetPageShieldScriptsListResultOutput)
-}
-
-type GetPageShieldScriptsVersion struct {
-	// The cryptomining score of the JavaScript content.
-	CryptominingScore int `pulumi:"cryptominingScore"`
-	// The dataflow score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
-	//
-	// Deprecated: This attribute is deprecated.
-	DataflowScore int `pulumi:"dataflowScore"`
-	// The timestamp of when the script was last fetched.
-	FetchedAt string `pulumi:"fetchedAt"`
-	// The computed hash of the analyzed script.
-	Hash string `pulumi:"hash"`
-	// The integrity score of the JavaScript content.
-	JsIntegrityScore int `pulumi:"jsIntegrityScore"`
-	// The magecart score of the JavaScript content.
-	MagecartScore int `pulumi:"magecartScore"`
-	// The malware score of the JavaScript content.
-	MalwareScore int `pulumi:"malwareScore"`
-	// The obfuscation score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
-	//
-	// Deprecated: This attribute is deprecated.
-	ObfuscationScore int `pulumi:"obfuscationScore"`
-}
-
-// GetPageShieldScriptsVersionInput is an input type that accepts GetPageShieldScriptsVersionArgs and GetPageShieldScriptsVersionOutput values.
-// You can construct a concrete instance of `GetPageShieldScriptsVersionInput` via:
-//
-//	GetPageShieldScriptsVersionArgs{...}
-type GetPageShieldScriptsVersionInput interface {
-	pulumi.Input
-
-	ToGetPageShieldScriptsVersionOutput() GetPageShieldScriptsVersionOutput
-	ToGetPageShieldScriptsVersionOutputWithContext(context.Context) GetPageShieldScriptsVersionOutput
-}
-
-type GetPageShieldScriptsVersionArgs struct {
-	// The cryptomining score of the JavaScript content.
-	CryptominingScore pulumi.IntInput `pulumi:"cryptominingScore"`
-	// The dataflow score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
-	//
-	// Deprecated: This attribute is deprecated.
-	DataflowScore pulumi.IntInput `pulumi:"dataflowScore"`
-	// The timestamp of when the script was last fetched.
-	FetchedAt pulumi.StringInput `pulumi:"fetchedAt"`
-	// The computed hash of the analyzed script.
-	Hash pulumi.StringInput `pulumi:"hash"`
-	// The integrity score of the JavaScript content.
-	JsIntegrityScore pulumi.IntInput `pulumi:"jsIntegrityScore"`
-	// The magecart score of the JavaScript content.
-	MagecartScore pulumi.IntInput `pulumi:"magecartScore"`
-	// The malware score of the JavaScript content.
-	MalwareScore pulumi.IntInput `pulumi:"malwareScore"`
-	// The obfuscation score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
-	//
-	// Deprecated: This attribute is deprecated.
-	ObfuscationScore pulumi.IntInput `pulumi:"obfuscationScore"`
-}
-
-func (GetPageShieldScriptsVersionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPageShieldScriptsVersion)(nil)).Elem()
-}
-
-func (i GetPageShieldScriptsVersionArgs) ToGetPageShieldScriptsVersionOutput() GetPageShieldScriptsVersionOutput {
-	return i.ToGetPageShieldScriptsVersionOutputWithContext(context.Background())
-}
-
-func (i GetPageShieldScriptsVersionArgs) ToGetPageShieldScriptsVersionOutputWithContext(ctx context.Context) GetPageShieldScriptsVersionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetPageShieldScriptsVersionOutput)
-}
-
-// GetPageShieldScriptsVersionArrayInput is an input type that accepts GetPageShieldScriptsVersionArray and GetPageShieldScriptsVersionArrayOutput values.
-// You can construct a concrete instance of `GetPageShieldScriptsVersionArrayInput` via:
-//
-//	GetPageShieldScriptsVersionArray{ GetPageShieldScriptsVersionArgs{...} }
-type GetPageShieldScriptsVersionArrayInput interface {
-	pulumi.Input
-
-	ToGetPageShieldScriptsVersionArrayOutput() GetPageShieldScriptsVersionArrayOutput
-	ToGetPageShieldScriptsVersionArrayOutputWithContext(context.Context) GetPageShieldScriptsVersionArrayOutput
-}
-
-type GetPageShieldScriptsVersionArray []GetPageShieldScriptsVersionInput
-
-func (GetPageShieldScriptsVersionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetPageShieldScriptsVersion)(nil)).Elem()
-}
-
-func (i GetPageShieldScriptsVersionArray) ToGetPageShieldScriptsVersionArrayOutput() GetPageShieldScriptsVersionArrayOutput {
-	return i.ToGetPageShieldScriptsVersionArrayOutputWithContext(context.Background())
-}
-
-func (i GetPageShieldScriptsVersionArray) ToGetPageShieldScriptsVersionArrayOutputWithContext(ctx context.Context) GetPageShieldScriptsVersionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetPageShieldScriptsVersionArrayOutput)
-}
-
-type GetPageShieldScriptsVersionOutput struct{ *pulumi.OutputState }
-
-func (GetPageShieldScriptsVersionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPageShieldScriptsVersion)(nil)).Elem()
-}
-
-func (o GetPageShieldScriptsVersionOutput) ToGetPageShieldScriptsVersionOutput() GetPageShieldScriptsVersionOutput {
-	return o
-}
-
-func (o GetPageShieldScriptsVersionOutput) ToGetPageShieldScriptsVersionOutputWithContext(ctx context.Context) GetPageShieldScriptsVersionOutput {
-	return o
-}
-
-// The cryptomining score of the JavaScript content.
-func (o GetPageShieldScriptsVersionOutput) CryptominingScore() pulumi.IntOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsVersion) int { return v.CryptominingScore }).(pulumi.IntOutput)
-}
-
-// The dataflow score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
-//
-// Deprecated: This attribute is deprecated.
-func (o GetPageShieldScriptsVersionOutput) DataflowScore() pulumi.IntOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsVersion) int { return v.DataflowScore }).(pulumi.IntOutput)
-}
-
-// The timestamp of when the script was last fetched.
-func (o GetPageShieldScriptsVersionOutput) FetchedAt() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsVersion) string { return v.FetchedAt }).(pulumi.StringOutput)
-}
-
-// The computed hash of the analyzed script.
-func (o GetPageShieldScriptsVersionOutput) Hash() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsVersion) string { return v.Hash }).(pulumi.StringOutput)
-}
-
-// The integrity score of the JavaScript content.
-func (o GetPageShieldScriptsVersionOutput) JsIntegrityScore() pulumi.IntOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsVersion) int { return v.JsIntegrityScore }).(pulumi.IntOutput)
-}
-
-// The magecart score of the JavaScript content.
-func (o GetPageShieldScriptsVersionOutput) MagecartScore() pulumi.IntOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsVersion) int { return v.MagecartScore }).(pulumi.IntOutput)
-}
-
-// The malware score of the JavaScript content.
-func (o GetPageShieldScriptsVersionOutput) MalwareScore() pulumi.IntOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsVersion) int { return v.MalwareScore }).(pulumi.IntOutput)
-}
-
-// The obfuscation score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
-//
-// Deprecated: This attribute is deprecated.
-func (o GetPageShieldScriptsVersionOutput) ObfuscationScore() pulumi.IntOutput {
-	return o.ApplyT(func(v GetPageShieldScriptsVersion) int { return v.ObfuscationScore }).(pulumi.IntOutput)
-}
-
-type GetPageShieldScriptsVersionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetPageShieldScriptsVersionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetPageShieldScriptsVersion)(nil)).Elem()
-}
-
-func (o GetPageShieldScriptsVersionArrayOutput) ToGetPageShieldScriptsVersionArrayOutput() GetPageShieldScriptsVersionArrayOutput {
-	return o
-}
-
-func (o GetPageShieldScriptsVersionArrayOutput) ToGetPageShieldScriptsVersionArrayOutputWithContext(ctx context.Context) GetPageShieldScriptsVersionArrayOutput {
-	return o
-}
-
-func (o GetPageShieldScriptsVersionArrayOutput) Index(i pulumi.IntInput) GetPageShieldScriptsVersionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPageShieldScriptsVersion {
-		return vs[0].([]GetPageShieldScriptsVersion)[vs[1].(int)]
-	}).(GetPageShieldScriptsVersionOutput)
-}
-
-type GetPagesDomainValidationData struct {
-	ErrorMessage string `pulumi:"errorMessage"`
-	// Available values: "http", "txt".
-	Method string `pulumi:"method"`
-	// Available values: "initializing", "pending", "active", "deactivated", "error".
-	Status   string `pulumi:"status"`
-	TxtName  string `pulumi:"txtName"`
-	TxtValue string `pulumi:"txtValue"`
-}
-
-// GetPagesDomainValidationDataInput is an input type that accepts GetPagesDomainValidationDataArgs and GetPagesDomainValidationDataOutput values.
-// You can construct a concrete instance of `GetPagesDomainValidationDataInput` via:
-//
-//	GetPagesDomainValidationDataArgs{...}
-type GetPagesDomainValidationDataInput interface {
-	pulumi.Input
-
-	ToGetPagesDomainValidationDataOutput() GetPagesDomainValidationDataOutput
-	ToGetPagesDomainValidationDataOutputWithContext(context.Context) GetPagesDomainValidationDataOutput
-}
-
-type GetPagesDomainValidationDataArgs struct {
-	ErrorMessage pulumi.StringInput `pulumi:"errorMessage"`
-	// Available values: "http", "txt".
-	Method pulumi.StringInput `pulumi:"method"`
-	// Available values: "initializing", "pending", "active", "deactivated", "error".
-	Status   pulumi.StringInput `pulumi:"status"`
-	TxtName  pulumi.StringInput `pulumi:"txtName"`
-	TxtValue pulumi.StringInput `pulumi:"txtValue"`
-}
-
-func (GetPagesDomainValidationDataArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPagesDomainValidationData)(nil)).Elem()
-}
-
-func (i GetPagesDomainValidationDataArgs) ToGetPagesDomainValidationDataOutput() GetPagesDomainValidationDataOutput {
-	return i.ToGetPagesDomainValidationDataOutputWithContext(context.Background())
-}
-
-func (i GetPagesDomainValidationDataArgs) ToGetPagesDomainValidationDataOutputWithContext(ctx context.Context) GetPagesDomainValidationDataOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetPagesDomainValidationDataOutput)
-}
-
-type GetPagesDomainValidationDataOutput struct{ *pulumi.OutputState }
-
-func (GetPagesDomainValidationDataOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPagesDomainValidationData)(nil)).Elem()
-}
-
-func (o GetPagesDomainValidationDataOutput) ToGetPagesDomainValidationDataOutput() GetPagesDomainValidationDataOutput {
-	return o
-}
-
-func (o GetPagesDomainValidationDataOutput) ToGetPagesDomainValidationDataOutputWithContext(ctx context.Context) GetPagesDomainValidationDataOutput {
-	return o
-}
-
-func (o GetPagesDomainValidationDataOutput) ErrorMessage() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainValidationData) string { return v.ErrorMessage }).(pulumi.StringOutput)
-}
-
-// Available values: "http", "txt".
-func (o GetPagesDomainValidationDataOutput) Method() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainValidationData) string { return v.Method }).(pulumi.StringOutput)
-}
-
-// Available values: "initializing", "pending", "active", "deactivated", "error".
-func (o GetPagesDomainValidationDataOutput) Status() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainValidationData) string { return v.Status }).(pulumi.StringOutput)
-}
-
-func (o GetPagesDomainValidationDataOutput) TxtName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainValidationData) string { return v.TxtName }).(pulumi.StringOutput)
-}
-
-func (o GetPagesDomainValidationDataOutput) TxtValue() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainValidationData) string { return v.TxtValue }).(pulumi.StringOutput)
-}
-
-type GetPagesDomainVerificationData struct {
-	ErrorMessage string `pulumi:"errorMessage"`
-	// Available values: "pending", "active", "deactivated", "blocked", "error".
-	Status string `pulumi:"status"`
-}
-
-// GetPagesDomainVerificationDataInput is an input type that accepts GetPagesDomainVerificationDataArgs and GetPagesDomainVerificationDataOutput values.
-// You can construct a concrete instance of `GetPagesDomainVerificationDataInput` via:
-//
-//	GetPagesDomainVerificationDataArgs{...}
-type GetPagesDomainVerificationDataInput interface {
-	pulumi.Input
-
-	ToGetPagesDomainVerificationDataOutput() GetPagesDomainVerificationDataOutput
-	ToGetPagesDomainVerificationDataOutputWithContext(context.Context) GetPagesDomainVerificationDataOutput
-}
-
-type GetPagesDomainVerificationDataArgs struct {
-	ErrorMessage pulumi.StringInput `pulumi:"errorMessage"`
-	// Available values: "pending", "active", "deactivated", "blocked", "error".
-	Status pulumi.StringInput `pulumi:"status"`
-}
-
-func (GetPagesDomainVerificationDataArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPagesDomainVerificationData)(nil)).Elem()
-}
-
-func (i GetPagesDomainVerificationDataArgs) ToGetPagesDomainVerificationDataOutput() GetPagesDomainVerificationDataOutput {
-	return i.ToGetPagesDomainVerificationDataOutputWithContext(context.Background())
-}
-
-func (i GetPagesDomainVerificationDataArgs) ToGetPagesDomainVerificationDataOutputWithContext(ctx context.Context) GetPagesDomainVerificationDataOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetPagesDomainVerificationDataOutput)
-}
-
-type GetPagesDomainVerificationDataOutput struct{ *pulumi.OutputState }
-
-func (GetPagesDomainVerificationDataOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPagesDomainVerificationData)(nil)).Elem()
-}
-
-func (o GetPagesDomainVerificationDataOutput) ToGetPagesDomainVerificationDataOutput() GetPagesDomainVerificationDataOutput {
-	return o
-}
-
-func (o GetPagesDomainVerificationDataOutput) ToGetPagesDomainVerificationDataOutputWithContext(ctx context.Context) GetPagesDomainVerificationDataOutput {
-	return o
-}
-
-func (o GetPagesDomainVerificationDataOutput) ErrorMessage() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainVerificationData) string { return v.ErrorMessage }).(pulumi.StringOutput)
-}
-
-// Available values: "pending", "active", "deactivated", "blocked", "error".
-func (o GetPagesDomainVerificationDataOutput) Status() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainVerificationData) string { return v.Status }).(pulumi.StringOutput)
-}
-
-type GetPagesDomainsResult struct {
-	// Available values: "google", "letsEncrypt".
-	CertificateAuthority string `pulumi:"certificateAuthority"`
-	CreatedOn            string `pulumi:"createdOn"`
-	DomainId             string `pulumi:"domainId"`
-	Id                   string `pulumi:"id"`
-	// Fully qualified domain name for the Pages project, such as `example.com`.
-	Name string `pulumi:"name"`
-	// Available values: "initializing", "pending", "active", "deactivated", "blocked", "error".
-	Status           string                                `pulumi:"status"`
-	ValidationData   GetPagesDomainsResultValidationData   `pulumi:"validationData"`
-	VerificationData GetPagesDomainsResultVerificationData `pulumi:"verificationData"`
-	ZoneTag          string                                `pulumi:"zoneTag"`
-}
-
-// GetPagesDomainsResultInput is an input type that accepts GetPagesDomainsResultArgs and GetPagesDomainsResultOutput values.
-// You can construct a concrete instance of `GetPagesDomainsResultInput` via:
-//
-//	GetPagesDomainsResultArgs{...}
-type GetPagesDomainsResultInput interface {
-	pulumi.Input
-
-	ToGetPagesDomainsResultOutput() GetPagesDomainsResultOutput
-	ToGetPagesDomainsResultOutputWithContext(context.Context) GetPagesDomainsResultOutput
-}
-
-type GetPagesDomainsResultArgs struct {
-	// Available values: "google", "letsEncrypt".
-	CertificateAuthority pulumi.StringInput `pulumi:"certificateAuthority"`
-	CreatedOn            pulumi.StringInput `pulumi:"createdOn"`
-	DomainId             pulumi.StringInput `pulumi:"domainId"`
-	Id                   pulumi.StringInput `pulumi:"id"`
-	// Fully qualified domain name for the Pages project, such as `example.com`.
-	Name pulumi.StringInput `pulumi:"name"`
-	// Available values: "initializing", "pending", "active", "deactivated", "blocked", "error".
-	Status           pulumi.StringInput                         `pulumi:"status"`
-	ValidationData   GetPagesDomainsResultValidationDataInput   `pulumi:"validationData"`
-	VerificationData GetPagesDomainsResultVerificationDataInput `pulumi:"verificationData"`
-	ZoneTag          pulumi.StringInput                         `pulumi:"zoneTag"`
-}
-
-func (GetPagesDomainsResultArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPagesDomainsResult)(nil)).Elem()
-}
-
-func (i GetPagesDomainsResultArgs) ToGetPagesDomainsResultOutput() GetPagesDomainsResultOutput {
-	return i.ToGetPagesDomainsResultOutputWithContext(context.Background())
-}
-
-func (i GetPagesDomainsResultArgs) ToGetPagesDomainsResultOutputWithContext(ctx context.Context) GetPagesDomainsResultOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetPagesDomainsResultOutput)
-}
-
-// GetPagesDomainsResultArrayInput is an input type that accepts GetPagesDomainsResultArray and GetPagesDomainsResultArrayOutput values.
-// You can construct a concrete instance of `GetPagesDomainsResultArrayInput` via:
-//
-//	GetPagesDomainsResultArray{ GetPagesDomainsResultArgs{...} }
-type GetPagesDomainsResultArrayInput interface {
-	pulumi.Input
-
-	ToGetPagesDomainsResultArrayOutput() GetPagesDomainsResultArrayOutput
-	ToGetPagesDomainsResultArrayOutputWithContext(context.Context) GetPagesDomainsResultArrayOutput
-}
-
-type GetPagesDomainsResultArray []GetPagesDomainsResultInput
-
-func (GetPagesDomainsResultArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetPagesDomainsResult)(nil)).Elem()
-}
-
-func (i GetPagesDomainsResultArray) ToGetPagesDomainsResultArrayOutput() GetPagesDomainsResultArrayOutput {
-	return i.ToGetPagesDomainsResultArrayOutputWithContext(context.Background())
-}
-
-func (i GetPagesDomainsResultArray) ToGetPagesDomainsResultArrayOutputWithContext(ctx context.Context) GetPagesDomainsResultArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetPagesDomainsResultArrayOutput)
-}
-
-type GetPagesDomainsResultOutput struct{ *pulumi.OutputState }
-
-func (GetPagesDomainsResultOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPagesDomainsResult)(nil)).Elem()
-}
-
-func (o GetPagesDomainsResultOutput) ToGetPagesDomainsResultOutput() GetPagesDomainsResultOutput {
-	return o
-}
-
-func (o GetPagesDomainsResultOutput) ToGetPagesDomainsResultOutputWithContext(ctx context.Context) GetPagesDomainsResultOutput {
-	return o
-}
-
-// Available values: "google", "letsEncrypt".
-func (o GetPagesDomainsResultOutput) CertificateAuthority() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainsResult) string { return v.CertificateAuthority }).(pulumi.StringOutput)
-}
-
-func (o GetPagesDomainsResultOutput) CreatedOn() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainsResult) string { return v.CreatedOn }).(pulumi.StringOutput)
-}
-
-func (o GetPagesDomainsResultOutput) DomainId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainsResult) string { return v.DomainId }).(pulumi.StringOutput)
-}
-
-func (o GetPagesDomainsResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainsResult) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// Fully qualified domain name for the Pages project, such as `example.com`.
-func (o GetPagesDomainsResultOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainsResult) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// Available values: "initializing", "pending", "active", "deactivated", "blocked", "error".
-func (o GetPagesDomainsResultOutput) Status() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainsResult) string { return v.Status }).(pulumi.StringOutput)
-}
-
-func (o GetPagesDomainsResultOutput) ValidationData() GetPagesDomainsResultValidationDataOutput {
-	return o.ApplyT(func(v GetPagesDomainsResult) GetPagesDomainsResultValidationData { return v.ValidationData }).(GetPagesDomainsResultValidationDataOutput)
-}
-
-func (o GetPagesDomainsResultOutput) VerificationData() GetPagesDomainsResultVerificationDataOutput {
-	return o.ApplyT(func(v GetPagesDomainsResult) GetPagesDomainsResultVerificationData { return v.VerificationData }).(GetPagesDomainsResultVerificationDataOutput)
-}
-
-func (o GetPagesDomainsResultOutput) ZoneTag() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainsResult) string { return v.ZoneTag }).(pulumi.StringOutput)
-}
-
-type GetPagesDomainsResultArrayOutput struct{ *pulumi.OutputState }
-
-func (GetPagesDomainsResultArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetPagesDomainsResult)(nil)).Elem()
-}
-
-func (o GetPagesDomainsResultArrayOutput) ToGetPagesDomainsResultArrayOutput() GetPagesDomainsResultArrayOutput {
-	return o
-}
-
-func (o GetPagesDomainsResultArrayOutput) ToGetPagesDomainsResultArrayOutputWithContext(ctx context.Context) GetPagesDomainsResultArrayOutput {
-	return o
-}
-
-func (o GetPagesDomainsResultArrayOutput) Index(i pulumi.IntInput) GetPagesDomainsResultOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPagesDomainsResult {
-		return vs[0].([]GetPagesDomainsResult)[vs[1].(int)]
-	}).(GetPagesDomainsResultOutput)
-}
-
-type GetPagesDomainsResultValidationData struct {
-	ErrorMessage string `pulumi:"errorMessage"`
-	// Available values: "http", "txt".
-	Method string `pulumi:"method"`
-	// Available values: "initializing", "pending", "active", "deactivated", "error".
-	Status   string `pulumi:"status"`
-	TxtName  string `pulumi:"txtName"`
-	TxtValue string `pulumi:"txtValue"`
-}
-
-// GetPagesDomainsResultValidationDataInput is an input type that accepts GetPagesDomainsResultValidationDataArgs and GetPagesDomainsResultValidationDataOutput values.
-// You can construct a concrete instance of `GetPagesDomainsResultValidationDataInput` via:
-//
-//	GetPagesDomainsResultValidationDataArgs{...}
-type GetPagesDomainsResultValidationDataInput interface {
-	pulumi.Input
-
-	ToGetPagesDomainsResultValidationDataOutput() GetPagesDomainsResultValidationDataOutput
-	ToGetPagesDomainsResultValidationDataOutputWithContext(context.Context) GetPagesDomainsResultValidationDataOutput
-}
-
-type GetPagesDomainsResultValidationDataArgs struct {
-	ErrorMessage pulumi.StringInput `pulumi:"errorMessage"`
-	// Available values: "http", "txt".
-	Method pulumi.StringInput `pulumi:"method"`
-	// Available values: "initializing", "pending", "active", "deactivated", "error".
-	Status   pulumi.StringInput `pulumi:"status"`
-	TxtName  pulumi.StringInput `pulumi:"txtName"`
-	TxtValue pulumi.StringInput `pulumi:"txtValue"`
-}
-
-func (GetPagesDomainsResultValidationDataArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPagesDomainsResultValidationData)(nil)).Elem()
-}
-
-func (i GetPagesDomainsResultValidationDataArgs) ToGetPagesDomainsResultValidationDataOutput() GetPagesDomainsResultValidationDataOutput {
-	return i.ToGetPagesDomainsResultValidationDataOutputWithContext(context.Background())
-}
-
-func (i GetPagesDomainsResultValidationDataArgs) ToGetPagesDomainsResultValidationDataOutputWithContext(ctx context.Context) GetPagesDomainsResultValidationDataOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetPagesDomainsResultValidationDataOutput)
-}
-
-type GetPagesDomainsResultValidationDataOutput struct{ *pulumi.OutputState }
-
-func (GetPagesDomainsResultValidationDataOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPagesDomainsResultValidationData)(nil)).Elem()
-}
-
-func (o GetPagesDomainsResultValidationDataOutput) ToGetPagesDomainsResultValidationDataOutput() GetPagesDomainsResultValidationDataOutput {
-	return o
-}
-
-func (o GetPagesDomainsResultValidationDataOutput) ToGetPagesDomainsResultValidationDataOutputWithContext(ctx context.Context) GetPagesDomainsResultValidationDataOutput {
-	return o
-}
-
-func (o GetPagesDomainsResultValidationDataOutput) ErrorMessage() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainsResultValidationData) string { return v.ErrorMessage }).(pulumi.StringOutput)
-}
-
-// Available values: "http", "txt".
-func (o GetPagesDomainsResultValidationDataOutput) Method() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainsResultValidationData) string { return v.Method }).(pulumi.StringOutput)
-}
-
-// Available values: "initializing", "pending", "active", "deactivated", "error".
-func (o GetPagesDomainsResultValidationDataOutput) Status() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainsResultValidationData) string { return v.Status }).(pulumi.StringOutput)
-}
-
-func (o GetPagesDomainsResultValidationDataOutput) TxtName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainsResultValidationData) string { return v.TxtName }).(pulumi.StringOutput)
-}
-
-func (o GetPagesDomainsResultValidationDataOutput) TxtValue() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainsResultValidationData) string { return v.TxtValue }).(pulumi.StringOutput)
-}
-
-type GetPagesDomainsResultVerificationData struct {
-	ErrorMessage string `pulumi:"errorMessage"`
-	// Available values: "pending", "active", "deactivated", "blocked", "error".
-	Status string `pulumi:"status"`
-}
-
-// GetPagesDomainsResultVerificationDataInput is an input type that accepts GetPagesDomainsResultVerificationDataArgs and GetPagesDomainsResultVerificationDataOutput values.
-// You can construct a concrete instance of `GetPagesDomainsResultVerificationDataInput` via:
-//
-//	GetPagesDomainsResultVerificationDataArgs{...}
-type GetPagesDomainsResultVerificationDataInput interface {
-	pulumi.Input
-
-	ToGetPagesDomainsResultVerificationDataOutput() GetPagesDomainsResultVerificationDataOutput
-	ToGetPagesDomainsResultVerificationDataOutputWithContext(context.Context) GetPagesDomainsResultVerificationDataOutput
-}
-
-type GetPagesDomainsResultVerificationDataArgs struct {
-	ErrorMessage pulumi.StringInput `pulumi:"errorMessage"`
-	// Available values: "pending", "active", "deactivated", "blocked", "error".
-	Status pulumi.StringInput `pulumi:"status"`
-}
-
-func (GetPagesDomainsResultVerificationDataArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPagesDomainsResultVerificationData)(nil)).Elem()
-}
-
-func (i GetPagesDomainsResultVerificationDataArgs) ToGetPagesDomainsResultVerificationDataOutput() GetPagesDomainsResultVerificationDataOutput {
-	return i.ToGetPagesDomainsResultVerificationDataOutputWithContext(context.Background())
-}
-
-func (i GetPagesDomainsResultVerificationDataArgs) ToGetPagesDomainsResultVerificationDataOutputWithContext(ctx context.Context) GetPagesDomainsResultVerificationDataOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetPagesDomainsResultVerificationDataOutput)
-}
-
-type GetPagesDomainsResultVerificationDataOutput struct{ *pulumi.OutputState }
-
-func (GetPagesDomainsResultVerificationDataOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPagesDomainsResultVerificationData)(nil)).Elem()
-}
-
-func (o GetPagesDomainsResultVerificationDataOutput) ToGetPagesDomainsResultVerificationDataOutput() GetPagesDomainsResultVerificationDataOutput {
-	return o
-}
-
-func (o GetPagesDomainsResultVerificationDataOutput) ToGetPagesDomainsResultVerificationDataOutputWithContext(ctx context.Context) GetPagesDomainsResultVerificationDataOutput {
-	return o
-}
-
-func (o GetPagesDomainsResultVerificationDataOutput) ErrorMessage() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainsResultVerificationData) string { return v.ErrorMessage }).(pulumi.StringOutput)
-}
-
-// Available values: "pending", "active", "deactivated", "blocked", "error".
-func (o GetPagesDomainsResultVerificationDataOutput) Status() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesDomainsResultVerificationData) string { return v.Status }).(pulumi.StringOutput)
-}
-
-type GetPagesProjectBuildConfig struct {
-	// Enable build caching for the project.
-	BuildCaching bool `pulumi:"buildCaching"`
-	// Command used to build project.
-	BuildCommand string `pulumi:"buildCommand"`
-	// Assets output directory of the build.
-	DestinationDir string `pulumi:"destinationDir"`
-	// Directory to run the command.
-	RootDir string `pulumi:"rootDir"`
-	// The classifying tag for analytics.
-	WebAnalyticsTag string `pulumi:"webAnalyticsTag"`
-	// The auth token for analytics.
-	WebAnalyticsToken string `pulumi:"webAnalyticsToken"`
-}
-
-// GetPagesProjectBuildConfigInput is an input type that accepts GetPagesProjectBuildConfigArgs and GetPagesProjectBuildConfigOutput values.
-// You can construct a concrete instance of `GetPagesProjectBuildConfigInput` via:
-//
-//	GetPagesProjectBuildConfigArgs{...}
-type GetPagesProjectBuildConfigInput interface {
-	pulumi.Input
-
-	ToGetPagesProjectBuildConfigOutput() GetPagesProjectBuildConfigOutput
-	ToGetPagesProjectBuildConfigOutputWithContext(context.Context) GetPagesProjectBuildConfigOutput
-}
-
-type GetPagesProjectBuildConfigArgs struct {
-	// Enable build caching for the project.
-	BuildCaching pulumi.BoolInput `pulumi:"buildCaching"`
-	// Command used to build project.
-	BuildCommand pulumi.StringInput `pulumi:"buildCommand"`
-	// Assets output directory of the build.
-	DestinationDir pulumi.StringInput `pulumi:"destinationDir"`
-	// Directory to run the command.
-	RootDir pulumi.StringInput `pulumi:"rootDir"`
-	// The classifying tag for analytics.
-	WebAnalyticsTag pulumi.StringInput `pulumi:"webAnalyticsTag"`
-	// The auth token for analytics.
-	WebAnalyticsToken pulumi.StringInput `pulumi:"webAnalyticsToken"`
-}
-
-func (GetPagesProjectBuildConfigArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPagesProjectBuildConfig)(nil)).Elem()
-}
-
-func (i GetPagesProjectBuildConfigArgs) ToGetPagesProjectBuildConfigOutput() GetPagesProjectBuildConfigOutput {
-	return i.ToGetPagesProjectBuildConfigOutputWithContext(context.Background())
-}
-
-func (i GetPagesProjectBuildConfigArgs) ToGetPagesProjectBuildConfigOutputWithContext(ctx context.Context) GetPagesProjectBuildConfigOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetPagesProjectBuildConfigOutput)
-}
-
-type GetPagesProjectBuildConfigOutput struct{ *pulumi.OutputState }
-
-func (GetPagesProjectBuildConfigOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPagesProjectBuildConfig)(nil)).Elem()
-}
-
-func (o GetPagesProjectBuildConfigOutput) ToGetPagesProjectBuildConfigOutput() GetPagesProjectBuildConfigOutput {
-	return o
-}
-
-func (o GetPagesProjectBuildConfigOutput) ToGetPagesProjectBuildConfigOutputWithContext(ctx context.Context) GetPagesProjectBuildConfigOutput {
-	return o
-}
-
-// Enable build caching for the project.
-func (o GetPagesProjectBuildConfigOutput) BuildCaching() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetPagesProjectBuildConfig) bool { return v.BuildCaching }).(pulumi.BoolOutput)
-}
-
-// Command used to build project.
-func (o GetPagesProjectBuildConfigOutput) BuildCommand() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesProjectBuildConfig) string { return v.BuildCommand }).(pulumi.StringOutput)
-}
-
-// Assets output directory of the build.
-func (o GetPagesProjectBuildConfigOutput) DestinationDir() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesProjectBuildConfig) string { return v.DestinationDir }).(pulumi.StringOutput)
-}
-
-// Directory to run the command.
-func (o GetPagesProjectBuildConfigOutput) RootDir() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesProjectBuildConfig) string { return v.RootDir }).(pulumi.StringOutput)
-}
-
-// The classifying tag for analytics.
-func (o GetPagesProjectBuildConfigOutput) WebAnalyticsTag() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesProjectBuildConfig) string { return v.WebAnalyticsTag }).(pulumi.StringOutput)
-}
-
-// The auth token for analytics.
-func (o GetPagesProjectBuildConfigOutput) WebAnalyticsToken() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesProjectBuildConfig) string { return v.WebAnalyticsToken }).(pulumi.StringOutput)
-}
-
-type GetPagesProjectBuildImageAutoUpgrade struct {
-	// The retired build image major version the project is set to.
-	FromVersion int `pulumi:"fromVersion"`
-	// The build image major version the project's builds run on.
-	ToVersion int `pulumi:"toVersion"`
-}
-
-// GetPagesProjectBuildImageAutoUpgradeInput is an input type that accepts GetPagesProjectBuildImageAutoUpgradeArgs and GetPagesProjectBuildImageAutoUpgradeOutput values.
-// You can construct a concrete instance of `GetPagesProjectBuildImageAutoUpgradeInput` via:
-//
-//	GetPagesProjectBuildImageAutoUpgradeArgs{...}
-type GetPagesProjectBuildImageAutoUpgradeInput interface {
-	pulumi.Input
-
-	ToGetPagesProjectBuildImageAutoUpgradeOutput() GetPagesProjectBuildImageAutoUpgradeOutput
-	ToGetPagesProjectBuildImageAutoUpgradeOutputWithContext(context.Context) GetPagesProjectBuildImageAutoUpgradeOutput
-}
-
-type GetPagesProjectBuildImageAutoUpgradeArgs struct {
-	// The retired build image major version the project is set to.
-	FromVersion pulumi.IntInput `pulumi:"fromVersion"`
-	// The build image major version the project's builds run on.
-	ToVersion pulumi.IntInput `pulumi:"toVersion"`
-}
-
-func (GetPagesProjectBuildImageAutoUpgradeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPagesProjectBuildImageAutoUpgrade)(nil)).Elem()
-}
-
-func (i GetPagesProjectBuildImageAutoUpgradeArgs) ToGetPagesProjectBuildImageAutoUpgradeOutput() GetPagesProjectBuildImageAutoUpgradeOutput {
-	return i.ToGetPagesProjectBuildImageAutoUpgradeOutputWithContext(context.Background())
-}
-
-func (i GetPagesProjectBuildImageAutoUpgradeArgs) ToGetPagesProjectBuildImageAutoUpgradeOutputWithContext(ctx context.Context) GetPagesProjectBuildImageAutoUpgradeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetPagesProjectBuildImageAutoUpgradeOutput)
-}
-
-type GetPagesProjectBuildImageAutoUpgradeOutput struct{ *pulumi.OutputState }
-
-func (GetPagesProjectBuildImageAutoUpgradeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPagesProjectBuildImageAutoUpgrade)(nil)).Elem()
-}
-
-func (o GetPagesProjectBuildImageAutoUpgradeOutput) ToGetPagesProjectBuildImageAutoUpgradeOutput() GetPagesProjectBuildImageAutoUpgradeOutput {
-	return o
-}
-
-func (o GetPagesProjectBuildImageAutoUpgradeOutput) ToGetPagesProjectBuildImageAutoUpgradeOutputWithContext(ctx context.Context) GetPagesProjectBuildImageAutoUpgradeOutput {
-	return o
-}
-
-// The retired build image major version the project is set to.
-func (o GetPagesProjectBuildImageAutoUpgradeOutput) FromVersion() pulumi.IntOutput {
-	return o.ApplyT(func(v GetPagesProjectBuildImageAutoUpgrade) int { return v.FromVersion }).(pulumi.IntOutput)
-}
-
-// The build image major version the project's builds run on.
-func (o GetPagesProjectBuildImageAutoUpgradeOutput) ToVersion() pulumi.IntOutput {
-	return o.ApplyT(func(v GetPagesProjectBuildImageAutoUpgrade) int { return v.ToVersion }).(pulumi.IntOutput)
-}
-
-type GetPagesProjectCanonicalDeployment struct {
-	// A list of alias URLs pointing to this deployment.
-	Aliases []string `pulumi:"aliases"`
-	// Configs for the project build process.
-	BuildConfig GetPagesProjectCanonicalDeploymentBuildConfig `pulumi:"buildConfig"`
-	// When the deployment was created.
-	CreatedOn string `pulumi:"createdOn"`
-	// Info about what caused the deployment.
-	DeploymentTrigger GetPagesProjectCanonicalDeploymentDeploymentTrigger `pulumi:"deploymentTrigger"`
-	// Environment variables used for builds and Pages Functions.
-	EnvVars map[string]GetPagesProjectCanonicalDeploymentEnvVars `pulumi:"envVars"`
-	// Type of deploy.
-	// Available values: "preview", "production".
-	Environment string `pulumi:"environment"`
-	// Id of the deployment.
-	Id string `pulumi:"id"`
-	// Whether the deployment was skipped.
-	IsSkipped bool `pulumi:"isSkipped"`
-	// The status of the deployment.
-	LatestStage GetPagesProjectCanonicalDeploymentLatestStage `pulumi:"latestStage"`
-	// When the deployment was last modified.
-	ModifiedOn string `pulumi:"modifiedOn"`
-	// Id of the project.
-	ProjectId string `pulumi:"projectId"`
-	// Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
-	ProjectName string `pulumi:"projectName"`
-	// Short Id (8 character) of the deployment.
-	ShortId string `pulumi:"shortId"`
-	// Why the deployment was skipped.
-	// Available values: "commit*message", "preview*deployments*disabled", "production*deployments*disabled", "path*config", "branch*config", "pages*to*workers*conversion", "superseded*queued*build".
-	SkipReason string `pulumi:"skipReason"`
-	// Configs for the project source control.
-	Source GetPagesProjectCanonicalDeploymentSource `pulumi:"source"`
-	// List of past stages.
-	Stages []GetPagesProjectCanonicalDeploymentStage `pulumi:"stages"`
-	// The live URL to view this deployment.
-	Url string `pulumi:"url"`
-	// Whether the deployment uses functions.
-	UsesFunctions bool `pulumi:"usesFunctions"`
-}
-
-// GetPagesProjectCanonicalDeploymentInput is an input type that accepts GetPagesProjectCanonicalDeploymentArgs and GetPagesProjectCanonicalDeploymentOutput values.
-// You can construct a concrete instance of `GetPagesProjectCanonicalDeploymentInput` via:
-//
-//	GetPagesProjectCanonicalDeploymentArgs{...}
-type GetPagesProjectCanonicalDeploymentInput interface {
-	pulumi.Input
-
-	ToGetPagesProjectCanonicalDeploymentOutput() GetPagesProjectCanonicalDeploymentOutput
-	ToGetPagesProjectCanonicalDeploymentOutputWithContext(context.Context) GetPagesProjectCanonicalDeploymentOutput
-}
-
-type GetPagesProjectCanonicalDeploymentArgs struct {
-	// A list of alias URLs pointing to this deployment.
-	Aliases pulumi.StringArrayInput `pulumi:"aliases"`
-	// Configs for the project build process.
-	BuildConfig GetPagesProjectCanonicalDeploymentBuildConfigInput `pulumi:"buildConfig"`
-	// When the deployment was created.
-	CreatedOn pulumi.StringInput `pulumi:"createdOn"`
-	// Info about what caused the deployment.
-	DeploymentTrigger GetPagesProjectCanonicalDeploymentDeploymentTriggerInput `pulumi:"deploymentTrigger"`
-	// Environment variables used for builds and Pages Functions.
-	EnvVars GetPagesProjectCanonicalDeploymentEnvVarsMapInput `pulumi:"envVars"`
-	// Type of deploy.
-	// Available values: "preview", "production".
-	Environment pulumi.StringInput `pulumi:"environment"`
-	// Id of the deployment.
-	Id pulumi.StringInput `pulumi:"id"`
-	// Whether the deployment was skipped.
-	IsSkipped pulumi.BoolInput `pulumi:"isSkipped"`
-	// The status of the deployment.
-	LatestStage GetPagesProjectCanonicalDeploymentLatestStageInput `pulumi:"latestStage"`
-	// When the deployment was last modified.
-	ModifiedOn pulumi.StringInput `pulumi:"modifiedOn"`
-	// Id of the project.
-	ProjectId pulumi.StringInput `pulumi:"projectId"`
-	// Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
-	ProjectName pulumi.StringInput `pulumi:"projectName"`
-	// Short Id (8 character) of the deployment.
-	ShortId pulumi.StringInput `pulumi:"shortId"`
-	// Why the deployment was skipped.
-	// Available values: "commit*message", "preview*deployments*disabled", "production*deployments*disabled", "path*config", "branch*config", "pages*to*workers*conversion", "superseded*queued*build".
-	SkipReason pulumi.StringInput `pulumi:"skipReason"`
-	// Configs for the project source control.
-	Source GetPagesProjectCanonicalDeploymentSourceInput `pulumi:"source"`
-	// List of past stages.
-	Stages GetPagesProjectCanonicalDeploymentStageArrayInput `pulumi:"stages"`
-	// The live URL to view this deployment.
-	Url pulumi.StringInput `pulumi:"url"`
-	// Whether the deployment uses functions.
-	UsesFunctions pulumi.BoolInput `pulumi:"usesFunctions"`
-}
-
-func (GetPagesProjectCanonicalDeploymentArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPagesProjectCanonicalDeployment)(nil)).Elem()
-}
-
-func (i GetPagesProjectCanonicalDeploymentArgs) ToGetPagesProjectCanonicalDeploymentOutput() GetPagesProjectCanonicalDeploymentOutput {
-	return i.ToGetPagesProjectCanonicalDeploymentOutputWithContext(context.Background())
-}
-
-func (i GetPagesProjectCanonicalDeploymentArgs) ToGetPagesProjectCanonicalDeploymentOutputWithContext(ctx context.Context) GetPagesProjectCanonicalDeploymentOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetPagesProjectCanonicalDeploymentOutput)
-}
-
-type GetPagesProjectCanonicalDeploymentOutput struct{ *pulumi.OutputState }
-
-func (GetPagesProjectCanonicalDeploymentOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPagesProjectCanonicalDeployment)(nil)).Elem()
-}
-
-func (o GetPagesProjectCanonicalDeploymentOutput) ToGetPagesProjectCanonicalDeploymentOutput() GetPagesProjectCanonicalDeploymentOutput {
-	return o
-}
-
-func (o GetPagesProjectCanonicalDeploymentOutput) ToGetPagesProjectCanonicalDeploymentOutputWithContext(ctx context.Context) GetPagesProjectCanonicalDeploymentOutput {
-	return o
-}
-
-// A list of alias URLs pointing to this deployment.
-func (o GetPagesProjectCanonicalDeploymentOutput) Aliases() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) []string { return v.Aliases }).(pulumi.StringArrayOutput)
-}
-
-// Configs for the project build process.
-func (o GetPagesProjectCanonicalDeploymentOutput) BuildConfig() GetPagesProjectCanonicalDeploymentBuildConfigOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) GetPagesProjectCanonicalDeploymentBuildConfig {
-		return v.BuildConfig
-	}).(GetPagesProjectCanonicalDeploymentBuildConfigOutput)
-}
-
-// When the deployment was created.
-func (o GetPagesProjectCanonicalDeploymentOutput) CreatedOn() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) string { return v.CreatedOn }).(pulumi.StringOutput)
-}
-
-// Info about what caused the deployment.
-func (o GetPagesProjectCanonicalDeploymentOutput) DeploymentTrigger() GetPagesProjectCanonicalDeploymentDeploymentTriggerOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) GetPagesProjectCanonicalDeploymentDeploymentTrigger {
-		return v.DeploymentTrigger
-	}).(GetPagesProjectCanonicalDeploymentDeploymentTriggerOutput)
-}
-
-// Environment variables used for builds and Pages Functions.
-func (o GetPagesProjectCanonicalDeploymentOutput) EnvVars() GetPagesProjectCanonicalDeploymentEnvVarsMapOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) map[string]GetPagesProjectCanonicalDeploymentEnvVars {
-		return v.EnvVars
-	}).(GetPagesProjectCanonicalDeploymentEnvVarsMapOutput)
-}
-
-// Type of deploy.
-// Available values: "preview", "production".
-func (o GetPagesProjectCanonicalDeploymentOutput) Environment() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) string { return v.Environment }).(pulumi.StringOutput)
-}
-
-// Id of the deployment.
-func (o GetPagesProjectCanonicalDeploymentOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// Whether the deployment was skipped.
-func (o GetPagesProjectCanonicalDeploymentOutput) IsSkipped() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) bool { return v.IsSkipped }).(pulumi.BoolOutput)
-}
-
-// The status of the deployment.
-func (o GetPagesProjectCanonicalDeploymentOutput) LatestStage() GetPagesProjectCanonicalDeploymentLatestStageOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) GetPagesProjectCanonicalDeploymentLatestStage {
-		return v.LatestStage
-	}).(GetPagesProjectCanonicalDeploymentLatestStageOutput)
-}
-
-// When the deployment was last modified.
-func (o GetPagesProjectCanonicalDeploymentOutput) ModifiedOn() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) string { return v.ModifiedOn }).(pulumi.StringOutput)
-}
-
-// Id of the project.
-func (o GetPagesProjectCanonicalDeploymentOutput) ProjectId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) string { return v.ProjectId }).(pulumi.StringOutput)
-}
-
-// Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
-func (o GetPagesProjectCanonicalDeploymentOutput) ProjectName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) string { return v.ProjectName }).(pulumi.StringOutput)
-}
-
-// Short Id (8 character) of the deployment.
-func (o GetPagesProjectCanonicalDeploymentOutput) ShortId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) string { return v.ShortId }).(pulumi.StringOutput)
-}
-
-// Why the deployment was skipped.
-// Available values: "commit*message", "preview*deployments*disabled", "production*deployments*disabled", "path*config", "branch*config", "pages*to*workers*conversion", "superseded*queued*build".
-func (o GetPagesProjectCanonicalDeploymentOutput) SkipReason() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) string { return v.SkipReason }).(pulumi.StringOutput)
-}
-
-// Configs for the project source control.
-func (o GetPagesProjectCanonicalDeploymentOutput) Source() GetPagesProjectCanonicalDeploymentSourceOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) GetPagesProjectCanonicalDeploymentSource { return v.Source }).(GetPagesProjectCanonicalDeploymentSourceOutput)
-}
-
-// List of past stages.
-func (o GetPagesProjectCanonicalDeploymentOutput) Stages() GetPagesProjectCanonicalDeploymentStageArrayOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) []GetPagesProjectCanonicalDeploymentStage { return v.Stages }).(GetPagesProjectCanonicalDeploymentStageArrayOutput)
-}
-
-// The live URL to view this deployment.
-func (o GetPagesProjectCanonicalDeploymentOutput) Url() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) string { return v.Url }).(pulumi.StringOutput)
-}
-
-// Whether the deployment uses functions.
-func (o GetPagesProjectCanonicalDeploymentOutput) UsesFunctions() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeployment) bool { return v.UsesFunctions }).(pulumi.BoolOutput)
-}
-
-type GetPagesProjectCanonicalDeploymentBuildConfig struct {
-	// Enable build caching for the project.
-	BuildCaching bool `pulumi:"buildCaching"`
-	// Command used to build project.
-	BuildCommand string `pulumi:"buildCommand"`
-	// Assets output directory of the build.
-	DestinationDir string `pulumi:"destinationDir"`
-	// Directory to run the command.
-	RootDir string `pulumi:"rootDir"`
-	// The classifying tag for analytics.
-	WebAnalyticsTag string `pulumi:"webAnalyticsTag"`
-	// The auth token for analytics.
-	WebAnalyticsToken string `pulumi:"webAnalyticsToken"`
-}
-
-// GetPagesProjectCanonicalDeploymentBuildConfigInput is an input type that accepts GetPagesProjectCanonicalDeploymentBuildConfigArgs and GetPagesProjectCanonicalDeploymentBuildConfigOutput values.
-// You can construct a concrete instance of `GetPagesProjectCanonicalDeploymentBuildConfigInput` via:
-//
-//	GetPagesProjectCanonicalDeploymentBuildConfigArgs{...}
-type GetPagesProjectCanonicalDeploymentBuildConfigInput interface {
-	pulumi.Input
-
-	ToGetPagesProjectCanonicalDeploymentBuildConfigOutput() GetPagesProjectCanonicalDeploymentBuildConfigOutput
-	ToGetPagesProjectCanonicalDeploymentBuildConfigOutputWithContext(context.Context) GetPagesProjectCanonicalDeploymentBuildConfigOutput
-}
-
-type GetPagesProjectCanonicalDeploymentBuildConfigArgs struct {
-	// Enable build caching for the project.
-	BuildCaching pulumi.BoolInput `pulumi:"buildCaching"`
-	// Command used to build project.
-	BuildCommand pulumi.StringInput `pulumi:"buildCommand"`
-	// Assets output directory of the build.
-	DestinationDir pulumi.StringInput `pulumi:"destinationDir"`
-	// Directory to run the command.
-	RootDir pulumi.StringInput `pulumi:"rootDir"`
-	// The classifying tag for analytics.
-	WebAnalyticsTag pulumi.StringInput `pulumi:"webAnalyticsTag"`
-	// The auth token for analytics.
-	WebAnalyticsToken pulumi.StringInput `pulumi:"webAnalyticsToken"`
-}
-
-func (GetPagesProjectCanonicalDeploymentBuildConfigArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPagesProjectCanonicalDeploymentBuildConfig)(nil)).Elem()
-}
-
-func (i GetPagesProjectCanonicalDeploymentBuildConfigArgs) ToGetPagesProjectCanonicalDeploymentBuildConfigOutput() GetPagesProjectCanonicalDeploymentBuildConfigOutput {
-	return i.ToGetPagesProjectCanonicalDeploymentBuildConfigOutputWithContext(context.Background())
-}
-
-func (i GetPagesProjectCanonicalDeploymentBuildConfigArgs) ToGetPagesProjectCanonicalDeploymentBuildConfigOutputWithContext(ctx context.Context) GetPagesProjectCanonicalDeploymentBuildConfigOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetPagesProjectCanonicalDeploymentBuildConfigOutput)
-}
-
-type GetPagesProjectCanonicalDeploymentBuildConfigOutput struct{ *pulumi.OutputState }
-
-func (GetPagesProjectCanonicalDeploymentBuildConfigOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetPagesProjectCanonicalDeploymentBuildConfig)(nil)).Elem()
-}
-
-func (o GetPagesProjectCanonicalDeploymentBuildConfigOutput) ToGetPagesProjectCanonicalDeploymentBuildConfigOutput() GetPagesProjectCanonicalDeploymentBuildConfigOutput {
-	return o
-}
-
-func (o GetPagesProjectCanonicalDeploymentBuildConfigOutput) ToGetPagesProjectCanonicalDeploymentBuildConfigOutputWithContext(ctx context.Context) GetPagesProjectCanonicalDeploymentBuildConfigOutput {
-	return o
-}
-
-// Enable build caching for the project.
-func (o GetPagesProjectCanonicalDeploymentBuildConfigOutput) BuildCaching() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeploymentBuildConfig) bool { return v.BuildCaching }).(pulumi.BoolOutput)
-}
-
-// Command used to build project.
-func (o GetPagesProjectCanonicalDeploymentBuildConfigOutput) BuildCommand() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeploymentBuildConfig) string { return v.BuildCommand }).(pulumi.StringOutput)
-}
-
-// Assets output directory of the build.
-func (o GetPagesProjectCanonicalDeploymentBuildConfigOutput) DestinationDir() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeploymentBuildConfig) string { return v.DestinationDir }).(pulumi.StringOutput)
-}
-
-// Directory to run the command.
-func (o GetPagesProjectCanonicalDeploymentBuildConfigOutput) RootDir() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeploymentBuildConfig) string { return v.RootDir }).(pulumi.StringOutput)
-}
-
-// The classifying tag for analytics.
-func (o GetPagesProjectCanonicalDeploymentBuildConfigOutput) WebAnalyticsTag() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeploymentBuildConfig) string { return v.WebAnalyticsTag }).(pulumi.StringOutput)
-}
-
-// The auth token for analytics.
-func (o GetPagesProjectCanonicalDeploymentBuildConfigOutput) WebAnalyticsToken() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPagesProjectCanonicalDeploymentBuildConfig) string { return v.WebAnalyticsToken }).(pulumi.StringOutput)
-}
-
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolePermissionsSslInput)(nil)).Elem(), GetAccountRolePermissionsSslArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolePermissionsWafInput)(nil)).Elem(), GetAccountRolePermissionsWafArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolePermissionsZoneSettingsInput)(nil)).Elem(), GetAccountRolePermissionsZoneSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolePermissionsZonesInput)(nil)).Elem(), GetAccountRolePermissionsZonesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultInput)(nil)).Elem(), GetAccountRolesResultArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultArrayInput)(nil)).Elem(), GetAccountRolesResultArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsInput)(nil)).Elem(), GetAccountRolesResultPermissionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsAnalyticsInput)(nil)).Elem(), GetAccountRolesResultPermissionsAnalyticsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsBillingInput)(nil)).Elem(), GetAccountRolesResultPermissionsBillingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsCachePurgeInput)(nil)).Elem(), GetAccountRolesResultPermissionsCachePurgeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsDnsInput)(nil)).Elem(), GetAccountRolesResultPermissionsDnsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsDnsRecordsInput)(nil)).Elem(), GetAccountRolesResultPermissionsDnsRecordsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsLbInput)(nil)).Elem(), GetAccountRolesResultPermissionsLbArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsLogsInput)(nil)).Elem(), GetAccountRolesResultPermissionsLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsOrganizationInput)(nil)).Elem(), GetAccountRolesResultPermissionsOrganizationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsSslInput)(nil)).Elem(), GetAccountRolesResultPermissionsSslArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsWafInput)(nil)).Elem(), GetAccountRolesResultPermissionsWafArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsZoneSettingsInput)(nil)).Elem(), GetAccountRolesResultPermissionsZoneSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountRolesResultPermissionsZonesInput)(nil)).Elem(), GetAccountRolesResultPermissionsZonesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountSettingsInput)(nil)).Elem(), GetAccountSettingsArgs{})
@@ -58358,6 +57552,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAiSearchInstanceRetrievalOptionsBoostByInput)(nil)).Elem(), GetAiSearchInstanceRetrievalOptionsBoostByArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAiSearchInstanceRetrievalOptionsBoostByArrayInput)(nil)).Elem(), GetAiSearchInstanceRetrievalOptionsBoostByArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAiSearchInstanceSourceParamsInput)(nil)).Elem(), GetAiSearchInstanceSourceParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAiSearchInstanceSourceParamsD1Input)(nil)).Elem(), GetAiSearchInstanceSourceParamsD1Args{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAiSearchInstanceSourceParamsWebCrawlerInput)(nil)).Elem(), GetAiSearchInstanceSourceParamsWebCrawlerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAiSearchInstanceSourceParamsWebCrawlerDiscoverOptionsInput)(nil)).Elem(), GetAiSearchInstanceSourceParamsWebCrawlerDiscoverOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAiSearchInstanceSourceParamsWebCrawlerParseOptionsInput)(nil)).Elem(), GetAiSearchInstanceSourceParamsWebCrawlerParseOptionsArgs{})
@@ -58380,6 +57575,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAiSearchInstancesResultRetrievalOptionsBoostByInput)(nil)).Elem(), GetAiSearchInstancesResultRetrievalOptionsBoostByArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAiSearchInstancesResultRetrievalOptionsBoostByArrayInput)(nil)).Elem(), GetAiSearchInstancesResultRetrievalOptionsBoostByArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAiSearchInstancesResultSourceParamsInput)(nil)).Elem(), GetAiSearchInstancesResultSourceParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAiSearchInstancesResultSourceParamsD1Input)(nil)).Elem(), GetAiSearchInstancesResultSourceParamsD1Args{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAiSearchInstancesResultSourceParamsWebCrawlerInput)(nil)).Elem(), GetAiSearchInstancesResultSourceParamsWebCrawlerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAiSearchInstancesResultSourceParamsWebCrawlerDiscoverOptionsInput)(nil)).Elem(), GetAiSearchInstancesResultSourceParamsWebCrawlerDiscoverOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsInput)(nil)).Elem(), GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsArgs{})
@@ -58954,33 +58150,23 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationsResultMetaInput)(nil)).Elem(), GetOrganizationsResultMetaArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationsResultMetaTenantFlagsInput)(nil)).Elem(), GetOrganizationsResultMetaTenantFlagsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationsResultParentInput)(nil)).Elem(), GetOrganizationsResultParentArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationsResultProfileInput)(nil)).Elem(), GetOrganizationsResultProfileArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOriginCaCertificateFilterInput)(nil)).Elem(), GetOriginCaCertificateFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOriginCaCertificateFilterPtrInput)(nil)).Elem(), GetOriginCaCertificateFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOriginCaCertificatesResultInput)(nil)).Elem(), GetOriginCaCertificatesResultArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOriginCaCertificatesResultArrayInput)(nil)).Elem(), GetOriginCaCertificatesResultArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOriginCloudRegionsResultInput)(nil)).Elem(), GetOriginCloudRegionsResultArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOriginCloudRegionsResultArrayInput)(nil)).Elem(), GetOriginCloudRegionsResultArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetPageShieldConnectionsListResultInput)(nil)).Elem(), GetPageShieldConnectionsListResultArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetPageShieldConnectionsListResultArrayInput)(nil)).Elem(), GetPageShieldConnectionsListResultArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetPageShieldCookiesListResultInput)(nil)).Elem(), GetPageShieldCookiesListResultArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetPageShieldCookiesListResultArrayInput)(nil)).Elem(), GetPageShieldCookiesListResultArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetPageShieldPoliciesResultInput)(nil)).Elem(), GetPageShieldPoliciesResultArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetPageShieldPoliciesResultArrayInput)(nil)).Elem(), GetPageShieldPoliciesResultArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetPageShieldScriptsListResultInput)(nil)).Elem(), GetPageShieldScriptsListResultArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetPageShieldScriptsListResultArrayInput)(nil)).Elem(), GetPageShieldScriptsListResultArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetPageShieldScriptsVersionInput)(nil)).Elem(), GetPageShieldScriptsVersionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetPageShieldScriptsVersionArrayInput)(nil)).Elem(), GetPageShieldScriptsVersionArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesDomainValidationDataInput)(nil)).Elem(), GetPagesDomainValidationDataArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesDomainVerificationDataInput)(nil)).Elem(), GetPagesDomainVerificationDataArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesDomainsResultInput)(nil)).Elem(), GetPagesDomainsResultArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesDomainsResultArrayInput)(nil)).Elem(), GetPagesDomainsResultArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesDomainsResultValidationDataInput)(nil)).Elem(), GetPagesDomainsResultValidationDataArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesDomainsResultVerificationDataInput)(nil)).Elem(), GetPagesDomainsResultVerificationDataArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesProjectBuildConfigInput)(nil)).Elem(), GetPagesProjectBuildConfigArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesProjectBuildImageAutoUpgradeInput)(nil)).Elem(), GetPagesProjectBuildImageAutoUpgradeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesProjectCanonicalDeploymentInput)(nil)).Elem(), GetPagesProjectCanonicalDeploymentArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetPagesProjectCanonicalDeploymentBuildConfigInput)(nil)).Elem(), GetPagesProjectCanonicalDeploymentBuildConfigArgs{})
+	pulumi.RegisterOutputType(GetAccountRolePermissionsSslOutput{})
+	pulumi.RegisterOutputType(GetAccountRolePermissionsWafOutput{})
+	pulumi.RegisterOutputType(GetAccountRolePermissionsZoneSettingsOutput{})
+	pulumi.RegisterOutputType(GetAccountRolePermissionsZonesOutput{})
+	pulumi.RegisterOutputType(GetAccountRolesResultOutput{})
+	pulumi.RegisterOutputType(GetAccountRolesResultArrayOutput{})
+	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsOutput{})
+	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsAnalyticsOutput{})
+	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsBillingOutput{})
+	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsCachePurgeOutput{})
+	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsDnsOutput{})
+	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsDnsRecordsOutput{})
+	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsLbOutput{})
+	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsLogsOutput{})
+	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsOrganizationOutput{})
+	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsSslOutput{})
+	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsWafOutput{})
 	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsZoneSettingsOutput{})
 	pulumi.RegisterOutputType(GetAccountRolesResultPermissionsZonesOutput{})
 	pulumi.RegisterOutputType(GetAccountSettingsOutput{})
@@ -59083,6 +58269,7 @@ func init() {
 	pulumi.RegisterOutputType(GetAiSearchInstanceRetrievalOptionsBoostByOutput{})
 	pulumi.RegisterOutputType(GetAiSearchInstanceRetrievalOptionsBoostByArrayOutput{})
 	pulumi.RegisterOutputType(GetAiSearchInstanceSourceParamsOutput{})
+	pulumi.RegisterOutputType(GetAiSearchInstanceSourceParamsD1Output{})
 	pulumi.RegisterOutputType(GetAiSearchInstanceSourceParamsWebCrawlerOutput{})
 	pulumi.RegisterOutputType(GetAiSearchInstanceSourceParamsWebCrawlerDiscoverOptionsOutput{})
 	pulumi.RegisterOutputType(GetAiSearchInstanceSourceParamsWebCrawlerParseOptionsOutput{})
@@ -59105,6 +58292,7 @@ func init() {
 	pulumi.RegisterOutputType(GetAiSearchInstancesResultRetrievalOptionsBoostByOutput{})
 	pulumi.RegisterOutputType(GetAiSearchInstancesResultRetrievalOptionsBoostByArrayOutput{})
 	pulumi.RegisterOutputType(GetAiSearchInstancesResultSourceParamsOutput{})
+	pulumi.RegisterOutputType(GetAiSearchInstancesResultSourceParamsD1Output{})
 	pulumi.RegisterOutputType(GetAiSearchInstancesResultSourceParamsWebCrawlerOutput{})
 	pulumi.RegisterOutputType(GetAiSearchInstancesResultSourceParamsWebCrawlerDiscoverOptionsOutput{})
 	pulumi.RegisterOutputType(GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsOutput{})
@@ -59679,31 +58867,4 @@ func init() {
 	pulumi.RegisterOutputType(GetOrganizationsResultMetaOutput{})
 	pulumi.RegisterOutputType(GetOrganizationsResultMetaTenantFlagsOutput{})
 	pulumi.RegisterOutputType(GetOrganizationsResultParentOutput{})
-	pulumi.RegisterOutputType(GetOrganizationsResultProfileOutput{})
-	pulumi.RegisterOutputType(GetOriginCaCertificateFilterOutput{})
-	pulumi.RegisterOutputType(GetOriginCaCertificateFilterPtrOutput{})
-	pulumi.RegisterOutputType(GetOriginCaCertificatesResultOutput{})
-	pulumi.RegisterOutputType(GetOriginCaCertificatesResultArrayOutput{})
-	pulumi.RegisterOutputType(GetOriginCloudRegionsResultOutput{})
-	pulumi.RegisterOutputType(GetOriginCloudRegionsResultArrayOutput{})
-	pulumi.RegisterOutputType(GetPageShieldConnectionsListResultOutput{})
-	pulumi.RegisterOutputType(GetPageShieldConnectionsListResultArrayOutput{})
-	pulumi.RegisterOutputType(GetPageShieldCookiesListResultOutput{})
-	pulumi.RegisterOutputType(GetPageShieldCookiesListResultArrayOutput{})
-	pulumi.RegisterOutputType(GetPageShieldPoliciesResultOutput{})
-	pulumi.RegisterOutputType(GetPageShieldPoliciesResultArrayOutput{})
-	pulumi.RegisterOutputType(GetPageShieldScriptsListResultOutput{})
-	pulumi.RegisterOutputType(GetPageShieldScriptsListResultArrayOutput{})
-	pulumi.RegisterOutputType(GetPageShieldScriptsVersionOutput{})
-	pulumi.RegisterOutputType(GetPageShieldScriptsVersionArrayOutput{})
-	pulumi.RegisterOutputType(GetPagesDomainValidationDataOutput{})
-	pulumi.RegisterOutputType(GetPagesDomainVerificationDataOutput{})
-	pulumi.RegisterOutputType(GetPagesDomainsResultOutput{})
-	pulumi.RegisterOutputType(GetPagesDomainsResultArrayOutput{})
-	pulumi.RegisterOutputType(GetPagesDomainsResultValidationDataOutput{})
-	pulumi.RegisterOutputType(GetPagesDomainsResultVerificationDataOutput{})
-	pulumi.RegisterOutputType(GetPagesProjectBuildConfigOutput{})
-	pulumi.RegisterOutputType(GetPagesProjectBuildImageAutoUpgradeOutput{})
-	pulumi.RegisterOutputType(GetPagesProjectCanonicalDeploymentOutput{})
-	pulumi.RegisterOutputType(GetPagesProjectCanonicalDeploymentBuildConfigOutput{})
 }

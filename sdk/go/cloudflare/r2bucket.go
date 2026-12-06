@@ -14,6 +14,7 @@ import (
 
 // Accepted Permissions
 //
+// - `Auto Rag Write Run Engine`
 // - `Workers R2 Storage Write`
 //
 // ## Example Usage
@@ -57,6 +58,8 @@ type R2Bucket struct {
 	AccountId pulumi.StringOutput `pulumi:"accountId"`
 	// Creation timestamp.
 	CreationDate pulumi.StringOutput `pulumi:"creationDate"`
+	// Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can't be emptied. Objects protected by bucket lock rules can't be deleted, and in-progress multipart uploads aren't aborted, so a bucket that has any of these still can't be deleted. This setting exists only in Terraform and isn't sent to the Cloudflare API. Defaults to `false`.
+	ForceDestroy pulumi.BoolPtrOutput `pulumi:"forceDestroy"`
 	// Jurisdiction where objects in this bucket are guaranteed to be stored.
 	// Available values: "default", "eu", "fedramp", "us".
 	Jurisdiction pulumi.StringOutput `pulumi:"jurisdiction"`
@@ -110,6 +113,8 @@ type r2bucketState struct {
 	AccountId *string `pulumi:"accountId"`
 	// Creation timestamp.
 	CreationDate *string `pulumi:"creationDate"`
+	// Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can't be emptied. Objects protected by bucket lock rules can't be deleted, and in-progress multipart uploads aren't aborted, so a bucket that has any of these still can't be deleted. This setting exists only in Terraform and isn't sent to the Cloudflare API. Defaults to `false`.
+	ForceDestroy *bool `pulumi:"forceDestroy"`
 	// Jurisdiction where objects in this bucket are guaranteed to be stored.
 	// Available values: "default", "eu", "fedramp", "us".
 	Jurisdiction *string `pulumi:"jurisdiction"`
@@ -128,6 +133,8 @@ type R2BucketState struct {
 	AccountId pulumi.StringPtrInput
 	// Creation timestamp.
 	CreationDate pulumi.StringPtrInput
+	// Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can't be emptied. Objects protected by bucket lock rules can't be deleted, and in-progress multipart uploads aren't aborted, so a bucket that has any of these still can't be deleted. This setting exists only in Terraform and isn't sent to the Cloudflare API. Defaults to `false`.
+	ForceDestroy pulumi.BoolPtrInput
 	// Jurisdiction where objects in this bucket are guaranteed to be stored.
 	// Available values: "default", "eu", "fedramp", "us".
 	Jurisdiction pulumi.StringPtrInput
@@ -154,6 +161,8 @@ func R2BucketExists(ctx *pulumi.Context,
 type r2bucketArgs struct {
 	// Cloudflare account ID that owns the R2 resource.
 	AccountId string `pulumi:"accountId"`
+	// Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can't be emptied. Objects protected by bucket lock rules can't be deleted, and in-progress multipart uploads aren't aborted, so a bucket that has any of these still can't be deleted. This setting exists only in Terraform and isn't sent to the Cloudflare API. Defaults to `false`.
+	ForceDestroy *bool `pulumi:"forceDestroy"`
 	// Jurisdiction where objects in this bucket are guaranteed to be stored.
 	// Available values: "default", "eu", "fedramp", "us".
 	Jurisdiction *string `pulumi:"jurisdiction"`
@@ -171,6 +180,8 @@ type r2bucketArgs struct {
 type R2BucketArgs struct {
 	// Cloudflare account ID that owns the R2 resource.
 	AccountId pulumi.StringInput
+	// Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can't be emptied. Objects protected by bucket lock rules can't be deleted, and in-progress multipart uploads aren't aborted, so a bucket that has any of these still can't be deleted. This setting exists only in Terraform and isn't sent to the Cloudflare API. Defaults to `false`.
+	ForceDestroy pulumi.BoolPtrInput
 	// Jurisdiction where objects in this bucket are guaranteed to be stored.
 	// Available values: "default", "eu", "fedramp", "us".
 	Jurisdiction pulumi.StringPtrInput
@@ -279,6 +290,11 @@ func (o R2BucketOutput) AccountId() pulumi.StringOutput {
 // Creation timestamp.
 func (o R2BucketOutput) CreationDate() pulumi.StringOutput {
 	return o.ApplyT(func(v *R2Bucket) pulumi.StringOutput { return v.CreationDate }).(pulumi.StringOutput)
+}
+
+// Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can't be emptied. Objects protected by bucket lock rules can't be deleted, and in-progress multipart uploads aren't aborted, so a bucket that has any of these still can't be deleted. This setting exists only in Terraform and isn't sent to the Cloudflare API. Defaults to `false`.
+func (o R2BucketOutput) ForceDestroy() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *R2Bucket) pulumi.BoolPtrOutput { return v.ForceDestroy }).(pulumi.BoolPtrOutput)
 }
 
 // Jurisdiction where objects in this bucket are guaranteed to be stored.

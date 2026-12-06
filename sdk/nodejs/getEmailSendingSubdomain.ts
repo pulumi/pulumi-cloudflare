@@ -5,6 +5,11 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
+ * Accepted Permissions
+ *
+ * - `Email Sending Read`
+ * - `Email Sending Write`
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -95,6 +100,11 @@ export interface GetEmailSendingSubdomainResult {
     readonly zoneId: string;
 }
 /**
+ * Accepted Permissions
+ *
+ * - `Email Sending Read`
+ * - `Email Sending Write`
+ *
  * ## Example Usage
  *
  * ```typescript

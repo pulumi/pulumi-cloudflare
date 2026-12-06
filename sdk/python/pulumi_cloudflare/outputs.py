@@ -18,6 +18,7 @@ from . import outputs
 __all__ = [
     'AccessApplicationCorsHeaders',
     'AccessApplicationDestination',
+    'AccessApplicationDestinationOverride',
     'AccessApplicationFooterLink',
     'AccessApplicationLandingPageDesign',
     'AccessApplicationMfaConfig',
@@ -375,6 +376,7 @@ __all__ = [
     'AiSearchInstanceRetrievalOptions',
     'AiSearchInstanceRetrievalOptionsBoostBy',
     'AiSearchInstanceSourceParams',
+    'AiSearchInstanceSourceParamsD1',
     'AiSearchInstanceSourceParamsWebCrawler',
     'AiSearchInstanceSourceParamsWebCrawlerDiscoverOptions',
     'AiSearchInstanceSourceParamsWebCrawlerParseOptions',
@@ -633,6 +635,7 @@ __all__ = [
     'PipelineSinkFormat',
     'PipelineSinkSchema',
     'PipelineSinkSchemaField',
+    'PipelineSinkUsedBy',
     'PipelineStreamFormat',
     'PipelineStreamHttp',
     'PipelineStreamHttpCors',
@@ -778,6 +781,9 @@ __all__ = [
     'TeamsAccountSettingsHostSelector',
     'TeamsAccountSettingsInspection',
     'TeamsAccountSettingsProtocolDetection',
+    'TeamsAccountSettingsRegions',
+    'TeamsAccountSettingsRegionsCertificate',
+    'TeamsAccountSettingsRegionsTlsDecrypt',
     'TeamsAccountSettingsSandbox',
     'TeamsAccountSettingsTlsDecrypt',
     'TeamsListItem',
@@ -837,6 +843,7 @@ __all__ = [
     'WebAnalyticsSiteRuleset',
     'WorkerCronTriggerSchedule',
     'WorkerObservability',
+    'WorkerObservabilityAgents',
     'WorkerObservabilityIssues',
     'WorkerObservabilityLogs',
     'WorkerObservabilityTraces',
@@ -845,6 +852,7 @@ __all__ = [
     'WorkerPreviewsBaseConfigEnv',
     'WorkerPreviewsBaseConfigLimits',
     'WorkerPreviewsBaseConfigObservability',
+    'WorkerPreviewsBaseConfigObservabilityAgents',
     'WorkerPreviewsBaseConfigObservabilityIssues',
     'WorkerPreviewsBaseConfigObservabilityLogs',
     'WorkerPreviewsBaseConfigObservabilityTraces',
@@ -862,6 +870,7 @@ __all__ = [
     'WorkerScriptAssetsConfig',
     'WorkerScriptBinding',
     'WorkerScriptBindingOutbound',
+    'WorkerScriptBindingOutboundParam',
     'WorkerScriptBindingOutboundWorker',
     'WorkerScriptBindingRetry',
     'WorkerScriptBindingSimple',
@@ -879,6 +888,7 @@ __all__ = [
     'WorkerScriptMigrationsTransferredClass',
     'WorkerScriptNamedHandler',
     'WorkerScriptObservability',
+    'WorkerScriptObservabilityAgents',
     'WorkerScriptObservabilityIssues',
     'WorkerScriptObservabilityLogs',
     'WorkerScriptObservabilityTraces',
@@ -926,6 +936,7 @@ __all__ = [
     'WorkersScriptAssetsConfig',
     'WorkersScriptBinding',
     'WorkersScriptBindingOutbound',
+    'WorkersScriptBindingOutboundParam',
     'WorkersScriptBindingOutboundWorker',
     'WorkersScriptBindingRetry',
     'WorkersScriptBindingSimple',
@@ -943,6 +954,7 @@ __all__ = [
     'WorkersScriptMigrationsTransferredClass',
     'WorkersScriptNamedHandler',
     'WorkersScriptObservability',
+    'WorkersScriptObservabilityAgents',
     'WorkersScriptObservabilityIssues',
     'WorkersScriptObservabilityLogs',
     'WorkersScriptObservabilityTraces',
@@ -965,6 +977,7 @@ __all__ = [
     'ZeroTrustAccessAiControlsMcpServerUpdatedTool',
     'ZeroTrustAccessApplicationCorsHeaders',
     'ZeroTrustAccessApplicationDestination',
+    'ZeroTrustAccessApplicationDestinationOverride',
     'ZeroTrustAccessApplicationFooterLink',
     'ZeroTrustAccessApplicationLandingPageDesign',
     'ZeroTrustAccessApplicationMfaConfig',
@@ -1385,6 +1398,9 @@ __all__ = [
     'ZeroTrustGatewaySettingsSettingsHostSelector',
     'ZeroTrustGatewaySettingsSettingsInspection',
     'ZeroTrustGatewaySettingsSettingsProtocolDetection',
+    'ZeroTrustGatewaySettingsSettingsRegions',
+    'ZeroTrustGatewaySettingsSettingsRegionsCertificate',
+    'ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt',
     'ZeroTrustGatewaySettingsSettingsSandbox',
     'ZeroTrustGatewaySettingsSettingsTlsDecrypt',
     'ZeroTrustListItem',
@@ -1592,6 +1608,7 @@ __all__ = [
     'GetAiSearchInstanceRetrievalOptionsResult',
     'GetAiSearchInstanceRetrievalOptionsBoostByResult',
     'GetAiSearchInstanceSourceParamsResult',
+    'GetAiSearchInstanceSourceParamsD1Result',
     'GetAiSearchInstanceSourceParamsWebCrawlerResult',
     'GetAiSearchInstanceSourceParamsWebCrawlerDiscoverOptionsResult',
     'GetAiSearchInstanceSourceParamsWebCrawlerParseOptionsResult',
@@ -1610,6 +1627,7 @@ __all__ = [
     'GetAiSearchInstancesResultRetrievalOptionsResult',
     'GetAiSearchInstancesResultRetrievalOptionsBoostByResult',
     'GetAiSearchInstancesResultSourceParamsResult',
+    'GetAiSearchInstancesResultSourceParamsD1Result',
     'GetAiSearchInstancesResultSourceParamsWebCrawlerResult',
     'GetAiSearchInstancesResultSourceParamsWebCrawlerDiscoverOptionsResult',
     'GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsResult',
@@ -2131,6 +2149,7 @@ __all__ = [
     'GetPipelineSinkFormatResult',
     'GetPipelineSinkSchemaResult',
     'GetPipelineSinkSchemaFieldResult',
+    'GetPipelineSinkUsedByResult',
     'GetPipelineSinksResultResult',
     'GetPipelineSinksResultConfigResult',
     'GetPipelineSinksResultConfigFileNamingResult',
@@ -2369,6 +2388,7 @@ __all__ = [
     'GetWebAnalyticsSitesResultRulesetResult',
     'GetWorkerFilterResult',
     'GetWorkerObservabilityResult',
+    'GetWorkerObservabilityAgentsResult',
     'GetWorkerObservabilityIssuesResult',
     'GetWorkerObservabilityLogsResult',
     'GetWorkerObservabilityTracesResult',
@@ -2377,6 +2397,7 @@ __all__ = [
     'GetWorkerPreviewsBaseConfigEnvResult',
     'GetWorkerPreviewsBaseConfigLimitsResult',
     'GetWorkerPreviewsBaseConfigObservabilityResult',
+    'GetWorkerPreviewsBaseConfigObservabilityAgentsResult',
     'GetWorkerPreviewsBaseConfigObservabilityIssuesResult',
     'GetWorkerPreviewsBaseConfigObservabilityLogsResult',
     'GetWorkerPreviewsBaseConfigObservabilityTracesResult',
@@ -2454,6 +2475,7 @@ __all__ = [
     'GetWorkersKvNamespacesResultResult',
     'GetWorkersResultResult',
     'GetWorkersResultObservabilityResult',
+    'GetWorkersResultObservabilityAgentsResult',
     'GetWorkersResultObservabilityIssuesResult',
     'GetWorkersResultObservabilityLogsResult',
     'GetWorkersResultObservabilityTracesResult',
@@ -2462,6 +2484,7 @@ __all__ = [
     'GetWorkersResultPreviewsBaseConfigEnvResult',
     'GetWorkersResultPreviewsBaseConfigLimitsResult',
     'GetWorkersResultPreviewsBaseConfigObservabilityResult',
+    'GetWorkersResultPreviewsBaseConfigObservabilityAgentsResult',
     'GetWorkersResultPreviewsBaseConfigObservabilityIssuesResult',
     'GetWorkersResultPreviewsBaseConfigObservabilityLogsResult',
     'GetWorkersResultPreviewsBaseConfigObservabilityTracesResult',
@@ -2484,6 +2507,7 @@ __all__ = [
     'GetWorkersScriptsResultExportsCacheResult',
     'GetWorkersScriptsResultNamedHandlerResult',
     'GetWorkersScriptsResultObservabilityResult',
+    'GetWorkersScriptsResultObservabilityAgentsResult',
     'GetWorkersScriptsResultObservabilityIssuesResult',
     'GetWorkersScriptsResultObservabilityLogsResult',
     'GetWorkersScriptsResultObservabilityTracesResult',
@@ -2527,6 +2551,7 @@ __all__ = [
     'GetZeroTrustAccessAiControlsMcpServersResultUpdatedToolResult',
     'GetZeroTrustAccessApplicationCorsHeadersResult',
     'GetZeroTrustAccessApplicationDestinationResult',
+    'GetZeroTrustAccessApplicationDestinationOverrideResult',
     'GetZeroTrustAccessApplicationFilterResult',
     'GetZeroTrustAccessApplicationFooterLinkResult',
     'GetZeroTrustAccessApplicationLandingPageDesignResult',
@@ -2633,6 +2658,7 @@ __all__ = [
     'GetZeroTrustAccessApplicationsResultResult',
     'GetZeroTrustAccessApplicationsResultCorsHeadersResult',
     'GetZeroTrustAccessApplicationsResultDestinationResult',
+    'GetZeroTrustAccessApplicationsResultDestinationOverrideResult',
     'GetZeroTrustAccessApplicationsResultFooterLinkResult',
     'GetZeroTrustAccessApplicationsResultLandingPageDesignResult',
     'GetZeroTrustAccessApplicationsResultMfaConfigResult',
@@ -3423,6 +3449,9 @@ __all__ = [
     'GetZeroTrustGatewaySettingsSettingsHostSelectorResult',
     'GetZeroTrustGatewaySettingsSettingsInspectionResult',
     'GetZeroTrustGatewaySettingsSettingsProtocolDetectionResult',
+    'GetZeroTrustGatewaySettingsSettingsRegionsResult',
+    'GetZeroTrustGatewaySettingsSettingsRegionsCertificateResult',
+    'GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptResult',
     'GetZeroTrustGatewaySettingsSettingsSandboxResult',
     'GetZeroTrustGatewaySettingsSettingsTlsDecryptResult',
     'GetZeroTrustListFilterResult',
@@ -3657,6 +3686,7 @@ class AccessApplicationDestination(dict):
                  hostname: Optional[_builtins.str] = None,
                  l4_protocol: Optional[_builtins.str] = None,
                  mcp_server_id: Optional[_builtins.str] = None,
+                 overrides: Optional[Sequence['outputs.AccessApplicationDestinationOverride']] = None,
                  port_range: Optional[_builtins.str] = None,
                  type: Optional[_builtins.str] = None,
                  uri: Optional[_builtins.str] = None,
@@ -3668,6 +3698,7 @@ class AccessApplicationDestination(dict):
         :param _builtins.str l4_protocol: The L4 protocol of the destination. When omitted, both UDP and TCP traffic will match.
                Available values: "tcp", "udp".
         :param _builtins.str mcp_server_id: A MCP server id configured in ai-controls. Access will secure the MCP server if accessed through a MCP portal.
+        :param Sequence['AccessApplicationDestinationOverrideArgs'] overrides: Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
         :param _builtins.str port_range: The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
         :param _builtins.str type: Available values: "public", "private", "via*mcp*server*portal", "worker", "preview*worker", "all*workers", "all*preview_workers".
         :param _builtins.str uri: The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
@@ -3682,6 +3713,8 @@ class AccessApplicationDestination(dict):
             pulumi.set(__self__, "l4_protocol", l4_protocol)
         if mcp_server_id is not None:
             pulumi.set(__self__, "mcp_server_id", mcp_server_id)
+        if overrides is not None:
+            pulumi.set(__self__, "overrides", overrides)
         if port_range is not None:
             pulumi.set(__self__, "port_range", port_range)
         if type is not None:
@@ -3727,6 +3760,14 @@ class AccessApplicationDestination(dict):
         return pulumi.get(self, "mcp_server_id")
 
     @_builtins.property
+    @pulumi.getter
+    def overrides(self) -> Optional[Sequence['outputs.AccessApplicationDestinationOverride']]:
+        """
+        Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+        """
+        return pulumi.get(self, "overrides")
+
+    @_builtins.property
     @pulumi.getter(name="portRange")
     def port_range(self) -> Optional[_builtins.str]:
         """
@@ -3765,6 +3806,54 @@ class AccessApplicationDestination(dict):
         The ID of the Cloudflare Worker to protect with Access. Required when type is `worker` or `preview_worker`.
         """
         return pulumi.get(self, "worker_id")
+
+
+@pulumi.output_type
+class AccessApplicationDestinationOverride(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "pathPattern":
+            suggest = "path_pattern"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AccessApplicationDestinationOverride. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AccessApplicationDestinationOverride.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AccessApplicationDestinationOverride.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 behavior: _builtins.str,
+                 path_pattern: _builtins.str):
+        """
+        :param _builtins.str behavior: The behavior to apply to matching requests.
+               Available value: "public".
+        :param _builtins.str path_pattern: The request path pattern to match. Wildcards (`*`) are supported, but each path segment may have at most one wildcard. Unlike the `uri` in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+        """
+        pulumi.set(__self__, "behavior", behavior)
+        pulumi.set(__self__, "path_pattern", path_pattern)
+
+    @_builtins.property
+    @pulumi.getter
+    def behavior(self) -> _builtins.str:
+        """
+        The behavior to apply to matching requests.
+        Available value: "public".
+        """
+        return pulumi.get(self, "behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="pathPattern")
+    def path_pattern(self) -> _builtins.str:
+        """
+        The request path pattern to match. Wildcards (`*`) are supported, but each path segment may have at most one wildcard. Unlike the `uri` in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+        """
+        return pulumi.get(self, "path_pattern")
 
 
 @pulumi.output_type
@@ -4145,6 +4234,8 @@ class AccessApplicationPolicy(dict):
             suggest = "connection_rules"
         elif key == "mfaConfig":
             suggest = "mfa_config"
+        elif key == "sessionDuration":
+            suggest = "session_duration"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in AccessApplicationPolicy. Access the value via the '{suggest}' property getter instead.")
@@ -4166,7 +4257,8 @@ class AccessApplicationPolicy(dict):
                  mfa_config: Optional['outputs.AccessApplicationPolicyMfaConfig'] = None,
                  name: Optional[_builtins.str] = None,
                  precedence: Optional[_builtins.int] = None,
-                 requires: Optional[Sequence['outputs.AccessApplicationPolicyRequire']] = None):
+                 requires: Optional[Sequence['outputs.AccessApplicationPolicyRequire']] = None,
+                 session_duration: Optional[_builtins.str] = None):
         """
         :param 'AccessApplicationPolicyConnectionRulesArgs' connection_rules: The rules that define how users may connect to the targets secured by your application.
         :param _builtins.str decision: The action Access will take if a user matches this policy. Infrastructure application policies can only use the Allow action.
@@ -4178,6 +4270,7 @@ class AccessApplicationPolicy(dict):
         :param _builtins.str name: The name of the Access policy.
         :param _builtins.int precedence: The order of execution for this policy. Must be unique for each policy within an app.
         :param Sequence['AccessApplicationPolicyRequireArgs'] requires: Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules.
+        :param _builtins.str session_duration: The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application's `session_duration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
         """
         if connection_rules is not None:
             pulumi.set(__self__, "connection_rules", connection_rules)
@@ -4197,6 +4290,8 @@ class AccessApplicationPolicy(dict):
             pulumi.set(__self__, "precedence", precedence)
         if requires is not None:
             pulumi.set(__self__, "requires", requires)
+        if session_duration is not None:
+            pulumi.set(__self__, "session_duration", session_duration)
 
     @_builtins.property
     @pulumi.getter(name="connectionRules")
@@ -4270,6 +4365,14 @@ class AccessApplicationPolicy(dict):
         Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules.
         """
         return pulumi.get(self, "requires")
+
+    @_builtins.property
+    @pulumi.getter(name="sessionDuration")
+    def session_duration(self) -> Optional[_builtins.str]:
+        """
+        The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application's `session_duration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
+        """
+        return pulumi.get(self, "session_duration")
 
 
 @pulumi.output_type
@@ -12493,6 +12596,8 @@ class AccessIdentityProviderConfig(dict):
             suggest = "login_page_auto_prompt"
         elif key == "maxSsoUrlLength":
             suggest = "max_sso_url_length"
+        elif key == "metadataUrl":
+            suggest = "metadata_url"
         elif key == "oktaAccount":
             suggest = "okta_account"
         elif key == "oneloginAccount":
@@ -12549,6 +12654,7 @@ class AccessIdentityProviderConfig(dict):
                  issuer_url: Optional[_builtins.str] = None,
                  login_page_auto_prompt: Optional[_builtins.bool] = None,
                  max_sso_url_length: Optional[_builtins.int] = None,
+                 metadata_url: Optional[_builtins.str] = None,
                  okta_account: Optional[_builtins.str] = None,
                  onelogin_account: Optional[_builtins.str] = None,
                  ping_env_id: Optional[_builtins.str] = None,
@@ -12590,7 +12696,7 @@ class AccessIdentityProviderConfig(dict):
                Note: Requires `saml_certificate_set_id` to be set when `true`.
         :param _builtins.bool force_authn: Asks the IdP to reauthenticate the user for each SAML authentication request.
         :param Sequence['AccessIdentityProviderConfigHeaderAttributeArgs'] header_attributes: Add a list of attribute names that will be returned in the response header from the Access callback.
-        :param Sequence[_builtins.str] idp_public_certs: X509 certificate to verify the signature in the SAML authentication response
+        :param Sequence[_builtins.str] idp_public_certs: X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadata_url`.
         :param _builtins.str issuer_url: The issuer URL from the Duo Generic OIDC Relying Party metadata.
                
                IdP Entity ID or Issuer URL
@@ -12599,6 +12705,7 @@ class AccessIdentityProviderConfig(dict):
                When the constructed SSO URL would exceed this length, the RelayState
                is stored server-side and a short nonce is passed to the IdP instead.
                Set this if your IdP enforces a URL length limit.
+        :param _builtins.str metadata_url: HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idp_public_certs`.
         :param _builtins.str okta_account: Your okta account url
         :param _builtins.str onelogin_account: Your OneLogin account url
         :param _builtins.str ping_env_id: Your PingOne environment identifier
@@ -12657,6 +12764,8 @@ class AccessIdentityProviderConfig(dict):
             pulumi.set(__self__, "login_page_auto_prompt", login_page_auto_prompt)
         if max_sso_url_length is not None:
             pulumi.set(__self__, "max_sso_url_length", max_sso_url_length)
+        if metadata_url is not None:
+            pulumi.set(__self__, "metadata_url", metadata_url)
         if okta_account is not None:
             pulumi.set(__self__, "okta_account", okta_account)
         if onelogin_account is not None:
@@ -12834,7 +12943,7 @@ class AccessIdentityProviderConfig(dict):
     @pulumi.getter(name="idpPublicCerts")
     def idp_public_certs(self) -> Optional[Sequence[_builtins.str]]:
         """
-        X509 certificate to verify the signature in the SAML authentication response
+        X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadata_url`.
         """
         return pulumi.get(self, "idp_public_certs")
 
@@ -12866,6 +12975,14 @@ class AccessIdentityProviderConfig(dict):
         Set this if your IdP enforces a URL length limit.
         """
         return pulumi.get(self, "max_sso_url_length")
+
+    @_builtins.property
+    @pulumi.getter(name="metadataUrl")
+    def metadata_url(self) -> Optional[_builtins.str]:
+        """
+        HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idp_public_certs`.
+        """
+        return pulumi.get(self, "metadata_url")
 
     @_builtins.property
     @pulumi.getter(name="oktaAccount")
@@ -20482,7 +20599,9 @@ class AiSearchInstanceIndexingOptions(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "keywordTokenizer":
+        if key == "fileSummary":
+            suggest = "file_summary"
+        elif key == "keywordTokenizer":
             suggest = "keyword_tokenizer"
         elif key == "useOcr":
             suggest = "use_ocr"
@@ -20499,23 +20618,35 @@ class AiSearchInstanceIndexingOptions(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 file_summary: Optional[_builtins.bool] = None,
                  keyword_tokenizer: Optional[_builtins.str] = None,
                  use_ocr: Optional[_builtins.bool] = None):
         """
-        :param _builtins.str keyword_tokenizer: Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+        :param _builtins.bool file_summary: Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+        :param _builtins.str keyword_tokenizer: Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
                Available values: "porter", "trigram".
         :param _builtins.bool use_ocr: Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.
         """
+        if file_summary is not None:
+            pulumi.set(__self__, "file_summary", file_summary)
         if keyword_tokenizer is not None:
             pulumi.set(__self__, "keyword_tokenizer", keyword_tokenizer)
         if use_ocr is not None:
             pulumi.set(__self__, "use_ocr", use_ocr)
 
     @_builtins.property
+    @pulumi.getter(name="fileSummary")
+    def file_summary(self) -> Optional[_builtins.bool]:
+        """
+        Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+        """
+        return pulumi.get(self, "file_summary")
+
+    @_builtins.property
     @pulumi.getter(name="keywordTokenizer")
     def keyword_tokenizer(self) -> Optional[_builtins.str]:
         """
-        Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+        Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
         Available values: "porter", "trigram".
         """
         return pulumi.get(self, "keyword_tokenizer")
@@ -20937,15 +21068,19 @@ class AiSearchInstanceSourceParams(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 d1: Optional['outputs.AiSearchInstanceSourceParamsD1'] = None,
                  exclude_items: Optional[Sequence[_builtins.str]] = None,
                  include_items: Optional[Sequence[_builtins.str]] = None,
                  prefix: Optional[_builtins.str] = None,
                  r2_jurisdiction: Optional[_builtins.str] = None,
                  web_crawler: Optional['outputs.AiSearchInstanceSourceParamsWebCrawler'] = None):
         """
+        :param 'AiSearchInstanceSourceParamsD1Args' d1: D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row's item key, `<id>.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
         :param Sequence[_builtins.str] exclude_items: List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
         :param Sequence[_builtins.str] include_items: List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it.
         """
+        if d1 is not None:
+            pulumi.set(__self__, "d1", d1)
         if exclude_items is not None:
             pulumi.set(__self__, "exclude_items", exclude_items)
         if include_items is not None:
@@ -20956,6 +21091,14 @@ class AiSearchInstanceSourceParams(dict):
             pulumi.set(__self__, "r2_jurisdiction", r2_jurisdiction)
         if web_crawler is not None:
             pulumi.set(__self__, "web_crawler", web_crawler)
+
+    @_builtins.property
+    @pulumi.getter
+    def d1(self) -> Optional['outputs.AiSearchInstanceSourceParamsD1']:
+        """
+        D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row's item key, `<id>.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+        """
+        return pulumi.get(self, "d1")
 
     @_builtins.property
     @pulumi.getter(name="excludeItems")
@@ -20987,6 +21130,38 @@ class AiSearchInstanceSourceParams(dict):
     @pulumi.getter(name="webCrawler")
     def web_crawler(self) -> Optional['outputs.AiSearchInstanceSourceParamsWebCrawler']:
         return pulumi.get(self, "web_crawler")
+
+
+@pulumi.output_type
+class AiSearchInstanceSourceParamsD1(dict):
+    def __init__(__self__, *,
+                 query: _builtins.str,
+                 template: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str query: Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+        :param _builtins.str template: How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content*only renders the title and content (labelled fields only when there is no content); key*value renders every column as name: value; json renders every column as a JSON object.
+               Available values: "labelled", "content*only", "key*value", "json".
+        """
+        pulumi.set(__self__, "query", query)
+        if template is not None:
+            pulumi.set(__self__, "template", template)
+
+    @_builtins.property
+    @pulumi.getter
+    def query(self) -> _builtins.str:
+        """
+        Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+        """
+        return pulumi.get(self, "query")
+
+    @_builtins.property
+    @pulumi.getter
+    def template(self) -> Optional[_builtins.str]:
+        """
+        How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content*only renders the title and content (labelled fields only when there is no content); key*value renders every column as name: value; json renders every column as a JSON object.
+        Available values: "labelled", "content*only", "key*value", "json".
+        """
+        return pulumi.get(self, "template")
 
 
 @pulumi.output_type
@@ -21158,7 +21333,9 @@ class AiSearchInstanceSourceParamsWebCrawlerParseOptions(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "contentSelectors":
+        if key == "browserRenderingWaitUntil":
+            suggest = "browser_rendering_wait_until"
+        elif key == "contentSelectors":
             suggest = "content_selectors"
         elif key == "includeHeaders":
             suggest = "include_headers"
@@ -21181,16 +21358,21 @@ class AiSearchInstanceSourceParamsWebCrawlerParseOptions(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 browser_rendering_wait_until: Optional[_builtins.str] = None,
                  content_selectors: Optional[Sequence['outputs.AiSearchInstanceSourceParamsWebCrawlerParseOptionsContentSelector']] = None,
                  include_headers: Optional[Mapping[str, _builtins.str]] = None,
                  include_images: Optional[_builtins.bool] = None,
                  specific_sitemaps: Optional[Sequence[_builtins.str]] = None,
                  use_browser_rendering: Optional[_builtins.bool] = None):
         """
+        :param _builtins.str browser_rendering_wait_until: Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+               Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
         :param Sequence['AiSearchInstanceSourceParamsWebCrawlerParseOptionsContentSelectorArgs'] content_selectors: List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.
         :param Mapping[str, _builtins.str] include_headers: Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF.
         :param Sequence[_builtins.str] specific_sitemaps: List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'.
         """
+        if browser_rendering_wait_until is not None:
+            pulumi.set(__self__, "browser_rendering_wait_until", browser_rendering_wait_until)
         if content_selectors is not None:
             pulumi.set(__self__, "content_selectors", content_selectors)
         if include_headers is not None:
@@ -21201,6 +21383,15 @@ class AiSearchInstanceSourceParamsWebCrawlerParseOptions(dict):
             pulumi.set(__self__, "specific_sitemaps", specific_sitemaps)
         if use_browser_rendering is not None:
             pulumi.set(__self__, "use_browser_rendering", use_browser_rendering)
+
+    @_builtins.property
+    @pulumi.getter(name="browserRenderingWaitUntil")
+    def browser_rendering_wait_until(self) -> Optional[_builtins.str]:
+        """
+        Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+        Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+        """
+        return pulumi.get(self, "browser_rendering_wait_until")
 
     @_builtins.property
     @pulumi.getter(name="contentSelectors")
@@ -24775,7 +24966,7 @@ class DevicePostureRuleInput(dict):
         :param _builtins.bool check_private_key: Confirm the certificate was not imported from another device. We recommend keeping this enabled unless the certificate was deployed without a private key.
         :param _builtins.str cn: Common Name that is protected by the certificate.
         :param _builtins.str compliance_status: Compliance Status.
-               Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+               Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
         :param _builtins.str connection_id: Posture Integration ID.
         :param _builtins.str count_operator: Count Operator.
                Available values: "<", "<=", ">", ">=", "==".
@@ -24969,7 +25160,7 @@ class DevicePostureRuleInput(dict):
     def compliance_status(self) -> Optional[_builtins.str]:
         """
         Compliance Status.
-        Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+        Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
         """
         return pulumi.get(self, "compliance_status")
 
@@ -26296,7 +26487,7 @@ class EmailRoutingRuleMatcher(dict):
         """
         :param _builtins.str type: Type of matcher.
                Available values: "all", "literal".
-        :param _builtins.str field: Field for type matcher.
+        :param _builtins.str field: Field for type matcher. Required for `literal` matchers, and must be `to`.
                Available values: "to".
         :param _builtins.str value: Value for matcher.
         """
@@ -26319,7 +26510,7 @@ class EmailRoutingRuleMatcher(dict):
     @pulumi.getter
     def field(self) -> Optional[_builtins.str]:
         """
-        Field for type matcher.
+        Field for type matcher. Required for `literal` matchers, and must be `to`.
         Available values: "to".
         """
         return pulumi.get(self, "field")
@@ -31905,12 +32096,24 @@ class NotificationPolicyFilters(dict):
             suggest = "airport_codes"
         elif key == "alertTriggerPreferences":
             suggest = "alert_trigger_preferences"
+        elif key == "alertTriggerPreferencesLongWindows":
+            suggest = "alert_trigger_preferences_long_windows"
+        elif key == "alertTriggerPreferencesMinimumThresholds":
+            suggest = "alert_trigger_preferences_minimum_thresholds"
+        elif key == "alertTriggerPreferencesOperators":
+            suggest = "alert_trigger_preferences_operators"
+        elif key == "alertTriggerPreferencesShortWindows":
+            suggest = "alert_trigger_preferences_short_windows"
         elif key == "alertTriggerPreferencesValues":
             suggest = "alert_trigger_preferences_values"
+        elif key == "checkIds":
+            suggest = "check_ids"
         elif key == "eventSources":
             suggest = "event_sources"
         elif key == "eventTypes":
             suggest = "event_types"
+        elif key == "executionIntervals":
+            suggest = "execution_intervals"
         elif key == "groupBies":
             suggest = "group_bies"
         elif key == "healthCheckIds":
@@ -31937,6 +32140,8 @@ class NotificationPolicyFilters(dict):
             suggest = "pop_names"
         elif key == "projectIds":
             suggest = "project_ids"
+        elif key == "queryIds":
+            suggest = "query_ids"
         elif key == "queryTags":
             suggest = "query_tags"
         elif key == "requestsPerSeconds":
@@ -31949,6 +32154,8 @@ class NotificationPolicyFilters(dict):
             suggest = "target_zone_names"
         elif key == "tokenIds":
             suggest = "token_ids"
+        elif key == "totalSpendDollars":
+            suggest = "total_spend_dollars"
         elif key == "trafficExclusions":
             suggest = "traffic_exclusions"
         elif key == "tunnelIds":
@@ -31974,12 +32181,18 @@ class NotificationPolicyFilters(dict):
                  affected_locations: Optional[Sequence[_builtins.str]] = None,
                  airport_codes: Optional[Sequence[_builtins.str]] = None,
                  alert_trigger_preferences: Optional[Sequence[_builtins.str]] = None,
+                 alert_trigger_preferences_long_windows: Optional[Sequence[_builtins.str]] = None,
+                 alert_trigger_preferences_minimum_thresholds: Optional[Sequence[_builtins.str]] = None,
+                 alert_trigger_preferences_operators: Optional[Sequence[_builtins.str]] = None,
+                 alert_trigger_preferences_short_windows: Optional[Sequence[_builtins.str]] = None,
                  alert_trigger_preferences_values: Optional[Sequence[_builtins.str]] = None,
+                 check_ids: Optional[Sequence[_builtins.str]] = None,
                  enableds: Optional[Sequence[_builtins.str]] = None,
                  environments: Optional[Sequence[_builtins.str]] = None,
                  event_sources: Optional[Sequence[_builtins.str]] = None,
                  event_types: Optional[Sequence[_builtins.str]] = None,
                  events: Optional[Sequence[_builtins.str]] = None,
+                 execution_intervals: Optional[Sequence[_builtins.str]] = None,
                  group_bies: Optional[Sequence[_builtins.str]] = None,
                  health_check_ids: Optional[Sequence[_builtins.str]] = None,
                  incident_impacts: Optional[Sequence[_builtins.str]] = None,
@@ -31996,16 +32209,19 @@ class NotificationPolicyFilters(dict):
                  products: Optional[Sequence[_builtins.str]] = None,
                  project_ids: Optional[Sequence[_builtins.str]] = None,
                  protocols: Optional[Sequence[_builtins.str]] = None,
+                 query_ids: Optional[Sequence[_builtins.str]] = None,
                  query_tags: Optional[Sequence[_builtins.str]] = None,
                  requests_per_seconds: Optional[Sequence[_builtins.str]] = None,
                  selectors: Optional[Sequence[_builtins.str]] = None,
                  services: Optional[Sequence[_builtins.str]] = None,
                  slos: Optional[Sequence[_builtins.str]] = None,
+                 sources: Optional[Sequence[_builtins.str]] = None,
                  statuses: Optional[Sequence[_builtins.str]] = None,
                  target_hostnames: Optional[Sequence[_builtins.str]] = None,
                  target_ips: Optional[Sequence[_builtins.str]] = None,
                  target_zone_names: Optional[Sequence[_builtins.str]] = None,
                  token_ids: Optional[Sequence[_builtins.str]] = None,
+                 total_spend_dollars: Optional[Sequence[_builtins.str]] = None,
                  traffic_exclusions: Optional[Sequence[_builtins.str]] = None,
                  tunnel_ids: Optional[Sequence[_builtins.str]] = None,
                  tunnel_names: Optional[Sequence[_builtins.str]] = None,
@@ -32019,12 +32235,18 @@ class NotificationPolicyFilters(dict):
         :param Sequence[_builtins.str] affected_locations: Used for configuring radar_notification
         :param Sequence[_builtins.str] airport_codes: Used for configuring maintenance*event*notification
         :param Sequence[_builtins.str] alert_trigger_preferences: Usage depends on specific alert type
+        :param Sequence[_builtins.str] alert_trigger_preferences_long_windows: Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+        :param Sequence[_builtins.str] alert_trigger_preferences_minimum_thresholds: Usage depends on specific alert type. Takes at most one value, a number as a string.
+        :param Sequence[_builtins.str] alert_trigger_preferences_operators: Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `<` unless alert*trigger*preferences is threshold.
+        :param Sequence[_builtins.str] alert_trigger_preferences_short_windows: Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
         :param Sequence[_builtins.str] alert_trigger_preferences_values: Usage depends on specific alert type
+        :param Sequence[_builtins.str] check_ids: Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
         :param Sequence[_builtins.str] enableds: Used for configuring load*balancing*pool*enablement*alert
         :param Sequence[_builtins.str] environments: Used for configuring pages*event*alert
         :param Sequence[_builtins.str] event_sources: Used for configuring load*balancing*health_alert
         :param Sequence[_builtins.str] event_types: Usage depends on specific alert type
         :param Sequence[_builtins.str] events: Used for configuring pages*event*alert
+        :param Sequence[_builtins.str] execution_intervals: Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum. Removing it from the configuration while nothing else changes keeps the stored value.
         :param Sequence[_builtins.str] group_bies: Usage depends on specific alert type
         :param Sequence[_builtins.str] health_check_ids: Used for configuring health*check*status_notification
         :param Sequence[_builtins.str] incident_impacts: Used for configuring incident_alert
@@ -32041,16 +32263,19 @@ class NotificationPolicyFilters(dict):
         :param Sequence[_builtins.str] products: Used for configuring billing*usage*alert
         :param Sequence[_builtins.str] project_ids: Used for configuring pages*event*alert
         :param Sequence[_builtins.str] protocols: Used for configuring advanced*ddos*attack*l4*alert
+        :param Sequence[_builtins.str] query_ids: Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
         :param Sequence[_builtins.str] query_tags: Usage depends on specific alert type
         :param Sequence[_builtins.str] requests_per_seconds: Used for configuring advanced*ddos*attack*l7*alert
         :param Sequence[_builtins.str] selectors: Usage depends on specific alert type
         :param Sequence[_builtins.str] services: Used for configuring clickhouse*alert*fw*ent*anomaly
         :param Sequence[_builtins.str] slos: Usage depends on specific alert type
+        :param Sequence[_builtins.str] sources: Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
         :param Sequence[_builtins.str] statuses: Used for configuring health*check*status_notification
         :param Sequence[_builtins.str] target_hostnames: Used for configuring advanced*ddos*attack*l7*alert
         :param Sequence[_builtins.str] target_ips: Used for configuring advanced*ddos*attack*l4*alert
         :param Sequence[_builtins.str] target_zone_names: Used for configuring advanced*ddos*attack*l7*alert
         :param Sequence[_builtins.str] token_ids: Access service token IDs to include for expiring*service*token_alert. Omit this property to include all current and future service tokens.
+        :param Sequence[_builtins.str] total_spend_dollars: Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
         :param Sequence[_builtins.str] traffic_exclusions: Used for configuring traffic*anomalies*alert
         :param Sequence[_builtins.str] tunnel_ids: Used for configuring tunnel*health*event
         :param Sequence[_builtins.str] tunnel_names: Usage depends on specific alert type
@@ -32070,8 +32295,18 @@ class NotificationPolicyFilters(dict):
             pulumi.set(__self__, "airport_codes", airport_codes)
         if alert_trigger_preferences is not None:
             pulumi.set(__self__, "alert_trigger_preferences", alert_trigger_preferences)
+        if alert_trigger_preferences_long_windows is not None:
+            pulumi.set(__self__, "alert_trigger_preferences_long_windows", alert_trigger_preferences_long_windows)
+        if alert_trigger_preferences_minimum_thresholds is not None:
+            pulumi.set(__self__, "alert_trigger_preferences_minimum_thresholds", alert_trigger_preferences_minimum_thresholds)
+        if alert_trigger_preferences_operators is not None:
+            pulumi.set(__self__, "alert_trigger_preferences_operators", alert_trigger_preferences_operators)
+        if alert_trigger_preferences_short_windows is not None:
+            pulumi.set(__self__, "alert_trigger_preferences_short_windows", alert_trigger_preferences_short_windows)
         if alert_trigger_preferences_values is not None:
             pulumi.set(__self__, "alert_trigger_preferences_values", alert_trigger_preferences_values)
+        if check_ids is not None:
+            pulumi.set(__self__, "check_ids", check_ids)
         if enableds is not None:
             pulumi.set(__self__, "enableds", enableds)
         if environments is not None:
@@ -32082,6 +32317,8 @@ class NotificationPolicyFilters(dict):
             pulumi.set(__self__, "event_types", event_types)
         if events is not None:
             pulumi.set(__self__, "events", events)
+        if execution_intervals is not None:
+            pulumi.set(__self__, "execution_intervals", execution_intervals)
         if group_bies is not None:
             pulumi.set(__self__, "group_bies", group_bies)
         if health_check_ids is not None:
@@ -32114,6 +32351,8 @@ class NotificationPolicyFilters(dict):
             pulumi.set(__self__, "project_ids", project_ids)
         if protocols is not None:
             pulumi.set(__self__, "protocols", protocols)
+        if query_ids is not None:
+            pulumi.set(__self__, "query_ids", query_ids)
         if query_tags is not None:
             pulumi.set(__self__, "query_tags", query_tags)
         if requests_per_seconds is not None:
@@ -32124,6 +32363,8 @@ class NotificationPolicyFilters(dict):
             pulumi.set(__self__, "services", services)
         if slos is not None:
             pulumi.set(__self__, "slos", slos)
+        if sources is not None:
+            pulumi.set(__self__, "sources", sources)
         if statuses is not None:
             pulumi.set(__self__, "statuses", statuses)
         if target_hostnames is not None:
@@ -32134,6 +32375,8 @@ class NotificationPolicyFilters(dict):
             pulumi.set(__self__, "target_zone_names", target_zone_names)
         if token_ids is not None:
             pulumi.set(__self__, "token_ids", token_ids)
+        if total_spend_dollars is not None:
+            pulumi.set(__self__, "total_spend_dollars", total_spend_dollars)
         if traffic_exclusions is not None:
             pulumi.set(__self__, "traffic_exclusions", traffic_exclusions)
         if tunnel_ids is not None:
@@ -32196,12 +32439,52 @@ class NotificationPolicyFilters(dict):
         return pulumi.get(self, "alert_trigger_preferences")
 
     @_builtins.property
+    @pulumi.getter(name="alertTriggerPreferencesLongWindows")
+    def alert_trigger_preferences_long_windows(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+        """
+        return pulumi.get(self, "alert_trigger_preferences_long_windows")
+
+    @_builtins.property
+    @pulumi.getter(name="alertTriggerPreferencesMinimumThresholds")
+    def alert_trigger_preferences_minimum_thresholds(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Usage depends on specific alert type. Takes at most one value, a number as a string.
+        """
+        return pulumi.get(self, "alert_trigger_preferences_minimum_thresholds")
+
+    @_builtins.property
+    @pulumi.getter(name="alertTriggerPreferencesOperators")
+    def alert_trigger_preferences_operators(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `<` unless alert*trigger*preferences is threshold.
+        """
+        return pulumi.get(self, "alert_trigger_preferences_operators")
+
+    @_builtins.property
+    @pulumi.getter(name="alertTriggerPreferencesShortWindows")
+    def alert_trigger_preferences_short_windows(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+        """
+        return pulumi.get(self, "alert_trigger_preferences_short_windows")
+
+    @_builtins.property
     @pulumi.getter(name="alertTriggerPreferencesValues")
     def alert_trigger_preferences_values(self) -> Optional[Sequence[_builtins.str]]:
         """
         Usage depends on specific alert type
         """
         return pulumi.get(self, "alert_trigger_preferences_values")
+
+    @_builtins.property
+    @pulumi.getter(name="checkIds")
+    def check_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+        """
+        return pulumi.get(self, "check_ids")
 
     @_builtins.property
     @pulumi.getter
@@ -32242,6 +32525,14 @@ class NotificationPolicyFilters(dict):
         Used for configuring pages*event*alert
         """
         return pulumi.get(self, "events")
+
+    @_builtins.property
+    @pulumi.getter(name="executionIntervals")
+    def execution_intervals(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum. Removing it from the configuration while nothing else changes keeps the stored value.
+        """
+        return pulumi.get(self, "execution_intervals")
 
     @_builtins.property
     @pulumi.getter(name="groupBies")
@@ -32372,6 +32663,14 @@ class NotificationPolicyFilters(dict):
         return pulumi.get(self, "protocols")
 
     @_builtins.property
+    @pulumi.getter(name="queryIds")
+    def query_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+        """
+        return pulumi.get(self, "query_ids")
+
+    @_builtins.property
     @pulumi.getter(name="queryTags")
     def query_tags(self) -> Optional[Sequence[_builtins.str]]:
         """
@@ -32413,6 +32712,14 @@ class NotificationPolicyFilters(dict):
 
     @_builtins.property
     @pulumi.getter
+    def sources(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+        """
+        return pulumi.get(self, "sources")
+
+    @_builtins.property
+    @pulumi.getter
     def statuses(self) -> Optional[Sequence[_builtins.str]]:
         """
         Used for configuring health*check*status_notification
@@ -32450,6 +32757,14 @@ class NotificationPolicyFilters(dict):
         Access service token IDs to include for expiring*service*token_alert. Omit this property to include all current and future service tokens.
         """
         return pulumi.get(self, "token_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="totalSpendDollars")
+    def total_spend_dollars(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+        """
+        return pulumi.get(self, "total_spend_dollars")
 
     @_builtins.property
     @pulumi.getter(name="trafficExclusions")
@@ -38443,6 +38758,51 @@ class PipelineSinkSchemaField(dict):
 
 
 @pulumi.output_type
+class PipelineSinkUsedBy(dict):
+    def __init__(__self__, *,
+                 href: Optional[_builtins.str] = None,
+                 id: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str href: Indicates the API URL of the pipeline.
+        :param _builtins.str id: Indicates the unique identifier of the pipeline.
+        :param _builtins.str type: Indicates the type of resource using this sink.
+               Available values: "pipeline".
+        """
+        if href is not None:
+            pulumi.set(__self__, "href", href)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def href(self) -> Optional[_builtins.str]:
+        """
+        Indicates the API URL of the pipeline.
+        """
+        return pulumi.get(self, "href")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.str]:
+        """
+        Indicates the unique identifier of the pipeline.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Indicates the type of resource using this sink.
+        Available values: "pipeline".
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
 class PipelineStreamFormat(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -41224,22 +41584,41 @@ class RiskBehaviorBehaviors(dict):
 
     def __init__(__self__, *,
                  enabled: _builtins.bool,
-                 risk_level: _builtins.str):
+                 points: Optional[_builtins.int] = None,
+                 risk_level: Optional[_builtins.str] = None):
         """
-        :param _builtins.str risk_level: Available values: "info", "low", "medium", "high".
+        :param _builtins.bool enabled: Whether the behavior counts toward the risk score.
+        :param _builtins.int points: Risk score points of the behavior. A null value is the same as an omitted value.
+        :param _builtins.str risk_level: Risk level of a behavior or an event.
+               Available values: "info", "low", "medium", "high".
         """
         pulumi.set(__self__, "enabled", enabled)
-        pulumi.set(__self__, "risk_level", risk_level)
+        if points is not None:
+            pulumi.set(__self__, "points", points)
+        if risk_level is not None:
+            pulumi.set(__self__, "risk_level", risk_level)
 
     @_builtins.property
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
+        """
+        Whether the behavior counts toward the risk score.
+        """
         return pulumi.get(self, "enabled")
 
     @_builtins.property
-    @pulumi.getter(name="riskLevel")
-    def risk_level(self) -> _builtins.str:
+    @pulumi.getter
+    def points(self) -> Optional[_builtins.int]:
         """
+        Risk score points of the behavior. A null value is the same as an omitted value.
+        """
+        return pulumi.get(self, "points")
+
+    @_builtins.property
+    @pulumi.getter(name="riskLevel")
+    def risk_level(self) -> Optional[_builtins.str]:
+        """
+        Risk level of a behavior or an event.
         Available values: "info", "low", "medium", "high".
         """
         return pulumi.get(self, "risk_level")
@@ -46743,6 +47122,7 @@ class TeamsAccountSettings(dict):
                  inspection: Optional['outputs.TeamsAccountSettingsInspection'] = None,
                  max_ttl_secs: Optional[_builtins.int] = None,
                  protocol_detection: Optional['outputs.TeamsAccountSettingsProtocolDetection'] = None,
+                 regions: Optional[Mapping[str, 'outputs.TeamsAccountSettingsRegions']] = None,
                  sandbox: Optional['outputs.TeamsAccountSettingsSandbox'] = None,
                  tls_decrypt: Optional['outputs.TeamsAccountSettingsTlsDecrypt'] = None):
         """
@@ -46759,6 +47139,7 @@ class TeamsAccountSettings(dict):
         :param 'TeamsAccountSettingsInspectionArgs' inspection: Define the proxy inspection mode.
         :param _builtins.int max_ttl_secs: Account-level cap on DNS response TTLs, in seconds. Gateway rewrites DNS responses so returned record TTLs do not exceed this value. Null means no cap. Each DNS location can inherit, override, or disable it through the location `max_ttl` setting.
         :param 'TeamsAccountSettingsProtocolDetectionArgs' protocol_detection: Specify whether to detect protocols from the initial bytes of client traffic.
+        :param Mapping[str, 'TeamsAccountSettingsRegionsArgs'] regions: Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
         :param 'TeamsAccountSettingsSandboxArgs' sandbox: Specify whether to enable the sandbox.
         :param 'TeamsAccountSettingsTlsDecryptArgs' tls_decrypt: Specify whether to inspect encrypted HTTP traffic.
         """
@@ -46788,6 +47169,8 @@ class TeamsAccountSettings(dict):
             pulumi.set(__self__, "max_ttl_secs", max_ttl_secs)
         if protocol_detection is not None:
             pulumi.set(__self__, "protocol_detection", protocol_detection)
+        if regions is not None:
+            pulumi.set(__self__, "regions", regions)
         if sandbox is not None:
             pulumi.set(__self__, "sandbox", sandbox)
         if tls_decrypt is not None:
@@ -46897,6 +47280,14 @@ class TeamsAccountSettings(dict):
         Specify whether to detect protocols from the initial bytes of client traffic.
         """
         return pulumi.get(self, "protocol_detection")
+
+    @_builtins.property
+    @pulumi.getter
+    def regions(self) -> Optional[Mapping[str, 'outputs.TeamsAccountSettingsRegions']]:
+        """
+        Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+        """
+        return pulumi.get(self, "regions")
 
     @_builtins.property
     @pulumi.getter
@@ -47604,7 +47995,7 @@ class TeamsAccountSettingsInspection(dict):
     def __init__(__self__, *,
                  mode: Optional[_builtins.str] = None):
         """
-        :param _builtins.str mode: Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+        :param _builtins.str mode: Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
                Available values: "static", "dynamic".
         """
         if mode is not None:
@@ -47614,7 +48005,7 @@ class TeamsAccountSettingsInspection(dict):
     @pulumi.getter
     def mode(self) -> Optional[_builtins.str]:
         """
-        Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+        Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
         Available values: "static", "dynamic".
         """
         return pulumi.get(self, "mode")
@@ -47635,6 +48026,91 @@ class TeamsAccountSettingsProtocolDetection(dict):
     def enabled(self) -> Optional[_builtins.bool]:
         """
         Specify whether to detect protocols from the initial bytes of client traffic.
+        """
+        return pulumi.get(self, "enabled")
+
+
+@pulumi.output_type
+class TeamsAccountSettingsRegions(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tlsDecrypt":
+            suggest = "tls_decrypt"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TeamsAccountSettingsRegions. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TeamsAccountSettingsRegions.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TeamsAccountSettingsRegions.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 certificate: Optional['outputs.TeamsAccountSettingsRegionsCertificate'] = None,
+                 tls_decrypt: Optional['outputs.TeamsAccountSettingsRegionsTlsDecrypt'] = None):
+        """
+        :param 'TeamsAccountSettingsRegionsCertificateArgs' certificate: Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+        :param 'TeamsAccountSettingsRegionsTlsDecryptArgs' tls_decrypt: Specify whether to inspect encrypted HTTP traffic.
+        """
+        if certificate is not None:
+            pulumi.set(__self__, "certificate", certificate)
+        if tls_decrypt is not None:
+            pulumi.set(__self__, "tls_decrypt", tls_decrypt)
+
+    @_builtins.property
+    @pulumi.getter
+    def certificate(self) -> Optional['outputs.TeamsAccountSettingsRegionsCertificate']:
+        """
+        Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+        """
+        return pulumi.get(self, "certificate")
+
+    @_builtins.property
+    @pulumi.getter(name="tlsDecrypt")
+    def tls_decrypt(self) -> Optional['outputs.TeamsAccountSettingsRegionsTlsDecrypt']:
+        """
+        Specify whether to inspect encrypted HTTP traffic.
+        """
+        return pulumi.get(self, "tls_decrypt")
+
+
+@pulumi.output_type
+class TeamsAccountSettingsRegionsCertificate(dict):
+    def __init__(__self__, *,
+                 id: _builtins.str):
+        """
+        :param _builtins.str id: Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+        """
+        pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+        """
+        return pulumi.get(self, "id")
+
+
+@pulumi.output_type
+class TeamsAccountSettingsRegionsTlsDecrypt(dict):
+    def __init__(__self__, *,
+                 enabled: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool enabled: Specify whether to inspect encrypted HTTP traffic.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Specify whether to inspect encrypted HTTP traffic.
         """
         return pulumi.get(self, "enabled")
 
@@ -48058,7 +48534,7 @@ class TeamsRuleExpiration(dict):
                  duration: Optional[_builtins.int] = None,
                  expired: Optional[_builtins.bool] = None):
         """
-        :param _builtins.str expires_at: Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
+        :param _builtins.str expires_at: Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
         :param _builtins.int duration: Defines the default duration a policy active in minutes. Must set in order to use the `reset_expiration` endpoint on this rule.
         :param _builtins.bool expired: Indicates whether the policy is expired.
         """
@@ -48072,7 +48548,7 @@ class TeamsRuleExpiration(dict):
     @pulumi.getter(name="expiresAt")
     def expires_at(self) -> _builtins.str:
         """
-        Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
+        Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
         """
         return pulumi.get(self, "expires_at")
 
@@ -51140,6 +51616,8 @@ class WorkerObservability(dict):
         suggest = None
         if key == "headSamplingRate":
             suggest = "head_sampling_rate"
+        elif key == "redactQueryString":
+            suggest = "redact_query_string"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in WorkerObservability. Access the value via the '{suggest}' property getter instead.")
@@ -51153,18 +51631,24 @@ class WorkerObservability(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 agents: Optional['outputs.WorkerObservabilityAgents'] = None,
                  enabled: Optional[_builtins.bool] = None,
                  head_sampling_rate: Optional[_builtins.float] = None,
                  issues: Optional['outputs.WorkerObservabilityIssues'] = None,
                  logs: Optional['outputs.WorkerObservabilityLogs'] = None,
+                 redact_query_string: Optional[_builtins.bool] = None,
                  traces: Optional['outputs.WorkerObservabilityTraces'] = None):
         """
+        :param 'WorkerObservabilityAgentsArgs' agents: Agents observability settings for the Worker.
         :param _builtins.bool enabled: Whether observability is enabled for the Worker.
         :param _builtins.float head_sampling_rate: The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
         :param 'WorkerObservabilityIssuesArgs' issues: Real-time Issues settings for the Worker.
         :param 'WorkerObservabilityLogsArgs' logs: Log settings for the Worker.
+        :param _builtins.bool redact_query_string: Whether query strings are removed from request URLs in logs and traces.
         :param 'WorkerObservabilityTracesArgs' traces: Trace settings for the Worker.
         """
+        if agents is not None:
+            pulumi.set(__self__, "agents", agents)
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
         if head_sampling_rate is not None:
@@ -51173,8 +51657,18 @@ class WorkerObservability(dict):
             pulumi.set(__self__, "issues", issues)
         if logs is not None:
             pulumi.set(__self__, "logs", logs)
+        if redact_query_string is not None:
+            pulumi.set(__self__, "redact_query_string", redact_query_string)
         if traces is not None:
             pulumi.set(__self__, "traces", traces)
+
+    @_builtins.property
+    @pulumi.getter
+    def agents(self) -> Optional['outputs.WorkerObservabilityAgents']:
+        """
+        Agents observability settings for the Worker.
+        """
+        return pulumi.get(self, "agents")
 
     @_builtins.property
     @pulumi.getter
@@ -51209,12 +51703,80 @@ class WorkerObservability(dict):
         return pulumi.get(self, "logs")
 
     @_builtins.property
+    @pulumi.getter(name="redactQueryString")
+    def redact_query_string(self) -> Optional[_builtins.bool]:
+        """
+        Whether query strings are removed from request URLs in logs and traces.
+        """
+        return pulumi.get(self, "redact_query_string")
+
+    @_builtins.property
     @pulumi.getter
     def traces(self) -> Optional['outputs.WorkerObservabilityTraces']:
         """
         Trace settings for the Worker.
         """
         return pulumi.get(self, "traces")
+
+
+@pulumi.output_type
+class WorkerObservabilityAgents(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "headSamplingRate":
+            suggest = "head_sampling_rate"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in WorkerObservabilityAgents. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        WorkerObservabilityAgents.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        WorkerObservabilityAgents.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enabled: Optional[_builtins.bool] = None,
+                 head_sampling_rate: Optional[_builtins.float] = None,
+                 persist: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool enabled: Whether Agents observability is enabled for the Worker.
+        :param _builtins.float head_sampling_rate: The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+        :param _builtins.bool persist: Whether Agents observability data is persisted for the Worker.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if head_sampling_rate is not None:
+            pulumi.set(__self__, "head_sampling_rate", head_sampling_rate)
+        if persist is not None:
+            pulumi.set(__self__, "persist", persist)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether Agents observability is enabled for the Worker.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="headSamplingRate")
+    def head_sampling_rate(self) -> Optional[_builtins.float]:
+        """
+        The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+        """
+        return pulumi.get(self, "head_sampling_rate")
+
+    @_builtins.property
+    @pulumi.getter
+    def persist(self) -> Optional[_builtins.bool]:
+        """
+        Whether Agents observability data is persisted for the Worker.
+        """
+        return pulumi.get(self, "persist")
 
 
 @pulumi.output_type
@@ -51662,6 +52224,7 @@ class WorkerPreviewsBaseConfigObservability(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 agents: Optional['outputs.WorkerPreviewsBaseConfigObservabilityAgents'] = None,
                  enabled: Optional[_builtins.bool] = None,
                  head_sampling_rate: Optional[_builtins.float] = None,
                  issues: Optional['outputs.WorkerPreviewsBaseConfigObservabilityIssues'] = None,
@@ -51669,6 +52232,7 @@ class WorkerPreviewsBaseConfigObservability(dict):
                  redact_query_string: Optional[_builtins.bool] = None,
                  traces: Optional['outputs.WorkerPreviewsBaseConfigObservabilityTraces'] = None):
         """
+        :param 'WorkerPreviewsBaseConfigObservabilityAgentsArgs' agents: Agents observability settings for the Worker.
         :param _builtins.bool enabled: Whether observability is enabled for the Worker.
         :param _builtins.float head_sampling_rate: The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
         :param 'WorkerPreviewsBaseConfigObservabilityIssuesArgs' issues: Real-time Issues settings for the Worker.
@@ -51676,6 +52240,8 @@ class WorkerPreviewsBaseConfigObservability(dict):
         :param _builtins.bool redact_query_string: Whether query strings are removed from request URLs in logs and traces.
         :param 'WorkerPreviewsBaseConfigObservabilityTracesArgs' traces: Trace settings for the Worker.
         """
+        if agents is not None:
+            pulumi.set(__self__, "agents", agents)
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
         if head_sampling_rate is not None:
@@ -51688,6 +52254,14 @@ class WorkerPreviewsBaseConfigObservability(dict):
             pulumi.set(__self__, "redact_query_string", redact_query_string)
         if traces is not None:
             pulumi.set(__self__, "traces", traces)
+
+    @_builtins.property
+    @pulumi.getter
+    def agents(self) -> Optional['outputs.WorkerPreviewsBaseConfigObservabilityAgents']:
+        """
+        Agents observability settings for the Worker.
+        """
+        return pulumi.get(self, "agents")
 
     @_builtins.property
     @pulumi.getter
@@ -51736,6 +52310,66 @@ class WorkerPreviewsBaseConfigObservability(dict):
         Trace settings for the Worker.
         """
         return pulumi.get(self, "traces")
+
+
+@pulumi.output_type
+class WorkerPreviewsBaseConfigObservabilityAgents(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "headSamplingRate":
+            suggest = "head_sampling_rate"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in WorkerPreviewsBaseConfigObservabilityAgents. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        WorkerPreviewsBaseConfigObservabilityAgents.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        WorkerPreviewsBaseConfigObservabilityAgents.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enabled: Optional[_builtins.bool] = None,
+                 head_sampling_rate: Optional[_builtins.float] = None,
+                 persist: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool enabled: Whether Agents observability is enabled for the Worker.
+        :param _builtins.float head_sampling_rate: The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+        :param _builtins.bool persist: Whether Agents observability data is persisted for the Worker.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if head_sampling_rate is not None:
+            pulumi.set(__self__, "head_sampling_rate", head_sampling_rate)
+        if persist is not None:
+            pulumi.set(__self__, "persist", persist)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether Agents observability is enabled for the Worker.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="headSamplingRate")
+    def head_sampling_rate(self) -> Optional[_builtins.float]:
+        """
+        The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+        """
+        return pulumi.get(self, "head_sampling_rate")
+
+    @_builtins.property
+    @pulumi.getter
+    def persist(self) -> Optional[_builtins.bool]:
+        """
+        Whether Agents observability data is persisted for the Worker.
+        """
+        return pulumi.get(self, "persist")
 
 
 @pulumi.output_type
@@ -52854,7 +53488,7 @@ class WorkerScriptBinding(dict):
         """
         :param _builtins.str name: A JavaScript variable name for the binding.
         :param _builtins.str type: The kind of resource that the binding provides.
-               Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network".
+               Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network", "worker_loader".
         :param _builtins.str algorithm: Algorithm-specific key parameters. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#algorithm).
         :param Sequence[_builtins.str] allowed_destination_addresses: List of allowed destination addresses.
         :param Sequence[_builtins.str] allowed_sender_addresses: List of allowed sender addresses.
@@ -53000,7 +53634,7 @@ class WorkerScriptBinding(dict):
     def type(self) -> _builtins.str:
         """
         The kind of resource that the binding provides.
-        Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network".
+        Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network", "worker_loader".
         """
         return pulumi.get(self, "type")
 
@@ -53346,10 +53980,10 @@ class WorkerScriptBinding(dict):
 @pulumi.output_type
 class WorkerScriptBindingOutbound(dict):
     def __init__(__self__, *,
-                 params: Optional[Sequence[_builtins.str]] = None,
+                 params: Optional[Sequence['outputs.WorkerScriptBindingOutboundParam']] = None,
                  worker: Optional['outputs.WorkerScriptBindingOutboundWorker'] = None):
         """
-        :param Sequence[_builtins.str] params: Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
+        :param Sequence['WorkerScriptBindingOutboundParamArgs'] params: Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
         :param 'WorkerScriptBindingOutboundWorkerArgs' worker: Outbound worker.
         """
         if params is not None:
@@ -53359,7 +53993,7 @@ class WorkerScriptBindingOutbound(dict):
 
     @_builtins.property
     @pulumi.getter
-    def params(self) -> Optional[Sequence[_builtins.str]]:
+    def params(self) -> Optional[Sequence['outputs.WorkerScriptBindingOutboundParam']]:
         """
         Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
         """
@@ -53375,18 +54009,48 @@ class WorkerScriptBindingOutbound(dict):
 
 
 @pulumi.output_type
+class WorkerScriptBindingOutboundParam(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str):
+        """
+        :param _builtins.str name: Name of the parameter.
+        """
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the parameter.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
 class WorkerScriptBindingOutboundWorker(dict):
     def __init__(__self__, *,
+                 entrypoint: Optional[_builtins.str] = None,
                  environment: Optional[_builtins.str] = None,
                  service: Optional[_builtins.str] = None):
         """
+        :param _builtins.str entrypoint: Entrypoint to invoke on the outbound worker.
         :param _builtins.str environment: Environment of the outbound worker.
         :param _builtins.str service: Name of the outbound worker.
         """
+        if entrypoint is not None:
+            pulumi.set(__self__, "entrypoint", entrypoint)
         if environment is not None:
             pulumi.set(__self__, "environment", environment)
         if service is not None:
             pulumi.set(__self__, "service", service)
+
+    @_builtins.property
+    @pulumi.getter
+    def entrypoint(self) -> Optional[_builtins.str]:
+        """
+        Entrypoint to invoke on the outbound worker.
+        """
+        return pulumi.get(self, "entrypoint")
 
     @_builtins.property
     @pulumi.getter
@@ -54223,6 +54887,8 @@ class WorkerScriptObservability(dict):
         suggest = None
         if key == "headSamplingRate":
             suggest = "head_sampling_rate"
+        elif key == "redactQueryString":
+            suggest = "redact_query_string"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in WorkerScriptObservability. Access the value via the '{suggest}' property getter instead.")
@@ -54237,24 +54903,32 @@ class WorkerScriptObservability(dict):
 
     def __init__(__self__, *,
                  enabled: _builtins.bool,
+                 agents: Optional['outputs.WorkerScriptObservabilityAgents'] = None,
                  head_sampling_rate: Optional[_builtins.float] = None,
                  issues: Optional['outputs.WorkerScriptObservabilityIssues'] = None,
                  logs: Optional['outputs.WorkerScriptObservabilityLogs'] = None,
+                 redact_query_string: Optional[_builtins.bool] = None,
                  traces: Optional['outputs.WorkerScriptObservabilityTraces'] = None):
         """
         :param _builtins.bool enabled: Whether observability is enabled for the Worker.
+        :param 'WorkerScriptObservabilityAgentsArgs' agents: Agents observability settings for the Worker.
         :param _builtins.float head_sampling_rate: The sampling rate for incoming requests. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
         :param 'WorkerScriptObservabilityIssuesArgs' issues: Real-time Issues settings for the Worker.
         :param 'WorkerScriptObservabilityLogsArgs' logs: Log settings for the Worker.
+        :param _builtins.bool redact_query_string: Whether query strings are removed from request URLs in logs and traces.
         :param 'WorkerScriptObservabilityTracesArgs' traces: Trace settings for the Worker.
         """
         pulumi.set(__self__, "enabled", enabled)
+        if agents is not None:
+            pulumi.set(__self__, "agents", agents)
         if head_sampling_rate is not None:
             pulumi.set(__self__, "head_sampling_rate", head_sampling_rate)
         if issues is not None:
             pulumi.set(__self__, "issues", issues)
         if logs is not None:
             pulumi.set(__self__, "logs", logs)
+        if redact_query_string is not None:
+            pulumi.set(__self__, "redact_query_string", redact_query_string)
         if traces is not None:
             pulumi.set(__self__, "traces", traces)
 
@@ -54265,6 +54939,14 @@ class WorkerScriptObservability(dict):
         Whether observability is enabled for the Worker.
         """
         return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def agents(self) -> Optional['outputs.WorkerScriptObservabilityAgents']:
+        """
+        Agents observability settings for the Worker.
+        """
+        return pulumi.get(self, "agents")
 
     @_builtins.property
     @pulumi.getter(name="headSamplingRate")
@@ -54291,12 +54973,80 @@ class WorkerScriptObservability(dict):
         return pulumi.get(self, "logs")
 
     @_builtins.property
+    @pulumi.getter(name="redactQueryString")
+    def redact_query_string(self) -> Optional[_builtins.bool]:
+        """
+        Whether query strings are removed from request URLs in logs and traces.
+        """
+        return pulumi.get(self, "redact_query_string")
+
+    @_builtins.property
     @pulumi.getter
     def traces(self) -> Optional['outputs.WorkerScriptObservabilityTraces']:
         """
         Trace settings for the Worker.
         """
         return pulumi.get(self, "traces")
+
+
+@pulumi.output_type
+class WorkerScriptObservabilityAgents(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "headSamplingRate":
+            suggest = "head_sampling_rate"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in WorkerScriptObservabilityAgents. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        WorkerScriptObservabilityAgents.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        WorkerScriptObservabilityAgents.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enabled: Optional[_builtins.bool] = None,
+                 head_sampling_rate: Optional[_builtins.float] = None,
+                 persist: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool enabled: Whether Agents observability is enabled for the Worker.
+        :param _builtins.float head_sampling_rate: The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head*sampling*rate.
+        :param _builtins.bool persist: Whether Agents observability data is persisted for the Worker.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if head_sampling_rate is not None:
+            pulumi.set(__self__, "head_sampling_rate", head_sampling_rate)
+        if persist is not None:
+            pulumi.set(__self__, "persist", persist)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether Agents observability is enabled for the Worker.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="headSamplingRate")
+    def head_sampling_rate(self) -> Optional[_builtins.float]:
+        """
+        The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head*sampling*rate.
+        """
+        return pulumi.get(self, "head_sampling_rate")
+
+    @_builtins.property
+    @pulumi.getter
+    def persist(self) -> Optional[_builtins.bool]:
+        """
+        Whether Agents observability data is persisted for the Worker.
+        """
+        return pulumi.get(self, "persist")
 
 
 @pulumi.output_type
@@ -54577,14 +55327,15 @@ class WorkerScriptPlacement(dict):
                  status: Optional[_builtins.str] = None,
                  targets: Optional[Sequence['outputs.WorkerScriptPlacementTarget']] = None):
         """
-        :param _builtins.str host: TCP host and port for targeted placement.
-        :param _builtins.str hostname: HTTP hostname for targeted placement.
+        :param _builtins.str host: Not supported: setting it fails validation. Use mode='targeted' and target = [{ host = "db.example.com:5432" }] instead.
+        :param _builtins.str hostname: Not supported: setting it fails validation. Use mode='targeted' and target = [{ hostname = "api.example.com" }] instead.
         :param _builtins.str last_analyzed_at: The last time the script was analyzed for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-        :param _builtins.str mode: Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-        :param _builtins.str region: Cloud region for targeted placement in format 'provider:region'.
+        :param _builtins.str mode: Placement mode. "smart" enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). "targeted" runs the Worker near the one entry in target, which is required.
+               Available values: "smart", "targeted".
+        :param _builtins.str region: Not supported: setting it fails validation. Use mode='targeted' and target = [{ region = "aws:us-east-1" }] instead.
         :param _builtins.str status: Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-               Available values: "SUCCESS", "UNSUPPORTED_APPLICATION", "INSUFFICIENT_INVOCATIONS".
-        :param Sequence['WorkerScriptPlacementTargetArgs'] targets: Array of placement targets (currently limited to single target).
+               Available values: "SUCCESS", "UNSUPPORTED*APPLICATION", "INSUFFICIENT*INVOCATIONS".
+        :param Sequence['WorkerScriptPlacementTargetArgs'] targets: Array of placement targets (currently limited to single target). Requires mode='targeted'.
         """
         if host is not None:
             pulumi.set(__self__, "host", host)
@@ -54605,7 +55356,7 @@ class WorkerScriptPlacement(dict):
     @pulumi.getter
     def host(self) -> Optional[_builtins.str]:
         """
-        TCP host and port for targeted placement.
+        Not supported: setting it fails validation. Use mode='targeted' and target = [{ host = "db.example.com:5432" }] instead.
         """
         return pulumi.get(self, "host")
 
@@ -54613,7 +55364,7 @@ class WorkerScriptPlacement(dict):
     @pulumi.getter
     def hostname(self) -> Optional[_builtins.str]:
         """
-        HTTP hostname for targeted placement.
+        Not supported: setting it fails validation. Use mode='targeted' and target = [{ hostname = "api.example.com" }] instead.
         """
         return pulumi.get(self, "hostname")
 
@@ -54629,7 +55380,8 @@ class WorkerScriptPlacement(dict):
     @pulumi.getter
     def mode(self) -> Optional[_builtins.str]:
         """
-        Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
+        Placement mode. "smart" enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). "targeted" runs the Worker near the one entry in target, which is required.
+        Available values: "smart", "targeted".
         """
         return pulumi.get(self, "mode")
 
@@ -54637,7 +55389,7 @@ class WorkerScriptPlacement(dict):
     @pulumi.getter
     def region(self) -> Optional[_builtins.str]:
         """
-        Cloud region for targeted placement in format 'provider:region'.
+        Not supported: setting it fails validation. Use mode='targeted' and target = [{ region = "aws:us-east-1" }] instead.
         """
         return pulumi.get(self, "region")
 
@@ -54646,7 +55398,7 @@ class WorkerScriptPlacement(dict):
     def status(self) -> Optional[_builtins.str]:
         """
         Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-        Available values: "SUCCESS", "UNSUPPORTED_APPLICATION", "INSUFFICIENT_INVOCATIONS".
+        Available values: "SUCCESS", "UNSUPPORTED*APPLICATION", "INSUFFICIENT*INVOCATIONS".
         """
         return pulumi.get(self, "status")
 
@@ -54654,7 +55406,7 @@ class WorkerScriptPlacement(dict):
     @pulumi.getter
     def targets(self) -> Optional[Sequence['outputs.WorkerScriptPlacementTarget']]:
         """
-        Array of placement targets (currently limited to single target).
+        Array of placement targets (currently limited to single target). Requires mode='targeted'.
         """
         return pulumi.get(self, "targets")
 
@@ -57869,7 +58621,7 @@ class WorkersScriptBinding(dict):
         """
         :param _builtins.str name: A JavaScript variable name for the binding.
         :param _builtins.str type: The kind of resource that the binding provides.
-               Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network".
+               Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network", "worker_loader".
         :param _builtins.str algorithm: Algorithm-specific key parameters. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#algorithm).
         :param Sequence[_builtins.str] allowed_destination_addresses: List of allowed destination addresses.
         :param Sequence[_builtins.str] allowed_sender_addresses: List of allowed sender addresses.
@@ -58015,7 +58767,7 @@ class WorkersScriptBinding(dict):
     def type(self) -> _builtins.str:
         """
         The kind of resource that the binding provides.
-        Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network".
+        Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network", "worker_loader".
         """
         return pulumi.get(self, "type")
 
@@ -58361,10 +59113,10 @@ class WorkersScriptBinding(dict):
 @pulumi.output_type
 class WorkersScriptBindingOutbound(dict):
     def __init__(__self__, *,
-                 params: Optional[Sequence[_builtins.str]] = None,
+                 params: Optional[Sequence['outputs.WorkersScriptBindingOutboundParam']] = None,
                  worker: Optional['outputs.WorkersScriptBindingOutboundWorker'] = None):
         """
-        :param Sequence[_builtins.str] params: Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
+        :param Sequence['WorkersScriptBindingOutboundParamArgs'] params: Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
         :param 'WorkersScriptBindingOutboundWorkerArgs' worker: Outbound worker.
         """
         if params is not None:
@@ -58374,7 +59126,7 @@ class WorkersScriptBindingOutbound(dict):
 
     @_builtins.property
     @pulumi.getter
-    def params(self) -> Optional[Sequence[_builtins.str]]:
+    def params(self) -> Optional[Sequence['outputs.WorkersScriptBindingOutboundParam']]:
         """
         Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
         """
@@ -58390,18 +59142,48 @@ class WorkersScriptBindingOutbound(dict):
 
 
 @pulumi.output_type
+class WorkersScriptBindingOutboundParam(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str):
+        """
+        :param _builtins.str name: Name of the parameter.
+        """
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the parameter.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
 class WorkersScriptBindingOutboundWorker(dict):
     def __init__(__self__, *,
+                 entrypoint: Optional[_builtins.str] = None,
                  environment: Optional[_builtins.str] = None,
                  service: Optional[_builtins.str] = None):
         """
+        :param _builtins.str entrypoint: Entrypoint to invoke on the outbound worker.
         :param _builtins.str environment: Environment of the outbound worker.
         :param _builtins.str service: Name of the outbound worker.
         """
+        if entrypoint is not None:
+            pulumi.set(__self__, "entrypoint", entrypoint)
         if environment is not None:
             pulumi.set(__self__, "environment", environment)
         if service is not None:
             pulumi.set(__self__, "service", service)
+
+    @_builtins.property
+    @pulumi.getter
+    def entrypoint(self) -> Optional[_builtins.str]:
+        """
+        Entrypoint to invoke on the outbound worker.
+        """
+        return pulumi.get(self, "entrypoint")
 
     @_builtins.property
     @pulumi.getter
@@ -59238,6 +60020,8 @@ class WorkersScriptObservability(dict):
         suggest = None
         if key == "headSamplingRate":
             suggest = "head_sampling_rate"
+        elif key == "redactQueryString":
+            suggest = "redact_query_string"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in WorkersScriptObservability. Access the value via the '{suggest}' property getter instead.")
@@ -59252,24 +60036,32 @@ class WorkersScriptObservability(dict):
 
     def __init__(__self__, *,
                  enabled: _builtins.bool,
+                 agents: Optional['outputs.WorkersScriptObservabilityAgents'] = None,
                  head_sampling_rate: Optional[_builtins.float] = None,
                  issues: Optional['outputs.WorkersScriptObservabilityIssues'] = None,
                  logs: Optional['outputs.WorkersScriptObservabilityLogs'] = None,
+                 redact_query_string: Optional[_builtins.bool] = None,
                  traces: Optional['outputs.WorkersScriptObservabilityTraces'] = None):
         """
         :param _builtins.bool enabled: Whether observability is enabled for the Worker.
+        :param 'WorkersScriptObservabilityAgentsArgs' agents: Agents observability settings for the Worker.
         :param _builtins.float head_sampling_rate: The sampling rate for incoming requests. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
         :param 'WorkersScriptObservabilityIssuesArgs' issues: Real-time Issues settings for the Worker.
         :param 'WorkersScriptObservabilityLogsArgs' logs: Log settings for the Worker.
+        :param _builtins.bool redact_query_string: Whether query strings are removed from request URLs in logs and traces.
         :param 'WorkersScriptObservabilityTracesArgs' traces: Trace settings for the Worker.
         """
         pulumi.set(__self__, "enabled", enabled)
+        if agents is not None:
+            pulumi.set(__self__, "agents", agents)
         if head_sampling_rate is not None:
             pulumi.set(__self__, "head_sampling_rate", head_sampling_rate)
         if issues is not None:
             pulumi.set(__self__, "issues", issues)
         if logs is not None:
             pulumi.set(__self__, "logs", logs)
+        if redact_query_string is not None:
+            pulumi.set(__self__, "redact_query_string", redact_query_string)
         if traces is not None:
             pulumi.set(__self__, "traces", traces)
 
@@ -59280,6 +60072,14 @@ class WorkersScriptObservability(dict):
         Whether observability is enabled for the Worker.
         """
         return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def agents(self) -> Optional['outputs.WorkersScriptObservabilityAgents']:
+        """
+        Agents observability settings for the Worker.
+        """
+        return pulumi.get(self, "agents")
 
     @_builtins.property
     @pulumi.getter(name="headSamplingRate")
@@ -59306,12 +60106,80 @@ class WorkersScriptObservability(dict):
         return pulumi.get(self, "logs")
 
     @_builtins.property
+    @pulumi.getter(name="redactQueryString")
+    def redact_query_string(self) -> Optional[_builtins.bool]:
+        """
+        Whether query strings are removed from request URLs in logs and traces.
+        """
+        return pulumi.get(self, "redact_query_string")
+
+    @_builtins.property
     @pulumi.getter
     def traces(self) -> Optional['outputs.WorkersScriptObservabilityTraces']:
         """
         Trace settings for the Worker.
         """
         return pulumi.get(self, "traces")
+
+
+@pulumi.output_type
+class WorkersScriptObservabilityAgents(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "headSamplingRate":
+            suggest = "head_sampling_rate"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in WorkersScriptObservabilityAgents. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        WorkersScriptObservabilityAgents.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        WorkersScriptObservabilityAgents.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enabled: Optional[_builtins.bool] = None,
+                 head_sampling_rate: Optional[_builtins.float] = None,
+                 persist: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool enabled: Whether Agents observability is enabled for the Worker.
+        :param _builtins.float head_sampling_rate: The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head*sampling*rate.
+        :param _builtins.bool persist: Whether Agents observability data is persisted for the Worker.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if head_sampling_rate is not None:
+            pulumi.set(__self__, "head_sampling_rate", head_sampling_rate)
+        if persist is not None:
+            pulumi.set(__self__, "persist", persist)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether Agents observability is enabled for the Worker.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="headSamplingRate")
+    def head_sampling_rate(self) -> Optional[_builtins.float]:
+        """
+        The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head*sampling*rate.
+        """
+        return pulumi.get(self, "head_sampling_rate")
+
+    @_builtins.property
+    @pulumi.getter
+    def persist(self) -> Optional[_builtins.bool]:
+        """
+        Whether Agents observability data is persisted for the Worker.
+        """
+        return pulumi.get(self, "persist")
 
 
 @pulumi.output_type
@@ -59592,14 +60460,15 @@ class WorkersScriptPlacement(dict):
                  status: Optional[_builtins.str] = None,
                  targets: Optional[Sequence['outputs.WorkersScriptPlacementTarget']] = None):
         """
-        :param _builtins.str host: TCP host and port for targeted placement.
-        :param _builtins.str hostname: HTTP hostname for targeted placement.
+        :param _builtins.str host: Not supported: setting it fails validation. Use mode='targeted' and target = [{ host = "db.example.com:5432" }] instead.
+        :param _builtins.str hostname: Not supported: setting it fails validation. Use mode='targeted' and target = [{ hostname = "api.example.com" }] instead.
         :param _builtins.str last_analyzed_at: The last time the script was analyzed for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-        :param _builtins.str mode: Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-        :param _builtins.str region: Cloud region for targeted placement in format 'provider:region'.
+        :param _builtins.str mode: Placement mode. "smart" enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). "targeted" runs the Worker near the one entry in target, which is required.
+               Available values: "smart", "targeted".
+        :param _builtins.str region: Not supported: setting it fails validation. Use mode='targeted' and target = [{ region = "aws:us-east-1" }] instead.
         :param _builtins.str status: Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-               Available values: "SUCCESS", "UNSUPPORTED_APPLICATION", "INSUFFICIENT_INVOCATIONS".
-        :param Sequence['WorkersScriptPlacementTargetArgs'] targets: Array of placement targets (currently limited to single target).
+               Available values: "SUCCESS", "UNSUPPORTED*APPLICATION", "INSUFFICIENT*INVOCATIONS".
+        :param Sequence['WorkersScriptPlacementTargetArgs'] targets: Array of placement targets (currently limited to single target). Requires mode='targeted'.
         """
         if host is not None:
             pulumi.set(__self__, "host", host)
@@ -59620,7 +60489,7 @@ class WorkersScriptPlacement(dict):
     @pulumi.getter
     def host(self) -> Optional[_builtins.str]:
         """
-        TCP host and port for targeted placement.
+        Not supported: setting it fails validation. Use mode='targeted' and target = [{ host = "db.example.com:5432" }] instead.
         """
         return pulumi.get(self, "host")
 
@@ -59628,7 +60497,7 @@ class WorkersScriptPlacement(dict):
     @pulumi.getter
     def hostname(self) -> Optional[_builtins.str]:
         """
-        HTTP hostname for targeted placement.
+        Not supported: setting it fails validation. Use mode='targeted' and target = [{ hostname = "api.example.com" }] instead.
         """
         return pulumi.get(self, "hostname")
 
@@ -59644,7 +60513,8 @@ class WorkersScriptPlacement(dict):
     @pulumi.getter
     def mode(self) -> Optional[_builtins.str]:
         """
-        Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
+        Placement mode. "smart" enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). "targeted" runs the Worker near the one entry in target, which is required.
+        Available values: "smart", "targeted".
         """
         return pulumi.get(self, "mode")
 
@@ -59652,7 +60522,7 @@ class WorkersScriptPlacement(dict):
     @pulumi.getter
     def region(self) -> Optional[_builtins.str]:
         """
-        Cloud region for targeted placement in format 'provider:region'.
+        Not supported: setting it fails validation. Use mode='targeted' and target = [{ region = "aws:us-east-1" }] instead.
         """
         return pulumi.get(self, "region")
 
@@ -59661,7 +60531,7 @@ class WorkersScriptPlacement(dict):
     def status(self) -> Optional[_builtins.str]:
         """
         Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-        Available values: "SUCCESS", "UNSUPPORTED_APPLICATION", "INSUFFICIENT_INVOCATIONS".
+        Available values: "SUCCESS", "UNSUPPORTED*APPLICATION", "INSUFFICIENT*INVOCATIONS".
         """
         return pulumi.get(self, "status")
 
@@ -59669,7 +60539,7 @@ class WorkersScriptPlacement(dict):
     @pulumi.getter
     def targets(self) -> Optional[Sequence['outputs.WorkersScriptPlacementTarget']]:
         """
-        Array of placement targets (currently limited to single target).
+        Array of placement targets (currently limited to single target). Requires mode='targeted'.
         """
         return pulumi.get(self, "targets")
 
@@ -60612,6 +61482,7 @@ class ZeroTrustAccessApplicationDestination(dict):
                  hostname: Optional[_builtins.str] = None,
                  l4_protocol: Optional[_builtins.str] = None,
                  mcp_server_id: Optional[_builtins.str] = None,
+                 overrides: Optional[Sequence['outputs.ZeroTrustAccessApplicationDestinationOverride']] = None,
                  port_range: Optional[_builtins.str] = None,
                  type: Optional[_builtins.str] = None,
                  uri: Optional[_builtins.str] = None,
@@ -60623,6 +61494,7 @@ class ZeroTrustAccessApplicationDestination(dict):
         :param _builtins.str l4_protocol: The L4 protocol of the destination. When omitted, both UDP and TCP traffic will match.
                Available values: "tcp", "udp".
         :param _builtins.str mcp_server_id: A MCP server id configured in ai-controls. Access will secure the MCP server if accessed through a MCP portal.
+        :param Sequence['ZeroTrustAccessApplicationDestinationOverrideArgs'] overrides: Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
         :param _builtins.str port_range: The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
         :param _builtins.str type: Available values: "public", "private", "via*mcp*server*portal", "worker", "preview*worker", "all*workers", "all*preview_workers".
         :param _builtins.str uri: The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
@@ -60637,6 +61509,8 @@ class ZeroTrustAccessApplicationDestination(dict):
             pulumi.set(__self__, "l4_protocol", l4_protocol)
         if mcp_server_id is not None:
             pulumi.set(__self__, "mcp_server_id", mcp_server_id)
+        if overrides is not None:
+            pulumi.set(__self__, "overrides", overrides)
         if port_range is not None:
             pulumi.set(__self__, "port_range", port_range)
         if type is not None:
@@ -60682,6 +61556,14 @@ class ZeroTrustAccessApplicationDestination(dict):
         return pulumi.get(self, "mcp_server_id")
 
     @_builtins.property
+    @pulumi.getter
+    def overrides(self) -> Optional[Sequence['outputs.ZeroTrustAccessApplicationDestinationOverride']]:
+        """
+        Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+        """
+        return pulumi.get(self, "overrides")
+
+    @_builtins.property
     @pulumi.getter(name="portRange")
     def port_range(self) -> Optional[_builtins.str]:
         """
@@ -60720,6 +61602,54 @@ class ZeroTrustAccessApplicationDestination(dict):
         The ID of the Cloudflare Worker to protect with Access. Required when type is `worker` or `preview_worker`.
         """
         return pulumi.get(self, "worker_id")
+
+
+@pulumi.output_type
+class ZeroTrustAccessApplicationDestinationOverride(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "pathPattern":
+            suggest = "path_pattern"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ZeroTrustAccessApplicationDestinationOverride. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ZeroTrustAccessApplicationDestinationOverride.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ZeroTrustAccessApplicationDestinationOverride.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 behavior: _builtins.str,
+                 path_pattern: _builtins.str):
+        """
+        :param _builtins.str behavior: The behavior to apply to matching requests.
+               Available value: "public".
+        :param _builtins.str path_pattern: The request path pattern to match. Wildcards (`*`) are supported, but each path segment may have at most one wildcard. Unlike the `uri` in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+        """
+        pulumi.set(__self__, "behavior", behavior)
+        pulumi.set(__self__, "path_pattern", path_pattern)
+
+    @_builtins.property
+    @pulumi.getter
+    def behavior(self) -> _builtins.str:
+        """
+        The behavior to apply to matching requests.
+        Available value: "public".
+        """
+        return pulumi.get(self, "behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="pathPattern")
+    def path_pattern(self) -> _builtins.str:
+        """
+        The request path pattern to match. Wildcards (`*`) are supported, but each path segment may have at most one wildcard. Unlike the `uri` in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+        """
+        return pulumi.get(self, "path_pattern")
 
 
 @pulumi.output_type
@@ -61100,6 +62030,8 @@ class ZeroTrustAccessApplicationPolicy(dict):
             suggest = "connection_rules"
         elif key == "mfaConfig":
             suggest = "mfa_config"
+        elif key == "sessionDuration":
+            suggest = "session_duration"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in ZeroTrustAccessApplicationPolicy. Access the value via the '{suggest}' property getter instead.")
@@ -61121,7 +62053,8 @@ class ZeroTrustAccessApplicationPolicy(dict):
                  mfa_config: Optional['outputs.ZeroTrustAccessApplicationPolicyMfaConfig'] = None,
                  name: Optional[_builtins.str] = None,
                  precedence: Optional[_builtins.int] = None,
-                 requires: Optional[Sequence['outputs.ZeroTrustAccessApplicationPolicyRequire']] = None):
+                 requires: Optional[Sequence['outputs.ZeroTrustAccessApplicationPolicyRequire']] = None,
+                 session_duration: Optional[_builtins.str] = None):
         """
         :param 'ZeroTrustAccessApplicationPolicyConnectionRulesArgs' connection_rules: The rules that define how users may connect to the targets secured by your application.
         :param _builtins.str decision: The action Access will take if a user matches this policy. Infrastructure application policies can only use the Allow action.
@@ -61133,6 +62066,7 @@ class ZeroTrustAccessApplicationPolicy(dict):
         :param _builtins.str name: The name of the Access policy.
         :param _builtins.int precedence: The order of execution for this policy. Must be unique for each policy within an app.
         :param Sequence['ZeroTrustAccessApplicationPolicyRequireArgs'] requires: Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules.
+        :param _builtins.str session_duration: The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application's `session_duration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
         """
         if connection_rules is not None:
             pulumi.set(__self__, "connection_rules", connection_rules)
@@ -61152,6 +62086,8 @@ class ZeroTrustAccessApplicationPolicy(dict):
             pulumi.set(__self__, "precedence", precedence)
         if requires is not None:
             pulumi.set(__self__, "requires", requires)
+        if session_duration is not None:
+            pulumi.set(__self__, "session_duration", session_duration)
 
     @_builtins.property
     @pulumi.getter(name="connectionRules")
@@ -61225,6 +62161,14 @@ class ZeroTrustAccessApplicationPolicy(dict):
         Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules.
         """
         return pulumi.get(self, "requires")
+
+    @_builtins.property
+    @pulumi.getter(name="sessionDuration")
+    def session_duration(self) -> Optional[_builtins.str]:
+        """
+        The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application's `session_duration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
+        """
+        return pulumi.get(self, "session_duration")
 
 
 @pulumi.output_type
@@ -69448,6 +70392,8 @@ class ZeroTrustAccessIdentityProviderConfig(dict):
             suggest = "login_page_auto_prompt"
         elif key == "maxSsoUrlLength":
             suggest = "max_sso_url_length"
+        elif key == "metadataUrl":
+            suggest = "metadata_url"
         elif key == "oktaAccount":
             suggest = "okta_account"
         elif key == "oneloginAccount":
@@ -69504,6 +70450,7 @@ class ZeroTrustAccessIdentityProviderConfig(dict):
                  issuer_url: Optional[_builtins.str] = None,
                  login_page_auto_prompt: Optional[_builtins.bool] = None,
                  max_sso_url_length: Optional[_builtins.int] = None,
+                 metadata_url: Optional[_builtins.str] = None,
                  okta_account: Optional[_builtins.str] = None,
                  onelogin_account: Optional[_builtins.str] = None,
                  ping_env_id: Optional[_builtins.str] = None,
@@ -69545,7 +70492,7 @@ class ZeroTrustAccessIdentityProviderConfig(dict):
                Note: Requires `saml_certificate_set_id` to be set when `true`.
         :param _builtins.bool force_authn: Asks the IdP to reauthenticate the user for each SAML authentication request.
         :param Sequence['ZeroTrustAccessIdentityProviderConfigHeaderAttributeArgs'] header_attributes: Add a list of attribute names that will be returned in the response header from the Access callback.
-        :param Sequence[_builtins.str] idp_public_certs: X509 certificate to verify the signature in the SAML authentication response
+        :param Sequence[_builtins.str] idp_public_certs: X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadata_url`.
         :param _builtins.str issuer_url: The issuer URL from the Duo Generic OIDC Relying Party metadata.
                
                IdP Entity ID or Issuer URL
@@ -69554,6 +70501,7 @@ class ZeroTrustAccessIdentityProviderConfig(dict):
                When the constructed SSO URL would exceed this length, the RelayState
                is stored server-side and a short nonce is passed to the IdP instead.
                Set this if your IdP enforces a URL length limit.
+        :param _builtins.str metadata_url: HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idp_public_certs`.
         :param _builtins.str okta_account: Your okta account url
         :param _builtins.str onelogin_account: Your OneLogin account url
         :param _builtins.str ping_env_id: Your PingOne environment identifier
@@ -69612,6 +70560,8 @@ class ZeroTrustAccessIdentityProviderConfig(dict):
             pulumi.set(__self__, "login_page_auto_prompt", login_page_auto_prompt)
         if max_sso_url_length is not None:
             pulumi.set(__self__, "max_sso_url_length", max_sso_url_length)
+        if metadata_url is not None:
+            pulumi.set(__self__, "metadata_url", metadata_url)
         if okta_account is not None:
             pulumi.set(__self__, "okta_account", okta_account)
         if onelogin_account is not None:
@@ -69789,7 +70739,7 @@ class ZeroTrustAccessIdentityProviderConfig(dict):
     @pulumi.getter(name="idpPublicCerts")
     def idp_public_certs(self) -> Optional[Sequence[_builtins.str]]:
         """
-        X509 certificate to verify the signature in the SAML authentication response
+        X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadata_url`.
         """
         return pulumi.get(self, "idp_public_certs")
 
@@ -69821,6 +70771,14 @@ class ZeroTrustAccessIdentityProviderConfig(dict):
         Set this if your IdP enforces a URL length limit.
         """
         return pulumi.get(self, "max_sso_url_length")
+
+    @_builtins.property
+    @pulumi.getter(name="metadataUrl")
+    def metadata_url(self) -> Optional[_builtins.str]:
+        """
+        HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idp_public_certs`.
+        """
+        return pulumi.get(self, "metadata_url")
 
     @_builtins.property
     @pulumi.getter(name="oktaAccount")
@@ -75548,8 +76506,8 @@ class ZeroTrustDeviceCustomProfileLocalDomainFallbackDomain(dict):
                  dns_servers: Optional[Sequence[_builtins.str]] = None):
         """
         :param _builtins.str suffix: The domain suffix to match when resolving locally.
-        :param _builtins.str description: A description of the fallback domain, displayed in the client UI.
-        :param Sequence[_builtins.str] dns_servers: A list of IP addresses to handle domain resolution.
+        :param _builtins.str description: A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
+        :param Sequence[_builtins.str] dns_servers: A list of IP addresses to handle domain resolution. Null is treated as an empty list.
         """
         pulumi.set(__self__, "suffix", suffix)
         if description is not None:
@@ -75569,7 +76527,7 @@ class ZeroTrustDeviceCustomProfileLocalDomainFallbackDomain(dict):
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
         """
-        A description of the fallback domain, displayed in the client UI.
+        A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
         """
         return pulumi.get(self, "description")
 
@@ -75577,7 +76535,7 @@ class ZeroTrustDeviceCustomProfileLocalDomainFallbackDomain(dict):
     @pulumi.getter(name="dnsServers")
     def dns_servers(self) -> Optional[Sequence[_builtins.str]]:
         """
-        A list of IP addresses to handle domain resolution.
+        A list of IP addresses to handle domain resolution. Null is treated as an empty list.
         """
         return pulumi.get(self, "dns_servers")
 
@@ -75972,8 +76930,8 @@ class ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain(dict):
                  dns_servers: Optional[Sequence[_builtins.str]] = None):
         """
         :param _builtins.str suffix: The domain suffix to match when resolving locally.
-        :param _builtins.str description: A description of the fallback domain, displayed in the client UI.
-        :param Sequence[_builtins.str] dns_servers: A list of IP addresses to handle domain resolution.
+        :param _builtins.str description: A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
+        :param Sequence[_builtins.str] dns_servers: A list of IP addresses to handle domain resolution. Null is treated as an empty list.
         """
         pulumi.set(__self__, "suffix", suffix)
         if description is not None:
@@ -75993,7 +76951,7 @@ class ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain(dict):
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
         """
-        A description of the fallback domain, displayed in the client UI.
+        A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
         """
         return pulumi.get(self, "description")
 
@@ -76001,7 +76959,7 @@ class ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomain(dict):
     @pulumi.getter(name="dnsServers")
     def dns_servers(self) -> Optional[Sequence[_builtins.str]]:
         """
-        A list of IP addresses to handle domain resolution.
+        A list of IP addresses to handle domain resolution. Null is treated as an empty list.
         """
         return pulumi.get(self, "dns_servers")
 
@@ -76040,18 +76998,20 @@ class ZeroTrustDeviceDefaultProfileServiceModeV2(dict):
 @pulumi.output_type
 class ZeroTrustDeviceDefaultProfileVirtualNetworks(dict):
     def __init__(__self__, *,
-                 alloweds: Sequence[_builtins.str],
-                 default: _builtins.str):
+                 alloweds: Optional[Sequence[_builtins.str]] = None,
+                 default: Optional[_builtins.str] = None):
         """
         :param Sequence[_builtins.str] alloweds: List of virtual network IDs the device is allowed to access. When virtual_networks is set, at least one entry is required.
         :param _builtins.str default: The default virtual network ID. Must be included in the `allowed` list.
         """
-        pulumi.set(__self__, "alloweds", alloweds)
-        pulumi.set(__self__, "default", default)
+        if alloweds is not None:
+            pulumi.set(__self__, "alloweds", alloweds)
+        if default is not None:
+            pulumi.set(__self__, "default", default)
 
     @_builtins.property
     @pulumi.getter
-    def alloweds(self) -> Sequence[_builtins.str]:
+    def alloweds(self) -> Optional[Sequence[_builtins.str]]:
         """
         List of virtual network IDs the device is allowed to access. When virtual_networks is set, at least one entry is required.
         """
@@ -76059,7 +77019,7 @@ class ZeroTrustDeviceDefaultProfileVirtualNetworks(dict):
 
     @_builtins.property
     @pulumi.getter
-    def default(self) -> _builtins.str:
+    def default(self) -> Optional[_builtins.str]:
         """
         The default virtual network ID. Must be included in the `allowed` list.
         """
@@ -76484,7 +77444,7 @@ class ZeroTrustDevicePostureRuleInput(dict):
         :param _builtins.bool check_private_key: Confirm the certificate was not imported from another device. We recommend keeping this enabled unless the certificate was deployed without a private key.
         :param _builtins.str cn: Common Name that is protected by the certificate.
         :param _builtins.str compliance_status: Compliance Status.
-               Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+               Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
         :param _builtins.str connection_id: Posture Integration ID.
         :param _builtins.str count_operator: Count Operator.
                Available values: "<", "<=", ">", ">=", "==".
@@ -76678,7 +77638,7 @@ class ZeroTrustDevicePostureRuleInput(dict):
     def compliance_status(self) -> Optional[_builtins.str]:
         """
         Compliance Status.
-        Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+        Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
         """
         return pulumi.get(self, "compliance_status")
 
@@ -79385,7 +80345,7 @@ class ZeroTrustGatewayPolicyExpiration(dict):
                  duration: Optional[_builtins.int] = None,
                  expired: Optional[_builtins.bool] = None):
         """
-        :param _builtins.str expires_at: Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
+        :param _builtins.str expires_at: Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
         :param _builtins.int duration: Defines the default duration a policy active in minutes. Must set in order to use the `reset_expiration` endpoint on this rule.
         :param _builtins.bool expired: Indicates whether the policy is expired.
         """
@@ -79399,7 +80359,7 @@ class ZeroTrustGatewayPolicyExpiration(dict):
     @pulumi.getter(name="expiresAt")
     def expires_at(self) -> _builtins.str:
         """
-        Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
+        Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
         """
         return pulumi.get(self, "expires_at")
 
@@ -80844,6 +81804,7 @@ class ZeroTrustGatewaySettingsSettings(dict):
                  inspection: Optional['outputs.ZeroTrustGatewaySettingsSettingsInspection'] = None,
                  max_ttl_secs: Optional[_builtins.int] = None,
                  protocol_detection: Optional['outputs.ZeroTrustGatewaySettingsSettingsProtocolDetection'] = None,
+                 regions: Optional[Mapping[str, 'outputs.ZeroTrustGatewaySettingsSettingsRegions']] = None,
                  sandbox: Optional['outputs.ZeroTrustGatewaySettingsSettingsSandbox'] = None,
                  tls_decrypt: Optional['outputs.ZeroTrustGatewaySettingsSettingsTlsDecrypt'] = None):
         """
@@ -80860,6 +81821,7 @@ class ZeroTrustGatewaySettingsSettings(dict):
         :param 'ZeroTrustGatewaySettingsSettingsInspectionArgs' inspection: Define the proxy inspection mode.
         :param _builtins.int max_ttl_secs: Account-level cap on DNS response TTLs, in seconds. Gateway rewrites DNS responses so returned record TTLs do not exceed this value. Null means no cap. Each DNS location can inherit, override, or disable it through the location `max_ttl` setting.
         :param 'ZeroTrustGatewaySettingsSettingsProtocolDetectionArgs' protocol_detection: Specify whether to detect protocols from the initial bytes of client traffic.
+        :param Mapping[str, 'ZeroTrustGatewaySettingsSettingsRegionsArgs'] regions: Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
         :param 'ZeroTrustGatewaySettingsSettingsSandboxArgs' sandbox: Specify whether to enable the sandbox.
         :param 'ZeroTrustGatewaySettingsSettingsTlsDecryptArgs' tls_decrypt: Specify whether to inspect encrypted HTTP traffic.
         """
@@ -80889,6 +81851,8 @@ class ZeroTrustGatewaySettingsSettings(dict):
             pulumi.set(__self__, "max_ttl_secs", max_ttl_secs)
         if protocol_detection is not None:
             pulumi.set(__self__, "protocol_detection", protocol_detection)
+        if regions is not None:
+            pulumi.set(__self__, "regions", regions)
         if sandbox is not None:
             pulumi.set(__self__, "sandbox", sandbox)
         if tls_decrypt is not None:
@@ -80998,6 +81962,14 @@ class ZeroTrustGatewaySettingsSettings(dict):
         Specify whether to detect protocols from the initial bytes of client traffic.
         """
         return pulumi.get(self, "protocol_detection")
+
+    @_builtins.property
+    @pulumi.getter
+    def regions(self) -> Optional[Mapping[str, 'outputs.ZeroTrustGatewaySettingsSettingsRegions']]:
+        """
+        Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+        """
+        return pulumi.get(self, "regions")
 
     @_builtins.property
     @pulumi.getter
@@ -81705,7 +82677,7 @@ class ZeroTrustGatewaySettingsSettingsInspection(dict):
     def __init__(__self__, *,
                  mode: Optional[_builtins.str] = None):
         """
-        :param _builtins.str mode: Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+        :param _builtins.str mode: Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
                Available values: "static", "dynamic".
         """
         if mode is not None:
@@ -81715,7 +82687,7 @@ class ZeroTrustGatewaySettingsSettingsInspection(dict):
     @pulumi.getter
     def mode(self) -> Optional[_builtins.str]:
         """
-        Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+        Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
         Available values: "static", "dynamic".
         """
         return pulumi.get(self, "mode")
@@ -81736,6 +82708,91 @@ class ZeroTrustGatewaySettingsSettingsProtocolDetection(dict):
     def enabled(self) -> Optional[_builtins.bool]:
         """
         Specify whether to detect protocols from the initial bytes of client traffic.
+        """
+        return pulumi.get(self, "enabled")
+
+
+@pulumi.output_type
+class ZeroTrustGatewaySettingsSettingsRegions(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tlsDecrypt":
+            suggest = "tls_decrypt"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ZeroTrustGatewaySettingsSettingsRegions. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ZeroTrustGatewaySettingsSettingsRegions.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ZeroTrustGatewaySettingsSettingsRegions.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 certificate: Optional['outputs.ZeroTrustGatewaySettingsSettingsRegionsCertificate'] = None,
+                 tls_decrypt: Optional['outputs.ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt'] = None):
+        """
+        :param 'ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs' certificate: Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+        :param 'ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs' tls_decrypt: Specify whether to inspect encrypted HTTP traffic.
+        """
+        if certificate is not None:
+            pulumi.set(__self__, "certificate", certificate)
+        if tls_decrypt is not None:
+            pulumi.set(__self__, "tls_decrypt", tls_decrypt)
+
+    @_builtins.property
+    @pulumi.getter
+    def certificate(self) -> Optional['outputs.ZeroTrustGatewaySettingsSettingsRegionsCertificate']:
+        """
+        Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+        """
+        return pulumi.get(self, "certificate")
+
+    @_builtins.property
+    @pulumi.getter(name="tlsDecrypt")
+    def tls_decrypt(self) -> Optional['outputs.ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt']:
+        """
+        Specify whether to inspect encrypted HTTP traffic.
+        """
+        return pulumi.get(self, "tls_decrypt")
+
+
+@pulumi.output_type
+class ZeroTrustGatewaySettingsSettingsRegionsCertificate(dict):
+    def __init__(__self__, *,
+                 id: _builtins.str):
+        """
+        :param _builtins.str id: Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+        """
+        pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+        """
+        return pulumi.get(self, "id")
+
+
+@pulumi.output_type
+class ZeroTrustGatewaySettingsSettingsRegionsTlsDecrypt(dict):
+    def __init__(__self__, *,
+                 enabled: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool enabled: Specify whether to inspect encrypted HTTP traffic.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Specify whether to inspect encrypted HTTP traffic.
         """
         return pulumi.get(self, "enabled")
 
@@ -81865,8 +82922,8 @@ class ZeroTrustLocalFallbackDomainDomain(dict):
                  dns_servers: Optional[Sequence[_builtins.str]] = None):
         """
         :param _builtins.str suffix: The domain suffix to match when resolving locally.
-        :param _builtins.str description: A description of the fallback domain, displayed in the client UI.
-        :param Sequence[_builtins.str] dns_servers: A list of IP addresses to handle domain resolution.
+        :param _builtins.str description: A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
+        :param Sequence[_builtins.str] dns_servers: A list of IP addresses to handle domain resolution. Null is treated as an empty list.
         """
         pulumi.set(__self__, "suffix", suffix)
         if description is not None:
@@ -81886,7 +82943,7 @@ class ZeroTrustLocalFallbackDomainDomain(dict):
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
         """
-        A description of the fallback domain, displayed in the client UI.
+        A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
         """
         return pulumi.get(self, "description")
 
@@ -81894,7 +82951,7 @@ class ZeroTrustLocalFallbackDomainDomain(dict):
     @pulumi.getter(name="dnsServers")
     def dns_servers(self) -> Optional[Sequence[_builtins.str]]:
         """
-        A list of IP addresses to handle domain resolution.
+        A list of IP addresses to handle domain resolution. Null is treated as an empty list.
         """
         return pulumi.get(self, "dns_servers")
 
@@ -82293,22 +83350,41 @@ class ZeroTrustRiskBehaviorBehaviors(dict):
 
     def __init__(__self__, *,
                  enabled: _builtins.bool,
-                 risk_level: _builtins.str):
+                 points: Optional[_builtins.int] = None,
+                 risk_level: Optional[_builtins.str] = None):
         """
-        :param _builtins.str risk_level: Available values: "info", "low", "medium", "high".
+        :param _builtins.bool enabled: Whether the behavior counts toward the risk score.
+        :param _builtins.int points: Risk score points of the behavior. A null value is the same as an omitted value.
+        :param _builtins.str risk_level: Risk level of a behavior or an event.
+               Available values: "info", "low", "medium", "high".
         """
         pulumi.set(__self__, "enabled", enabled)
-        pulumi.set(__self__, "risk_level", risk_level)
+        if points is not None:
+            pulumi.set(__self__, "points", points)
+        if risk_level is not None:
+            pulumi.set(__self__, "risk_level", risk_level)
 
     @_builtins.property
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
+        """
+        Whether the behavior counts toward the risk score.
+        """
         return pulumi.get(self, "enabled")
 
     @_builtins.property
-    @pulumi.getter(name="riskLevel")
-    def risk_level(self) -> _builtins.str:
+    @pulumi.getter
+    def points(self) -> Optional[_builtins.int]:
         """
+        Risk score points of the behavior. A null value is the same as an omitted value.
+        """
+        return pulumi.get(self, "points")
+
+    @_builtins.property
+    @pulumi.getter(name="riskLevel")
+    def risk_level(self) -> Optional[_builtins.str]:
+        """
+        Risk level of a behavior or an event.
         Available values: "info", "low", "medium", "high".
         """
         return pulumi.get(self, "risk_level")
@@ -88797,7 +89873,7 @@ class GetAccountsResultResult(dict):
         :param _builtins.str id: Identifier
         :param 'GetAccountsResultLegacyFlagsArgs' legacy_flags: Legacy account flags.
         :param 'GetAccountsResultManagedByArgs' managed_by: Parent container details
-        :param _builtins.str name: Account name
+        :param _builtins.str name: Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes.
         :param 'GetAccountsResultSettingsArgs' settings: Account settings
         :param _builtins.str type: Available values: "standard", "enterprise".
         """
@@ -88845,7 +89921,7 @@ class GetAccountsResultResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Account name
+        Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes.
         """
         return pulumi.get(self, "name")
 
@@ -90182,6 +91258,7 @@ class GetAiGatewaysResultResult(dict):
                  fedramp_mode: _builtins.str,
                  guardrails: 'outputs.GetAiGatewaysResultGuardrailsResult',
                  id: _builtins.str,
+                 internal_id: _builtins.str,
                  is_default: _builtins.bool,
                  log_classification: _builtins.bool,
                  log_management: _builtins.int,
@@ -90189,6 +91266,7 @@ class GetAiGatewaysResultResult(dict):
                  logpush: _builtins.bool,
                  logpush_public_key: _builtins.str,
                  modified_at: _builtins.str,
+                 multiprovider_enabled: _builtins.bool,
                  otels: Sequence['outputs.GetAiGatewaysResultOtelResult'],
                  rate_limiting_interval: _builtins.int,
                  rate_limiting_limit: _builtins.int,
@@ -90209,7 +91287,9 @@ class GetAiGatewaysResultResult(dict):
         :param _builtins.str fedramp_mode: FedRAMP enforcement mode. "prefer" prioritizes compliant connectors but allows fallback. "require" strictly filters.
                Available values: "prefer", "require".
         :param _builtins.str id: Unique identifier of the AI Gateway within the account.
+        :param _builtins.str internal_id: Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
         :param _builtins.str log_management_strategy: Available values: "STOP*INSERTING", "DELETE*OLDEST".
+        :param _builtins.bool multiprovider_enabled: Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
         :param _builtins.str rate_limiting_technique: Available values: "fixed", "sliding".
         :param _builtins.str retry_backoff: Backoff strategy for retry delays
                Available values: "constant", "linear", "exponential".
@@ -90230,6 +91310,7 @@ class GetAiGatewaysResultResult(dict):
         pulumi.set(__self__, "fedramp_mode", fedramp_mode)
         pulumi.set(__self__, "guardrails", guardrails)
         pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "internal_id", internal_id)
         pulumi.set(__self__, "is_default", is_default)
         pulumi.set(__self__, "log_classification", log_classification)
         pulumi.set(__self__, "log_management", log_management)
@@ -90237,6 +91318,7 @@ class GetAiGatewaysResultResult(dict):
         pulumi.set(__self__, "logpush", logpush)
         pulumi.set(__self__, "logpush_public_key", logpush_public_key)
         pulumi.set(__self__, "modified_at", modified_at)
+        pulumi.set(__self__, "multiprovider_enabled", multiprovider_enabled)
         pulumi.set(__self__, "otels", otels)
         pulumi.set(__self__, "rate_limiting_interval", rate_limiting_interval)
         pulumi.set(__self__, "rate_limiting_limit", rate_limiting_limit)
@@ -90323,6 +91405,14 @@ class GetAiGatewaysResultResult(dict):
         return pulumi.get(self, "id")
 
     @_builtins.property
+    @pulumi.getter(name="internalId")
+    def internal_id(self) -> _builtins.str:
+        """
+        Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+        """
+        return pulumi.get(self, "internal_id")
+
+    @_builtins.property
     @pulumi.getter(name="isDefault")
     def is_default(self) -> _builtins.bool:
         return pulumi.get(self, "is_default")
@@ -90359,6 +91449,14 @@ class GetAiGatewaysResultResult(dict):
     @pulumi.getter(name="modifiedAt")
     def modified_at(self) -> _builtins.str:
         return pulumi.get(self, "modified_at")
+
+    @_builtins.property
+    @pulumi.getter(name="multiproviderEnabled")
+    def multiprovider_enabled(self) -> _builtins.bool:
+        """
+        Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+        """
+        return pulumi.get(self, "multiprovider_enabled")
 
     @_builtins.property
     @pulumi.getter
@@ -91245,21 +92343,32 @@ class GetAiSearchInstanceIndexMethodResult(dict):
 @pulumi.output_type
 class GetAiSearchInstanceIndexingOptionsResult(dict):
     def __init__(__self__, *,
+                 file_summary: _builtins.bool,
                  keyword_tokenizer: _builtins.str,
                  use_ocr: _builtins.bool):
         """
-        :param _builtins.str keyword_tokenizer: Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+        :param _builtins.bool file_summary: Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+        :param _builtins.str keyword_tokenizer: Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
                Available values: "porter", "trigram".
         :param _builtins.bool use_ocr: Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.
         """
+        pulumi.set(__self__, "file_summary", file_summary)
         pulumi.set(__self__, "keyword_tokenizer", keyword_tokenizer)
         pulumi.set(__self__, "use_ocr", use_ocr)
+
+    @_builtins.property
+    @pulumi.getter(name="fileSummary")
+    def file_summary(self) -> _builtins.bool:
+        """
+        Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+        """
+        return pulumi.get(self, "file_summary")
 
     @_builtins.property
     @pulumi.getter(name="keywordTokenizer")
     def keyword_tokenizer(self) -> _builtins.str:
         """
-        Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+        Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
         Available values: "porter", "trigram".
         """
         return pulumi.get(self, "keyword_tokenizer")
@@ -91553,20 +92662,31 @@ class GetAiSearchInstanceRetrievalOptionsBoostByResult(dict):
 @pulumi.output_type
 class GetAiSearchInstanceSourceParamsResult(dict):
     def __init__(__self__, *,
+                 d1: 'outputs.GetAiSearchInstanceSourceParamsD1Result',
                  exclude_items: Sequence[_builtins.str],
                  include_items: Sequence[_builtins.str],
                  prefix: _builtins.str,
                  r2_jurisdiction: _builtins.str,
                  web_crawler: 'outputs.GetAiSearchInstanceSourceParamsWebCrawlerResult'):
         """
+        :param 'GetAiSearchInstanceSourceParamsD1Args' d1: D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row's item key, `<id>.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
         :param Sequence[_builtins.str] exclude_items: List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
         :param Sequence[_builtins.str] include_items: List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it.
         """
+        pulumi.set(__self__, "d1", d1)
         pulumi.set(__self__, "exclude_items", exclude_items)
         pulumi.set(__self__, "include_items", include_items)
         pulumi.set(__self__, "prefix", prefix)
         pulumi.set(__self__, "r2_jurisdiction", r2_jurisdiction)
         pulumi.set(__self__, "web_crawler", web_crawler)
+
+    @_builtins.property
+    @pulumi.getter
+    def d1(self) -> 'outputs.GetAiSearchInstanceSourceParamsD1Result':
+        """
+        D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row's item key, `<id>.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+        """
+        return pulumi.get(self, "d1")
 
     @_builtins.property
     @pulumi.getter(name="excludeItems")
@@ -91598,6 +92718,37 @@ class GetAiSearchInstanceSourceParamsResult(dict):
     @pulumi.getter(name="webCrawler")
     def web_crawler(self) -> 'outputs.GetAiSearchInstanceSourceParamsWebCrawlerResult':
         return pulumi.get(self, "web_crawler")
+
+
+@pulumi.output_type
+class GetAiSearchInstanceSourceParamsD1Result(dict):
+    def __init__(__self__, *,
+                 query: _builtins.str,
+                 template: _builtins.str):
+        """
+        :param _builtins.str query: Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+        :param _builtins.str template: How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content*only renders the title and content (labelled fields only when there is no content); key*value renders every column as name: value; json renders every column as a JSON object.
+               Available values: "labelled", "content*only", "key*value", "json".
+        """
+        pulumi.set(__self__, "query", query)
+        pulumi.set(__self__, "template", template)
+
+    @_builtins.property
+    @pulumi.getter
+    def query(self) -> _builtins.str:
+        """
+        Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+        """
+        return pulumi.get(self, "query")
+
+    @_builtins.property
+    @pulumi.getter
+    def template(self) -> _builtins.str:
+        """
+        How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content*only renders the title and content (labelled fields only when there is no content); key*value renders every column as name: value; json renders every column as a JSON object.
+        Available values: "labelled", "content*only", "key*value", "json".
+        """
+        return pulumi.get(self, "template")
 
 
 @pulumi.output_type
@@ -91716,21 +92867,34 @@ class GetAiSearchInstanceSourceParamsWebCrawlerDiscoverOptionsResult(dict):
 @pulumi.output_type
 class GetAiSearchInstanceSourceParamsWebCrawlerParseOptionsResult(dict):
     def __init__(__self__, *,
+                 browser_rendering_wait_until: _builtins.str,
                  content_selectors: Sequence['outputs.GetAiSearchInstanceSourceParamsWebCrawlerParseOptionsContentSelectorResult'],
                  include_headers: Mapping[str, _builtins.str],
                  include_images: _builtins.bool,
                  specific_sitemaps: Sequence[_builtins.str],
                  use_browser_rendering: _builtins.bool):
         """
+        :param _builtins.str browser_rendering_wait_until: Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+               Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
         :param Sequence['GetAiSearchInstanceSourceParamsWebCrawlerParseOptionsContentSelectorArgs'] content_selectors: List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.
         :param Mapping[str, _builtins.str] include_headers: Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF.
         :param Sequence[_builtins.str] specific_sitemaps: List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'.
         """
+        pulumi.set(__self__, "browser_rendering_wait_until", browser_rendering_wait_until)
         pulumi.set(__self__, "content_selectors", content_selectors)
         pulumi.set(__self__, "include_headers", include_headers)
         pulumi.set(__self__, "include_images", include_images)
         pulumi.set(__self__, "specific_sitemaps", specific_sitemaps)
         pulumi.set(__self__, "use_browser_rendering", use_browser_rendering)
+
+    @_builtins.property
+    @pulumi.getter(name="browserRenderingWaitUntil")
+    def browser_rendering_wait_until(self) -> _builtins.str:
+        """
+        Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+        Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+        """
+        return pulumi.get(self, "browser_rendering_wait_until")
 
     @_builtins.property
     @pulumi.getter(name="contentSelectors")
@@ -91848,8 +93012,11 @@ class GetAiSearchInstancesResultResult(dict):
         :param _builtins.str cache_threshold: Available values: "super*strict*match", "close*enough", "flexible*friend", "anything_goes".
         :param _builtins.float cache_ttl: Available values: 600, 1800, 3600, 7200, 21600, 43200, 86400, 172800, 259200, 518400.
         :param _builtins.str fusion_method: Available values: "max", "rrf".
+        :param _builtins.bool summarization: Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        :param _builtins.str summarization_model: Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
         :param _builtins.float sync_interval: Available values: 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400.
-        :param _builtins.str type: Available values: "r2", "web-crawler".
+        :param _builtins.str system_prompt_index_summarization: Deprecated and has no effect. Use indexing*options.file*summary instead.
+        :param _builtins.str type: Available values: "r2", "web-crawler", "d1".
         """
         pulumi.set(__self__, "ai_gateway_id", ai_gateway_id)
         pulumi.set(__self__, "aisearch_model", aisearch_model)
@@ -92093,12 +93260,20 @@ class GetAiSearchInstancesResultResult(dict):
 
     @_builtins.property
     @pulumi.getter
+    @_utilities.deprecated("""This attribute is deprecated.""")
     def summarization(self) -> _builtins.bool:
+        """
+        Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        """
         return pulumi.get(self, "summarization")
 
     @_builtins.property
     @pulumi.getter(name="summarizationModel")
+    @_utilities.deprecated("""This attribute is deprecated.""")
     def summarization_model(self) -> _builtins.str:
+        """
+        Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing*options.file*summary instead.
+        """
         return pulumi.get(self, "summarization_model")
 
     @_builtins.property
@@ -92116,7 +93291,11 @@ class GetAiSearchInstancesResultResult(dict):
 
     @_builtins.property
     @pulumi.getter(name="systemPromptIndexSummarization")
+    @_utilities.deprecated("""This attribute is deprecated.""")
     def system_prompt_index_summarization(self) -> _builtins.str:
+        """
+        Deprecated and has no effect. Use indexing*options.file*summary instead.
+        """
         return pulumi.get(self, "system_prompt_index_summarization")
 
     @_builtins.property
@@ -92133,7 +93312,7 @@ class GetAiSearchInstancesResultResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Available values: "r2", "web-crawler".
+        Available values: "r2", "web-crawler", "d1".
         """
         return pulumi.get(self, "type")
 
@@ -92185,13 +93364,24 @@ class GetAiSearchInstancesResultIndexMethodResult(dict):
 @pulumi.output_type
 class GetAiSearchInstancesResultIndexingOptionsResult(dict):
     def __init__(__self__, *,
+                 file_summary: _builtins.bool,
                  keyword_tokenizer: _builtins.str,
                  use_ocr: _builtins.bool):
         """
+        :param _builtins.bool file_summary: Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
         :param _builtins.str keyword_tokenizer: Available values: "porter", "trigram".
         """
+        pulumi.set(__self__, "file_summary", file_summary)
         pulumi.set(__self__, "keyword_tokenizer", keyword_tokenizer)
         pulumi.set(__self__, "use_ocr", use_ocr)
+
+    @_builtins.property
+    @pulumi.getter(name="fileSummary")
+    def file_summary(self) -> _builtins.bool:
+        """
+        Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+        """
+        return pulumi.get(self, "file_summary")
 
     @_builtins.property
     @pulumi.getter(name="keywordTokenizer")
@@ -92458,16 +93648,29 @@ class GetAiSearchInstancesResultRetrievalOptionsBoostByResult(dict):
 @pulumi.output_type
 class GetAiSearchInstancesResultSourceParamsResult(dict):
     def __init__(__self__, *,
+                 d1: 'outputs.GetAiSearchInstancesResultSourceParamsD1Result',
                  exclude_items: Sequence[_builtins.str],
                  include_items: Sequence[_builtins.str],
                  prefix: _builtins.str,
                  r2_jurisdiction: _builtins.str,
                  web_crawler: 'outputs.GetAiSearchInstancesResultSourceParamsWebCrawlerResult'):
+        """
+        :param 'GetAiSearchInstancesResultSourceParamsD1Args' d1: D1 source configuration of a d1 instance.
+        """
+        pulumi.set(__self__, "d1", d1)
         pulumi.set(__self__, "exclude_items", exclude_items)
         pulumi.set(__self__, "include_items", include_items)
         pulumi.set(__self__, "prefix", prefix)
         pulumi.set(__self__, "r2_jurisdiction", r2_jurisdiction)
         pulumi.set(__self__, "web_crawler", web_crawler)
+
+    @_builtins.property
+    @pulumi.getter
+    def d1(self) -> 'outputs.GetAiSearchInstancesResultSourceParamsD1Result':
+        """
+        D1 source configuration of a d1 instance.
+        """
+        return pulumi.get(self, "d1")
 
     @_builtins.property
     @pulumi.getter(name="excludeItems")
@@ -92493,6 +93696,35 @@ class GetAiSearchInstancesResultSourceParamsResult(dict):
     @pulumi.getter(name="webCrawler")
     def web_crawler(self) -> 'outputs.GetAiSearchInstancesResultSourceParamsWebCrawlerResult':
         return pulumi.get(self, "web_crawler")
+
+
+@pulumi.output_type
+class GetAiSearchInstancesResultSourceParamsD1Result(dict):
+    def __init__(__self__, *,
+                 query: _builtins.str,
+                 template: _builtins.str):
+        """
+        :param _builtins.str query: Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+        :param _builtins.str template: How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content*only renders the title and content (labelled fields only when there is no content); key*value renders every column as name: value; json renders every column as a JSON object.
+        """
+        pulumi.set(__self__, "query", query)
+        pulumi.set(__self__, "template", template)
+
+    @_builtins.property
+    @pulumi.getter
+    def query(self) -> _builtins.str:
+        """
+        Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+        """
+        return pulumi.get(self, "query")
+
+    @_builtins.property
+    @pulumi.getter
+    def template(self) -> _builtins.str:
+        """
+        How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content*only renders the title and content (labelled fields only when there is no content); key*value renders every column as name: value; json renders every column as a JSON object.
+        """
+        return pulumi.get(self, "template")
 
 
 @pulumi.output_type
@@ -92587,16 +93819,29 @@ class GetAiSearchInstancesResultSourceParamsWebCrawlerDiscoverOptionsResult(dict
 @pulumi.output_type
 class GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsResult(dict):
     def __init__(__self__, *,
+                 browser_rendering_wait_until: _builtins.str,
                  content_selectors: Sequence['outputs.GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsContentSelectorResult'],
                  include_headers: Mapping[str, _builtins.str],
                  include_images: _builtins.bool,
                  specific_sitemaps: Sequence[_builtins.str],
                  use_browser_rendering: _builtins.bool):
+        """
+        :param _builtins.str browser_rendering_wait_until: Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+        """
+        pulumi.set(__self__, "browser_rendering_wait_until", browser_rendering_wait_until)
         pulumi.set(__self__, "content_selectors", content_selectors)
         pulumi.set(__self__, "include_headers", include_headers)
         pulumi.set(__self__, "include_images", include_images)
         pulumi.set(__self__, "specific_sitemaps", specific_sitemaps)
         pulumi.set(__self__, "use_browser_rendering", use_browser_rendering)
+
+    @_builtins.property
+    @pulumi.getter(name="browserRenderingWaitUntil")
+    def browser_rendering_wait_until(self) -> _builtins.str:
+        """
+        Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+        """
+        return pulumi.get(self, "browser_rendering_wait_until")
 
     @_builtins.property
     @pulumi.getter(name="contentSelectors")
@@ -100349,12 +101594,24 @@ class GetCustomSslsResultKeylessServerTunnelResult(dict):
 @pulumi.output_type
 class GetD1DatabaseFilterResult(dict):
     def __init__(__self__, *,
+                 fields: Optional[Sequence[_builtins.str]] = None,
                  name: Optional[_builtins.str] = None):
         """
+        :param Sequence[_builtins.str] fields: Comma-separated list of fields to include for each database. When omitted, every field except `recommendation_count` is returned.
         :param _builtins.str name: a database name to search for.
         """
+        if fields is not None:
+            pulumi.set(__self__, "fields", fields)
         if name is not None:
             pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def fields(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Comma-separated list of fields to include for each database. When omitted, every field except `recommendation_count` is returned.
+        """
+        return pulumi.get(self, "fields")
 
     @_builtins.property
     @pulumi.getter
@@ -100389,23 +101646,33 @@ class GetD1DatabaseReadReplicationResult(dict):
 class GetD1DatabasesResultResult(dict):
     def __init__(__self__, *,
                  created_at: _builtins.str,
+                 file_size: _builtins.float,
                  id: _builtins.str,
                  jurisdiction: _builtins.str,
                  name: _builtins.str,
+                 num_tables: _builtins.float,
+                 recommendation_count: _builtins.int,
                  uuid: _builtins.str,
                  version: _builtins.str):
         """
         :param _builtins.str created_at: Specifies the timestamp the resource was created as an ISO8601 string.
+        :param _builtins.float file_size: The D1 database's size, in bytes.
         :param _builtins.str id: D1 database identifier (UUID).
         :param _builtins.str jurisdiction: Specify the location to restrict the D1 database to run and store data. If this option is present, the location hint is ignored.
                Available values: "eu", "fedramp", "us".
         :param _builtins.str name: D1 database name.
+        :param _builtins.float num_tables: The number of tables in the D1 database. This count is no longer accurate and should not be relied upon.
+        :param _builtins.int recommendation_count: Number of current index recommendations for the database. To list them, use
+               `GET /accounts/{account_id}/d1/insights/recommendations?database_id={database_id}`.
         :param _builtins.str uuid: D1 database identifier (UUID).
         """
         pulumi.set(__self__, "created_at", created_at)
+        pulumi.set(__self__, "file_size", file_size)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "jurisdiction", jurisdiction)
         pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "num_tables", num_tables)
+        pulumi.set(__self__, "recommendation_count", recommendation_count)
         pulumi.set(__self__, "uuid", uuid)
         pulumi.set(__self__, "version", version)
 
@@ -100416,6 +101683,14 @@ class GetD1DatabasesResultResult(dict):
         Specifies the timestamp the resource was created as an ISO8601 string.
         """
         return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="fileSize")
+    def file_size(self) -> _builtins.float:
+        """
+        The D1 database's size, in bytes.
+        """
+        return pulumi.get(self, "file_size")
 
     @_builtins.property
     @pulumi.getter
@@ -100441,6 +101716,24 @@ class GetD1DatabasesResultResult(dict):
         D1 database name.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="numTables")
+    @_utilities.deprecated("""This attribute is deprecated.""")
+    def num_tables(self) -> _builtins.float:
+        """
+        The number of tables in the D1 database. This count is no longer accurate and should not be relied upon.
+        """
+        return pulumi.get(self, "num_tables")
+
+    @_builtins.property
+    @pulumi.getter(name="recommendationCount")
+    def recommendation_count(self) -> _builtins.int:
+        """
+        Number of current index recommendations for the database. To list them, use
+        `GET /accounts/{account_id}/d1/insights/recommendations?database_id={database_id}`.
+        """
+        return pulumi.get(self, "recommendation_count")
 
     @_builtins.property
     @pulumi.getter
@@ -101168,7 +102461,9 @@ class GetDnsRecordFilterResult(dict):
                  tag_match: _builtins.str,
                  comment: Optional['outputs.GetDnsRecordFilterCommentResult'] = None,
                  content: Optional['outputs.GetDnsRecordFilterContentResult'] = None,
+                 cursor: Optional[_builtins.str] = None,
                  name: Optional['outputs.GetDnsRecordFilterNameResult'] = None,
+                 prev_cursor: Optional[_builtins.str] = None,
                  search: Optional[_builtins.str] = None,
                  shadowed_by_name: Optional[_builtins.str] = None,
                  shadowing_name: Optional[_builtins.str] = None,
@@ -101180,10 +102475,12 @@ class GetDnsRecordFilterResult(dict):
         :param _builtins.str match: Whether to match all search requirements or at least one (any). If set to `all`, acts like a logical AND between filters. If set to `any`, acts like a logical OR instead. Note that the interaction between tag filters is controlled by the `tag-match` parameter instead.
                Available values: "any", "all".
         :param _builtins.str order: Field to order DNS records by.
-               Available values: "type", "name", "content", "ttl", "proxied".
+               Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
         :param _builtins.bool proxied: Whether the record is receiving the performance and security benefits of Cloudflare.
-        :param _builtins.str tag_match: Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+        :param _builtins.str tag_match: Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
                Available values: "any", "all".
+        :param _builtins.str cursor: Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prev_cursor`.
+        :param _builtins.str prev_cursor: Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
         :param _builtins.str search: Allows searching in multiple properties of a DNS record simultaneously. This parameter is intended for human users, not automation. Its exact behavior is intentionally left unspecified and is subject to change in the future. This parameter works independently of the `match` setting. For automated searches, please use the other available parameters.
         :param _builtins.str shadowed_by_name: Filters the response to records at or below the specified NS delegation name. NS, DS, and NSEC records at the delegation name are excluded because they are not shadowed by that delegation. Those record types are included only when they exist below the delegation. The value must be a non-apex subdomain of the zone. Requires `include_shadow_metadata=true`. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
         :param _builtins.str shadowing_name: Returns NS records that shadow the given name, searching at the name itself and each of its ancestor names within the zone, excluding the zone apex. The value must be a subdomain of the zone; the zone apex is not accepted. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
@@ -101199,8 +102496,12 @@ class GetDnsRecordFilterResult(dict):
             pulumi.set(__self__, "comment", comment)
         if content is not None:
             pulumi.set(__self__, "content", content)
+        if cursor is not None:
+            pulumi.set(__self__, "cursor", cursor)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if prev_cursor is not None:
+            pulumi.set(__self__, "prev_cursor", prev_cursor)
         if search is not None:
             pulumi.set(__self__, "search", search)
         if shadowed_by_name is not None:
@@ -101235,7 +102536,7 @@ class GetDnsRecordFilterResult(dict):
     def order(self) -> _builtins.str:
         """
         Field to order DNS records by.
-        Available values: "type", "name", "content", "ttl", "proxied".
+        Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
         """
         return pulumi.get(self, "order")
 
@@ -101251,7 +102552,7 @@ class GetDnsRecordFilterResult(dict):
     @pulumi.getter(name="tagMatch")
     def tag_match(self) -> _builtins.str:
         """
-        Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags.
+        Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
         Available values: "any", "all".
         """
         return pulumi.get(self, "tag_match")
@@ -101268,8 +102569,24 @@ class GetDnsRecordFilterResult(dict):
 
     @_builtins.property
     @pulumi.getter
+    def cursor(self) -> Optional[_builtins.str]:
+        """
+        Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prev_cursor`.
+        """
+        return pulumi.get(self, "cursor")
+
+    @_builtins.property
+    @pulumi.getter
     def name(self) -> Optional['outputs.GetDnsRecordFilterNameResult']:
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="prevCursor")
+    def prev_cursor(self) -> Optional[_builtins.str]:
+        """
+        Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+        """
+        return pulumi.get(self, "prev_cursor")
 
     @_builtins.property
     @pulumi.getter
@@ -103020,7 +104337,7 @@ class GetEmailRoutingRuleMatcherResult(dict):
                  type: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str field: Field for type matcher.
+        :param _builtins.str field: Field for type matcher. Required for `literal` matchers, and must be `to`.
                Available values: "to".
         :param _builtins.str type: Type of matcher.
                Available values: "all", "literal".
@@ -103034,7 +104351,7 @@ class GetEmailRoutingRuleMatcherResult(dict):
     @pulumi.getter
     def field(self) -> _builtins.str:
         """
-        Field for type matcher.
+        Field for type matcher. Required for `literal` matchers, and must be `to`.
         Available values: "to".
         """
         return pulumi.get(self, "field")
@@ -103071,7 +104388,7 @@ class GetEmailRoutingRulesResultResult(dict):
         :param Sequence['GetEmailRoutingRulesResultActionArgs'] actions: List actions patterns.
         :param _builtins.bool enabled: Routing rule status.
         :param _builtins.str id: Routing rule identifier.
-        :param Sequence['GetEmailRoutingRulesResultMatcherArgs'] matchers: Matching patterns to forward to your actions.
+        :param Sequence['GetEmailRoutingRulesResultMatcherArgs'] matchers: Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
         :param _builtins.str name: Routing rule name.
         :param _builtins.float priority: Priority of the routing rule.
         :param _builtins.str tag: Routing rule tag. (Deprecated, replaced by routing rule identifier)
@@ -103112,7 +104429,7 @@ class GetEmailRoutingRulesResultResult(dict):
     @pulumi.getter
     def matchers(self) -> Sequence['outputs.GetEmailRoutingRulesResultMatcherResult']:
         """
-        Matching patterns to forward to your actions.
+        Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
         """
         return pulumi.get(self, "matchers")
 
@@ -103180,7 +104497,7 @@ class GetEmailRoutingRulesResultMatcherResult(dict):
                  type: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str field: Field for type matcher.
+        :param _builtins.str field: Field for type matcher. Required for `literal` matchers, and must be `to`.
                Available values: "to".
         :param _builtins.str type: Type of matcher.
                Available values: "all", "literal".
@@ -103194,7 +104511,7 @@ class GetEmailRoutingRulesResultMatcherResult(dict):
     @pulumi.getter
     def field(self) -> _builtins.str:
         """
-        Field for type matcher.
+        Field for type matcher. Required for `literal` matchers, and must be `to`.
         Available values: "to".
         """
         return pulumi.get(self, "field")
@@ -110993,6 +112310,7 @@ class GetLogpushJobsResultResult(dict):
     def __init__(__self__, *,
                  dataset: _builtins.str,
                  destination_conf: _builtins.str,
+                 destination_name: _builtins.str,
                  enabled: _builtins.bool,
                  error_message: _builtins.str,
                  filter_attack_traffic: _builtins.bool,
@@ -111011,6 +112329,7 @@ class GetLogpushJobsResultResult(dict):
         :param _builtins.str dataset: Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/).
                Available values: "access*requests", "account*abuse*protection*events", "ai*gateway*events", "audit*logs", "audit*logs*v2", "biso*user*actions", "casb*findings", "device*posture*results", "dex*application*tests", "dex*device*state*events", "dlp*forensic*copies", "dns*firewall*logs", "dns*logs", "email*security*alerts", "email*security*post*delivery*events", "firewall*events", "gateway*dns", "gateway*http", "gateway*network", "http*requests", "ipsec*logs", "magic*bgp*logs", "magic*ids*detections", "mcp*portal*logs", "mnm*flow*logs", "nel*reports", "network*analytics*logs", "page*shield*events", "sinkhole*http*logs", "spectrum*events", "ssh*logs", "turnstile*events", "warp*config*changes", "warp*toggle*changes", "websocket*analytics", "workers*trace*events", "zaraz*events", "zero*trust*network_sessions".
         :param _builtins.str destination_conf: Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included.
+        :param _builtins.str destination_name: Sanitized destination descriptor with credentials removed.
         :param _builtins.bool enabled: Flag that indicates if the job is enabled.
         :param _builtins.str error_message: If not null, the job is currently failing. Failures are usually. repetitive (example: no permissions to write to destination bucket). Only the last failure is recorded. On successful execution of a job the error*message and last*error are set to null.
         :param _builtins.bool filter_attack_traffic: When true, excludes DDoS attack traffic from logs. This option is supported for the `http_requests`, `firewall_events`, and `network_analytics_logs` datasets.
@@ -111030,6 +112349,7 @@ class GetLogpushJobsResultResult(dict):
         """
         pulumi.set(__self__, "dataset", dataset)
         pulumi.set(__self__, "destination_conf", destination_conf)
+        pulumi.set(__self__, "destination_name", destination_name)
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "error_message", error_message)
         pulumi.set(__self__, "filter_attack_traffic", filter_attack_traffic)
@@ -111061,6 +112381,14 @@ class GetLogpushJobsResultResult(dict):
         Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included.
         """
         return pulumi.get(self, "destination_conf")
+
+    @_builtins.property
+    @pulumi.getter(name="destinationName")
+    def destination_name(self) -> _builtins.str:
+        """
+        Sanitized destination descriptor with credentials removed.
+        """
+        return pulumi.get(self, "destination_name")
 
     @_builtins.property
     @pulumi.getter
@@ -114765,8 +116093,8 @@ class GetNotificationPoliciesResultResult(dict):
                  name: _builtins.str):
         """
         :param _builtins.str alert_interval: Optional specification of how often to re-alert from the same incident, not support on all alert types.
-        :param _builtins.str alert_type: Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values.
-               Available values: "abuse*report*alert", "access*custom*certificate*expiration*type", "advanced*ddos*attack*l4*alert", "advanced*ddos*attack*l7*alert", "advanced*http*alert*error", "bgp*hijack*notification", "billing*usage*alert", "block*notification*block*removed", "block*notification*new*block", "block*notification*review*rejected", "bot*traffic*basic*alert", "brand*protection*alert", "brand*protection*digest", "clickhouse*alert*fw*anomaly", "clickhouse*alert*fw*ent*anomaly", "cloudforce*one*request*notification", "cni*maintenance*notification", "custom*analytics", "custom*bot*detection*alert", "custom*ssl*certificate*event*type", "dedicated*ssl*certificate*event*type", "device*connectivity*anomaly*alert", "dos*attack*l4", "dos*attack*l7", "expiring*service*token*alert", "failing*logpush*job*disabled*alert", "fbm*auto*advertisement", "fbm*dosd*attack", "fbm*volumetric*attack", "health*check*status*notification", "hostname*aop*custom*certificate*expiration*type", "http*alert*edge*error", "http*alert*origin*error", "image*notification", "image*resizing*notification", "incident*alert", "load*balancing*health*alert", "load*balancing*pool*enablement*alert", "logo*match*alert", "magic*tunnel*health*check*event", "magic*wan*tunnel*health", "maintenance*event*notification", "mtls*certificate*store*certificate*expiration*type", "pages*event*alert", "radar*notification", "real*origin*monitoring", "scriptmonitor*alert*new*code*change*detections", "scriptmonitor*alert*new*hosts", "scriptmonitor*alert*new*malicious*hosts", "scriptmonitor*alert*new*malicious*scripts", "scriptmonitor*alert*new*malicious*url", "scriptmonitor*alert*new*max*length*resource*url", "scriptmonitor*alert*new*resources", "secondary*dns*all*primaries*failing", "secondary*dns*primaries*failing", "secondary*dns*warning", "secondary*dns*zone*successfully*updated", "secondary*dns*zone*validation*warning", "security*insights*alert", "sentinel*alert", "stream*live*notifications", "synthetic*test*latency*alert", "synthetic*test*low*availability*alert", "traffic*anomalies*alert", "tunnel*health*event", "tunnel*update*event", "universal*ssl*event*type", "web*analytics*metrics*update", "zone*aop*custom*certificate*expiration*type".
+        :param _builtins.str alert_type: Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values. This enum lists every alert type, not the ones a given account can create, since some types depend on entitlements or account type. To get the alert types an account can create, call `GET /accounts/{account_id}/alerting/v3/available_alerts`.
+               Available values: "abuse*report*alert", "access*custom*certificate*expiration*type", "advanced*ddos*attack*l4*alert", "advanced*ddos*attack*l7*alert", "advanced*http*alert*error", "attack*lifecycle", "bgp*advertisement*change", "bgp*hijack*notification", "billing*budget*alert", "billing*usage*alert", "block*notification*block*removed", "block*notification*new*block", "block*notification*review*rejected", "bot*traffic*basic*alert", "brand*protection*alert", "brand*protection*digest", "casb*weekly*digest", "clickhouse*alert*fw*anomaly", "clickhouse*alert*fw*ent*anomaly", "closed*port*scan*alert", "cloudforce*one*request*notification", "cmd*managed*defense*notification", "cni*maintenance*notification", "containers*security*alert", "custom*analytics", "custom*bot*detection*alert", "custom*ssl*certificate*event*type", "dedicated*ssl*certificate*event*type", "device*connectivity*anomaly*alert", "dex*device*connectivity*alert", "dex*synthetic*test*availability*alert", "dex*synthetic*test*latency*alert", "dos*attack*l4", "dos*attack*l7", "executive*communications", "expiring*service*token*alert", "failing*logpush*job*disabled*alert", "fbm*auto*advertisement", "fbm*dosd*attack", "fbm*volumetric*attack", "health*check*status*notification", "hostname*aop*custom*certificate*expiration*type", "http*alert*edge*error", "http*alert*origin*error", "image*notification", "image*resizing*notification", "incident*alert", "leaked*service*token*alert", "load*balancing*health*alert", "load*balancing*pool*enablement*alert", "log*explorer*ingest*rate*limit", "log*explorer*scheduled*query*results*alert", "logo*match*alert", "magic*endpoint*healthcheck*alert", "magic*tunnel*health*check*event", "magic*wan*tunnel*health", "maintenance*event*notification", "mtls*certificate*store*certificate*expiration*type", "open*port*scan*alert", "pages*event*alert", "radar*notification", "real*origin*monitoring", "scriptmonitor*alert*new*code*change*detections", "scriptmonitor*alert*new*hosts", "scriptmonitor*alert*new*malicious*hosts", "scriptmonitor*alert*new*malicious*scripts", "scriptmonitor*alert*new*malicious*url", "scriptmonitor*alert*new*max*length*resource*url", "scriptmonitor*alert*new*resources", "secondary*dns*all*primaries*failing", "secondary*dns*primaries*failing", "secondary*dns*warning", "secondary*dns*zone*successfully*updated", "secondary*dns*zone*validation*warning", "security*insights*alert", "sentinel*alert", "stakeout*credential*leak*alert", "stakeout*saved*query*daily*digest*alert", "stakeout*saved*query*immediate*alert", "stream*live*notifications", "synthetic*test*latency*alert", "synthetic*test*low*availability*alert", "traffic*anomalies*alert", "tunnel*health*event", "tunnel*update*event", "universal*ssl*event*type", "web*analytics*metrics*update", "workers*for*platforms*security*alert", "workers*observability*alert", "workers*observability*real*time*issue", "zone*aop*custom*certificate*expiration_type".
         :param _builtins.str description: Optional description for the Notification policy.
         :param _builtins.bool enabled: Whether or not the Notification policy is enabled.
         :param 'GetNotificationPoliciesResultFiltersArgs' filters: Optional filters that allow you to be alerted only on a subset of events for that alert type based on some criteria. This is only available for select alert types. See alert type documentation for more details.
@@ -114797,8 +116125,8 @@ class GetNotificationPoliciesResultResult(dict):
     @pulumi.getter(name="alertType")
     def alert_type(self) -> _builtins.str:
         """
-        Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values.
-        Available values: "abuse*report*alert", "access*custom*certificate*expiration*type", "advanced*ddos*attack*l4*alert", "advanced*ddos*attack*l7*alert", "advanced*http*alert*error", "bgp*hijack*notification", "billing*usage*alert", "block*notification*block*removed", "block*notification*new*block", "block*notification*review*rejected", "bot*traffic*basic*alert", "brand*protection*alert", "brand*protection*digest", "clickhouse*alert*fw*anomaly", "clickhouse*alert*fw*ent*anomaly", "cloudforce*one*request*notification", "cni*maintenance*notification", "custom*analytics", "custom*bot*detection*alert", "custom*ssl*certificate*event*type", "dedicated*ssl*certificate*event*type", "device*connectivity*anomaly*alert", "dos*attack*l4", "dos*attack*l7", "expiring*service*token*alert", "failing*logpush*job*disabled*alert", "fbm*auto*advertisement", "fbm*dosd*attack", "fbm*volumetric*attack", "health*check*status*notification", "hostname*aop*custom*certificate*expiration*type", "http*alert*edge*error", "http*alert*origin*error", "image*notification", "image*resizing*notification", "incident*alert", "load*balancing*health*alert", "load*balancing*pool*enablement*alert", "logo*match*alert", "magic*tunnel*health*check*event", "magic*wan*tunnel*health", "maintenance*event*notification", "mtls*certificate*store*certificate*expiration*type", "pages*event*alert", "radar*notification", "real*origin*monitoring", "scriptmonitor*alert*new*code*change*detections", "scriptmonitor*alert*new*hosts", "scriptmonitor*alert*new*malicious*hosts", "scriptmonitor*alert*new*malicious*scripts", "scriptmonitor*alert*new*malicious*url", "scriptmonitor*alert*new*max*length*resource*url", "scriptmonitor*alert*new*resources", "secondary*dns*all*primaries*failing", "secondary*dns*primaries*failing", "secondary*dns*warning", "secondary*dns*zone*successfully*updated", "secondary*dns*zone*validation*warning", "security*insights*alert", "sentinel*alert", "stream*live*notifications", "synthetic*test*latency*alert", "synthetic*test*low*availability*alert", "traffic*anomalies*alert", "tunnel*health*event", "tunnel*update*event", "universal*ssl*event*type", "web*analytics*metrics*update", "zone*aop*custom*certificate*expiration*type".
+        Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values. This enum lists every alert type, not the ones a given account can create, since some types depend on entitlements or account type. To get the alert types an account can create, call `GET /accounts/{account_id}/alerting/v3/available_alerts`.
+        Available values: "abuse*report*alert", "access*custom*certificate*expiration*type", "advanced*ddos*attack*l4*alert", "advanced*ddos*attack*l7*alert", "advanced*http*alert*error", "attack*lifecycle", "bgp*advertisement*change", "bgp*hijack*notification", "billing*budget*alert", "billing*usage*alert", "block*notification*block*removed", "block*notification*new*block", "block*notification*review*rejected", "bot*traffic*basic*alert", "brand*protection*alert", "brand*protection*digest", "casb*weekly*digest", "clickhouse*alert*fw*anomaly", "clickhouse*alert*fw*ent*anomaly", "closed*port*scan*alert", "cloudforce*one*request*notification", "cmd*managed*defense*notification", "cni*maintenance*notification", "containers*security*alert", "custom*analytics", "custom*bot*detection*alert", "custom*ssl*certificate*event*type", "dedicated*ssl*certificate*event*type", "device*connectivity*anomaly*alert", "dex*device*connectivity*alert", "dex*synthetic*test*availability*alert", "dex*synthetic*test*latency*alert", "dos*attack*l4", "dos*attack*l7", "executive*communications", "expiring*service*token*alert", "failing*logpush*job*disabled*alert", "fbm*auto*advertisement", "fbm*dosd*attack", "fbm*volumetric*attack", "health*check*status*notification", "hostname*aop*custom*certificate*expiration*type", "http*alert*edge*error", "http*alert*origin*error", "image*notification", "image*resizing*notification", "incident*alert", "leaked*service*token*alert", "load*balancing*health*alert", "load*balancing*pool*enablement*alert", "log*explorer*ingest*rate*limit", "log*explorer*scheduled*query*results*alert", "logo*match*alert", "magic*endpoint*healthcheck*alert", "magic*tunnel*health*check*event", "magic*wan*tunnel*health", "maintenance*event*notification", "mtls*certificate*store*certificate*expiration*type", "open*port*scan*alert", "pages*event*alert", "radar*notification", "real*origin*monitoring", "scriptmonitor*alert*new*code*change*detections", "scriptmonitor*alert*new*hosts", "scriptmonitor*alert*new*malicious*hosts", "scriptmonitor*alert*new*malicious*scripts", "scriptmonitor*alert*new*malicious*url", "scriptmonitor*alert*new*max*length*resource*url", "scriptmonitor*alert*new*resources", "secondary*dns*all*primaries*failing", "secondary*dns*primaries*failing", "secondary*dns*warning", "secondary*dns*zone*successfully*updated", "secondary*dns*zone*validation*warning", "security*insights*alert", "sentinel*alert", "stakeout*credential*leak*alert", "stakeout*saved*query*daily*digest*alert", "stakeout*saved*query*immediate*alert", "stream*live*notifications", "synthetic*test*latency*alert", "synthetic*test*low*availability*alert", "traffic*anomalies*alert", "tunnel*health*event", "tunnel*update*event", "universal*ssl*event*type", "web*analytics*metrics*update", "workers*for*platforms*security*alert", "workers*observability*alert", "workers*observability*real*time*issue", "zone*aop*custom*certificate*expiration_type".
         """
         return pulumi.get(self, "alert_type")
 
@@ -114870,12 +116198,18 @@ class GetNotificationPoliciesResultFiltersResult(dict):
                  affected_locations: Sequence[_builtins.str],
                  airport_codes: Sequence[_builtins.str],
                  alert_trigger_preferences: Sequence[_builtins.str],
+                 alert_trigger_preferences_long_windows: Sequence[_builtins.str],
+                 alert_trigger_preferences_minimum_thresholds: Sequence[_builtins.str],
+                 alert_trigger_preferences_operators: Sequence[_builtins.str],
+                 alert_trigger_preferences_short_windows: Sequence[_builtins.str],
                  alert_trigger_preferences_values: Sequence[_builtins.str],
+                 check_ids: Sequence[_builtins.str],
                  enableds: Sequence[_builtins.str],
                  environments: Sequence[_builtins.str],
                  event_sources: Sequence[_builtins.str],
                  event_types: Sequence[_builtins.str],
                  events: Sequence[_builtins.str],
+                 execution_intervals: Sequence[_builtins.str],
                  group_bies: Sequence[_builtins.str],
                  health_check_ids: Sequence[_builtins.str],
                  incident_impacts: Sequence[_builtins.str],
@@ -114892,16 +116226,19 @@ class GetNotificationPoliciesResultFiltersResult(dict):
                  products: Sequence[_builtins.str],
                  project_ids: Sequence[_builtins.str],
                  protocols: Sequence[_builtins.str],
+                 query_ids: Sequence[_builtins.str],
                  query_tags: Sequence[_builtins.str],
                  requests_per_seconds: Sequence[_builtins.str],
                  selectors: Sequence[_builtins.str],
                  services: Sequence[_builtins.str],
                  slos: Sequence[_builtins.str],
+                 sources: Sequence[_builtins.str],
                  statuses: Sequence[_builtins.str],
                  target_hostnames: Sequence[_builtins.str],
                  target_ips: Sequence[_builtins.str],
                  target_zone_names: Sequence[_builtins.str],
                  token_ids: Sequence[_builtins.str],
+                 total_spend_dollars: Sequence[_builtins.str],
                  traffic_exclusions: Sequence[_builtins.str],
                  tunnel_ids: Sequence[_builtins.str],
                  tunnel_names: Sequence[_builtins.str],
@@ -114915,12 +116252,18 @@ class GetNotificationPoliciesResultFiltersResult(dict):
         :param Sequence[_builtins.str] affected_locations: Used for configuring radar_notification
         :param Sequence[_builtins.str] airport_codes: Used for configuring maintenance*event*notification
         :param Sequence[_builtins.str] alert_trigger_preferences: Usage depends on specific alert type
+        :param Sequence[_builtins.str] alert_trigger_preferences_long_windows: Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+        :param Sequence[_builtins.str] alert_trigger_preferences_minimum_thresholds: Usage depends on specific alert type. Takes at most one value, a number as a string.
+        :param Sequence[_builtins.str] alert_trigger_preferences_operators: Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `<` unless alert*trigger*preferences is threshold.
+        :param Sequence[_builtins.str] alert_trigger_preferences_short_windows: Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
         :param Sequence[_builtins.str] alert_trigger_preferences_values: Usage depends on specific alert type
+        :param Sequence[_builtins.str] check_ids: Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
         :param Sequence[_builtins.str] enableds: Used for configuring load*balancing*pool*enablement*alert
         :param Sequence[_builtins.str] environments: Used for configuring pages*event*alert
         :param Sequence[_builtins.str] event_sources: Used for configuring load*balancing*health_alert
         :param Sequence[_builtins.str] event_types: Usage depends on specific alert type
         :param Sequence[_builtins.str] events: Used for configuring pages*event*alert
+        :param Sequence[_builtins.str] execution_intervals: Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum.
         :param Sequence[_builtins.str] group_bies: Usage depends on specific alert type
         :param Sequence[_builtins.str] health_check_ids: Used for configuring health*check*status_notification
         :param Sequence[_builtins.str] incident_impacts: Used for configuring incident_alert
@@ -114937,16 +116280,19 @@ class GetNotificationPoliciesResultFiltersResult(dict):
         :param Sequence[_builtins.str] products: Used for configuring billing*usage*alert
         :param Sequence[_builtins.str] project_ids: Used for configuring pages*event*alert
         :param Sequence[_builtins.str] protocols: Used for configuring advanced*ddos*attack*l4*alert
+        :param Sequence[_builtins.str] query_ids: Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
         :param Sequence[_builtins.str] query_tags: Usage depends on specific alert type
         :param Sequence[_builtins.str] requests_per_seconds: Used for configuring advanced*ddos*attack*l7*alert
         :param Sequence[_builtins.str] selectors: Usage depends on specific alert type
         :param Sequence[_builtins.str] services: Used for configuring clickhouse*alert*fw*ent*anomaly
         :param Sequence[_builtins.str] slos: Usage depends on specific alert type
+        :param Sequence[_builtins.str] sources: Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
         :param Sequence[_builtins.str] statuses: Used for configuring health*check*status_notification
         :param Sequence[_builtins.str] target_hostnames: Used for configuring advanced*ddos*attack*l7*alert
         :param Sequence[_builtins.str] target_ips: Used for configuring advanced*ddos*attack*l4*alert
         :param Sequence[_builtins.str] target_zone_names: Used for configuring advanced*ddos*attack*l7*alert
         :param Sequence[_builtins.str] token_ids: Access service token IDs to include for expiring*service*token_alert. Omit this property to include all current and future service tokens.
+        :param Sequence[_builtins.str] total_spend_dollars: Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
         :param Sequence[_builtins.str] traffic_exclusions: Used for configuring traffic*anomalies*alert
         :param Sequence[_builtins.str] tunnel_ids: Used for configuring tunnel*health*event
         :param Sequence[_builtins.str] tunnel_names: Usage depends on specific alert type
@@ -114960,12 +116306,18 @@ class GetNotificationPoliciesResultFiltersResult(dict):
         pulumi.set(__self__, "affected_locations", affected_locations)
         pulumi.set(__self__, "airport_codes", airport_codes)
         pulumi.set(__self__, "alert_trigger_preferences", alert_trigger_preferences)
+        pulumi.set(__self__, "alert_trigger_preferences_long_windows", alert_trigger_preferences_long_windows)
+        pulumi.set(__self__, "alert_trigger_preferences_minimum_thresholds", alert_trigger_preferences_minimum_thresholds)
+        pulumi.set(__self__, "alert_trigger_preferences_operators", alert_trigger_preferences_operators)
+        pulumi.set(__self__, "alert_trigger_preferences_short_windows", alert_trigger_preferences_short_windows)
         pulumi.set(__self__, "alert_trigger_preferences_values", alert_trigger_preferences_values)
+        pulumi.set(__self__, "check_ids", check_ids)
         pulumi.set(__self__, "enableds", enableds)
         pulumi.set(__self__, "environments", environments)
         pulumi.set(__self__, "event_sources", event_sources)
         pulumi.set(__self__, "event_types", event_types)
         pulumi.set(__self__, "events", events)
+        pulumi.set(__self__, "execution_intervals", execution_intervals)
         pulumi.set(__self__, "group_bies", group_bies)
         pulumi.set(__self__, "health_check_ids", health_check_ids)
         pulumi.set(__self__, "incident_impacts", incident_impacts)
@@ -114982,16 +116334,19 @@ class GetNotificationPoliciesResultFiltersResult(dict):
         pulumi.set(__self__, "products", products)
         pulumi.set(__self__, "project_ids", project_ids)
         pulumi.set(__self__, "protocols", protocols)
+        pulumi.set(__self__, "query_ids", query_ids)
         pulumi.set(__self__, "query_tags", query_tags)
         pulumi.set(__self__, "requests_per_seconds", requests_per_seconds)
         pulumi.set(__self__, "selectors", selectors)
         pulumi.set(__self__, "services", services)
         pulumi.set(__self__, "slos", slos)
+        pulumi.set(__self__, "sources", sources)
         pulumi.set(__self__, "statuses", statuses)
         pulumi.set(__self__, "target_hostnames", target_hostnames)
         pulumi.set(__self__, "target_ips", target_ips)
         pulumi.set(__self__, "target_zone_names", target_zone_names)
         pulumi.set(__self__, "token_ids", token_ids)
+        pulumi.set(__self__, "total_spend_dollars", total_spend_dollars)
         pulumi.set(__self__, "traffic_exclusions", traffic_exclusions)
         pulumi.set(__self__, "tunnel_ids", tunnel_ids)
         pulumi.set(__self__, "tunnel_names", tunnel_names)
@@ -115048,12 +116403,52 @@ class GetNotificationPoliciesResultFiltersResult(dict):
         return pulumi.get(self, "alert_trigger_preferences")
 
     @_builtins.property
+    @pulumi.getter(name="alertTriggerPreferencesLongWindows")
+    def alert_trigger_preferences_long_windows(self) -> Sequence[_builtins.str]:
+        """
+        Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+        """
+        return pulumi.get(self, "alert_trigger_preferences_long_windows")
+
+    @_builtins.property
+    @pulumi.getter(name="alertTriggerPreferencesMinimumThresholds")
+    def alert_trigger_preferences_minimum_thresholds(self) -> Sequence[_builtins.str]:
+        """
+        Usage depends on specific alert type. Takes at most one value, a number as a string.
+        """
+        return pulumi.get(self, "alert_trigger_preferences_minimum_thresholds")
+
+    @_builtins.property
+    @pulumi.getter(name="alertTriggerPreferencesOperators")
+    def alert_trigger_preferences_operators(self) -> Sequence[_builtins.str]:
+        """
+        Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `<` unless alert*trigger*preferences is threshold.
+        """
+        return pulumi.get(self, "alert_trigger_preferences_operators")
+
+    @_builtins.property
+    @pulumi.getter(name="alertTriggerPreferencesShortWindows")
+    def alert_trigger_preferences_short_windows(self) -> Sequence[_builtins.str]:
+        """
+        Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+        """
+        return pulumi.get(self, "alert_trigger_preferences_short_windows")
+
+    @_builtins.property
     @pulumi.getter(name="alertTriggerPreferencesValues")
     def alert_trigger_preferences_values(self) -> Sequence[_builtins.str]:
         """
         Usage depends on specific alert type
         """
         return pulumi.get(self, "alert_trigger_preferences_values")
+
+    @_builtins.property
+    @pulumi.getter(name="checkIds")
+    def check_ids(self) -> Sequence[_builtins.str]:
+        """
+        Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+        """
+        return pulumi.get(self, "check_ids")
 
     @_builtins.property
     @pulumi.getter
@@ -115094,6 +116489,14 @@ class GetNotificationPoliciesResultFiltersResult(dict):
         Used for configuring pages*event*alert
         """
         return pulumi.get(self, "events")
+
+    @_builtins.property
+    @pulumi.getter(name="executionIntervals")
+    def execution_intervals(self) -> Sequence[_builtins.str]:
+        """
+        Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum.
+        """
+        return pulumi.get(self, "execution_intervals")
 
     @_builtins.property
     @pulumi.getter(name="groupBies")
@@ -115224,6 +116627,14 @@ class GetNotificationPoliciesResultFiltersResult(dict):
         return pulumi.get(self, "protocols")
 
     @_builtins.property
+    @pulumi.getter(name="queryIds")
+    def query_ids(self) -> Sequence[_builtins.str]:
+        """
+        Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+        """
+        return pulumi.get(self, "query_ids")
+
+    @_builtins.property
     @pulumi.getter(name="queryTags")
     def query_tags(self) -> Sequence[_builtins.str]:
         """
@@ -115265,6 +116676,14 @@ class GetNotificationPoliciesResultFiltersResult(dict):
 
     @_builtins.property
     @pulumi.getter
+    def sources(self) -> Sequence[_builtins.str]:
+        """
+        Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+        """
+        return pulumi.get(self, "sources")
+
+    @_builtins.property
+    @pulumi.getter
     def statuses(self) -> Sequence[_builtins.str]:
         """
         Used for configuring health*check*status_notification
@@ -115302,6 +116721,14 @@ class GetNotificationPoliciesResultFiltersResult(dict):
         Access service token IDs to include for expiring*service*token_alert. Omit this property to include all current and future service tokens.
         """
         return pulumi.get(self, "token_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="totalSpendDollars")
+    def total_spend_dollars(self) -> Sequence[_builtins.str]:
+        """
+        Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+        """
+        return pulumi.get(self, "total_spend_dollars")
 
     @_builtins.property
     @pulumi.getter(name="trafficExclusions")
@@ -115441,12 +116868,18 @@ class GetNotificationPolicyFiltersResult(dict):
                  affected_locations: Sequence[_builtins.str],
                  airport_codes: Sequence[_builtins.str],
                  alert_trigger_preferences: Sequence[_builtins.str],
+                 alert_trigger_preferences_long_windows: Sequence[_builtins.str],
+                 alert_trigger_preferences_minimum_thresholds: Sequence[_builtins.str],
+                 alert_trigger_preferences_operators: Sequence[_builtins.str],
+                 alert_trigger_preferences_short_windows: Sequence[_builtins.str],
                  alert_trigger_preferences_values: Sequence[_builtins.str],
+                 check_ids: Sequence[_builtins.str],
                  enableds: Sequence[_builtins.str],
                  environments: Sequence[_builtins.str],
                  event_sources: Sequence[_builtins.str],
                  event_types: Sequence[_builtins.str],
                  events: Sequence[_builtins.str],
+                 execution_intervals: Sequence[_builtins.str],
                  group_bies: Sequence[_builtins.str],
                  health_check_ids: Sequence[_builtins.str],
                  incident_impacts: Sequence[_builtins.str],
@@ -115463,16 +116896,19 @@ class GetNotificationPolicyFiltersResult(dict):
                  products: Sequence[_builtins.str],
                  project_ids: Sequence[_builtins.str],
                  protocols: Sequence[_builtins.str],
+                 query_ids: Sequence[_builtins.str],
                  query_tags: Sequence[_builtins.str],
                  requests_per_seconds: Sequence[_builtins.str],
                  selectors: Sequence[_builtins.str],
                  services: Sequence[_builtins.str],
                  slos: Sequence[_builtins.str],
+                 sources: Sequence[_builtins.str],
                  statuses: Sequence[_builtins.str],
                  target_hostnames: Sequence[_builtins.str],
                  target_ips: Sequence[_builtins.str],
                  target_zone_names: Sequence[_builtins.str],
                  token_ids: Sequence[_builtins.str],
+                 total_spend_dollars: Sequence[_builtins.str],
                  traffic_exclusions: Sequence[_builtins.str],
                  tunnel_ids: Sequence[_builtins.str],
                  tunnel_names: Sequence[_builtins.str],
@@ -115486,12 +116922,18 @@ class GetNotificationPolicyFiltersResult(dict):
         :param Sequence[_builtins.str] affected_locations: Used for configuring radar_notification
         :param Sequence[_builtins.str] airport_codes: Used for configuring maintenance*event*notification
         :param Sequence[_builtins.str] alert_trigger_preferences: Usage depends on specific alert type
+        :param Sequence[_builtins.str] alert_trigger_preferences_long_windows: Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+        :param Sequence[_builtins.str] alert_trigger_preferences_minimum_thresholds: Usage depends on specific alert type. Takes at most one value, a number as a string.
+        :param Sequence[_builtins.str] alert_trigger_preferences_operators: Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `<` unless alert*trigger*preferences is threshold.
+        :param Sequence[_builtins.str] alert_trigger_preferences_short_windows: Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
         :param Sequence[_builtins.str] alert_trigger_preferences_values: Usage depends on specific alert type
+        :param Sequence[_builtins.str] check_ids: Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
         :param Sequence[_builtins.str] enableds: Used for configuring load*balancing*pool*enablement*alert
         :param Sequence[_builtins.str] environments: Used for configuring pages*event*alert
         :param Sequence[_builtins.str] event_sources: Used for configuring load*balancing*health_alert
         :param Sequence[_builtins.str] event_types: Usage depends on specific alert type
         :param Sequence[_builtins.str] events: Used for configuring pages*event*alert
+        :param Sequence[_builtins.str] execution_intervals: Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum.
         :param Sequence[_builtins.str] group_bies: Usage depends on specific alert type
         :param Sequence[_builtins.str] health_check_ids: Used for configuring health*check*status_notification
         :param Sequence[_builtins.str] incident_impacts: Used for configuring incident_alert
@@ -115508,16 +116950,19 @@ class GetNotificationPolicyFiltersResult(dict):
         :param Sequence[_builtins.str] products: Used for configuring billing*usage*alert
         :param Sequence[_builtins.str] project_ids: Used for configuring pages*event*alert
         :param Sequence[_builtins.str] protocols: Used for configuring advanced*ddos*attack*l4*alert
+        :param Sequence[_builtins.str] query_ids: Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
         :param Sequence[_builtins.str] query_tags: Usage depends on specific alert type
         :param Sequence[_builtins.str] requests_per_seconds: Used for configuring advanced*ddos*attack*l7*alert
         :param Sequence[_builtins.str] selectors: Usage depends on specific alert type
         :param Sequence[_builtins.str] services: Used for configuring clickhouse*alert*fw*ent*anomaly
         :param Sequence[_builtins.str] slos: Usage depends on specific alert type
+        :param Sequence[_builtins.str] sources: Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
         :param Sequence[_builtins.str] statuses: Used for configuring health*check*status_notification
         :param Sequence[_builtins.str] target_hostnames: Used for configuring advanced*ddos*attack*l7*alert
         :param Sequence[_builtins.str] target_ips: Used for configuring advanced*ddos*attack*l4*alert
         :param Sequence[_builtins.str] target_zone_names: Used for configuring advanced*ddos*attack*l7*alert
         :param Sequence[_builtins.str] token_ids: Access service token IDs to include for expiring*service*token_alert. Omit this property to include all current and future service tokens.
+        :param Sequence[_builtins.str] total_spend_dollars: Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
         :param Sequence[_builtins.str] traffic_exclusions: Used for configuring traffic*anomalies*alert
         :param Sequence[_builtins.str] tunnel_ids: Used for configuring tunnel*health*event
         :param Sequence[_builtins.str] tunnel_names: Usage depends on specific alert type
@@ -115531,12 +116976,18 @@ class GetNotificationPolicyFiltersResult(dict):
         pulumi.set(__self__, "affected_locations", affected_locations)
         pulumi.set(__self__, "airport_codes", airport_codes)
         pulumi.set(__self__, "alert_trigger_preferences", alert_trigger_preferences)
+        pulumi.set(__self__, "alert_trigger_preferences_long_windows", alert_trigger_preferences_long_windows)
+        pulumi.set(__self__, "alert_trigger_preferences_minimum_thresholds", alert_trigger_preferences_minimum_thresholds)
+        pulumi.set(__self__, "alert_trigger_preferences_operators", alert_trigger_preferences_operators)
+        pulumi.set(__self__, "alert_trigger_preferences_short_windows", alert_trigger_preferences_short_windows)
         pulumi.set(__self__, "alert_trigger_preferences_values", alert_trigger_preferences_values)
+        pulumi.set(__self__, "check_ids", check_ids)
         pulumi.set(__self__, "enableds", enableds)
         pulumi.set(__self__, "environments", environments)
         pulumi.set(__self__, "event_sources", event_sources)
         pulumi.set(__self__, "event_types", event_types)
         pulumi.set(__self__, "events", events)
+        pulumi.set(__self__, "execution_intervals", execution_intervals)
         pulumi.set(__self__, "group_bies", group_bies)
         pulumi.set(__self__, "health_check_ids", health_check_ids)
         pulumi.set(__self__, "incident_impacts", incident_impacts)
@@ -115553,16 +117004,19 @@ class GetNotificationPolicyFiltersResult(dict):
         pulumi.set(__self__, "products", products)
         pulumi.set(__self__, "project_ids", project_ids)
         pulumi.set(__self__, "protocols", protocols)
+        pulumi.set(__self__, "query_ids", query_ids)
         pulumi.set(__self__, "query_tags", query_tags)
         pulumi.set(__self__, "requests_per_seconds", requests_per_seconds)
         pulumi.set(__self__, "selectors", selectors)
         pulumi.set(__self__, "services", services)
         pulumi.set(__self__, "slos", slos)
+        pulumi.set(__self__, "sources", sources)
         pulumi.set(__self__, "statuses", statuses)
         pulumi.set(__self__, "target_hostnames", target_hostnames)
         pulumi.set(__self__, "target_ips", target_ips)
         pulumi.set(__self__, "target_zone_names", target_zone_names)
         pulumi.set(__self__, "token_ids", token_ids)
+        pulumi.set(__self__, "total_spend_dollars", total_spend_dollars)
         pulumi.set(__self__, "traffic_exclusions", traffic_exclusions)
         pulumi.set(__self__, "tunnel_ids", tunnel_ids)
         pulumi.set(__self__, "tunnel_names", tunnel_names)
@@ -115619,12 +117073,52 @@ class GetNotificationPolicyFiltersResult(dict):
         return pulumi.get(self, "alert_trigger_preferences")
 
     @_builtins.property
+    @pulumi.getter(name="alertTriggerPreferencesLongWindows")
+    def alert_trigger_preferences_long_windows(self) -> Sequence[_builtins.str]:
+        """
+        Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+        """
+        return pulumi.get(self, "alert_trigger_preferences_long_windows")
+
+    @_builtins.property
+    @pulumi.getter(name="alertTriggerPreferencesMinimumThresholds")
+    def alert_trigger_preferences_minimum_thresholds(self) -> Sequence[_builtins.str]:
+        """
+        Usage depends on specific alert type. Takes at most one value, a number as a string.
+        """
+        return pulumi.get(self, "alert_trigger_preferences_minimum_thresholds")
+
+    @_builtins.property
+    @pulumi.getter(name="alertTriggerPreferencesOperators")
+    def alert_trigger_preferences_operators(self) -> Sequence[_builtins.str]:
+        """
+        Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `<` unless alert*trigger*preferences is threshold.
+        """
+        return pulumi.get(self, "alert_trigger_preferences_operators")
+
+    @_builtins.property
+    @pulumi.getter(name="alertTriggerPreferencesShortWindows")
+    def alert_trigger_preferences_short_windows(self) -> Sequence[_builtins.str]:
+        """
+        Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+        """
+        return pulumi.get(self, "alert_trigger_preferences_short_windows")
+
+    @_builtins.property
     @pulumi.getter(name="alertTriggerPreferencesValues")
     def alert_trigger_preferences_values(self) -> Sequence[_builtins.str]:
         """
         Usage depends on specific alert type
         """
         return pulumi.get(self, "alert_trigger_preferences_values")
+
+    @_builtins.property
+    @pulumi.getter(name="checkIds")
+    def check_ids(self) -> Sequence[_builtins.str]:
+        """
+        Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+        """
+        return pulumi.get(self, "check_ids")
 
     @_builtins.property
     @pulumi.getter
@@ -115665,6 +117159,14 @@ class GetNotificationPolicyFiltersResult(dict):
         Used for configuring pages*event*alert
         """
         return pulumi.get(self, "events")
+
+    @_builtins.property
+    @pulumi.getter(name="executionIntervals")
+    def execution_intervals(self) -> Sequence[_builtins.str]:
+        """
+        Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum.
+        """
+        return pulumi.get(self, "execution_intervals")
 
     @_builtins.property
     @pulumi.getter(name="groupBies")
@@ -115795,6 +117297,14 @@ class GetNotificationPolicyFiltersResult(dict):
         return pulumi.get(self, "protocols")
 
     @_builtins.property
+    @pulumi.getter(name="queryIds")
+    def query_ids(self) -> Sequence[_builtins.str]:
+        """
+        Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+        """
+        return pulumi.get(self, "query_ids")
+
+    @_builtins.property
     @pulumi.getter(name="queryTags")
     def query_tags(self) -> Sequence[_builtins.str]:
         """
@@ -115836,6 +117346,14 @@ class GetNotificationPolicyFiltersResult(dict):
 
     @_builtins.property
     @pulumi.getter
+    def sources(self) -> Sequence[_builtins.str]:
+        """
+        Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+        """
+        return pulumi.get(self, "sources")
+
+    @_builtins.property
+    @pulumi.getter
     def statuses(self) -> Sequence[_builtins.str]:
         """
         Used for configuring health*check*status_notification
@@ -115873,6 +117391,14 @@ class GetNotificationPolicyFiltersResult(dict):
         Access service token IDs to include for expiring*service*token_alert. Omit this property to include all current and future service tokens.
         """
         return pulumi.get(self, "token_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="totalSpendDollars")
+    def total_spend_dollars(self) -> Sequence[_builtins.str]:
+        """
+        Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+        """
+        return pulumi.get(self, "total_spend_dollars")
 
     @_builtins.property
     @pulumi.getter(name="trafficExclusions")
@@ -116997,16 +118523,17 @@ class GetOrganizationsNameResult(dict):
 @pulumi.output_type
 class GetOrganizationsParentResult(dict):
     def __init__(__self__, *,
-                 id: _builtins.str):
+                 id: Optional[_builtins.str] = None):
         """
         :param _builtins.str id: Filter the list of organizations to the ones that are a sub-organization
                of the specified organization.
         """
-        pulumi.set(__self__, "id", id)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.str:
+    def id(self) -> Optional[_builtins.str]:
         """
         Filter the list of organizations to the ones that are a sub-organization
         of the specified organization.
@@ -124324,6 +125851,48 @@ class GetPipelineSinkSchemaFieldResult(dict):
         Available values: "second", "millisecond", "microsecond", "nanosecond".
         """
         return pulumi.get(self, "unit")
+
+
+@pulumi.output_type
+class GetPipelineSinkUsedByResult(dict):
+    def __init__(__self__, *,
+                 href: _builtins.str,
+                 id: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str href: Indicates the API URL of the pipeline.
+        :param _builtins.str id: Indicates the unique identifier of the pipeline.
+        :param _builtins.str type: Indicates the type of resource using this sink.
+               Available values: "pipeline".
+        """
+        pulumi.set(__self__, "href", href)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def href(self) -> _builtins.str:
+        """
+        Indicates the API URL of the pipeline.
+        """
+        return pulumi.get(self, "href")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        Indicates the unique identifier of the pipeline.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Indicates the type of resource using this sink.
+        Available values: "pipeline".
+        """
+        return pulumi.get(self, "type")
 
 
 @pulumi.output_type
@@ -133309,7 +134878,9 @@ class GetStreamsResultResult(dict):
                  clipped_from: _builtins.str,
                  created: _builtins.str,
                  creator: _builtins.str,
+                 customer_code: _builtins.str,
                  duration: _builtins.float,
+                 encoding_mode: _builtins.str,
                  input: 'outputs.GetStreamsResultInputResult',
                  live_input: _builtins.str,
                  max_duration_seconds: _builtins.int,
@@ -133318,6 +134889,7 @@ class GetStreamsResultResult(dict):
                  modified: _builtins.str,
                  playback: 'outputs.GetStreamsResultPlaybackResult',
                  preview: _builtins.str,
+                 preview_status: _builtins.str,
                  public_details: 'outputs.GetStreamsResultPublicDetailsResult',
                  ready_to_stream: _builtins.bool,
                  ready_to_stream_at: _builtins.str,
@@ -133336,13 +134908,18 @@ class GetStreamsResultResult(dict):
         :param _builtins.str clipped_from: The unique identifier of the source video this video was clipped from.
         :param _builtins.str created: The date and time the media item was created.
         :param _builtins.str creator: A user-defined identifier for the media creator.
+        :param _builtins.str customer_code: The account's unique customer code.
         :param _builtins.float duration: The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
+        :param _builtins.str encoding_mode: Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+               Available values: "default", "previewFirst".
         :param _builtins.str live_input: The live input ID used to upload a video with Stream Live.
         :param _builtins.int max_duration_seconds: The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of `-1` means the value is unknown.
         :param _builtins.int max_size_bytes: The maximum size in bytes for the video upload.
         :param _builtins.str meta: A user modifiable key-value store used to reference other systems of record for managing videos.
         :param _builtins.str modified: The date and time the media item was last modified.
         :param _builtins.str preview: The video's preview page URI. This field is omitted until encoding is complete.
+        :param _builtins.str preview_status: Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+               Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
         :param 'GetStreamsResultPublicDetailsArgs' public_details: Public details for the video including title, share link, channel link, and logo.
         :param _builtins.bool ready_to_stream: Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
         :param _builtins.str ready_to_stream_at: Indicates the time at which the video became playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
@@ -133360,7 +134937,9 @@ class GetStreamsResultResult(dict):
         pulumi.set(__self__, "clipped_from", clipped_from)
         pulumi.set(__self__, "created", created)
         pulumi.set(__self__, "creator", creator)
+        pulumi.set(__self__, "customer_code", customer_code)
         pulumi.set(__self__, "duration", duration)
+        pulumi.set(__self__, "encoding_mode", encoding_mode)
         pulumi.set(__self__, "input", input)
         pulumi.set(__self__, "live_input", live_input)
         pulumi.set(__self__, "max_duration_seconds", max_duration_seconds)
@@ -133369,6 +134948,7 @@ class GetStreamsResultResult(dict):
         pulumi.set(__self__, "modified", modified)
         pulumi.set(__self__, "playback", playback)
         pulumi.set(__self__, "preview", preview)
+        pulumi.set(__self__, "preview_status", preview_status)
         pulumi.set(__self__, "public_details", public_details)
         pulumi.set(__self__, "ready_to_stream", ready_to_stream)
         pulumi.set(__self__, "ready_to_stream_at", ready_to_stream_at)
@@ -133416,12 +134996,29 @@ class GetStreamsResultResult(dict):
         return pulumi.get(self, "creator")
 
     @_builtins.property
+    @pulumi.getter(name="customerCode")
+    def customer_code(self) -> _builtins.str:
+        """
+        The account's unique customer code.
+        """
+        return pulumi.get(self, "customer_code")
+
+    @_builtins.property
     @pulumi.getter
     def duration(self) -> _builtins.float:
         """
         The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
         """
         return pulumi.get(self, "duration")
+
+    @_builtins.property
+    @pulumi.getter(name="encodingMode")
+    def encoding_mode(self) -> _builtins.str:
+        """
+        Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+        Available values: "default", "previewFirst".
+        """
+        return pulumi.get(self, "encoding_mode")
 
     @_builtins.property
     @pulumi.getter
@@ -133480,6 +135077,15 @@ class GetStreamsResultResult(dict):
         The video's preview page URI. This field is omitted until encoding is complete.
         """
         return pulumi.get(self, "preview")
+
+    @_builtins.property
+    @pulumi.getter(name="previewStatus")
+    def preview_status(self) -> _builtins.str:
+        """
+        Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+        Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+        """
+        return pulumi.get(self, "preview_status")
 
     @_builtins.property
     @pulumi.getter(name="publicDetails")
@@ -137210,6 +138816,7 @@ class GetWorkerFilterResult(dict):
 @pulumi.output_type
 class GetWorkerObservabilityResult(dict):
     def __init__(__self__, *,
+                 agents: 'outputs.GetWorkerObservabilityAgentsResult',
                  enabled: _builtins.bool,
                  head_sampling_rate: _builtins.float,
                  issues: 'outputs.GetWorkerObservabilityIssuesResult',
@@ -137217,6 +138824,7 @@ class GetWorkerObservabilityResult(dict):
                  redact_query_string: _builtins.bool,
                  traces: 'outputs.GetWorkerObservabilityTracesResult'):
         """
+        :param 'GetWorkerObservabilityAgentsArgs' agents: Agents observability settings for the Worker.
         :param _builtins.bool enabled: Whether observability is enabled for the Worker.
         :param _builtins.float head_sampling_rate: The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
         :param 'GetWorkerObservabilityIssuesArgs' issues: Real-time Issues settings for the Worker.
@@ -137224,12 +138832,21 @@ class GetWorkerObservabilityResult(dict):
         :param _builtins.bool redact_query_string: Whether query strings are removed from request URLs in logs and traces.
         :param 'GetWorkerObservabilityTracesArgs' traces: Trace settings for the Worker.
         """
+        pulumi.set(__self__, "agents", agents)
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "head_sampling_rate", head_sampling_rate)
         pulumi.set(__self__, "issues", issues)
         pulumi.set(__self__, "logs", logs)
         pulumi.set(__self__, "redact_query_string", redact_query_string)
         pulumi.set(__self__, "traces", traces)
+
+    @_builtins.property
+    @pulumi.getter
+    def agents(self) -> 'outputs.GetWorkerObservabilityAgentsResult':
+        """
+        Agents observability settings for the Worker.
+        """
+        return pulumi.get(self, "agents")
 
     @_builtins.property
     @pulumi.getter
@@ -137278,6 +138895,46 @@ class GetWorkerObservabilityResult(dict):
         Trace settings for the Worker.
         """
         return pulumi.get(self, "traces")
+
+
+@pulumi.output_type
+class GetWorkerObservabilityAgentsResult(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 head_sampling_rate: _builtins.float,
+                 persist: _builtins.bool):
+        """
+        :param _builtins.bool enabled: Whether Agents observability is enabled for the Worker.
+        :param _builtins.float head_sampling_rate: The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+        :param _builtins.bool persist: Whether Agents observability data is persisted for the Worker.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "head_sampling_rate", head_sampling_rate)
+        pulumi.set(__self__, "persist", persist)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether Agents observability is enabled for the Worker.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="headSamplingRate")
+    def head_sampling_rate(self) -> _builtins.float:
+        """
+        The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+        """
+        return pulumi.get(self, "head_sampling_rate")
+
+    @_builtins.property
+    @pulumi.getter
+    def persist(self) -> _builtins.bool:
+        """
+        Whether Agents observability data is persisted for the Worker.
+        """
+        return pulumi.get(self, "persist")
 
 
 @pulumi.output_type
@@ -137593,6 +139250,7 @@ class GetWorkerPreviewsBaseConfigLimitsResult(dict):
 @pulumi.output_type
 class GetWorkerPreviewsBaseConfigObservabilityResult(dict):
     def __init__(__self__, *,
+                 agents: 'outputs.GetWorkerPreviewsBaseConfigObservabilityAgentsResult',
                  enabled: _builtins.bool,
                  head_sampling_rate: _builtins.float,
                  issues: 'outputs.GetWorkerPreviewsBaseConfigObservabilityIssuesResult',
@@ -137600,6 +139258,7 @@ class GetWorkerPreviewsBaseConfigObservabilityResult(dict):
                  redact_query_string: _builtins.bool,
                  traces: 'outputs.GetWorkerPreviewsBaseConfigObservabilityTracesResult'):
         """
+        :param 'GetWorkerPreviewsBaseConfigObservabilityAgentsArgs' agents: Agents observability settings for the Worker.
         :param _builtins.bool enabled: Whether observability is enabled for the Worker.
         :param _builtins.float head_sampling_rate: The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
         :param 'GetWorkerPreviewsBaseConfigObservabilityIssuesArgs' issues: Real-time Issues settings for the Worker.
@@ -137607,12 +139266,21 @@ class GetWorkerPreviewsBaseConfigObservabilityResult(dict):
         :param _builtins.bool redact_query_string: Whether query strings are removed from request URLs in logs and traces.
         :param 'GetWorkerPreviewsBaseConfigObservabilityTracesArgs' traces: Trace settings for the Worker.
         """
+        pulumi.set(__self__, "agents", agents)
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "head_sampling_rate", head_sampling_rate)
         pulumi.set(__self__, "issues", issues)
         pulumi.set(__self__, "logs", logs)
         pulumi.set(__self__, "redact_query_string", redact_query_string)
         pulumi.set(__self__, "traces", traces)
+
+    @_builtins.property
+    @pulumi.getter
+    def agents(self) -> 'outputs.GetWorkerPreviewsBaseConfigObservabilityAgentsResult':
+        """
+        Agents observability settings for the Worker.
+        """
+        return pulumi.get(self, "agents")
 
     @_builtins.property
     @pulumi.getter
@@ -137661,6 +139329,46 @@ class GetWorkerPreviewsBaseConfigObservabilityResult(dict):
         Trace settings for the Worker.
         """
         return pulumi.get(self, "traces")
+
+
+@pulumi.output_type
+class GetWorkerPreviewsBaseConfigObservabilityAgentsResult(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 head_sampling_rate: _builtins.float,
+                 persist: _builtins.bool):
+        """
+        :param _builtins.bool enabled: Whether Agents observability is enabled for the Worker.
+        :param _builtins.float head_sampling_rate: The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+        :param _builtins.bool persist: Whether Agents observability data is persisted for the Worker.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "head_sampling_rate", head_sampling_rate)
+        pulumi.set(__self__, "persist", persist)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether Agents observability is enabled for the Worker.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="headSamplingRate")
+    def head_sampling_rate(self) -> _builtins.float:
+        """
+        The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+        """
+        return pulumi.get(self, "head_sampling_rate")
+
+    @_builtins.property
+    @pulumi.getter
+    def persist(self) -> _builtins.bool:
+        """
+        Whether Agents observability data is persisted for the Worker.
+        """
+        return pulumi.get(self, "persist")
 
 
 @pulumi.output_type
@@ -138507,7 +140215,7 @@ class GetWorkerVersionBindingResult(dict):
         :param _builtins.str text: The text value to use.
         :param _builtins.str tunnel_id: UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id.
         :param _builtins.str type: The kind of resource that the binding provides.
-               Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network".
+               Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network", "worker_loader".
         :param Sequence[_builtins.str] usages: Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages).
         :param _builtins.str version_id: Identifier for the version to inherit the binding from. This can be a version ID, or the literal "latest" to inherit from the most recently uploaded version, which may not be the deployed version. Defaults to "latest". Only the Workers API version endpoints under `/accounts/{account_id}/workers/workers/{worker_id}/versions` accept a version ID. Other endpoints, including script upload and script version upload, accept only "latest" and reject a version ID with error 10057.
         :param _builtins.str workflow_name: Name of the Workflow to bind to.
@@ -138885,7 +140593,7 @@ class GetWorkerVersionBindingResult(dict):
     def type(self) -> _builtins.str:
         """
         The kind of resource that the binding provides.
-        Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network".
+        Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network", "worker_loader".
         """
         return pulumi.get(self, "type")
 
@@ -139721,7 +141429,10 @@ class GetWorkerVersionsResultResult(dict):
         :param 'GetWorkerVersionsResultAssetsArgs' assets: Configuration for assets within a Worker.
         :param _builtins.str author_email: Email of the user who created the version.
         :param _builtins.str author_id: Identifier of the user who created the version.
-        :param Sequence['GetWorkerVersionsResultBindingArgs'] bindings: List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+        :param Sequence['GetWorkerVersionsResultBindingArgs'] bindings: Bindings attached to the version, as an array of objects that
+               each name themselves. A create or patch request can send
+               `bindings` or `env`, and a read returns both. A request that
+               sends both fails with error 10021.
         :param 'GetWorkerVersionsResultCacheOptionsArgs' cache_options: Global CacheW configuration for the Worker. When caching is on,
                the platform provisions a `cloudflare.app` zone for the Worker.
                A `type: worker` entry in the `exports` map can override this
@@ -139820,7 +141531,10 @@ class GetWorkerVersionsResultResult(dict):
     @pulumi.getter
     def bindings(self) -> Sequence['outputs.GetWorkerVersionsResultBindingResult']:
         """
-        List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+        Bindings attached to the version, as an array of objects that
+        each name themselves. A create or patch request can send
+        `bindings` or `env`, and a read returns both. A request that
+        sends both fails with error 10021.
         """
         return pulumi.get(self, "bindings")
 
@@ -140217,7 +141931,7 @@ class GetWorkerVersionsResultBindingResult(dict):
         :param _builtins.str text: The text value to use.
         :param _builtins.str tunnel_id: UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id.
         :param _builtins.str type: The kind of resource that the binding provides.
-               Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network".
+               Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network", "worker_loader".
         :param Sequence[_builtins.str] usages: Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages).
         :param _builtins.str version_id: Identifier for the version to inherit the binding from. This can be a version ID, or the literal "latest" to inherit from the most recently uploaded version, which may not be the deployed version. Defaults to "latest". Only the Workers API version endpoints under `/accounts/{account_id}/workers/workers/{worker_id}/versions` accept a version ID. Other endpoints, including script upload and script version upload, accept only "latest" and reject a version ID with error 10057.
         :param _builtins.str workflow_name: Name of the Workflow to bind to.
@@ -140595,7 +142309,7 @@ class GetWorkerVersionsResultBindingResult(dict):
     def type(self) -> _builtins.str:
         """
         The kind of resource that the binding provides.
-        Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network".
+        Available values: "ai", "ai*search", "ai*search*namespace", "messaging", "analytics*engine", "artifacts", "assets", "browser", "d1", "data*blob", "dispatch*namespace", "durable*object*namespace", "hyperdrive", "inherit", "images", "json", "kv*namespace", "media", "mtls*certificate", "plain*text", "pipelines", "k2", "queue", "ratelimit", "r2*bucket", "secret*text", "send*email", "service", "text*blob", "vectorize", "version*metadata", "secrets*store*secret", "flagship", "secret*key", "workflow", "wasm*module", "vpc*service", "vpc*network", "worker_loader".
         """
         return pulumi.get(self, "type")
 
@@ -142227,6 +143941,7 @@ class GetWorkersResultResult(dict):
 @pulumi.output_type
 class GetWorkersResultObservabilityResult(dict):
     def __init__(__self__, *,
+                 agents: 'outputs.GetWorkersResultObservabilityAgentsResult',
                  enabled: _builtins.bool,
                  head_sampling_rate: _builtins.float,
                  issues: 'outputs.GetWorkersResultObservabilityIssuesResult',
@@ -142234,6 +143949,7 @@ class GetWorkersResultObservabilityResult(dict):
                  redact_query_string: _builtins.bool,
                  traces: 'outputs.GetWorkersResultObservabilityTracesResult'):
         """
+        :param 'GetWorkersResultObservabilityAgentsArgs' agents: Agents observability settings for the Worker.
         :param _builtins.bool enabled: Whether observability is enabled for the Worker.
         :param _builtins.float head_sampling_rate: The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
         :param 'GetWorkersResultObservabilityIssuesArgs' issues: Real-time Issues settings for the Worker.
@@ -142241,12 +143957,21 @@ class GetWorkersResultObservabilityResult(dict):
         :param _builtins.bool redact_query_string: Whether query strings are removed from request URLs in logs and traces.
         :param 'GetWorkersResultObservabilityTracesArgs' traces: Trace settings for the Worker.
         """
+        pulumi.set(__self__, "agents", agents)
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "head_sampling_rate", head_sampling_rate)
         pulumi.set(__self__, "issues", issues)
         pulumi.set(__self__, "logs", logs)
         pulumi.set(__self__, "redact_query_string", redact_query_string)
         pulumi.set(__self__, "traces", traces)
+
+    @_builtins.property
+    @pulumi.getter
+    def agents(self) -> 'outputs.GetWorkersResultObservabilityAgentsResult':
+        """
+        Agents observability settings for the Worker.
+        """
+        return pulumi.get(self, "agents")
 
     @_builtins.property
     @pulumi.getter
@@ -142295,6 +144020,46 @@ class GetWorkersResultObservabilityResult(dict):
         Trace settings for the Worker.
         """
         return pulumi.get(self, "traces")
+
+
+@pulumi.output_type
+class GetWorkersResultObservabilityAgentsResult(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 head_sampling_rate: _builtins.float,
+                 persist: _builtins.bool):
+        """
+        :param _builtins.bool enabled: Whether Agents observability is enabled for the Worker.
+        :param _builtins.float head_sampling_rate: The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+        :param _builtins.bool persist: Whether Agents observability data is persisted for the Worker.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "head_sampling_rate", head_sampling_rate)
+        pulumi.set(__self__, "persist", persist)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether Agents observability is enabled for the Worker.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="headSamplingRate")
+    def head_sampling_rate(self) -> _builtins.float:
+        """
+        The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+        """
+        return pulumi.get(self, "head_sampling_rate")
+
+    @_builtins.property
+    @pulumi.getter
+    def persist(self) -> _builtins.bool:
+        """
+        Whether Agents observability data is persisted for the Worker.
+        """
+        return pulumi.get(self, "persist")
 
 
 @pulumi.output_type
@@ -142610,6 +144375,7 @@ class GetWorkersResultPreviewsBaseConfigLimitsResult(dict):
 @pulumi.output_type
 class GetWorkersResultPreviewsBaseConfigObservabilityResult(dict):
     def __init__(__self__, *,
+                 agents: 'outputs.GetWorkersResultPreviewsBaseConfigObservabilityAgentsResult',
                  enabled: _builtins.bool,
                  head_sampling_rate: _builtins.float,
                  issues: 'outputs.GetWorkersResultPreviewsBaseConfigObservabilityIssuesResult',
@@ -142617,6 +144383,7 @@ class GetWorkersResultPreviewsBaseConfigObservabilityResult(dict):
                  redact_query_string: _builtins.bool,
                  traces: 'outputs.GetWorkersResultPreviewsBaseConfigObservabilityTracesResult'):
         """
+        :param 'GetWorkersResultPreviewsBaseConfigObservabilityAgentsArgs' agents: Agents observability settings for the Worker.
         :param _builtins.bool enabled: Whether observability is enabled for the Worker.
         :param _builtins.float head_sampling_rate: The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
         :param 'GetWorkersResultPreviewsBaseConfigObservabilityIssuesArgs' issues: Real-time Issues settings for the Worker.
@@ -142624,12 +144391,21 @@ class GetWorkersResultPreviewsBaseConfigObservabilityResult(dict):
         :param _builtins.bool redact_query_string: Whether query strings are removed from request URLs in logs and traces.
         :param 'GetWorkersResultPreviewsBaseConfigObservabilityTracesArgs' traces: Trace settings for the Worker.
         """
+        pulumi.set(__self__, "agents", agents)
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "head_sampling_rate", head_sampling_rate)
         pulumi.set(__self__, "issues", issues)
         pulumi.set(__self__, "logs", logs)
         pulumi.set(__self__, "redact_query_string", redact_query_string)
         pulumi.set(__self__, "traces", traces)
+
+    @_builtins.property
+    @pulumi.getter
+    def agents(self) -> 'outputs.GetWorkersResultPreviewsBaseConfigObservabilityAgentsResult':
+        """
+        Agents observability settings for the Worker.
+        """
+        return pulumi.get(self, "agents")
 
     @_builtins.property
     @pulumi.getter
@@ -142678,6 +144454,46 @@ class GetWorkersResultPreviewsBaseConfigObservabilityResult(dict):
         Trace settings for the Worker.
         """
         return pulumi.get(self, "traces")
+
+
+@pulumi.output_type
+class GetWorkersResultPreviewsBaseConfigObservabilityAgentsResult(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 head_sampling_rate: _builtins.float,
+                 persist: _builtins.bool):
+        """
+        :param _builtins.bool enabled: Whether Agents observability is enabled for the Worker.
+        :param _builtins.float head_sampling_rate: The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+        :param _builtins.bool persist: Whether Agents observability data is persisted for the Worker.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "head_sampling_rate", head_sampling_rate)
+        pulumi.set(__self__, "persist", persist)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether Agents observability is enabled for the Worker.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="headSamplingRate")
+    def head_sampling_rate(self) -> _builtins.float:
+        """
+        The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+        """
+        return pulumi.get(self, "head_sampling_rate")
+
+    @_builtins.property
+    @pulumi.getter
+    def persist(self) -> _builtins.bool:
+        """
+        Whether Agents observability data is persisted for the Worker.
+        """
+        return pulumi.get(self, "persist")
 
 
 @pulumi.output_type
@@ -143865,6 +145681,7 @@ class GetWorkersScriptsResultNamedHandlerResult(dict):
 @pulumi.output_type
 class GetWorkersScriptsResultObservabilityResult(dict):
     def __init__(__self__, *,
+                 agents: 'outputs.GetWorkersScriptsResultObservabilityAgentsResult',
                  enabled: _builtins.bool,
                  head_sampling_rate: _builtins.float,
                  issues: 'outputs.GetWorkersScriptsResultObservabilityIssuesResult',
@@ -143872,6 +145689,7 @@ class GetWorkersScriptsResultObservabilityResult(dict):
                  redact_query_string: _builtins.bool,
                  traces: 'outputs.GetWorkersScriptsResultObservabilityTracesResult'):
         """
+        :param 'GetWorkersScriptsResultObservabilityAgentsArgs' agents: Agents observability settings for the Worker.
         :param _builtins.bool enabled: Whether observability is enabled for the Worker.
         :param _builtins.float head_sampling_rate: The sampling rate for incoming requests. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
         :param 'GetWorkersScriptsResultObservabilityIssuesArgs' issues: Real-time Issues settings for the Worker.
@@ -143879,12 +145697,21 @@ class GetWorkersScriptsResultObservabilityResult(dict):
         :param _builtins.bool redact_query_string: Whether query strings are removed from request URLs in logs and traces.
         :param 'GetWorkersScriptsResultObservabilityTracesArgs' traces: Trace settings for the Worker.
         """
+        pulumi.set(__self__, "agents", agents)
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "head_sampling_rate", head_sampling_rate)
         pulumi.set(__self__, "issues", issues)
         pulumi.set(__self__, "logs", logs)
         pulumi.set(__self__, "redact_query_string", redact_query_string)
         pulumi.set(__self__, "traces", traces)
+
+    @_builtins.property
+    @pulumi.getter
+    def agents(self) -> 'outputs.GetWorkersScriptsResultObservabilityAgentsResult':
+        """
+        Agents observability settings for the Worker.
+        """
+        return pulumi.get(self, "agents")
 
     @_builtins.property
     @pulumi.getter
@@ -143933,6 +145760,46 @@ class GetWorkersScriptsResultObservabilityResult(dict):
         Trace settings for the Worker.
         """
         return pulumi.get(self, "traces")
+
+
+@pulumi.output_type
+class GetWorkersScriptsResultObservabilityAgentsResult(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 head_sampling_rate: _builtins.float,
+                 persist: _builtins.bool):
+        """
+        :param _builtins.bool enabled: Whether Agents observability is enabled for the Worker.
+        :param _builtins.float head_sampling_rate: The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head*sampling*rate.
+        :param _builtins.bool persist: Whether Agents observability data is persisted for the Worker.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "head_sampling_rate", head_sampling_rate)
+        pulumi.set(__self__, "persist", persist)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether Agents observability is enabled for the Worker.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="headSamplingRate")
+    def head_sampling_rate(self) -> _builtins.float:
+        """
+        The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head*sampling*rate.
+        """
+        return pulumi.get(self, "head_sampling_rate")
+
+    @_builtins.property
+    @pulumi.getter
+    def persist(self) -> _builtins.bool:
+        """
+        Whether Agents observability data is persisted for the Worker.
+        """
+        return pulumi.get(self, "persist")
 
 
 @pulumi.output_type
@@ -144890,18 +146757,30 @@ class GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptResult(dict):
                  name: _builtins.str,
                  portal_alias: _builtins.str,
                  portal_description: _builtins.str,
+                 portal_enabled: _builtins.bool,
                  server_alias: _builtins.str,
-                 server_description: _builtins.str):
+                 server_description: _builtins.str,
+                 server_enabled: _builtins.bool):
+        """
+        :param _builtins.bool enabled: Effective availability of the capability: the portal-level value when set, otherwise the server-level value.
+        :param _builtins.bool portal_enabled: Availability set on this portal. Absent when the portal does not set it.
+        :param _builtins.bool server_enabled: Availability set on the MCP server. Absent when the server does not set it.
+        """
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "portal_alias", portal_alias)
         pulumi.set(__self__, "portal_description", portal_description)
+        pulumi.set(__self__, "portal_enabled", portal_enabled)
         pulumi.set(__self__, "server_alias", server_alias)
         pulumi.set(__self__, "server_description", server_description)
+        pulumi.set(__self__, "server_enabled", server_enabled)
 
     @_builtins.property
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
+        """
+        Effective availability of the capability: the portal-level value when set, otherwise the server-level value.
+        """
         return pulumi.get(self, "enabled")
 
     @_builtins.property
@@ -144920,6 +146799,14 @@ class GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptResult(dict):
         return pulumi.get(self, "portal_description")
 
     @_builtins.property
+    @pulumi.getter(name="portalEnabled")
+    def portal_enabled(self) -> _builtins.bool:
+        """
+        Availability set on this portal. Absent when the portal does not set it.
+        """
+        return pulumi.get(self, "portal_enabled")
+
+    @_builtins.property
     @pulumi.getter(name="serverAlias")
     def server_alias(self) -> _builtins.str:
         return pulumi.get(self, "server_alias")
@@ -144928,6 +146815,14 @@ class GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPromptResult(dict):
     @pulumi.getter(name="serverDescription")
     def server_description(self) -> _builtins.str:
         return pulumi.get(self, "server_description")
+
+    @_builtins.property
+    @pulumi.getter(name="serverEnabled")
+    def server_enabled(self) -> _builtins.bool:
+        """
+        Availability set on the MCP server. Absent when the server does not set it.
+        """
+        return pulumi.get(self, "server_enabled")
 
 
 @pulumi.output_type
@@ -144937,18 +146832,30 @@ class GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolResult(dict):
                  name: _builtins.str,
                  portal_alias: _builtins.str,
                  portal_description: _builtins.str,
+                 portal_enabled: _builtins.bool,
                  server_alias: _builtins.str,
-                 server_description: _builtins.str):
+                 server_description: _builtins.str,
+                 server_enabled: _builtins.bool):
+        """
+        :param _builtins.bool enabled: Effective availability of the capability: the portal-level value when set, otherwise the server-level value.
+        :param _builtins.bool portal_enabled: Availability set on this portal. Absent when the portal does not set it.
+        :param _builtins.bool server_enabled: Availability set on the MCP server. Absent when the server does not set it.
+        """
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "portal_alias", portal_alias)
         pulumi.set(__self__, "portal_description", portal_description)
+        pulumi.set(__self__, "portal_enabled", portal_enabled)
         pulumi.set(__self__, "server_alias", server_alias)
         pulumi.set(__self__, "server_description", server_description)
+        pulumi.set(__self__, "server_enabled", server_enabled)
 
     @_builtins.property
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
+        """
+        Effective availability of the capability: the portal-level value when set, otherwise the server-level value.
+        """
         return pulumi.get(self, "enabled")
 
     @_builtins.property
@@ -144967,6 +146874,14 @@ class GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolResult(dict):
         return pulumi.get(self, "portal_description")
 
     @_builtins.property
+    @pulumi.getter(name="portalEnabled")
+    def portal_enabled(self) -> _builtins.bool:
+        """
+        Availability set on this portal. Absent when the portal does not set it.
+        """
+        return pulumi.get(self, "portal_enabled")
+
+    @_builtins.property
     @pulumi.getter(name="serverAlias")
     def server_alias(self) -> _builtins.str:
         return pulumi.get(self, "server_alias")
@@ -144975,6 +146890,14 @@ class GetZeroTrustAccessAiControlsMcpPortalServerUpdatedToolResult(dict):
     @pulumi.getter(name="serverDescription")
     def server_description(self) -> _builtins.str:
         return pulumi.get(self, "server_description")
+
+    @_builtins.property
+    @pulumi.getter(name="serverEnabled")
+    def server_enabled(self) -> _builtins.bool:
+        """
+        Availability set on the MCP server. Absent when the server does not set it.
+        """
+        return pulumi.get(self, "server_enabled")
 
 
 @pulumi.output_type
@@ -145534,18 +147457,30 @@ class GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptResult(dict
                  name: _builtins.str,
                  portal_alias: _builtins.str,
                  portal_description: _builtins.str,
+                 portal_enabled: _builtins.bool,
                  server_alias: _builtins.str,
-                 server_description: _builtins.str):
+                 server_description: _builtins.str,
+                 server_enabled: _builtins.bool):
+        """
+        :param _builtins.bool enabled: Effective availability of the capability: the portal-level value when set, otherwise the server-level value.
+        :param _builtins.bool portal_enabled: Availability set on this portal. Absent when the portal does not set it.
+        :param _builtins.bool server_enabled: Availability set on the MCP server. Absent when the server does not set it.
+        """
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "portal_alias", portal_alias)
         pulumi.set(__self__, "portal_description", portal_description)
+        pulumi.set(__self__, "portal_enabled", portal_enabled)
         pulumi.set(__self__, "server_alias", server_alias)
         pulumi.set(__self__, "server_description", server_description)
+        pulumi.set(__self__, "server_enabled", server_enabled)
 
     @_builtins.property
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
+        """
+        Effective availability of the capability: the portal-level value when set, otherwise the server-level value.
+        """
         return pulumi.get(self, "enabled")
 
     @_builtins.property
@@ -145564,6 +147499,14 @@ class GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptResult(dict
         return pulumi.get(self, "portal_description")
 
     @_builtins.property
+    @pulumi.getter(name="portalEnabled")
+    def portal_enabled(self) -> _builtins.bool:
+        """
+        Availability set on this portal. Absent when the portal does not set it.
+        """
+        return pulumi.get(self, "portal_enabled")
+
+    @_builtins.property
     @pulumi.getter(name="serverAlias")
     def server_alias(self) -> _builtins.str:
         return pulumi.get(self, "server_alias")
@@ -145572,6 +147515,14 @@ class GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedPromptResult(dict
     @pulumi.getter(name="serverDescription")
     def server_description(self) -> _builtins.str:
         return pulumi.get(self, "server_description")
+
+    @_builtins.property
+    @pulumi.getter(name="serverEnabled")
+    def server_enabled(self) -> _builtins.bool:
+        """
+        Availability set on the MCP server. Absent when the server does not set it.
+        """
+        return pulumi.get(self, "server_enabled")
 
 
 @pulumi.output_type
@@ -145581,18 +147532,30 @@ class GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolResult(dict):
                  name: _builtins.str,
                  portal_alias: _builtins.str,
                  portal_description: _builtins.str,
+                 portal_enabled: _builtins.bool,
                  server_alias: _builtins.str,
-                 server_description: _builtins.str):
+                 server_description: _builtins.str,
+                 server_enabled: _builtins.bool):
+        """
+        :param _builtins.bool enabled: Effective availability of the capability: the portal-level value when set, otherwise the server-level value.
+        :param _builtins.bool portal_enabled: Availability set on this portal. Absent when the portal does not set it.
+        :param _builtins.bool server_enabled: Availability set on the MCP server. Absent when the server does not set it.
+        """
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "portal_alias", portal_alias)
         pulumi.set(__self__, "portal_description", portal_description)
+        pulumi.set(__self__, "portal_enabled", portal_enabled)
         pulumi.set(__self__, "server_alias", server_alias)
         pulumi.set(__self__, "server_description", server_description)
+        pulumi.set(__self__, "server_enabled", server_enabled)
 
     @_builtins.property
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
+        """
+        Effective availability of the capability: the portal-level value when set, otherwise the server-level value.
+        """
         return pulumi.get(self, "enabled")
 
     @_builtins.property
@@ -145611,6 +147574,14 @@ class GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolResult(dict):
         return pulumi.get(self, "portal_description")
 
     @_builtins.property
+    @pulumi.getter(name="portalEnabled")
+    def portal_enabled(self) -> _builtins.bool:
+        """
+        Availability set on this portal. Absent when the portal does not set it.
+        """
+        return pulumi.get(self, "portal_enabled")
+
+    @_builtins.property
     @pulumi.getter(name="serverAlias")
     def server_alias(self) -> _builtins.str:
         return pulumi.get(self, "server_alias")
@@ -145619,6 +147590,14 @@ class GetZeroTrustAccessAiControlsMcpPortalsResultServerUpdatedToolResult(dict):
     @pulumi.getter(name="serverDescription")
     def server_description(self) -> _builtins.str:
         return pulumi.get(self, "server_description")
+
+    @_builtins.property
+    @pulumi.getter(name="serverEnabled")
+    def server_enabled(self) -> _builtins.bool:
+        """
+        Availability set on the MCP server. Absent when the server does not set it.
+        """
+        return pulumi.get(self, "server_enabled")
 
 
 @pulumi.output_type
@@ -146533,6 +148512,7 @@ class GetZeroTrustAccessApplicationDestinationResult(dict):
                  cidr: _builtins.str,
                  hostname: _builtins.str,
                  l4_protocol: _builtins.str,
+                 overrides: Sequence['outputs.GetZeroTrustAccessApplicationDestinationOverrideResult'],
                  port_range: _builtins.str,
                  type: _builtins.str,
                  uri: _builtins.str,
@@ -146544,6 +148524,7 @@ class GetZeroTrustAccessApplicationDestinationResult(dict):
         :param _builtins.str hostname: The hostname of the destination. Matches a valid SNI served by an HTTPS origin.
         :param _builtins.str l4_protocol: The L4 protocol of the destination. When omitted, both UDP and TCP traffic will match.
                Available values: "tcp", "udp".
+        :param Sequence['GetZeroTrustAccessApplicationDestinationOverrideArgs'] overrides: Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
         :param _builtins.str port_range: The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
         :param _builtins.str type: Available values: "public", "private", "via*mcp*server*portal", "worker", "preview*worker", "all*workers", "all*preview_workers".
         :param _builtins.str uri: The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
@@ -146554,6 +148535,7 @@ class GetZeroTrustAccessApplicationDestinationResult(dict):
         pulumi.set(__self__, "cidr", cidr)
         pulumi.set(__self__, "hostname", hostname)
         pulumi.set(__self__, "l4_protocol", l4_protocol)
+        pulumi.set(__self__, "overrides", overrides)
         pulumi.set(__self__, "port_range", port_range)
         pulumi.set(__self__, "type", type)
         pulumi.set(__self__, "uri", uri)
@@ -146586,6 +148568,14 @@ class GetZeroTrustAccessApplicationDestinationResult(dict):
         Available values: "tcp", "udp".
         """
         return pulumi.get(self, "l4_protocol")
+
+    @_builtins.property
+    @pulumi.getter
+    def overrides(self) -> Sequence['outputs.GetZeroTrustAccessApplicationDestinationOverrideResult']:
+        """
+        Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+        """
+        return pulumi.get(self, "overrides")
 
     @_builtins.property
     @pulumi.getter(name="portRange")
@@ -146634,6 +148624,37 @@ class GetZeroTrustAccessApplicationDestinationResult(dict):
         A MCP server id configured in ai-controls. Access will secure the MCP server if accessed through a MCP portal.
         """
         return pulumi.get(self, "mcp_server_id")
+
+
+@pulumi.output_type
+class GetZeroTrustAccessApplicationDestinationOverrideResult(dict):
+    def __init__(__self__, *,
+                 behavior: _builtins.str,
+                 path_pattern: _builtins.str):
+        """
+        :param _builtins.str behavior: The behavior to apply to matching requests.
+               Available value: "public".
+        :param _builtins.str path_pattern: The request path pattern to match. Wildcards (`*`) are supported, but each path segment may have at most one wildcard. Unlike the `uri` in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+        """
+        pulumi.set(__self__, "behavior", behavior)
+        pulumi.set(__self__, "path_pattern", path_pattern)
+
+    @_builtins.property
+    @pulumi.getter
+    def behavior(self) -> _builtins.str:
+        """
+        The behavior to apply to matching requests.
+        Available value: "public".
+        """
+        return pulumi.get(self, "behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="pathPattern")
+    def path_pattern(self) -> _builtins.str:
+        """
+        The request path pattern to match. Wildcards (`*`) are supported, but each path segment may have at most one wildcard. Unlike the `uri` in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+        """
+        return pulumi.get(self, "path_pattern")
 
 
 @pulumi.output_type
@@ -150807,6 +152828,7 @@ class GetZeroTrustAccessApplicationsResultDestinationResult(dict):
                  cidr: _builtins.str,
                  hostname: _builtins.str,
                  l4_protocol: _builtins.str,
+                 overrides: Sequence['outputs.GetZeroTrustAccessApplicationsResultDestinationOverrideResult'],
                  port_range: _builtins.str,
                  type: _builtins.str,
                  uri: _builtins.str,
@@ -150818,6 +152840,7 @@ class GetZeroTrustAccessApplicationsResultDestinationResult(dict):
         :param _builtins.str hostname: The hostname of the destination. Matches a valid SNI served by an HTTPS origin.
         :param _builtins.str l4_protocol: The L4 protocol of the destination. When omitted, both UDP and TCP traffic will match.
                Available values: "tcp", "udp".
+        :param Sequence['GetZeroTrustAccessApplicationsResultDestinationOverrideArgs'] overrides: Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
         :param _builtins.str port_range: The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
         :param _builtins.str type: Available values: "public", "private", "via*mcp*server*portal", "worker", "preview*worker", "all*workers", "all*preview_workers".
         :param _builtins.str uri: The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
@@ -150828,6 +152851,7 @@ class GetZeroTrustAccessApplicationsResultDestinationResult(dict):
         pulumi.set(__self__, "cidr", cidr)
         pulumi.set(__self__, "hostname", hostname)
         pulumi.set(__self__, "l4_protocol", l4_protocol)
+        pulumi.set(__self__, "overrides", overrides)
         pulumi.set(__self__, "port_range", port_range)
         pulumi.set(__self__, "type", type)
         pulumi.set(__self__, "uri", uri)
@@ -150860,6 +152884,14 @@ class GetZeroTrustAccessApplicationsResultDestinationResult(dict):
         Available values: "tcp", "udp".
         """
         return pulumi.get(self, "l4_protocol")
+
+    @_builtins.property
+    @pulumi.getter
+    def overrides(self) -> Sequence['outputs.GetZeroTrustAccessApplicationsResultDestinationOverrideResult']:
+        """
+        Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+        """
+        return pulumi.get(self, "overrides")
 
     @_builtins.property
     @pulumi.getter(name="portRange")
@@ -150908,6 +152940,37 @@ class GetZeroTrustAccessApplicationsResultDestinationResult(dict):
         A MCP server id configured in ai-controls. Access will secure the MCP server if accessed through a MCP portal.
         """
         return pulumi.get(self, "mcp_server_id")
+
+
+@pulumi.output_type
+class GetZeroTrustAccessApplicationsResultDestinationOverrideResult(dict):
+    def __init__(__self__, *,
+                 behavior: _builtins.str,
+                 path_pattern: _builtins.str):
+        """
+        :param _builtins.str behavior: The behavior to apply to matching requests.
+               Available value: "public".
+        :param _builtins.str path_pattern: The request path pattern to match. Wildcards (`*`) are supported, but each path segment may have at most one wildcard. Unlike the `uri` in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+        """
+        pulumi.set(__self__, "behavior", behavior)
+        pulumi.set(__self__, "path_pattern", path_pattern)
+
+    @_builtins.property
+    @pulumi.getter
+    def behavior(self) -> _builtins.str:
+        """
+        The behavior to apply to matching requests.
+        Available value: "public".
+        """
+        return pulumi.get(self, "behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="pathPattern")
+    def path_pattern(self) -> _builtins.str:
+        """
+        The request path pattern to match. Wildcards (`*`) are supported, but each path segment may have at most one wildcard. Unlike the `uri` in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+        """
+        return pulumi.get(self, "path_pattern")
 
 
 @pulumi.output_type
@@ -161185,6 +163248,7 @@ class GetZeroTrustAccessIdentityProviderConfigResult(dict):
                  issuer_url: _builtins.str,
                  login_page_auto_prompt: _builtins.bool,
                  max_sso_url_length: _builtins.int,
+                 metadata_url: _builtins.str,
                  okta_account: _builtins.str,
                  onelogin_account: _builtins.str,
                  ping_env_id: _builtins.str,
@@ -161226,7 +163290,7 @@ class GetZeroTrustAccessIdentityProviderConfigResult(dict):
                Note: Requires `saml_certificate_set_id` to be set when `true`.
         :param _builtins.bool force_authn: Asks the IdP to reauthenticate the user for each SAML authentication request.
         :param Sequence['GetZeroTrustAccessIdentityProviderConfigHeaderAttributeArgs'] header_attributes: Add a list of attribute names that will be returned in the response header from the Access callback.
-        :param Sequence[_builtins.str] idp_public_certs: X509 certificate to verify the signature in the SAML authentication response
+        :param Sequence[_builtins.str] idp_public_certs: X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadata_url`.
         :param _builtins.str issuer_url: The issuer URL from the Duo Generic OIDC Relying Party metadata.
                
                IdP Entity ID or Issuer URL
@@ -161235,6 +163299,7 @@ class GetZeroTrustAccessIdentityProviderConfigResult(dict):
                When the constructed SSO URL would exceed this length, the RelayState
                is stored server-side and a short nonce is passed to the IdP instead.
                Set this if your IdP enforces a URL length limit.
+        :param _builtins.str metadata_url: HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idp_public_certs`.
         :param _builtins.str okta_account: Your okta account url
         :param _builtins.str onelogin_account: Your OneLogin account url
         :param _builtins.str ping_env_id: Your PingOne environment identifier
@@ -161272,6 +163337,7 @@ class GetZeroTrustAccessIdentityProviderConfigResult(dict):
         pulumi.set(__self__, "issuer_url", issuer_url)
         pulumi.set(__self__, "login_page_auto_prompt", login_page_auto_prompt)
         pulumi.set(__self__, "max_sso_url_length", max_sso_url_length)
+        pulumi.set(__self__, "metadata_url", metadata_url)
         pulumi.set(__self__, "okta_account", okta_account)
         pulumi.set(__self__, "onelogin_account", onelogin_account)
         pulumi.set(__self__, "ping_env_id", ping_env_id)
@@ -161436,7 +163502,7 @@ class GetZeroTrustAccessIdentityProviderConfigResult(dict):
     @pulumi.getter(name="idpPublicCerts")
     def idp_public_certs(self) -> Sequence[_builtins.str]:
         """
-        X509 certificate to verify the signature in the SAML authentication response
+        X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadata_url`.
         """
         return pulumi.get(self, "idp_public_certs")
 
@@ -161468,6 +163534,14 @@ class GetZeroTrustAccessIdentityProviderConfigResult(dict):
         Set this if your IdP enforces a URL length limit.
         """
         return pulumi.get(self, "max_sso_url_length")
+
+    @_builtins.property
+    @pulumi.getter(name="metadataUrl")
+    def metadata_url(self) -> _builtins.str:
+        """
+        HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idp_public_certs`.
+        """
+        return pulumi.get(self, "metadata_url")
 
     @_builtins.property
     @pulumi.getter(name="oktaAccount")
@@ -161939,6 +164013,7 @@ class GetZeroTrustAccessIdentityProvidersResultConfigResult(dict):
                  issuer_url: _builtins.str,
                  login_page_auto_prompt: _builtins.bool,
                  max_sso_url_length: _builtins.int,
+                 metadata_url: _builtins.str,
                  okta_account: _builtins.str,
                  onelogin_account: _builtins.str,
                  ping_env_id: _builtins.str,
@@ -161980,7 +164055,7 @@ class GetZeroTrustAccessIdentityProvidersResultConfigResult(dict):
                Note: Requires `saml_certificate_set_id` to be set when `true`.
         :param _builtins.bool force_authn: Asks the IdP to reauthenticate the user for each SAML authentication request.
         :param Sequence['GetZeroTrustAccessIdentityProvidersResultConfigHeaderAttributeArgs'] header_attributes: Add a list of attribute names that will be returned in the response header from the Access callback.
-        :param Sequence[_builtins.str] idp_public_certs: X509 certificate to verify the signature in the SAML authentication response
+        :param Sequence[_builtins.str] idp_public_certs: X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadata_url`.
         :param _builtins.str issuer_url: The issuer URL from the Duo Generic OIDC Relying Party metadata.
                
                IdP Entity ID or Issuer URL
@@ -161989,6 +164064,7 @@ class GetZeroTrustAccessIdentityProvidersResultConfigResult(dict):
                When the constructed SSO URL would exceed this length, the RelayState
                is stored server-side and a short nonce is passed to the IdP instead.
                Set this if your IdP enforces a URL length limit.
+        :param _builtins.str metadata_url: HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idp_public_certs`.
         :param _builtins.str okta_account: Your okta account url
         :param _builtins.str onelogin_account: Your OneLogin account url
         :param _builtins.str ping_env_id: Your PingOne environment identifier
@@ -162026,6 +164102,7 @@ class GetZeroTrustAccessIdentityProvidersResultConfigResult(dict):
         pulumi.set(__self__, "issuer_url", issuer_url)
         pulumi.set(__self__, "login_page_auto_prompt", login_page_auto_prompt)
         pulumi.set(__self__, "max_sso_url_length", max_sso_url_length)
+        pulumi.set(__self__, "metadata_url", metadata_url)
         pulumi.set(__self__, "okta_account", okta_account)
         pulumi.set(__self__, "onelogin_account", onelogin_account)
         pulumi.set(__self__, "ping_env_id", ping_env_id)
@@ -162190,7 +164267,7 @@ class GetZeroTrustAccessIdentityProvidersResultConfigResult(dict):
     @pulumi.getter(name="idpPublicCerts")
     def idp_public_certs(self) -> Sequence[_builtins.str]:
         """
-        X509 certificate to verify the signature in the SAML authentication response
+        X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadata_url`.
         """
         return pulumi.get(self, "idp_public_certs")
 
@@ -162222,6 +164299,14 @@ class GetZeroTrustAccessIdentityProvidersResultConfigResult(dict):
         Set this if your IdP enforces a URL length limit.
         """
         return pulumi.get(self, "max_sso_url_length")
+
+    @_builtins.property
+    @pulumi.getter(name="metadataUrl")
+    def metadata_url(self) -> _builtins.str:
+        """
+        HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idp_public_certs`.
+        """
+        return pulumi.get(self, "metadata_url")
 
     @_builtins.property
     @pulumi.getter(name="oktaAccount")
@@ -171686,6 +173771,7 @@ class GetZeroTrustDeviceCustomProfilesResultResult(dict):
                  disable_auto_fallback: _builtins.bool,
                  dns_search_suffixes: Sequence['outputs.GetZeroTrustDeviceCustomProfilesResultDnsSearchSuffixResult'],
                  enable_device_credential_authentication: _builtins.bool,
+                 enable_netbt: _builtins.bool,
                  enabled: _builtins.bool,
                  exclude_office_ips: _builtins.bool,
                  excludes: Sequence['outputs.GetZeroTrustDeviceCustomProfilesResultExcludeResult'],
@@ -171717,10 +173803,11 @@ class GetZeroTrustDeviceCustomProfilesResultResult(dict):
         :param 'GetZeroTrustDeviceCustomProfilesResultBrowserExtensionConfigArgs' browser_extension_config: Browser extension proxy settings. Required when profile*type is browser*extension and invalid for WARP profiles.
         :param _builtins.float captive_portal: Turn on the captive portal after the specified amount of time.
         :param _builtins.bool default: Whether the policy is the account default. WARP group profiles cannot set this field.
-        :param _builtins.str description: A description of the policy.
+        :param _builtins.str description: A description of the profile.
         :param _builtins.bool disable_auto_fallback: If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
         :param Sequence['GetZeroTrustDeviceCustomProfilesResultDnsSearchSuffixArgs'] dns_search_suffixes: List of DNS search suffixes to apply to clients. Suffixes are evaluated in order. Use an empty array to clear.
         :param _builtins.bool enable_device_credential_authentication: Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
+        :param _builtins.bool enable_netbt: Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
         :param _builtins.bool enabled: Whether the policy will be applied to matching devices.
         :param _builtins.bool exclude_office_ips: Whether to add Microsoft IPs to Split Tunnel exclusions.
         :param Sequence['GetZeroTrustDeviceCustomProfilesResultExcludeArgs'] excludes: List of routes excluded in the WARP client's tunnel.
@@ -171730,7 +173817,7 @@ class GetZeroTrustDeviceCustomProfilesResultResult(dict):
         :param _builtins.str match: The wirefilter expression to match devices. Available values: "identity.email", "identity.groups.id", "identity.groups.name", "identity.groups.email", "identity.service*token*uuid", "identity.saml_attributes", "network", "os.name", "os.version", "device.tags".
         :param _builtins.str name: The name of the device settings profile.
         :param _builtins.float precedence: The precedence of the policy. Lower values indicate higher precedence. Policies will be evaluated in ascending order of this field.
-        :param _builtins.str profile_type: The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+        :param _builtins.str profile_type: The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
                Available values: "warp", "browser_extension".
         :param _builtins.bool register_interface_ip_with_dns: Determines if the operating system will register WARP's local interface IP with your on-premises DNS server.
         :param _builtins.bool sccm_vpn_boundary_support: Determines whether the WARP client indicates to SCCM that it is inside a VPN boundary. (Windows only).
@@ -171751,6 +173838,7 @@ class GetZeroTrustDeviceCustomProfilesResultResult(dict):
         pulumi.set(__self__, "disable_auto_fallback", disable_auto_fallback)
         pulumi.set(__self__, "dns_search_suffixes", dns_search_suffixes)
         pulumi.set(__self__, "enable_device_credential_authentication", enable_device_credential_authentication)
+        pulumi.set(__self__, "enable_netbt", enable_netbt)
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "exclude_office_ips", exclude_office_ips)
         pulumi.set(__self__, "excludes", excludes)
@@ -171835,7 +173923,7 @@ class GetZeroTrustDeviceCustomProfilesResultResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        A description of the policy.
+        A description of the profile.
         """
         return pulumi.get(self, "description")
 
@@ -171862,6 +173950,14 @@ class GetZeroTrustDeviceCustomProfilesResultResult(dict):
         Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
         """
         return pulumi.get(self, "enable_device_credential_authentication")
+
+    @_builtins.property
+    @pulumi.getter(name="enableNetbt")
+    def enable_netbt(self) -> _builtins.bool:
+        """
+        Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+        """
+        return pulumi.get(self, "enable_netbt")
 
     @_builtins.property
     @pulumi.getter
@@ -171959,7 +174055,7 @@ class GetZeroTrustDeviceCustomProfilesResultResult(dict):
     @pulumi.getter(name="profileType")
     def profile_type(self) -> _builtins.str:
         """
-        The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+        The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
         Available values: "warp", "browser_extension".
         """
         return pulumi.get(self, "profile_type")
@@ -173081,7 +175177,7 @@ class GetZeroTrustDevicePostureRuleInputResult(dict):
         :param _builtins.bool check_private_key: Confirm the certificate was not imported from another device. We recommend keeping this enabled unless the certificate was deployed without a private key.
         :param _builtins.str cn: Common Name that is protected by the certificate.
         :param _builtins.str compliance_status: Compliance Status.
-               Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+               Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
         :param _builtins.str connection_id: Posture Integration ID.
         :param _builtins.str count_operator: Count Operator.
                Available values: "<", "<=", ">", ">=", "==".
@@ -173232,7 +175328,7 @@ class GetZeroTrustDevicePostureRuleInputResult(dict):
     def compliance_status(self) -> _builtins.str:
         """
         Compliance Status.
-        Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+        Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
         """
         return pulumi.get(self, "compliance_status")
 
@@ -173748,7 +175844,7 @@ class GetZeroTrustDevicePostureRulesResultInputResult(dict):
         :param _builtins.bool check_private_key: Confirm the certificate was not imported from another device. We recommend keeping this enabled unless the certificate was deployed without a private key.
         :param _builtins.str cn: Common Name that is protected by the certificate.
         :param _builtins.str compliance_status: Compliance Status.
-               Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+               Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
         :param _builtins.str connection_id: Posture Integration ID.
         :param _builtins.str count_operator: Count Operator.
                Available values: "<", "<=", ">", ">=", "==".
@@ -173901,7 +175997,7 @@ class GetZeroTrustDevicePostureRulesResultInputResult(dict):
     def compliance_status(self) -> _builtins.str:
         """
         Compliance Status.
-        Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+        Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
         """
         return pulumi.get(self, "compliance_status")
 
@@ -179253,7 +181349,7 @@ class GetZeroTrustGatewayCertificatesResultResult(dict):
         :param _builtins.bool in_use: Indicate whether Gateway TLS interception uses this certificate (read-only). You cannot set this value directly. To configure interception, use the Gateway configuration setting named `certificate` (read-only).
         :param _builtins.str issuer_org: Indicate the organization that issued the certificate (read-only).
         :param _builtins.str issuer_raw: Provide the entire issuer field of the certificate (read-only).
-        :param _builtins.str region: Indicate the read-only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
+        :param _builtins.str region: Indicate the read-only Data Localization Suite region the certificate authority's key material is pinned to. This corresponds to one of the regions selected for the account via the account region setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates that were created without a region.
         :param _builtins.str type: Indicate the read-only certificate type, BYO-PKI (custom) or Gateway-managed.
                Available values: "custom", "gateway_managed".
         """
@@ -179342,7 +181438,7 @@ class GetZeroTrustGatewayCertificatesResultResult(dict):
     @pulumi.getter
     def region(self) -> _builtins.str:
         """
-        Indicate the read-only region the certificate authority's key material is pinned to. Omitted for certificates that were created without a region.
+        Indicate the read-only Data Localization Suite region the certificate authority's key material is pinned to. This corresponds to one of the regions selected for the account via the account region setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates that were created without a region.
         """
         return pulumi.get(self, "region")
 
@@ -179637,7 +181733,7 @@ class GetZeroTrustGatewayPoliciesResultResult(dict):
         :param _builtins.str description: Specify the rule description.
         :param _builtins.str device_posture: Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
         :param _builtins.bool enabled: Specify whether the rule is enabled.
-        :param 'GetZeroTrustGatewayPoliciesResultExpirationArgs' expiration: Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+        :param 'GetZeroTrustGatewayPoliciesResultExpirationArgs' expiration: Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
         :param Sequence[_builtins.str] filters: Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
         :param _builtins.str id: Identify the API resource with a UUID.
         :param _builtins.str identity: Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
@@ -179724,7 +181820,7 @@ class GetZeroTrustGatewayPoliciesResultResult(dict):
     @pulumi.getter
     def expiration(self) -> 'outputs.GetZeroTrustGatewayPoliciesResultExpirationResult':
         """
-        Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+        Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
         """
         return pulumi.get(self, "expiration")
 
@@ -179847,7 +181943,7 @@ class GetZeroTrustGatewayPoliciesResultExpirationResult(dict):
         """
         :param _builtins.int duration: Defines the default duration a policy active in minutes. Must set in order to use the `reset_expiration` endpoint on this rule.
         :param _builtins.bool expired: Indicates whether the policy is expired.
-        :param _builtins.str expires_at: Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
+        :param _builtins.str expires_at: Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
         """
         pulumi.set(__self__, "duration", duration)
         pulumi.set(__self__, "expired", expired)
@@ -179873,7 +181969,7 @@ class GetZeroTrustGatewayPoliciesResultExpirationResult(dict):
     @pulumi.getter(name="expiresAt")
     def expires_at(self) -> _builtins.str:
         """
-        Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
+        Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
         """
         return pulumi.get(self, "expires_at")
 
@@ -180923,7 +183019,7 @@ class GetZeroTrustGatewayPolicyExpirationResult(dict):
         """
         :param _builtins.int duration: Defines the default duration a policy active in minutes. Must set in order to use the `reset_expiration` endpoint on this rule.
         :param _builtins.bool expired: Indicates whether the policy is expired.
-        :param _builtins.str expires_at: Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
+        :param _builtins.str expires_at: Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
         """
         pulumi.set(__self__, "duration", duration)
         pulumi.set(__self__, "expired", expired)
@@ -180949,7 +183045,7 @@ class GetZeroTrustGatewayPolicyExpirationResult(dict):
     @pulumi.getter(name="expiresAt")
     def expires_at(self) -> _builtins.str:
         """
-        Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expires_at time.
+        Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time.
         """
         return pulumi.get(self, "expires_at")
 
@@ -182248,6 +184344,7 @@ class GetZeroTrustGatewaySettingsSettingsResult(dict):
                  inspection: 'outputs.GetZeroTrustGatewaySettingsSettingsInspectionResult',
                  max_ttl_secs: _builtins.int,
                  protocol_detection: 'outputs.GetZeroTrustGatewaySettingsSettingsProtocolDetectionResult',
+                 regions: Mapping[str, 'outputs.GetZeroTrustGatewaySettingsSettingsRegionsResult'],
                  sandbox: 'outputs.GetZeroTrustGatewaySettingsSettingsSandboxResult',
                  tls_decrypt: 'outputs.GetZeroTrustGatewaySettingsSettingsTlsDecryptResult'):
         """
@@ -182264,6 +184361,7 @@ class GetZeroTrustGatewaySettingsSettingsResult(dict):
         :param 'GetZeroTrustGatewaySettingsSettingsInspectionArgs' inspection: Define the proxy inspection mode.
         :param _builtins.int max_ttl_secs: Account-level cap on DNS response TTLs, in seconds. Gateway rewrites DNS responses so returned record TTLs do not exceed this value. Null means no cap. Each DNS location can inherit, override, or disable it through the location `max_ttl` setting.
         :param 'GetZeroTrustGatewaySettingsSettingsProtocolDetectionArgs' protocol_detection: Specify whether to detect protocols from the initial bytes of client traffic.
+        :param Mapping[str, 'GetZeroTrustGatewaySettingsSettingsRegionsArgs'] regions: Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
         :param 'GetZeroTrustGatewaySettingsSettingsSandboxArgs' sandbox: Specify whether to enable the sandbox.
         :param 'GetZeroTrustGatewaySettingsSettingsTlsDecryptArgs' tls_decrypt: Specify whether to inspect encrypted HTTP traffic.
         """
@@ -182280,6 +184378,7 @@ class GetZeroTrustGatewaySettingsSettingsResult(dict):
         pulumi.set(__self__, "inspection", inspection)
         pulumi.set(__self__, "max_ttl_secs", max_ttl_secs)
         pulumi.set(__self__, "protocol_detection", protocol_detection)
+        pulumi.set(__self__, "regions", regions)
         pulumi.set(__self__, "sandbox", sandbox)
         pulumi.set(__self__, "tls_decrypt", tls_decrypt)
 
@@ -182387,6 +184486,14 @@ class GetZeroTrustGatewaySettingsSettingsResult(dict):
         Specify whether to detect protocols from the initial bytes of client traffic.
         """
         return pulumi.get(self, "protocol_detection")
+
+    @_builtins.property
+    @pulumi.getter
+    def regions(self) -> Mapping[str, 'outputs.GetZeroTrustGatewaySettingsSettingsRegionsResult']:
+        """
+        Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+        """
+        return pulumi.get(self, "regions")
 
     @_builtins.property
     @pulumi.getter
@@ -182905,7 +185012,7 @@ class GetZeroTrustGatewaySettingsSettingsInspectionResult(dict):
     def __init__(__self__, *,
                  mode: _builtins.str):
         """
-        :param _builtins.str mode: Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+        :param _builtins.str mode: Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
                Available values: "static", "dynamic".
         """
         pulumi.set(__self__, "mode", mode)
@@ -182914,7 +185021,7 @@ class GetZeroTrustGatewaySettingsSettingsInspectionResult(dict):
     @pulumi.getter
     def mode(self) -> _builtins.str:
         """
-        Define the proxy inspection mode.   1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443).   2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
+        Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
         Available values: "static", "dynamic".
         """
         return pulumi.get(self, "mode")
@@ -182934,6 +185041,71 @@ class GetZeroTrustGatewaySettingsSettingsProtocolDetectionResult(dict):
     def enabled(self) -> _builtins.bool:
         """
         Specify whether to detect protocols from the initial bytes of client traffic.
+        """
+        return pulumi.get(self, "enabled")
+
+
+@pulumi.output_type
+class GetZeroTrustGatewaySettingsSettingsRegionsResult(dict):
+    def __init__(__self__, *,
+                 certificate: 'outputs.GetZeroTrustGatewaySettingsSettingsRegionsCertificateResult',
+                 tls_decrypt: 'outputs.GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptResult'):
+        """
+        :param 'GetZeroTrustGatewaySettingsSettingsRegionsCertificateArgs' certificate: Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+        :param 'GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs' tls_decrypt: Specify whether to inspect encrypted HTTP traffic.
+        """
+        pulumi.set(__self__, "certificate", certificate)
+        pulumi.set(__self__, "tls_decrypt", tls_decrypt)
+
+    @_builtins.property
+    @pulumi.getter
+    def certificate(self) -> 'outputs.GetZeroTrustGatewaySettingsSettingsRegionsCertificateResult':
+        """
+        Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+        """
+        return pulumi.get(self, "certificate")
+
+    @_builtins.property
+    @pulumi.getter(name="tlsDecrypt")
+    def tls_decrypt(self) -> 'outputs.GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptResult':
+        """
+        Specify whether to inspect encrypted HTTP traffic.
+        """
+        return pulumi.get(self, "tls_decrypt")
+
+
+@pulumi.output_type
+class GetZeroTrustGatewaySettingsSettingsRegionsCertificateResult(dict):
+    def __init__(__self__, *,
+                 id: _builtins.str):
+        """
+        :param _builtins.str id: Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+        """
+        pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA.
+        """
+        return pulumi.get(self, "id")
+
+
+@pulumi.output_type
+class GetZeroTrustGatewaySettingsSettingsRegionsTlsDecryptResult(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool):
+        """
+        :param _builtins.bool enabled: Specify whether to inspect encrypted HTTP traffic.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Specify whether to inspect encrypted HTTP traffic.
         """
         return pulumi.get(self, "enabled")
 
@@ -184114,34 +186286,59 @@ class GetZeroTrustRiskBehaviorBehaviorsResult(dict):
                  description: _builtins.str,
                  enabled: _builtins.bool,
                  name: _builtins.str,
+                 points: _builtins.int,
                  risk_level: _builtins.str):
         """
-        :param _builtins.str risk_level: Available values: "info", "low", "medium", "high".
+        :param _builtins.str description: Explains what the behavior detects.
+        :param _builtins.bool enabled: Whether the behavior counts toward the risk score.
+        :param _builtins.str name: Display name of the behavior.
+        :param _builtins.int points: Risk score points of a behavior.
+        :param _builtins.str risk_level: Risk level of a behavior or an event.
+               Available values: "info", "low", "medium", "high".
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "points", points)
         pulumi.set(__self__, "risk_level", risk_level)
 
     @_builtins.property
     @pulumi.getter
     def description(self) -> _builtins.str:
+        """
+        Explains what the behavior detects.
+        """
         return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
+        """
+        Whether the behavior counts toward the risk score.
+        """
         return pulumi.get(self, "enabled")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        Display name of the behavior.
+        """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def points(self) -> _builtins.int:
+        """
+        Risk score points of a behavior.
+        """
+        return pulumi.get(self, "points")
 
     @_builtins.property
     @pulumi.getter(name="riskLevel")
     def risk_level(self) -> _builtins.str:
         """
+        Risk level of a behavior or an event.
         Available values: "info", "low", "medium", "high".
         """
         return pulumi.get(self, "risk_level")

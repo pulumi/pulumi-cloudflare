@@ -3,6 +3,7 @@
 
 package com.pulumi.cloudflare.outputs;
 
+import com.pulumi.cloudflare.outputs.GetWorkersScriptsResultObservabilityAgents;
 import com.pulumi.cloudflare.outputs.GetWorkersScriptsResultObservabilityIssues;
 import com.pulumi.cloudflare.outputs.GetWorkersScriptsResultObservabilityLogs;
 import com.pulumi.cloudflare.outputs.GetWorkersScriptsResultObservabilityTraces;
@@ -14,6 +15,11 @@ import java.util.Objects;
 
 @CustomType
 public final class GetWorkersScriptsResultObservability {
+    /**
+     * @return Agents observability settings for the Worker.
+     * 
+     */
+    private GetWorkersScriptsResultObservabilityAgents agents;
     /**
      * @return Whether observability is enabled for the Worker.
      * 
@@ -46,6 +52,13 @@ public final class GetWorkersScriptsResultObservability {
     private GetWorkersScriptsResultObservabilityTraces traces;
 
     private GetWorkersScriptsResultObservability() {}
+    /**
+     * @return Agents observability settings for the Worker.
+     * 
+     */
+    public GetWorkersScriptsResultObservabilityAgents agents() {
+        return this.agents;
+    }
     /**
      * @return Whether observability is enabled for the Worker.
      * 
@@ -98,6 +111,7 @@ public final class GetWorkersScriptsResultObservability {
     }
     @CustomType.Builder
     public static final class Builder {
+        private GetWorkersScriptsResultObservabilityAgents agents;
         private Boolean enabled;
         private Double headSamplingRate;
         private GetWorkersScriptsResultObservabilityIssues issues;
@@ -107,6 +121,7 @@ public final class GetWorkersScriptsResultObservability {
         public Builder() {}
         public Builder(GetWorkersScriptsResultObservability defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.agents = defaults.agents;
     	      this.enabled = defaults.enabled;
     	      this.headSamplingRate = defaults.headSamplingRate;
     	      this.issues = defaults.issues;
@@ -115,6 +130,14 @@ public final class GetWorkersScriptsResultObservability {
     	      this.traces = defaults.traces;
         }
 
+        @CustomType.Setter
+        public Builder agents(GetWorkersScriptsResultObservabilityAgents agents) {
+            if (agents == null) {
+              throw new MissingRequiredPropertyException("GetWorkersScriptsResultObservability", "agents");
+            }
+            this.agents = agents;
+            return this;
+        }
         @CustomType.Setter
         public Builder enabled(Boolean enabled) {
             if (enabled == null) {
@@ -165,6 +188,7 @@ public final class GetWorkersScriptsResultObservability {
         }
         public GetWorkersScriptsResultObservability build() {
             final var _resultValue = new GetWorkersScriptsResultObservability();
+            _resultValue.agents = agents;
             _resultValue.enabled = enabled;
             _resultValue.headSamplingRate = headSamplingRate;
             _resultValue.issues = issues;

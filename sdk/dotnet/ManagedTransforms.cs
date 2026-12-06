@@ -12,6 +12,10 @@ namespace Pulumi.Cloudflare
     /// <summary>
     /// Accepted Permissions
     /// 
+    /// - `Account Custom Error Rules Read`
+    /// - `Account Custom Error Rules Write`
+    /// - `Account Custom Pages Read`
+    /// - `Account Custom Pages Write`
     /// - `Account Rulesets Read`
     /// - `Account Rulesets Write`
     /// - `Account WAF Read`
@@ -24,6 +28,8 @@ namespace Pulumi.Cloudflare
     /// - `Config Settings Write`
     /// - `Custom Errors Read`
     /// - `Custom Errors Write`
+    /// - `Custom Pages Read`
+    /// - `Custom Pages Write`
     /// - `Dynamic URL Redirects Read`
     /// - `Dynamic URL Redirects Write`
     /// - `HTTP DDoS Managed Ruleset Read`

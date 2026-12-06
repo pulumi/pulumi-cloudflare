@@ -314,9 +314,14 @@ def get_zero_trust_organization(account_id: Optional[_builtins.str] = None,
     """
     Accepted Permissions
 
+    - `Access: Organizations Read`
+    - `Access: Organizations Revoke`
+    - `Access: Organizations Write`
     - `Access: Organizations, Identity Providers, and Groups Read`
     - `Access: Organizations, Identity Providers, and Groups Revoke`
     - `Access: Organizations, Identity Providers, and Groups Write`
+    - `Zero Trust Read`
+    - `Zero Trust Write`
 
     ## Example Usage
 
@@ -368,9 +373,14 @@ def get_zero_trust_organization_output(account_id: pulumi.Input[Optional[Optiona
     """
     Accepted Permissions
 
+    - `Access: Organizations Read`
+    - `Access: Organizations Revoke`
+    - `Access: Organizations Write`
     - `Access: Organizations, Identity Providers, and Groups Read`
     - `Access: Organizations, Identity Providers, and Groups Revoke`
     - `Access: Organizations, Identity Providers, and Groups Write`
+    - `Zero Trust Read`
+    - `Zero Trust Write`
 
     ## Example Usage
 

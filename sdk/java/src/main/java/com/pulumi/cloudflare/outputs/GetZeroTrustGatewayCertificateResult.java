@@ -62,7 +62,7 @@ public final class GetZeroTrustGatewayCertificateResult {
      */
     private String issuerRaw;
     /**
-     * @return Indicate the read-only region the certificate authority&#39;s key material is pinned to. Omitted for certificates that were created without a region.
+     * @return Indicate the read-only Data Localization Suite region the certificate authority&#39;s key material is pinned to. This corresponds to one of the regions selected for the account via the account region setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates that were created without a region.
      * 
      */
     private String region;
@@ -147,7 +147,7 @@ public final class GetZeroTrustGatewayCertificateResult {
         return this.issuerRaw;
     }
     /**
-     * @return Indicate the read-only region the certificate authority&#39;s key material is pinned to. Omitted for certificates that were created without a region.
+     * @return Indicate the read-only Data Localization Suite region the certificate authority&#39;s key material is pinned to. This corresponds to one of the regions selected for the account via the account region setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates that were created without a region.
      * 
      */
     public String region() {

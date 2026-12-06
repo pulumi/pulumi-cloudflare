@@ -9,6 +9,8 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `AI Search Index Engine`
+ * - `Stream Metadata Read`
  * - `Stream Read`
  * - `Stream Write`
  *
@@ -85,6 +87,10 @@ export class Stream extends pulumi.CustomResource {
      */
     declare public readonly creator: pulumi.Output<string | undefined>;
     /**
+     * The account's unique customer code.
+     */
+    declare public /*out*/ readonly customerCode: pulumi.Output<string>;
+    /**
      * Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients.
      */
     declare public readonly directUser: pulumi.Output<boolean>;
@@ -92,6 +98,11 @@ export class Stream extends pulumi.CustomResource {
      * The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
      */
     declare public /*out*/ readonly duration: pulumi.Output<number>;
+    /**
+     * Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+     * Available values: "default", "previewFirst".
+     */
+    declare public /*out*/ readonly encodingMode: pulumi.Output<string>;
     /**
      * A Cloudflare-generated unique identifier for a media item.
      */
@@ -122,6 +133,11 @@ export class Stream extends pulumi.CustomResource {
      * The video's preview page URI. This field is omitted until encoding is complete.
      */
     declare public /*out*/ readonly preview: pulumi.Output<string>;
+    /**
+     * Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+     * Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+     */
+    declare public /*out*/ readonly previewStatus: pulumi.Output<string>;
     /**
      * Public details for the video including title, share link, channel link, and logo.
      */
@@ -190,8 +206,10 @@ export class Stream extends pulumi.CustomResource {
             resourceInputs["clippedFrom"] = state?.clippedFrom;
             resourceInputs["created"] = state?.created;
             resourceInputs["creator"] = state?.creator;
+            resourceInputs["customerCode"] = state?.customerCode;
             resourceInputs["directUser"] = state?.directUser;
             resourceInputs["duration"] = state?.duration;
+            resourceInputs["encodingMode"] = state?.encodingMode;
             resourceInputs["identifier"] = state?.identifier;
             resourceInputs["input"] = state?.input;
             resourceInputs["liveInput"] = state?.liveInput;
@@ -201,6 +219,7 @@ export class Stream extends pulumi.CustomResource {
             resourceInputs["modified"] = state?.modified;
             resourceInputs["playback"] = state?.playback;
             resourceInputs["preview"] = state?.preview;
+            resourceInputs["previewStatus"] = state?.previewStatus;
             resourceInputs["publicDetails"] = state?.publicDetails;
             resourceInputs["readyToStream"] = state?.readyToStream;
             resourceInputs["readyToStreamAt"] = state?.readyToStreamAt;
@@ -234,13 +253,16 @@ export class Stream extends pulumi.CustomResource {
             resourceInputs["uploadExpiry"] = args?.uploadExpiry;
             resourceInputs["clippedFrom"] = undefined /*out*/;
             resourceInputs["created"] = undefined /*out*/;
+            resourceInputs["customerCode"] = undefined /*out*/;
             resourceInputs["duration"] = undefined /*out*/;
+            resourceInputs["encodingMode"] = undefined /*out*/;
             resourceInputs["input"] = undefined /*out*/;
             resourceInputs["liveInput"] = undefined /*out*/;
             resourceInputs["maxSizeBytes"] = undefined /*out*/;
             resourceInputs["modified"] = undefined /*out*/;
             resourceInputs["playback"] = undefined /*out*/;
             resourceInputs["preview"] = undefined /*out*/;
+            resourceInputs["previewStatus"] = undefined /*out*/;
             resourceInputs["readyToStream"] = undefined /*out*/;
             resourceInputs["readyToStreamAt"] = undefined /*out*/;
             resourceInputs["size"] = undefined /*out*/;
@@ -279,6 +301,10 @@ export interface StreamState {
      */
     creator?: pulumi.Input<string | undefined>;
     /**
+     * The account's unique customer code.
+     */
+    customerCode?: pulumi.Input<string | undefined>;
+    /**
      * Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients.
      */
     directUser?: pulumi.Input<boolean | undefined>;
@@ -286,6 +312,11 @@ export interface StreamState {
      * The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
      */
     duration?: pulumi.Input<number | undefined>;
+    /**
+     * Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+     * Available values: "default", "previewFirst".
+     */
+    encodingMode?: pulumi.Input<string | undefined>;
     /**
      * A Cloudflare-generated unique identifier for a media item.
      */
@@ -316,6 +347,11 @@ export interface StreamState {
      * The video's preview page URI. This field is omitted until encoding is complete.
      */
     preview?: pulumi.Input<string | undefined>;
+    /**
+     * Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+     * Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+     */
+    previewStatus?: pulumi.Input<string | undefined>;
     /**
      * Public details for the video including title, share link, channel link, and logo.
      */

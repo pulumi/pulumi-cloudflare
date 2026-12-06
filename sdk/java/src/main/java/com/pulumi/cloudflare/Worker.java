@@ -48,6 +48,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.cloudflare.Worker;
  * import com.pulumi.cloudflare.WorkerArgs;
  * import com.pulumi.cloudflare.inputs.WorkerObservabilityArgs;
+ * import com.pulumi.cloudflare.inputs.WorkerObservabilityAgentsArgs;
  * import com.pulumi.cloudflare.inputs.WorkerObservabilityIssuesArgs;
  * import com.pulumi.cloudflare.inputs.WorkerObservabilityLogsArgs;
  * import com.pulumi.cloudflare.inputs.WorkerObservabilityTracesArgs;
@@ -56,6 +57,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.cloudflare.inputs.WorkerPreviewsBaseConfigEnvArgs;
  * import com.pulumi.cloudflare.inputs.WorkerPreviewsBaseConfigLimitsArgs;
  * import com.pulumi.cloudflare.inputs.WorkerPreviewsBaseConfigObservabilityArgs;
+ * import com.pulumi.cloudflare.inputs.WorkerPreviewsBaseConfigObservabilityAgentsArgs;
  * import com.pulumi.cloudflare.inputs.WorkerPreviewsBaseConfigObservabilityIssuesArgs;
  * import com.pulumi.cloudflare.inputs.WorkerPreviewsBaseConfigObservabilityLogsArgs;
  * import com.pulumi.cloudflare.inputs.WorkerPreviewsBaseConfigObservabilityTracesArgs;
@@ -81,6 +83,11 @@ import javax.annotation.Nullable;
  *             .name("my-worker")
  *             .logpush(true)
  *             .observability(WorkerObservabilityArgs.builder()
+ *                 .agents(WorkerObservabilityAgentsArgs.builder()
+ *                     .enabled(true)
+ *                     .headSamplingRate(1.0)
+ *                     .persist(true)
+ *                     .build())
  *                 .enabled(true)
  *                 .headSamplingRate(1.0)
  *                 .issues(WorkerObservabilityIssuesArgs.builder()
@@ -116,6 +123,11 @@ import javax.annotation.Nullable;
  *                     .build())
  *                 .logpush(true)
  *                 .observability(WorkerPreviewsBaseConfigObservabilityArgs.builder()
+ *                     .agents(WorkerPreviewsBaseConfigObservabilityAgentsArgs.builder()
+ *                         .enabled(true)
+ *                         .headSamplingRate(1.0)
+ *                         .persist(true)
+ *                         .build())
  *                     .enabled(true)
  *                     .headSamplingRate(1.0)
  *                     .issues(WorkerPreviewsBaseConfigObservabilityIssuesArgs.builder()

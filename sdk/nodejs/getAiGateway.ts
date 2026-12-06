@@ -9,8 +9,11 @@ import * as utilities from "./utilities";
 /**
  * Accepted Permissions
  *
+ * - `AI Gateway Metadata Read`
  * - `AI Gateway Read`
  * - `AI Gateway Write`
+ * - `AI Search Index Engine`
+ * - `Auto Rag Write Run Engine`
  *
  * ## Example Usage
  *
@@ -80,6 +83,10 @@ export interface GetAiGatewayResult {
      * Unique identifier of the AI Gateway within the account.
      */
     readonly id: string;
+    /**
+     * Identifier of the AI Gateway that never changes and is never reused, even after the gateway is deleted. Accepted in place of the gateway ID in any gateway path.
+     */
+    readonly internalId: string;
     readonly isDefault: boolean;
     readonly logClassification: boolean;
     readonly logManagement: number;
@@ -90,6 +97,10 @@ export interface GetAiGatewayResult {
     readonly logpush: boolean;
     readonly logpushPublicKey: string;
     readonly modifiedAt: string;
+    /**
+     * Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted.
+     */
+    readonly multiproviderEnabled: boolean;
     readonly otels: outputs.GetAiGatewayOtel[];
     readonly rateLimitingInterval: number;
     readonly rateLimitingLimit: number;
@@ -126,8 +137,11 @@ export interface GetAiGatewayResult {
 /**
  * Accepted Permissions
  *
+ * - `AI Gateway Metadata Read`
  * - `AI Gateway Read`
  * - `AI Gateway Write`
+ * - `AI Search Index Engine`
+ * - `Auto Rag Write Run Engine`
  *
  * ## Example Usage
  *

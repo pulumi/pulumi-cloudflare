@@ -138,8 +138,9 @@ namespace Pulumi.Cloudflare
         /// </summary>
         public readonly string Endpoint;
         /// <summary>
-        /// Hides the original client IP address from Google when enabled.
+        /// Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly bool HideOriginalIp;
         /// <summary>
         /// Identifier.
@@ -176,7 +177,9 @@ namespace Pulumi.Cloudflare
         {
             Enabled = enabled;
             Endpoint = endpoint;
+#pragma warning disable CS0618
             HideOriginalIp = hideOriginalIp;
+#pragma warning restore CS0618
             Id = id;
             MeasurementId = measurementId;
             SetUpTag = setUpTag;

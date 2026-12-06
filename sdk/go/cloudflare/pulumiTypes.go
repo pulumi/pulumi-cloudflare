@@ -293,6 +293,8 @@ type AccessApplicationDestination struct {
 	L4Protocol *string `pulumi:"l4Protocol"`
 	// A MCP server id configured in ai-controls. Access will secure the MCP server if accessed through a MCP portal.
 	McpServerId *string `pulumi:"mcpServerId"`
+	// Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+	Overrides []AccessApplicationDestinationOverride `pulumi:"overrides"`
 	// The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
 	PortRange *string `pulumi:"portRange"`
 	// Available values: "public", "private", "via*mcp*server*portal", "worker", "preview*worker", "all*workers", "all*preview_workers".
@@ -326,6 +328,8 @@ type AccessApplicationDestinationArgs struct {
 	L4Protocol pulumi.StringPtrInput `pulumi:"l4Protocol"`
 	// A MCP server id configured in ai-controls. Access will secure the MCP server if accessed through a MCP portal.
 	McpServerId pulumi.StringPtrInput `pulumi:"mcpServerId"`
+	// Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+	Overrides AccessApplicationDestinationOverrideArrayInput `pulumi:"overrides"`
 	// The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
 	PortRange pulumi.StringPtrInput `pulumi:"portRange"`
 	// Available values: "public", "private", "via*mcp*server*portal", "worker", "preview*worker", "all*workers", "all*preview_workers".
@@ -410,6 +414,11 @@ func (o AccessApplicationDestinationOutput) McpServerId() pulumi.StringPtrOutput
 	return o.ApplyT(func(v AccessApplicationDestination) *string { return v.McpServerId }).(pulumi.StringPtrOutput)
 }
 
+// Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+func (o AccessApplicationDestinationOutput) Overrides() AccessApplicationDestinationOverrideArrayOutput {
+	return o.ApplyT(func(v AccessApplicationDestination) []AccessApplicationDestinationOverride { return v.Overrides }).(AccessApplicationDestinationOverrideArrayOutput)
+}
+
 // The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
 func (o AccessApplicationDestinationOutput) PortRange() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AccessApplicationDestination) *string { return v.PortRange }).(pulumi.StringPtrOutput)
@@ -453,6 +462,115 @@ func (o AccessApplicationDestinationArrayOutput) Index(i pulumi.IntInput) Access
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AccessApplicationDestination {
 		return vs[0].([]AccessApplicationDestination)[vs[1].(int)]
 	}).(AccessApplicationDestinationOutput)
+}
+
+type AccessApplicationDestinationOverride struct {
+	// The behavior to apply to matching requests.
+	// Available value: "public".
+	Behavior string `pulumi:"behavior"`
+	// The request path pattern to match. Wildcards (`*`) are supported, but each path segment may have at most one wildcard. Unlike the `uri` in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+	PathPattern string `pulumi:"pathPattern"`
+}
+
+// AccessApplicationDestinationOverrideInput is an input type that accepts AccessApplicationDestinationOverrideArgs and AccessApplicationDestinationOverrideOutput values.
+// You can construct a concrete instance of `AccessApplicationDestinationOverrideInput` via:
+//
+//	AccessApplicationDestinationOverrideArgs{...}
+type AccessApplicationDestinationOverrideInput interface {
+	pulumi.Input
+
+	ToAccessApplicationDestinationOverrideOutput() AccessApplicationDestinationOverrideOutput
+	ToAccessApplicationDestinationOverrideOutputWithContext(context.Context) AccessApplicationDestinationOverrideOutput
+}
+
+type AccessApplicationDestinationOverrideArgs struct {
+	// The behavior to apply to matching requests.
+	// Available value: "public".
+	Behavior pulumi.StringInput `pulumi:"behavior"`
+	// The request path pattern to match. Wildcards (`*`) are supported, but each path segment may have at most one wildcard. Unlike the `uri` in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+	PathPattern pulumi.StringInput `pulumi:"pathPattern"`
+}
+
+func (AccessApplicationDestinationOverrideArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AccessApplicationDestinationOverride)(nil)).Elem()
+}
+
+func (i AccessApplicationDestinationOverrideArgs) ToAccessApplicationDestinationOverrideOutput() AccessApplicationDestinationOverrideOutput {
+	return i.ToAccessApplicationDestinationOverrideOutputWithContext(context.Background())
+}
+
+func (i AccessApplicationDestinationOverrideArgs) ToAccessApplicationDestinationOverrideOutputWithContext(ctx context.Context) AccessApplicationDestinationOverrideOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AccessApplicationDestinationOverrideOutput)
+}
+
+// AccessApplicationDestinationOverrideArrayInput is an input type that accepts AccessApplicationDestinationOverrideArray and AccessApplicationDestinationOverrideArrayOutput values.
+// You can construct a concrete instance of `AccessApplicationDestinationOverrideArrayInput` via:
+//
+//	AccessApplicationDestinationOverrideArray{ AccessApplicationDestinationOverrideArgs{...} }
+type AccessApplicationDestinationOverrideArrayInput interface {
+	pulumi.Input
+
+	ToAccessApplicationDestinationOverrideArrayOutput() AccessApplicationDestinationOverrideArrayOutput
+	ToAccessApplicationDestinationOverrideArrayOutputWithContext(context.Context) AccessApplicationDestinationOverrideArrayOutput
+}
+
+type AccessApplicationDestinationOverrideArray []AccessApplicationDestinationOverrideInput
+
+func (AccessApplicationDestinationOverrideArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AccessApplicationDestinationOverride)(nil)).Elem()
+}
+
+func (i AccessApplicationDestinationOverrideArray) ToAccessApplicationDestinationOverrideArrayOutput() AccessApplicationDestinationOverrideArrayOutput {
+	return i.ToAccessApplicationDestinationOverrideArrayOutputWithContext(context.Background())
+}
+
+func (i AccessApplicationDestinationOverrideArray) ToAccessApplicationDestinationOverrideArrayOutputWithContext(ctx context.Context) AccessApplicationDestinationOverrideArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AccessApplicationDestinationOverrideArrayOutput)
+}
+
+type AccessApplicationDestinationOverrideOutput struct{ *pulumi.OutputState }
+
+func (AccessApplicationDestinationOverrideOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AccessApplicationDestinationOverride)(nil)).Elem()
+}
+
+func (o AccessApplicationDestinationOverrideOutput) ToAccessApplicationDestinationOverrideOutput() AccessApplicationDestinationOverrideOutput {
+	return o
+}
+
+func (o AccessApplicationDestinationOverrideOutput) ToAccessApplicationDestinationOverrideOutputWithContext(ctx context.Context) AccessApplicationDestinationOverrideOutput {
+	return o
+}
+
+// The behavior to apply to matching requests.
+// Available value: "public".
+func (o AccessApplicationDestinationOverrideOutput) Behavior() pulumi.StringOutput {
+	return o.ApplyT(func(v AccessApplicationDestinationOverride) string { return v.Behavior }).(pulumi.StringOutput)
+}
+
+// The request path pattern to match. Wildcards (`*`) are supported, but each path segment may have at most one wildcard. Unlike the `uri` in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+func (o AccessApplicationDestinationOverrideOutput) PathPattern() pulumi.StringOutput {
+	return o.ApplyT(func(v AccessApplicationDestinationOverride) string { return v.PathPattern }).(pulumi.StringOutput)
+}
+
+type AccessApplicationDestinationOverrideArrayOutput struct{ *pulumi.OutputState }
+
+func (AccessApplicationDestinationOverrideArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AccessApplicationDestinationOverride)(nil)).Elem()
+}
+
+func (o AccessApplicationDestinationOverrideArrayOutput) ToAccessApplicationDestinationOverrideArrayOutput() AccessApplicationDestinationOverrideArrayOutput {
+	return o
+}
+
+func (o AccessApplicationDestinationOverrideArrayOutput) ToAccessApplicationDestinationOverrideArrayOutputWithContext(ctx context.Context) AccessApplicationDestinationOverrideArrayOutput {
+	return o
+}
+
+func (o AccessApplicationDestinationOverrideArrayOutput) Index(i pulumi.IntInput) AccessApplicationDestinationOverrideOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AccessApplicationDestinationOverride {
+		return vs[0].([]AccessApplicationDestinationOverride)[vs[1].(int)]
+	}).(AccessApplicationDestinationOverrideOutput)
 }
 
 type AccessApplicationFooterLink struct {
@@ -1504,6 +1622,8 @@ type AccessApplicationPolicy struct {
 	Precedence *int `pulumi:"precedence"`
 	// Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules.
 	Requires []AccessApplicationPolicyRequire `pulumi:"requires"`
+	// The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application's `sessionDuration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
+	SessionDuration *string `pulumi:"sessionDuration"`
 }
 
 // AccessApplicationPolicyInput is an input type that accepts AccessApplicationPolicyArgs and AccessApplicationPolicyOutput values.
@@ -1537,6 +1657,8 @@ type AccessApplicationPolicyArgs struct {
 	Precedence pulumi.IntPtrInput `pulumi:"precedence"`
 	// Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules.
 	Requires AccessApplicationPolicyRequireArrayInput `pulumi:"requires"`
+	// The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application's `sessionDuration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
+	SessionDuration pulumi.StringPtrInput `pulumi:"sessionDuration"`
 }
 
 func (AccessApplicationPolicyArgs) ElementType() reflect.Type {
@@ -1634,6 +1756,11 @@ func (o AccessApplicationPolicyOutput) Precedence() pulumi.IntPtrOutput {
 // Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules.
 func (o AccessApplicationPolicyOutput) Requires() AccessApplicationPolicyRequireArrayOutput {
 	return o.ApplyT(func(v AccessApplicationPolicy) []AccessApplicationPolicyRequire { return v.Requires }).(AccessApplicationPolicyRequireArrayOutput)
+}
+
+// The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Takes precedence over the application's `sessionDuration`. Only for policies created in the application (with `include`), and not supported by infrastructure applications.
+func (o AccessApplicationPolicyOutput) SessionDuration() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AccessApplicationPolicy) *string { return v.SessionDuration }).(pulumi.StringPtrOutput)
 }
 
 type AccessApplicationPolicyArrayOutput struct{ *pulumi.OutputState }
@@ -29516,7 +29643,7 @@ type AccessIdentityProviderConfig struct {
 	ForceAuthn *bool `pulumi:"forceAuthn"`
 	// Add a list of attribute names that will be returned in the response header from the Access callback.
 	HeaderAttributes []AccessIdentityProviderConfigHeaderAttribute `pulumi:"headerAttributes"`
-	// X509 certificate to verify the signature in the SAML authentication response
+	// X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
 	IdpPublicCerts []string `pulumi:"idpPublicCerts"`
 	// The issuer URL from the Duo Generic OIDC Relying Party metadata.
 	//
@@ -29529,6 +29656,8 @@ type AccessIdentityProviderConfig struct {
 	// is stored server-side and a short nonce is passed to the IdP instead.
 	// Set this if your IdP enforces a URL length limit.
 	MaxSsoUrlLength *int `pulumi:"maxSsoUrlLength"`
+	// HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+	MetadataUrl *string `pulumi:"metadataUrl"`
 	// Your okta account url
 	OktaAccount *string `pulumi:"oktaAccount"`
 	// Your OneLogin account url
@@ -29615,7 +29744,7 @@ type AccessIdentityProviderConfigArgs struct {
 	ForceAuthn pulumi.BoolPtrInput `pulumi:"forceAuthn"`
 	// Add a list of attribute names that will be returned in the response header from the Access callback.
 	HeaderAttributes AccessIdentityProviderConfigHeaderAttributeArrayInput `pulumi:"headerAttributes"`
-	// X509 certificate to verify the signature in the SAML authentication response
+	// X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
 	IdpPublicCerts pulumi.StringArrayInput `pulumi:"idpPublicCerts"`
 	// The issuer URL from the Duo Generic OIDC Relying Party metadata.
 	//
@@ -29628,6 +29757,8 @@ type AccessIdentityProviderConfigArgs struct {
 	// is stored server-side and a short nonce is passed to the IdP instead.
 	// Set this if your IdP enforces a URL length limit.
 	MaxSsoUrlLength pulumi.IntPtrInput `pulumi:"maxSsoUrlLength"`
+	// HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+	MetadataUrl pulumi.StringPtrInput `pulumi:"metadataUrl"`
 	// Your okta account url
 	OktaAccount pulumi.StringPtrInput `pulumi:"oktaAccount"`
 	// Your OneLogin account url
@@ -29832,7 +29963,7 @@ func (o AccessIdentityProviderConfigOutput) HeaderAttributes() AccessIdentityPro
 	}).(AccessIdentityProviderConfigHeaderAttributeArrayOutput)
 }
 
-// X509 certificate to verify the signature in the SAML authentication response
+// X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
 func (o AccessIdentityProviderConfigOutput) IdpPublicCerts() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v AccessIdentityProviderConfig) []string { return v.IdpPublicCerts }).(pulumi.StringArrayOutput)
 }
@@ -29855,6 +29986,11 @@ func (o AccessIdentityProviderConfigOutput) LoginPageAutoPrompt() pulumi.BoolPtr
 // Set this if your IdP enforces a URL length limit.
 func (o AccessIdentityProviderConfigOutput) MaxSsoUrlLength() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AccessIdentityProviderConfig) *int { return v.MaxSsoUrlLength }).(pulumi.IntPtrOutput)
+}
+
+// HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+func (o AccessIdentityProviderConfigOutput) MetadataUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AccessIdentityProviderConfig) *string { return v.MetadataUrl }).(pulumi.StringPtrOutput)
 }
 
 // Your okta account url
@@ -30128,7 +30264,7 @@ func (o AccessIdentityProviderConfigPtrOutput) HeaderAttributes() AccessIdentity
 	}).(AccessIdentityProviderConfigHeaderAttributeArrayOutput)
 }
 
-// X509 certificate to verify the signature in the SAML authentication response
+// X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadataUrl`.
 func (o AccessIdentityProviderConfigPtrOutput) IdpPublicCerts() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *AccessIdentityProviderConfig) []string {
 		if v == nil {
@@ -30171,6 +30307,16 @@ func (o AccessIdentityProviderConfigPtrOutput) MaxSsoUrlLength() pulumi.IntPtrOu
 		}
 		return v.MaxSsoUrlLength
 	}).(pulumi.IntPtrOutput)
+}
+
+// HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idpPublicCerts`.
+func (o AccessIdentityProviderConfigPtrOutput) MetadataUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AccessIdentityProviderConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MetadataUrl
+	}).(pulumi.StringPtrOutput)
 }
 
 // Your okta account url
@@ -54528,7 +54674,9 @@ func (o AiSearchInstanceIndexMethodPtrOutput) Vector() pulumi.BoolPtrOutput {
 }
 
 type AiSearchInstanceIndexingOptions struct {
-	// Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+	// Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+	FileSummary *bool `pulumi:"fileSummary"`
+	// Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
 	// Available values: "porter", "trigram".
 	KeywordTokenizer *string `pulumi:"keywordTokenizer"`
 	// Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.
@@ -54547,7 +54695,9 @@ type AiSearchInstanceIndexingOptionsInput interface {
 }
 
 type AiSearchInstanceIndexingOptionsArgs struct {
-	// Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+	// Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+	FileSummary pulumi.BoolPtrInput `pulumi:"fileSummary"`
+	// Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
 	// Available values: "porter", "trigram".
 	KeywordTokenizer pulumi.StringPtrInput `pulumi:"keywordTokenizer"`
 	// Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.
@@ -54631,7 +54781,12 @@ func (o AiSearchInstanceIndexingOptionsOutput) ToAiSearchInstanceIndexingOptions
 	}).(AiSearchInstanceIndexingOptionsPtrOutput)
 }
 
-// Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+// Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+func (o AiSearchInstanceIndexingOptionsOutput) FileSummary() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AiSearchInstanceIndexingOptions) *bool { return v.FileSummary }).(pulumi.BoolPtrOutput)
+}
+
+// Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
 // Available values: "porter", "trigram".
 func (o AiSearchInstanceIndexingOptionsOutput) KeywordTokenizer() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AiSearchInstanceIndexingOptions) *string { return v.KeywordTokenizer }).(pulumi.StringPtrOutput)
@@ -54666,7 +54821,17 @@ func (o AiSearchInstanceIndexingOptionsPtrOutput) Elem() AiSearchInstanceIndexin
 	}).(AiSearchInstanceIndexingOptionsOutput)
 }
 
-// Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+// Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
+func (o AiSearchInstanceIndexingOptionsPtrOutput) FileSummary() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AiSearchInstanceIndexingOptions) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.FileSummary
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
 // Available values: "porter", "trigram".
 func (o AiSearchInstanceIndexingOptionsPtrOutput) KeywordTokenizer() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AiSearchInstanceIndexingOptions) *string {
@@ -56119,6 +56284,8 @@ func (o AiSearchInstanceRetrievalOptionsBoostByArrayOutput) Index(i pulumi.IntIn
 }
 
 type AiSearchInstanceSourceParams struct {
+	// D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row's item key, `<id>.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+	D1 *AiSearchInstanceSourceParamsD1 `pulumi:"d1"`
 	// List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
 	ExcludeItems []string `pulumi:"excludeItems"`
 	// List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it.
@@ -56140,6 +56307,8 @@ type AiSearchInstanceSourceParamsInput interface {
 }
 
 type AiSearchInstanceSourceParamsArgs struct {
+	// D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row's item key, `<id>.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+	D1 AiSearchInstanceSourceParamsD1PtrInput `pulumi:"d1"`
 	// List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
 	ExcludeItems pulumi.StringArrayInput `pulumi:"excludeItems"`
 	// List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it.
@@ -56226,6 +56395,11 @@ func (o AiSearchInstanceSourceParamsOutput) ToAiSearchInstanceSourceParamsPtrOut
 	}).(AiSearchInstanceSourceParamsPtrOutput)
 }
 
+// D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row's item key, `<id>.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+func (o AiSearchInstanceSourceParamsOutput) D1() AiSearchInstanceSourceParamsD1PtrOutput {
+	return o.ApplyT(func(v AiSearchInstanceSourceParams) *AiSearchInstanceSourceParamsD1 { return v.D1 }).(AiSearchInstanceSourceParamsD1PtrOutput)
+}
+
 // List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
 func (o AiSearchInstanceSourceParamsOutput) ExcludeItems() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v AiSearchInstanceSourceParams) []string { return v.ExcludeItems }).(pulumi.StringArrayOutput)
@@ -56270,6 +56444,16 @@ func (o AiSearchInstanceSourceParamsPtrOutput) Elem() AiSearchInstanceSourcePara
 		var ret AiSearchInstanceSourceParams
 		return ret
 	}).(AiSearchInstanceSourceParamsOutput)
+}
+
+// D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include*items and exclude*items match each row's item key, `<id>.md`; a submitted source*params replaces both lists (an omitted list is cleared), so omit source*params to keep them.
+func (o AiSearchInstanceSourceParamsPtrOutput) D1() AiSearchInstanceSourceParamsD1PtrOutput {
+	return o.ApplyT(func(v *AiSearchInstanceSourceParams) *AiSearchInstanceSourceParamsD1 {
+		if v == nil {
+			return nil
+		}
+		return v.D1
+	}).(AiSearchInstanceSourceParamsD1PtrOutput)
 }
 
 // List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
@@ -56317,6 +56501,166 @@ func (o AiSearchInstanceSourceParamsPtrOutput) WebCrawler() AiSearchInstanceSour
 		}
 		return v.WebCrawler
 	}).(AiSearchInstanceSourceParamsWebCrawlerPtrOutput)
+}
+
+type AiSearchInstanceSourceParamsD1 struct {
+	// Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+	Query string `pulumi:"query"`
+	// How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content*only renders the title and content (labelled fields only when there is no content); key*value renders every column as name: value; json renders every column as a JSON object.
+	// Available values: "labelled", "content*only", "key*value", "json".
+	Template *string `pulumi:"template"`
+}
+
+// AiSearchInstanceSourceParamsD1Input is an input type that accepts AiSearchInstanceSourceParamsD1Args and AiSearchInstanceSourceParamsD1Output values.
+// You can construct a concrete instance of `AiSearchInstanceSourceParamsD1Input` via:
+//
+//	AiSearchInstanceSourceParamsD1Args{...}
+type AiSearchInstanceSourceParamsD1Input interface {
+	pulumi.Input
+
+	ToAiSearchInstanceSourceParamsD1Output() AiSearchInstanceSourceParamsD1Output
+	ToAiSearchInstanceSourceParamsD1OutputWithContext(context.Context) AiSearchInstanceSourceParamsD1Output
+}
+
+type AiSearchInstanceSourceParamsD1Args struct {
+	// Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+	Query pulumi.StringInput `pulumi:"query"`
+	// How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content*only renders the title and content (labelled fields only when there is no content); key*value renders every column as name: value; json renders every column as a JSON object.
+	// Available values: "labelled", "content*only", "key*value", "json".
+	Template pulumi.StringPtrInput `pulumi:"template"`
+}
+
+func (AiSearchInstanceSourceParamsD1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*AiSearchInstanceSourceParamsD1)(nil)).Elem()
+}
+
+func (i AiSearchInstanceSourceParamsD1Args) ToAiSearchInstanceSourceParamsD1Output() AiSearchInstanceSourceParamsD1Output {
+	return i.ToAiSearchInstanceSourceParamsD1OutputWithContext(context.Background())
+}
+
+func (i AiSearchInstanceSourceParamsD1Args) ToAiSearchInstanceSourceParamsD1OutputWithContext(ctx context.Context) AiSearchInstanceSourceParamsD1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(AiSearchInstanceSourceParamsD1Output)
+}
+
+func (i AiSearchInstanceSourceParamsD1Args) ToAiSearchInstanceSourceParamsD1PtrOutput() AiSearchInstanceSourceParamsD1PtrOutput {
+	return i.ToAiSearchInstanceSourceParamsD1PtrOutputWithContext(context.Background())
+}
+
+func (i AiSearchInstanceSourceParamsD1Args) ToAiSearchInstanceSourceParamsD1PtrOutputWithContext(ctx context.Context) AiSearchInstanceSourceParamsD1PtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AiSearchInstanceSourceParamsD1Output).ToAiSearchInstanceSourceParamsD1PtrOutputWithContext(ctx)
+}
+
+// AiSearchInstanceSourceParamsD1PtrInput is an input type that accepts AiSearchInstanceSourceParamsD1Args, AiSearchInstanceSourceParamsD1Ptr and AiSearchInstanceSourceParamsD1PtrOutput values.
+// You can construct a concrete instance of `AiSearchInstanceSourceParamsD1PtrInput` via:
+//
+//	        AiSearchInstanceSourceParamsD1Args{...}
+//
+//	or:
+//
+//	        nil
+type AiSearchInstanceSourceParamsD1PtrInput interface {
+	pulumi.Input
+
+	ToAiSearchInstanceSourceParamsD1PtrOutput() AiSearchInstanceSourceParamsD1PtrOutput
+	ToAiSearchInstanceSourceParamsD1PtrOutputWithContext(context.Context) AiSearchInstanceSourceParamsD1PtrOutput
+}
+
+type aiSearchInstanceSourceParamsD1PtrType AiSearchInstanceSourceParamsD1Args
+
+func AiSearchInstanceSourceParamsD1Ptr(v *AiSearchInstanceSourceParamsD1Args) AiSearchInstanceSourceParamsD1PtrInput {
+	return (*aiSearchInstanceSourceParamsD1PtrType)(v)
+}
+
+func (*aiSearchInstanceSourceParamsD1PtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AiSearchInstanceSourceParamsD1)(nil)).Elem()
+}
+
+func (i *aiSearchInstanceSourceParamsD1PtrType) ToAiSearchInstanceSourceParamsD1PtrOutput() AiSearchInstanceSourceParamsD1PtrOutput {
+	return i.ToAiSearchInstanceSourceParamsD1PtrOutputWithContext(context.Background())
+}
+
+func (i *aiSearchInstanceSourceParamsD1PtrType) ToAiSearchInstanceSourceParamsD1PtrOutputWithContext(ctx context.Context) AiSearchInstanceSourceParamsD1PtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AiSearchInstanceSourceParamsD1PtrOutput)
+}
+
+type AiSearchInstanceSourceParamsD1Output struct{ *pulumi.OutputState }
+
+func (AiSearchInstanceSourceParamsD1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*AiSearchInstanceSourceParamsD1)(nil)).Elem()
+}
+
+func (o AiSearchInstanceSourceParamsD1Output) ToAiSearchInstanceSourceParamsD1Output() AiSearchInstanceSourceParamsD1Output {
+	return o
+}
+
+func (o AiSearchInstanceSourceParamsD1Output) ToAiSearchInstanceSourceParamsD1OutputWithContext(ctx context.Context) AiSearchInstanceSourceParamsD1Output {
+	return o
+}
+
+func (o AiSearchInstanceSourceParamsD1Output) ToAiSearchInstanceSourceParamsD1PtrOutput() AiSearchInstanceSourceParamsD1PtrOutput {
+	return o.ToAiSearchInstanceSourceParamsD1PtrOutputWithContext(context.Background())
+}
+
+func (o AiSearchInstanceSourceParamsD1Output) ToAiSearchInstanceSourceParamsD1PtrOutputWithContext(ctx context.Context) AiSearchInstanceSourceParamsD1PtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AiSearchInstanceSourceParamsD1) *AiSearchInstanceSourceParamsD1 {
+		return &v
+	}).(AiSearchInstanceSourceParamsD1PtrOutput)
+}
+
+// Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+func (o AiSearchInstanceSourceParamsD1Output) Query() pulumi.StringOutput {
+	return o.ApplyT(func(v AiSearchInstanceSourceParamsD1) string { return v.Query }).(pulumi.StringOutput)
+}
+
+// How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content*only renders the title and content (labelled fields only when there is no content); key*value renders every column as name: value; json renders every column as a JSON object.
+// Available values: "labelled", "content*only", "key*value", "json".
+func (o AiSearchInstanceSourceParamsD1Output) Template() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AiSearchInstanceSourceParamsD1) *string { return v.Template }).(pulumi.StringPtrOutput)
+}
+
+type AiSearchInstanceSourceParamsD1PtrOutput struct{ *pulumi.OutputState }
+
+func (AiSearchInstanceSourceParamsD1PtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AiSearchInstanceSourceParamsD1)(nil)).Elem()
+}
+
+func (o AiSearchInstanceSourceParamsD1PtrOutput) ToAiSearchInstanceSourceParamsD1PtrOutput() AiSearchInstanceSourceParamsD1PtrOutput {
+	return o
+}
+
+func (o AiSearchInstanceSourceParamsD1PtrOutput) ToAiSearchInstanceSourceParamsD1PtrOutputWithContext(ctx context.Context) AiSearchInstanceSourceParamsD1PtrOutput {
+	return o
+}
+
+func (o AiSearchInstanceSourceParamsD1PtrOutput) Elem() AiSearchInstanceSourceParamsD1Output {
+	return o.ApplyT(func(v *AiSearchInstanceSourceParamsD1) AiSearchInstanceSourceParamsD1 {
+		if v != nil {
+			return *v
+		}
+		var ret AiSearchInstanceSourceParamsD1
+		return ret
+	}).(AiSearchInstanceSourceParamsD1Output)
+}
+
+// Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
+func (o AiSearchInstanceSourceParamsD1PtrOutput) Query() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AiSearchInstanceSourceParamsD1) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Query
+	}).(pulumi.StringPtrOutput)
+}
+
+// How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content*only renders the title and content (labelled fields only when there is no content); key*value renders every column as name: value; json renders every column as a JSON object.
+// Available values: "labelled", "content*only", "key*value", "json".
+func (o AiSearchInstanceSourceParamsD1PtrOutput) Template() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AiSearchInstanceSourceParamsD1) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Template
+	}).(pulumi.StringPtrOutput)
 }
 
 type AiSearchInstanceSourceParamsWebCrawler struct {
@@ -56735,6 +57079,9 @@ func (o AiSearchInstanceSourceParamsWebCrawlerDiscoverOptionsPtrOutput) Source()
 }
 
 type AiSearchInstanceSourceParamsWebCrawlerParseOptions struct {
+	// Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `useBrowserRendering` is false.
+	// Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+	BrowserRenderingWaitUntil *string `pulumi:"browserRenderingWaitUntil"`
 	// List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.
 	ContentSelectors []AiSearchInstanceSourceParamsWebCrawlerParseOptionsContentSelector `pulumi:"contentSelectors"`
 	// Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF.
@@ -56757,6 +57104,9 @@ type AiSearchInstanceSourceParamsWebCrawlerParseOptionsInput interface {
 }
 
 type AiSearchInstanceSourceParamsWebCrawlerParseOptionsArgs struct {
+	// Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `useBrowserRendering` is false.
+	// Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+	BrowserRenderingWaitUntil pulumi.StringPtrInput `pulumi:"browserRenderingWaitUntil"`
 	// List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.
 	ContentSelectors AiSearchInstanceSourceParamsWebCrawlerParseOptionsContentSelectorArrayInput `pulumi:"contentSelectors"`
 	// Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF.
@@ -56844,6 +57194,12 @@ func (o AiSearchInstanceSourceParamsWebCrawlerParseOptionsOutput) ToAiSearchInst
 	}).(AiSearchInstanceSourceParamsWebCrawlerParseOptionsPtrOutput)
 }
 
+// Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `useBrowserRendering` is false.
+// Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+func (o AiSearchInstanceSourceParamsWebCrawlerParseOptionsOutput) BrowserRenderingWaitUntil() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AiSearchInstanceSourceParamsWebCrawlerParseOptions) *string { return v.BrowserRenderingWaitUntil }).(pulumi.StringPtrOutput)
+}
+
 // List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.
 func (o AiSearchInstanceSourceParamsWebCrawlerParseOptionsOutput) ContentSelectors() AiSearchInstanceSourceParamsWebCrawlerParseOptionsContentSelectorArrayOutput {
 	return o.ApplyT(func(v AiSearchInstanceSourceParamsWebCrawlerParseOptions) []AiSearchInstanceSourceParamsWebCrawlerParseOptionsContentSelector {
@@ -56891,6 +57247,17 @@ func (o AiSearchInstanceSourceParamsWebCrawlerParseOptionsPtrOutput) Elem() AiSe
 		var ret AiSearchInstanceSourceParamsWebCrawlerParseOptions
 		return ret
 	}).(AiSearchInstanceSourceParamsWebCrawlerParseOptionsOutput)
+}
+
+// Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `useBrowserRendering` is false.
+// Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+func (o AiSearchInstanceSourceParamsWebCrawlerParseOptionsPtrOutput) BrowserRenderingWaitUntil() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AiSearchInstanceSourceParamsWebCrawlerParseOptions) *string {
+		if v == nil {
+			return nil
+		}
+		return v.BrowserRenderingWaitUntil
+	}).(pulumi.StringPtrOutput)
 }
 
 // List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.
@@ -66684,7 +67051,7 @@ type DevicePostureRuleInputType struct {
 	// Common Name that is protected by the certificate.
 	Cn *string `pulumi:"cn"`
 	// Compliance Status.
-	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
 	ComplianceStatus *string `pulumi:"complianceStatus"`
 	// Posture Integration ID.
 	ConnectionId *string `pulumi:"connectionId"`
@@ -66801,7 +67168,7 @@ type DevicePostureRuleInputTypeArgs struct {
 	// Common Name that is protected by the certificate.
 	Cn pulumi.StringPtrInput `pulumi:"cn"`
 	// Compliance Status.
-	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+	// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
 	ComplianceStatus pulumi.StringPtrInput `pulumi:"complianceStatus"`
 	// Posture Integration ID.
 	ConnectionId pulumi.StringPtrInput `pulumi:"connectionId"`
@@ -67001,7 +67368,7 @@ func (o DevicePostureRuleInputTypeOutput) Cn() pulumi.StringPtrOutput {
 }
 
 // Compliance Status.
-// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
 func (o DevicePostureRuleInputTypeOutput) ComplianceStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DevicePostureRuleInputType) *string { return v.ComplianceStatus }).(pulumi.StringPtrOutput)
 }
@@ -67287,7 +67654,7 @@ func (o DevicePostureRuleInputTypePtrOutput) Cn() pulumi.StringPtrOutput {
 }
 
 // Compliance Status.
-// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error".
+// Available values: "compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error", "conflict", "configmanager".
 func (o DevicePostureRuleInputTypePtrOutput) ComplianceStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DevicePostureRuleInputType) *string {
 		if v == nil {
@@ -70206,7 +70573,7 @@ func (o EmailRoutingRuleActionArrayOutput) Index(i pulumi.IntInput) EmailRouting
 }
 
 type EmailRoutingRuleMatcher struct {
-	// Field for type matcher.
+	// Field for type matcher. Required for `literal` matchers, and must be `to`.
 	// Available values: "to".
 	Field *string `pulumi:"field"`
 	// Type of matcher.
@@ -70228,7 +70595,7 @@ type EmailRoutingRuleMatcherInput interface {
 }
 
 type EmailRoutingRuleMatcherArgs struct {
-	// Field for type matcher.
+	// Field for type matcher. Required for `literal` matchers, and must be `to`.
 	// Available values: "to".
 	Field pulumi.StringPtrInput `pulumi:"field"`
 	// Type of matcher.
@@ -70289,7 +70656,7 @@ func (o EmailRoutingRuleMatcherOutput) ToEmailRoutingRuleMatcherOutputWithContex
 	return o
 }
 
-// Field for type matcher.
+// Field for type matcher. Required for `literal` matchers, and must be `to`.
 // Available values: "to".
 func (o EmailRoutingRuleMatcherOutput) Field() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EmailRoutingRuleMatcher) *string { return v.Field }).(pulumi.StringPtrOutput)
@@ -80663,260 +81030,13 @@ func (o MagicTransitSiteLanRemoteSubnetArrayOutput) Index(i pulumi.IntInput) Mag
 	}).(MagicTransitSiteLanRemoteSubnetOutput)
 }
 
-type MagicTransitSiteLanRoutedSubnet struct {
-	Nat *MagicTransitSiteLanRoutedSubnetNat `pulumi:"nat"`
-	// A valid IPv4 address.
-	NextHop string `pulumi:"nextHop"`
-	// A valid CIDR notation representing an IP range.
-	Prefix string `pulumi:"prefix"`
-}
-
-// MagicTransitSiteLanRoutedSubnetInput is an input type that accepts MagicTransitSiteLanRoutedSubnetArgs and MagicTransitSiteLanRoutedSubnetOutput values.
-// You can construct a concrete instance of `MagicTransitSiteLanRoutedSubnetInput` via:
-//
-//	MagicTransitSiteLanRoutedSubnetArgs{...}
-type MagicTransitSiteLanRoutedSubnetInput interface {
-	pulumi.Input
-
-	ToMagicTransitSiteLanRoutedSubnetOutput() MagicTransitSiteLanRoutedSubnetOutput
-	ToMagicTransitSiteLanRoutedSubnetOutputWithContext(context.Context) MagicTransitSiteLanRoutedSubnetOutput
-}
-
-type MagicTransitSiteLanRoutedSubnetArgs struct {
-	Nat MagicTransitSiteLanRoutedSubnetNatPtrInput `pulumi:"nat"`
-	// A valid IPv4 address.
-	NextHop pulumi.StringInput `pulumi:"nextHop"`
-	// A valid CIDR notation representing an IP range.
-	Prefix pulumi.StringInput `pulumi:"prefix"`
-}
-
-func (MagicTransitSiteLanRoutedSubnetArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*MagicTransitSiteLanRoutedSubnet)(nil)).Elem()
-}
-
-func (i MagicTransitSiteLanRoutedSubnetArgs) ToMagicTransitSiteLanRoutedSubnetOutput() MagicTransitSiteLanRoutedSubnetOutput {
-	return i.ToMagicTransitSiteLanRoutedSubnetOutputWithContext(context.Background())
-}
-
-func (i MagicTransitSiteLanRoutedSubnetArgs) ToMagicTransitSiteLanRoutedSubnetOutputWithContext(ctx context.Context) MagicTransitSiteLanRoutedSubnetOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(MagicTransitSiteLanRoutedSubnetOutput)
-}
-
-// MagicTransitSiteLanRoutedSubnetArrayInput is an input type that accepts MagicTransitSiteLanRoutedSubnetArray and MagicTransitSiteLanRoutedSubnetArrayOutput values.
-// You can construct a concrete instance of `MagicTransitSiteLanRoutedSubnetArrayInput` via:
-//
-//	MagicTransitSiteLanRoutedSubnetArray{ MagicTransitSiteLanRoutedSubnetArgs{...} }
-type MagicTransitSiteLanRoutedSubnetArrayInput interface {
-	pulumi.Input
-
-	ToMagicTransitSiteLanRoutedSubnetArrayOutput() MagicTransitSiteLanRoutedSubnetArrayOutput
-	ToMagicTransitSiteLanRoutedSubnetArrayOutputWithContext(context.Context) MagicTransitSiteLanRoutedSubnetArrayOutput
-}
-
-type MagicTransitSiteLanRoutedSubnetArray []MagicTransitSiteLanRoutedSubnetInput
-
-func (MagicTransitSiteLanRoutedSubnetArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]MagicTransitSiteLanRoutedSubnet)(nil)).Elem()
-}
-
-func (i MagicTransitSiteLanRoutedSubnetArray) ToMagicTransitSiteLanRoutedSubnetArrayOutput() MagicTransitSiteLanRoutedSubnetArrayOutput {
-	return i.ToMagicTransitSiteLanRoutedSubnetArrayOutputWithContext(context.Background())
-}
-
-func (i MagicTransitSiteLanRoutedSubnetArray) ToMagicTransitSiteLanRoutedSubnetArrayOutputWithContext(ctx context.Context) MagicTransitSiteLanRoutedSubnetArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(MagicTransitSiteLanRoutedSubnetArrayOutput)
-}
-
-type MagicTransitSiteLanRoutedSubnetOutput struct{ *pulumi.OutputState }
-
-func (MagicTransitSiteLanRoutedSubnetOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*MagicTransitSiteLanRoutedSubnet)(nil)).Elem()
-}
-
-func (o MagicTransitSiteLanRoutedSubnetOutput) ToMagicTransitSiteLanRoutedSubnetOutput() MagicTransitSiteLanRoutedSubnetOutput {
-	return o
-}
-
-func (o MagicTransitSiteLanRoutedSubnetOutput) ToMagicTransitSiteLanRoutedSubnetOutputWithContext(ctx context.Context) MagicTransitSiteLanRoutedSubnetOutput {
-	return o
-}
-
-func (o MagicTransitSiteLanRoutedSubnetOutput) Nat() MagicTransitSiteLanRoutedSubnetNatPtrOutput {
-	return o.ApplyT(func(v MagicTransitSiteLanRoutedSubnet) *MagicTransitSiteLanRoutedSubnetNat { return v.Nat }).(MagicTransitSiteLanRoutedSubnetNatPtrOutput)
-}
-
-// A valid IPv4 address.
-func (o MagicTransitSiteLanRoutedSubnetOutput) NextHop() pulumi.StringOutput {
-	return o.ApplyT(func(v MagicTransitSiteLanRoutedSubnet) string { return v.NextHop }).(pulumi.StringOutput)
-}
-
-// A valid CIDR notation representing an IP range.
-func (o MagicTransitSiteLanRoutedSubnetOutput) Prefix() pulumi.StringOutput {
-	return o.ApplyT(func(v MagicTransitSiteLanRoutedSubnet) string { return v.Prefix }).(pulumi.StringOutput)
-}
-
-type MagicTransitSiteLanRoutedSubnetArrayOutput struct{ *pulumi.OutputState }
-
-func (MagicTransitSiteLanRoutedSubnetArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]MagicTransitSiteLanRoutedSubnet)(nil)).Elem()
-}
-
-func (o MagicTransitSiteLanRoutedSubnetArrayOutput) ToMagicTransitSiteLanRoutedSubnetArrayOutput() MagicTransitSiteLanRoutedSubnetArrayOutput {
-	return o
-}
-
-func (o MagicTransitSiteLanRoutedSubnetArrayOutput) ToMagicTransitSiteLanRoutedSubnetArrayOutputWithContext(ctx context.Context) MagicTransitSiteLanRoutedSubnetArrayOutput {
-	return o
-}
-
-func (o MagicTransitSiteLanRoutedSubnetArrayOutput) Index(i pulumi.IntInput) MagicTransitSiteLanRoutedSubnetOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) MagicTransitSiteLanRoutedSubnet {
-		return vs[0].([]MagicTransitSiteLanRoutedSubnet)[vs[1].(int)]
-	}).(MagicTransitSiteLanRoutedSubnetOutput)
-}
-
-type MagicTransitSiteLanRoutedSubnetNat struct {
-	// A valid CIDR notation representing an IP range.
-	StaticPrefix *string `pulumi:"staticPrefix"`
-}
-
-// MagicTransitSiteLanRoutedSubnetNatInput is an input type that accepts MagicTransitSiteLanRoutedSubnetNatArgs and MagicTransitSiteLanRoutedSubnetNatOutput values.
-// You can construct a concrete instance of `MagicTransitSiteLanRoutedSubnetNatInput` via:
-//
-//	MagicTransitSiteLanRoutedSubnetNatArgs{...}
-type MagicTransitSiteLanRoutedSubnetNatInput interface {
-	pulumi.Input
-
-	ToMagicTransitSiteLanRoutedSubnetNatOutput() MagicTransitSiteLanRoutedSubnetNatOutput
-	ToMagicTransitSiteLanRoutedSubnetNatOutputWithContext(context.Context) MagicTransitSiteLanRoutedSubnetNatOutput
-}
-
-type MagicTransitSiteLanRoutedSubnetNatArgs struct {
-	// A valid CIDR notation representing an IP range.
-	StaticPrefix pulumi.StringPtrInput `pulumi:"staticPrefix"`
-}
-
-func (MagicTransitSiteLanRoutedSubnetNatArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*MagicTransitSiteLanRoutedSubnetNat)(nil)).Elem()
-}
-
-func (i MagicTransitSiteLanRoutedSubnetNatArgs) ToMagicTransitSiteLanRoutedSubnetNatOutput() MagicTransitSiteLanRoutedSubnetNatOutput {
-	return i.ToMagicTransitSiteLanRoutedSubnetNatOutputWithContext(context.Background())
-}
-
-func (i MagicTransitSiteLanRoutedSubnetNatArgs) ToMagicTransitSiteLanRoutedSubnetNatOutputWithContext(ctx context.Context) MagicTransitSiteLanRoutedSubnetNatOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(MagicTransitSiteLanRoutedSubnetNatOutput)
-}
-
-func (i MagicTransitSiteLanRoutedSubnetNatArgs) ToMagicTransitSiteLanRoutedSubnetNatPtrOutput() MagicTransitSiteLanRoutedSubnetNatPtrOutput {
-	return i.ToMagicTransitSiteLanRoutedSubnetNatPtrOutputWithContext(context.Background())
-}
-
-func (i MagicTransitSiteLanRoutedSubnetNatArgs) ToMagicTransitSiteLanRoutedSubnetNatPtrOutputWithContext(ctx context.Context) MagicTransitSiteLanRoutedSubnetNatPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(MagicTransitSiteLanRoutedSubnetNatOutput).ToMagicTransitSiteLanRoutedSubnetNatPtrOutputWithContext(ctx)
-}
-
-// MagicTransitSiteLanRoutedSubnetNatPtrInput is an input type that accepts MagicTransitSiteLanRoutedSubnetNatArgs, MagicTransitSiteLanRoutedSubnetNatPtr and MagicTransitSiteLanRoutedSubnetNatPtrOutput values.
-// You can construct a concrete instance of `MagicTransitSiteLanRoutedSubnetNatPtrInput` via:
-//
-//	        MagicTransitSiteLanRoutedSubnetNatArgs{...}
-//
-//	or:
-//
-//	        nil
-type MagicTransitSiteLanRoutedSubnetNatPtrInput interface {
-	pulumi.Input
-
-	ToMagicTransitSiteLanRoutedSubnetNatPtrOutput() MagicTransitSiteLanRoutedSubnetNatPtrOutput
-	ToMagicTransitSiteLanRoutedSubnetNatPtrOutputWithContext(context.Context) MagicTransitSiteLanRoutedSubnetNatPtrOutput
-}
-
-type magicTransitSiteLanRoutedSubnetNatPtrType MagicTransitSiteLanRoutedSubnetNatArgs
-
-func MagicTransitSiteLanRoutedSubnetNatPtr(v *MagicTransitSiteLanRoutedSubnetNatArgs) MagicTransitSiteLanRoutedSubnetNatPtrInput {
-	return (*magicTransitSiteLanRoutedSubnetNatPtrType)(v)
-}
-
-func (*magicTransitSiteLanRoutedSubnetNatPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**MagicTransitSiteLanRoutedSubnetNat)(nil)).Elem()
-}
-
-func (i *magicTransitSiteLanRoutedSubnetNatPtrType) ToMagicTransitSiteLanRoutedSubnetNatPtrOutput() MagicTransitSiteLanRoutedSubnetNatPtrOutput {
-	return i.ToMagicTransitSiteLanRoutedSubnetNatPtrOutputWithContext(context.Background())
-}
-
-func (i *magicTransitSiteLanRoutedSubnetNatPtrType) ToMagicTransitSiteLanRoutedSubnetNatPtrOutputWithContext(ctx context.Context) MagicTransitSiteLanRoutedSubnetNatPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(MagicTransitSiteLanRoutedSubnetNatPtrOutput)
-}
-
-type MagicTransitSiteLanRoutedSubnetNatOutput struct{ *pulumi.OutputState }
-
-func (MagicTransitSiteLanRoutedSubnetNatOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*MagicTransitSiteLanRoutedSubnetNat)(nil)).Elem()
-}
-
-func (o MagicTransitSiteLanRoutedSubnetNatOutput) ToMagicTransitSiteLanRoutedSubnetNatOutput() MagicTransitSiteLanRoutedSubnetNatOutput {
-	return o
-}
-
-func (o MagicTransitSiteLanRoutedSubnetNatOutput) ToMagicTransitSiteLanRoutedSubnetNatOutputWithContext(ctx context.Context) MagicTransitSiteLanRoutedSubnetNatOutput {
-	return o
-}
-
-func (o MagicTransitSiteLanRoutedSubnetNatOutput) ToMagicTransitSiteLanRoutedSubnetNatPtrOutput() MagicTransitSiteLanRoutedSubnetNatPtrOutput {
-	return o.ToMagicTransitSiteLanRoutedSubnetNatPtrOutputWithContext(context.Background())
-}
-
-func (o MagicTransitSiteLanRoutedSubnetNatOutput) ToMagicTransitSiteLanRoutedSubnetNatPtrOutputWithContext(ctx context.Context) MagicTransitSiteLanRoutedSubnetNatPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v MagicTransitSiteLanRoutedSubnetNat) *MagicTransitSiteLanRoutedSubnetNat {
-		return &v
-	}).(MagicTransitSiteLanRoutedSubnetNatPtrOutput)
-}
-
-// A valid CIDR notation representing an IP range.
-func (o MagicTransitSiteLanRoutedSubnetNatOutput) StaticPrefix() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v MagicTransitSiteLanRoutedSubnetNat) *string { return v.StaticPrefix }).(pulumi.StringPtrOutput)
-}
-
-type MagicTransitSiteLanRoutedSubnetNatPtrOutput struct{ *pulumi.OutputState }
-
-func (MagicTransitSiteLanRoutedSubnetNatPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**MagicTransitSiteLanRoutedSubnetNat)(nil)).Elem()
-}
-
-func (o MagicTransitSiteLanRoutedSubnetNatPtrOutput) ToMagicTransitSiteLanRoutedSubnetNatPtrOutput() MagicTransitSiteLanRoutedSubnetNatPtrOutput {
-	return o
-}
-
-func (o MagicTransitSiteLanRoutedSubnetNatPtrOutput) ToMagicTransitSiteLanRoutedSubnetNatPtrOutputWithContext(ctx context.Context) MagicTransitSiteLanRoutedSubnetNatPtrOutput {
-	return o
-}
-
-func (o MagicTransitSiteLanRoutedSubnetNatPtrOutput) Elem() MagicTransitSiteLanRoutedSubnetNatOutput {
-	return o.ApplyT(func(v *MagicTransitSiteLanRoutedSubnetNat) MagicTransitSiteLanRoutedSubnetNat {
-		if v != nil {
-			return *v
-		}
-		var ret MagicTransitSiteLanRoutedSubnetNat
-		return ret
-	}).(MagicTransitSiteLanRoutedSubnetNatOutput)
-}
-
-// A valid CIDR notation representing an IP range.
-func (o MagicTransitSiteLanRoutedSubnetNatPtrOutput) StaticPrefix() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *MagicTransitSiteLanRoutedSubnetNat) *string {
-		if v == nil {
-			return nil
-		}
-		return v.StaticPrefix
-	}).(pulumi.StringPtrOutput)
-}
-
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AccessApplicationCorsHeadersInput)(nil)).Elem(), AccessApplicationCorsHeadersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AccessApplicationCorsHeadersPtrInput)(nil)).Elem(), AccessApplicationCorsHeadersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AccessApplicationDestinationInput)(nil)).Elem(), AccessApplicationDestinationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AccessApplicationDestinationArrayInput)(nil)).Elem(), AccessApplicationDestinationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AccessApplicationDestinationOverrideInput)(nil)).Elem(), AccessApplicationDestinationOverrideArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AccessApplicationDestinationOverrideArrayInput)(nil)).Elem(), AccessApplicationDestinationOverrideArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AccessApplicationFooterLinkInput)(nil)).Elem(), AccessApplicationFooterLinkArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AccessApplicationFooterLinkArrayInput)(nil)).Elem(), AccessApplicationFooterLinkArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AccessApplicationLandingPageDesignInput)(nil)).Elem(), AccessApplicationLandingPageDesignArgs{})
@@ -81630,6 +81750,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AiSearchInstanceRetrievalOptionsBoostByArrayInput)(nil)).Elem(), AiSearchInstanceRetrievalOptionsBoostByArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AiSearchInstanceSourceParamsInput)(nil)).Elem(), AiSearchInstanceSourceParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AiSearchInstanceSourceParamsPtrInput)(nil)).Elem(), AiSearchInstanceSourceParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AiSearchInstanceSourceParamsD1Input)(nil)).Elem(), AiSearchInstanceSourceParamsD1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AiSearchInstanceSourceParamsD1PtrInput)(nil)).Elem(), AiSearchInstanceSourceParamsD1Args{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AiSearchInstanceSourceParamsWebCrawlerInput)(nil)).Elem(), AiSearchInstanceSourceParamsWebCrawlerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AiSearchInstanceSourceParamsWebCrawlerPtrInput)(nil)).Elem(), AiSearchInstanceSourceParamsWebCrawlerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AiSearchInstanceSourceParamsWebCrawlerDiscoverOptionsInput)(nil)).Elem(), AiSearchInstanceSourceParamsWebCrawlerDiscoverOptionsArgs{})
@@ -81907,14 +82029,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*MagicTransitSiteLanNatPtrInput)(nil)).Elem(), MagicTransitSiteLanNatArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MagicTransitSiteLanRemoteSubnetInput)(nil)).Elem(), MagicTransitSiteLanRemoteSubnetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MagicTransitSiteLanRemoteSubnetArrayInput)(nil)).Elem(), MagicTransitSiteLanRemoteSubnetArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*MagicTransitSiteLanRoutedSubnetInput)(nil)).Elem(), MagicTransitSiteLanRoutedSubnetArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*MagicTransitSiteLanRoutedSubnetArrayInput)(nil)).Elem(), MagicTransitSiteLanRoutedSubnetArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*MagicTransitSiteLanRoutedSubnetNatInput)(nil)).Elem(), MagicTransitSiteLanRoutedSubnetNatArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*MagicTransitSiteLanRoutedSubnetNatPtrInput)(nil)).Elem(), MagicTransitSiteLanRoutedSubnetNatArgs{})
 	pulumi.RegisterOutputType(AccessApplicationCorsHeadersOutput{})
 	pulumi.RegisterOutputType(AccessApplicationCorsHeadersPtrOutput{})
 	pulumi.RegisterOutputType(AccessApplicationDestinationOutput{})
 	pulumi.RegisterOutputType(AccessApplicationDestinationArrayOutput{})
+	pulumi.RegisterOutputType(AccessApplicationDestinationOverrideOutput{})
+	pulumi.RegisterOutputType(AccessApplicationDestinationOverrideArrayOutput{})
 	pulumi.RegisterOutputType(AccessApplicationFooterLinkOutput{})
 	pulumi.RegisterOutputType(AccessApplicationFooterLinkArrayOutput{})
 	pulumi.RegisterOutputType(AccessApplicationLandingPageDesignOutput{})
@@ -82628,6 +82748,8 @@ func init() {
 	pulumi.RegisterOutputType(AiSearchInstanceRetrievalOptionsBoostByArrayOutput{})
 	pulumi.RegisterOutputType(AiSearchInstanceSourceParamsOutput{})
 	pulumi.RegisterOutputType(AiSearchInstanceSourceParamsPtrOutput{})
+	pulumi.RegisterOutputType(AiSearchInstanceSourceParamsD1Output{})
+	pulumi.RegisterOutputType(AiSearchInstanceSourceParamsD1PtrOutput{})
 	pulumi.RegisterOutputType(AiSearchInstanceSourceParamsWebCrawlerOutput{})
 	pulumi.RegisterOutputType(AiSearchInstanceSourceParamsWebCrawlerPtrOutput{})
 	pulumi.RegisterOutputType(AiSearchInstanceSourceParamsWebCrawlerDiscoverOptionsOutput{})
@@ -82905,8 +83027,4 @@ func init() {
 	pulumi.RegisterOutputType(MagicTransitSiteLanNatPtrOutput{})
 	pulumi.RegisterOutputType(MagicTransitSiteLanRemoteSubnetOutput{})
 	pulumi.RegisterOutputType(MagicTransitSiteLanRemoteSubnetArrayOutput{})
-	pulumi.RegisterOutputType(MagicTransitSiteLanRoutedSubnetOutput{})
-	pulumi.RegisterOutputType(MagicTransitSiteLanRoutedSubnetArrayOutput{})
-	pulumi.RegisterOutputType(MagicTransitSiteLanRoutedSubnetNatOutput{})
-	pulumi.RegisterOutputType(MagicTransitSiteLanRoutedSubnetNatPtrOutput{})
 }

@@ -53,6 +53,11 @@ public final class GetZeroTrustDeviceDefaultProfileResult {
      */
     private Boolean default_;
     /**
+     * @return A description of the profile.
+     * 
+     */
+    private String description;
+    /**
      * @return If the `dnsServer` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
      * 
      */
@@ -67,6 +72,11 @@ public final class GetZeroTrustDeviceDefaultProfileResult {
      * 
      */
     private Boolean enableDeviceCredentialAuthentication;
+    /**
+     * @return Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+     * 
+     */
+    private Boolean enableNetbt;
     /**
      * @return Whether the policy will be applied to matching devices.
      * 
@@ -94,9 +104,19 @@ public final class GetZeroTrustDeviceDefaultProfileResult {
      * 
      */
     private List<GetZeroTrustDeviceDefaultProfileInclude> includes;
+    /**
+     * @return The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+     * 
+     */
+    private Double lanAllowMinutes;
+    /**
+     * @return The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+     * 
+     */
+    private Double lanAllowSubnetSize;
     private String policyId;
     /**
-     * @return The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+     * @return The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
      * Available values: &#34;warp&#34;, &#34;browserExtension&#34;.
      * 
      */
@@ -185,6 +205,13 @@ public final class GetZeroTrustDeviceDefaultProfileResult {
         return this.default_;
     }
     /**
+     * @return A description of the profile.
+     * 
+     */
+    public String description() {
+        return this.description;
+    }
+    /**
      * @return If the `dnsServer` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
      * 
      */
@@ -204,6 +231,13 @@ public final class GetZeroTrustDeviceDefaultProfileResult {
      */
     public Boolean enableDeviceCredentialAuthentication() {
         return this.enableDeviceCredentialAuthentication;
+    }
+    /**
+     * @return Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
+     * 
+     */
+    public Boolean enableNetbt() {
+        return this.enableNetbt;
     }
     /**
      * @return Whether the policy will be applied to matching devices.
@@ -246,11 +280,25 @@ public final class GetZeroTrustDeviceDefaultProfileResult {
     public List<GetZeroTrustDeviceDefaultProfileInclude> includes() {
         return this.includes;
     }
+    /**
+     * @return The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.
+     * 
+     */
+    public Double lanAllowMinutes() {
+        return this.lanAllowMinutes;
+    }
+    /**
+     * @return The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.
+     * 
+     */
+    public Double lanAllowSubnetSize() {
+        return this.lanAllowSubnetSize;
+    }
     public String policyId() {
         return this.policyId;
     }
     /**
-     * @return The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+     * @return The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
      * Available values: &#34;warp&#34;, &#34;browserExtension&#34;.
      * 
      */
@@ -326,9 +374,11 @@ public final class GetZeroTrustDeviceDefaultProfileResult {
         private Double autoConnect;
         private Double captivePortal;
         private Boolean default_;
+        private String description;
         private Boolean disableAutoFallback;
         private List<GetZeroTrustDeviceDefaultProfileDnsSearchSuffix> dnsSearchSuffixes;
         private Boolean enableDeviceCredentialAuthentication;
+        private Boolean enableNetbt;
         private Boolean enabled;
         private Boolean excludeOfficeIps;
         private List<GetZeroTrustDeviceDefaultProfileExclude> excludes;
@@ -336,6 +386,8 @@ public final class GetZeroTrustDeviceDefaultProfileResult {
         private String gatewayUniqueId;
         private String id;
         private List<GetZeroTrustDeviceDefaultProfileInclude> includes;
+        private Double lanAllowMinutes;
+        private Double lanAllowSubnetSize;
         private String policyId;
         private String profileType;
         private Boolean registerInterfaceIpWithDns;
@@ -356,9 +408,11 @@ public final class GetZeroTrustDeviceDefaultProfileResult {
     	      this.autoConnect = defaults.autoConnect;
     	      this.captivePortal = defaults.captivePortal;
     	      this.default_ = defaults.default_;
+    	      this.description = defaults.description;
     	      this.disableAutoFallback = defaults.disableAutoFallback;
     	      this.dnsSearchSuffixes = defaults.dnsSearchSuffixes;
     	      this.enableDeviceCredentialAuthentication = defaults.enableDeviceCredentialAuthentication;
+    	      this.enableNetbt = defaults.enableNetbt;
     	      this.enabled = defaults.enabled;
     	      this.excludeOfficeIps = defaults.excludeOfficeIps;
     	      this.excludes = defaults.excludes;
@@ -366,6 +420,8 @@ public final class GetZeroTrustDeviceDefaultProfileResult {
     	      this.gatewayUniqueId = defaults.gatewayUniqueId;
     	      this.id = defaults.id;
     	      this.includes = defaults.includes;
+    	      this.lanAllowMinutes = defaults.lanAllowMinutes;
+    	      this.lanAllowSubnetSize = defaults.lanAllowSubnetSize;
     	      this.policyId = defaults.policyId;
     	      this.profileType = defaults.profileType;
     	      this.registerInterfaceIpWithDns = defaults.registerInterfaceIpWithDns;
@@ -433,6 +489,14 @@ public final class GetZeroTrustDeviceDefaultProfileResult {
             return this;
         }
         @CustomType.Setter
+        public Builder description(String description) {
+            if (description == null) {
+              throw new MissingRequiredPropertyException("GetZeroTrustDeviceDefaultProfileResult", "description");
+            }
+            this.description = description;
+            return this;
+        }
+        @CustomType.Setter
         public Builder disableAutoFallback(Boolean disableAutoFallback) {
             if (disableAutoFallback == null) {
               throw new MissingRequiredPropertyException("GetZeroTrustDeviceDefaultProfileResult", "disableAutoFallback");
@@ -457,6 +521,14 @@ public final class GetZeroTrustDeviceDefaultProfileResult {
               throw new MissingRequiredPropertyException("GetZeroTrustDeviceDefaultProfileResult", "enableDeviceCredentialAuthentication");
             }
             this.enableDeviceCredentialAuthentication = enableDeviceCredentialAuthentication;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder enableNetbt(Boolean enableNetbt) {
+            if (enableNetbt == null) {
+              throw new MissingRequiredPropertyException("GetZeroTrustDeviceDefaultProfileResult", "enableNetbt");
+            }
+            this.enableNetbt = enableNetbt;
             return this;
         }
         @CustomType.Setter
@@ -523,6 +595,22 @@ public final class GetZeroTrustDeviceDefaultProfileResult {
         }
         public Builder includes(GetZeroTrustDeviceDefaultProfileInclude... includes) {
             return includes(List.of(includes));
+        }
+        @CustomType.Setter
+        public Builder lanAllowMinutes(Double lanAllowMinutes) {
+            if (lanAllowMinutes == null) {
+              throw new MissingRequiredPropertyException("GetZeroTrustDeviceDefaultProfileResult", "lanAllowMinutes");
+            }
+            this.lanAllowMinutes = lanAllowMinutes;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder lanAllowSubnetSize(Double lanAllowSubnetSize) {
+            if (lanAllowSubnetSize == null) {
+              throw new MissingRequiredPropertyException("GetZeroTrustDeviceDefaultProfileResult", "lanAllowSubnetSize");
+            }
+            this.lanAllowSubnetSize = lanAllowSubnetSize;
+            return this;
         }
         @CustomType.Setter
         public Builder policyId(String policyId) {
@@ -613,9 +701,11 @@ public final class GetZeroTrustDeviceDefaultProfileResult {
             _resultValue.autoConnect = autoConnect;
             _resultValue.captivePortal = captivePortal;
             _resultValue.default_ = default_;
+            _resultValue.description = description;
             _resultValue.disableAutoFallback = disableAutoFallback;
             _resultValue.dnsSearchSuffixes = dnsSearchSuffixes;
             _resultValue.enableDeviceCredentialAuthentication = enableDeviceCredentialAuthentication;
+            _resultValue.enableNetbt = enableNetbt;
             _resultValue.enabled = enabled;
             _resultValue.excludeOfficeIps = excludeOfficeIps;
             _resultValue.excludes = excludes;
@@ -623,6 +713,8 @@ public final class GetZeroTrustDeviceDefaultProfileResult {
             _resultValue.gatewayUniqueId = gatewayUniqueId;
             _resultValue.id = id;
             _resultValue.includes = includes;
+            _resultValue.lanAllowMinutes = lanAllowMinutes;
+            _resultValue.lanAllowSubnetSize = lanAllowSubnetSize;
             _resultValue.policyId = policyId;
             _resultValue.profileType = profileType;
             _resultValue.registerInterfaceIpWithDns = registerInterfaceIpWithDns;
