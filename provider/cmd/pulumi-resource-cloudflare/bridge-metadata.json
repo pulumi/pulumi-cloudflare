@@ -1378,7 +1378,22 @@
                             "alert_trigger_preferences": {
                                 "maxItemsOne": false
                             },
+                            "alert_trigger_preferences_long_window": {
+                                "maxItemsOne": false
+                            },
+                            "alert_trigger_preferences_minimum_threshold": {
+                                "maxItemsOne": false
+                            },
+                            "alert_trigger_preferences_operator": {
+                                "maxItemsOne": false
+                            },
+                            "alert_trigger_preferences_short_window": {
+                                "maxItemsOne": false
+                            },
                             "alert_trigger_preferences_value": {
+                                "maxItemsOne": false
+                            },
+                            "check_id": {
                                 "maxItemsOne": false
                             },
                             "enabled": {
@@ -1394,6 +1409,9 @@
                                 "maxItemsOne": false
                             },
                             "event_type": {
+                                "maxItemsOne": false
+                            },
+                            "execution_interval": {
                                 "maxItemsOne": false
                             },
                             "group_by": {
@@ -1444,6 +1462,9 @@
                             "protocol": {
                                 "maxItemsOne": false
                             },
+                            "query_id": {
+                                "maxItemsOne": false
+                            },
                             "query_tag": {
                                 "maxItemsOne": false
                             },
@@ -1459,6 +1480,9 @@
                             "slo": {
                                 "maxItemsOne": false
                             },
+                            "source": {
+                                "maxItemsOne": false
+                            },
                             "status": {
                                 "maxItemsOne": false
                             },
@@ -1472,6 +1496,9 @@
                                 "maxItemsOne": false
                             },
                             "token_id": {
+                                "maxItemsOne": false
+                            },
+                            "total_spend_dollars": {
                                 "maxItemsOne": false
                             },
                             "traffic_exclusions": {
@@ -1764,6 +1791,9 @@
                                 "maxItemsOne": false
                             }
                         }
+                    },
+                    "used_by": {
+                        "maxItemsOne": false
                     }
                 }
             },
@@ -2145,6 +2175,34 @@
                     }
                 }
             },
+            "cloudflare_security_insights_configuration": {
+                "current": "cloudflare:index/securityInsightsConfiguration:SecurityInsightsConfiguration",
+                "majorVersion": 6
+            },
+            "cloudflare_security_txt": {
+                "current": "cloudflare:index/securityTxt:SecurityTxt",
+                "majorVersion": 6,
+                "fields": {
+                    "acknowledgments": {
+                        "maxItemsOne": false
+                    },
+                    "canonical": {
+                        "maxItemsOne": false
+                    },
+                    "contact": {
+                        "maxItemsOne": false
+                    },
+                    "encryption": {
+                        "maxItemsOne": false
+                    },
+                    "hiring": {
+                        "maxItemsOne": false
+                    },
+                    "policy": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "cloudflare_share": {
                 "current": "cloudflare:index/share:Share",
                 "majorVersion": 6,
@@ -2204,6 +2262,9 @@
                 "current": "cloudflare:index/spectrumApplication:SpectrumApplication",
                 "majorVersion": 6,
                 "fields": {
+                    "edge_alpn_protocols": {
+                        "maxItemsOne": false
+                    },
                     "edge_ips": {
                         "fields": {
                             "ips": {
@@ -2406,6 +2467,10 @@
             },
             "cloudflare_vulnerability_scanner_target_environment": {
                 "current": "cloudflare:index/vulnerabilityScannerTargetEnvironment:VulnerabilityScannerTargetEnvironment",
+                "majorVersion": 6
+            },
+            "cloudflare_waf_payload_logging_key": {
+                "current": "cloudflare:index/wafPayloadLoggingKey:WafPayloadLoggingKey",
                 "majorVersion": 6
             },
             "cloudflare_waiting_room": {
@@ -2955,7 +3020,14 @@
                         "maxItemsOne": false
                     },
                     "destinations": {
-                        "maxItemsOne": false
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "overrides": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     },
                     "footer_links": {
                         "maxItemsOne": false
@@ -3531,6 +3603,12 @@
                 "current": "cloudflare:index/zeroTrustDeviceCustomProfile:ZeroTrustDeviceCustomProfile",
                 "majorVersion": 6,
                 "fields": {
+                    "always_exclude": {
+                        "maxItemsOne": false
+                    },
+                    "always_include": {
+                        "maxItemsOne": false
+                    },
                     "dns_search_suffixes": {
                         "maxItemsOne": false
                     },
@@ -3607,6 +3685,12 @@
                 "current": "cloudflare:index/zeroTrustDeviceDefaultProfile:ZeroTrustDeviceDefaultProfile",
                 "majorVersion": 6,
                 "fields": {
+                    "always_exclude": {
+                        "maxItemsOne": false
+                    },
+                    "always_include": {
+                        "maxItemsOne": false
+                    },
                     "dns_search_suffixes": {
                         "maxItemsOne": false
                     },
@@ -5832,6 +5916,13 @@
                 "fields": {
                     "fields": {
                         "maxItemsOne": false
+                    },
+                    "filter": {
+                        "fields": {
+                            "fields": {
+                                "maxItemsOne": false
+                            }
+                        }
                     }
                 }
             },
@@ -5839,6 +5930,9 @@
                 "current": "cloudflare:index/getD1Databases:getD1Databases",
                 "majorVersion": 6,
                 "fields": {
+                    "fields": {
+                        "maxItemsOne": false
+                    },
                     "result": {
                         "maxItemsOne": false
                     }
@@ -7329,7 +7423,22 @@
                                         "alert_trigger_preferences": {
                                             "maxItemsOne": false
                                         },
+                                        "alert_trigger_preferences_long_window": {
+                                            "maxItemsOne": false
+                                        },
+                                        "alert_trigger_preferences_minimum_threshold": {
+                                            "maxItemsOne": false
+                                        },
+                                        "alert_trigger_preferences_operator": {
+                                            "maxItemsOne": false
+                                        },
+                                        "alert_trigger_preferences_short_window": {
+                                            "maxItemsOne": false
+                                        },
                                         "alert_trigger_preferences_value": {
+                                            "maxItemsOne": false
+                                        },
+                                        "check_id": {
                                             "maxItemsOne": false
                                         },
                                         "enabled": {
@@ -7345,6 +7454,9 @@
                                             "maxItemsOne": false
                                         },
                                         "event_type": {
+                                            "maxItemsOne": false
+                                        },
+                                        "execution_interval": {
                                             "maxItemsOne": false
                                         },
                                         "group_by": {
@@ -7395,6 +7507,9 @@
                                         "protocol": {
                                             "maxItemsOne": false
                                         },
+                                        "query_id": {
+                                            "maxItemsOne": false
+                                        },
                                         "query_tag": {
                                             "maxItemsOne": false
                                         },
@@ -7410,6 +7525,9 @@
                                         "slo": {
                                             "maxItemsOne": false
                                         },
+                                        "source": {
+                                            "maxItemsOne": false
+                                        },
                                         "status": {
                                             "maxItemsOne": false
                                         },
@@ -7423,6 +7541,9 @@
                                             "maxItemsOne": false
                                         },
                                         "token_id": {
+                                            "maxItemsOne": false
+                                        },
+                                        "total_spend_dollars": {
                                             "maxItemsOne": false
                                         },
                                         "traffic_exclusions": {
@@ -7487,7 +7608,22 @@
                             "alert_trigger_preferences": {
                                 "maxItemsOne": false
                             },
+                            "alert_trigger_preferences_long_window": {
+                                "maxItemsOne": false
+                            },
+                            "alert_trigger_preferences_minimum_threshold": {
+                                "maxItemsOne": false
+                            },
+                            "alert_trigger_preferences_operator": {
+                                "maxItemsOne": false
+                            },
+                            "alert_trigger_preferences_short_window": {
+                                "maxItemsOne": false
+                            },
                             "alert_trigger_preferences_value": {
+                                "maxItemsOne": false
+                            },
+                            "check_id": {
                                 "maxItemsOne": false
                             },
                             "enabled": {
@@ -7503,6 +7639,9 @@
                                 "maxItemsOne": false
                             },
                             "event_type": {
+                                "maxItemsOne": false
+                            },
+                            "execution_interval": {
                                 "maxItemsOne": false
                             },
                             "group_by": {
@@ -7553,6 +7692,9 @@
                             "protocol": {
                                 "maxItemsOne": false
                             },
+                            "query_id": {
+                                "maxItemsOne": false
+                            },
                             "query_tag": {
                                 "maxItemsOne": false
                             },
@@ -7568,6 +7710,9 @@
                             "slo": {
                                 "maxItemsOne": false
                             },
+                            "source": {
+                                "maxItemsOne": false
+                            },
                             "status": {
                                 "maxItemsOne": false
                             },
@@ -7581,6 +7726,9 @@
                                 "maxItemsOne": false
                             },
                             "token_id": {
+                                "maxItemsOne": false
+                            },
+                            "total_spend_dollars": {
                                 "maxItemsOne": false
                             },
                             "traffic_exclusions": {
@@ -8178,6 +8326,9 @@
                                 "maxItemsOne": false
                             }
                         }
+                    },
+                    "used_by": {
+                        "maxItemsOne": false
                     }
                 }
             },
@@ -8738,6 +8889,34 @@
                     }
                 }
             },
+            "cloudflare_security_insights_configuration": {
+                "current": "cloudflare:index/getSecurityInsightsConfiguration:getSecurityInsightsConfiguration",
+                "majorVersion": 6
+            },
+            "cloudflare_security_txt": {
+                "current": "cloudflare:index/getSecurityTxt:getSecurityTxt",
+                "majorVersion": 6,
+                "fields": {
+                    "acknowledgments": {
+                        "maxItemsOne": false
+                    },
+                    "canonical": {
+                        "maxItemsOne": false
+                    },
+                    "contact": {
+                        "maxItemsOne": false
+                    },
+                    "encryption": {
+                        "maxItemsOne": false
+                    },
+                    "hiring": {
+                        "maxItemsOne": false
+                    },
+                    "policy": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "cloudflare_share": {
                 "current": "cloudflare:index/getShare:getShare",
                 "majorVersion": 6,
@@ -8860,6 +9039,9 @@
                 "current": "cloudflare:index/getSpectrumApplication:getSpectrumApplication",
                 "majorVersion": 6,
                 "fields": {
+                    "edge_alpn_protocols": {
+                        "maxItemsOne": false
+                    },
                     "edge_ips": {
                         "fields": {
                             "ips": {
@@ -9312,6 +9494,10 @@
                         "maxItemsOne": false
                     }
                 }
+            },
+            "cloudflare_waf_payload_logging_key": {
+                "current": "cloudflare:index/getWafPayloadLoggingKey:getWafPayloadLoggingKey",
+                "majorVersion": 6
             },
             "cloudflare_waiting_room": {
                 "current": "cloudflare:index/getWaitingRoom:getWaitingRoom",
@@ -10160,7 +10346,14 @@
                         "maxItemsOne": false
                     },
                     "destinations": {
-                        "maxItemsOne": false
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "overrides": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     },
                     "footer_links": {
                         "maxItemsOne": false
@@ -10356,7 +10549,14 @@
                                     "maxItemsOne": false
                                 },
                                 "destinations": {
-                                    "maxItemsOne": false
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "overrides": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
                                 },
                                 "footer_links": {
                                     "maxItemsOne": false
@@ -13293,11 +13493,7 @@
             "cloudflare_pipeline_stream": {},
             "cloudflare_precursor": {},
             "cloudflare_queue": {},
-            "cloudflare_queue_consumer": {
-                "computeID": {
-                    "kind": "missing"
-                }
-            },
+            "cloudflare_queue_consumer": {},
             "cloudflare_r2_bucket": {},
             "cloudflare_r2_bucket_cors": {
                 "computeID": {
@@ -13348,6 +13544,8 @@
             "cloudflare_schema_validation_settings": {},
             "cloudflare_secrets_store": {},
             "cloudflare_secrets_store_secret": {},
+            "cloudflare_security_insights_configuration": {},
+            "cloudflare_security_txt": {},
             "cloudflare_share": {},
             "cloudflare_share_recipient": {},
             "cloudflare_share_resource": {},
@@ -13410,6 +13608,11 @@
             "cloudflare_vulnerability_scanner_credential": {},
             "cloudflare_vulnerability_scanner_credential_set": {},
             "cloudflare_vulnerability_scanner_target_environment": {},
+            "cloudflare_waf_payload_logging_key": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
             "cloudflare_waiting_room": {},
             "cloudflare_waiting_room_event": {},
             "cloudflare_waiting_room_rules": {},
