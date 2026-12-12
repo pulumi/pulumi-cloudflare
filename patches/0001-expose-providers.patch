@@ -6,10 +6,10 @@ Subject: [PATCH] expose providers
 
 diff --git a/shim/shim.go b/shim/shim.go
 new file mode 100644
-index 000000000000..5f45ebd868f2
+index 000000000000..3d8559cfcc12
 --- /dev/null
 +++ b/shim/shim.go
-@@ -0,0 +1,12 @@
+@@ -0,0 +1,21 @@
 +package shim
 +
 +import (
@@ -18,7 +18,16 @@ index 000000000000..5f45ebd868f2
 +	"github.com/cloudflare/terraform-provider-cloudflare/internal"
 +)
 +
++// UpstreamVersion is the terraform-provider-cloudflare release this provider is built from.
++// Upstream sends it as the User-Agent product version, so release builds set it at link time
++// from upstream/.release-please-manifest.json (see extra-ld-flags in .ci-mgmt.yaml).
++// Other builds report "dev", as upstream's own unreleased builds do.
++var UpstreamVersion = "dev"
 +
 +func PFProvider() provider.Provider {
-+	return internal.NewProvider("pulumi")()
++	version := UpstreamVersion
++	if version == "" {
++		version = "dev"
++	}
++	return internal.NewProvider(version)()
 +}
