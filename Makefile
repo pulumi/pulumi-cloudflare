@@ -36,7 +36,7 @@ endif
 LDFLAGS_STRIP_SYMBOLS=-s -w
 LDFLAGS_PROJ_VERSION=-X $(PROJECT)/$(VERSION_PATH)=$(PROVIDER_VERSION)
 LDFLAGS_UPSTREAM_VERSION=
-LDFLAGS_EXTRAS=
+LDFLAGS_EXTRAS= -X github.com/cloudflare/terraform-provider-cloudflare/shim.UpstreamVersion=$(shell sed -n 's/^ *"\.": *"\(.*\)".*/\1/p' upstream/.release-please-manifest.json)
 LDFLAGS=$(LDFLAGS_PROJ_VERSION) $(LDFLAGS_UPSTREAM_VERSION) $(LDFLAGS_EXTRAS) $(LDFLAGS_STRIP_SYMBOLS)
 
 # Create a `.make` directory for tracking targets which don't generate a single file output. This should be ignored by git.

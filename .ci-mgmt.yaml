@@ -18,3 +18,5 @@ integrationTestProvider: true
 freeDiskSpaceBeforeBuild: true
 freeDiskSpaceBeforeSdkBuild: true
 freeDiskSpaceBeforeTest: true
+extra-ld-flags:
+    - '-X github.com/cloudflare/terraform-provider-cloudflare/shim.UpstreamVersion=$(shell sed -n ''s/^ *"\.": *"\(.*\)".*/\1/p'' upstream/.release-please-manifest.json)'
