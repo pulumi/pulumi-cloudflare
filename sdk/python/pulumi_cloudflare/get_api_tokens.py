@@ -124,9 +124,9 @@ def get_api_tokens(direction: Optional[_builtins.str] = None,
         include_expired=pulumi.get(__ret__, 'include_expired'),
         max_items=pulumi.get(__ret__, 'max_items'),
         results=pulumi.get(__ret__, 'results'))
-def get_api_tokens_output(direction: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          include_expired: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                          max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_api_tokens_output(direction: pulumi.Input[Optional[_builtins.str]] = None,
+                          include_expired: pulumi.Input[Optional[_builtins.bool]] = None,
+                          max_items: pulumi.Input[Optional[_builtins.int]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetApiTokensResult]:
     """
     Accepted Permissions

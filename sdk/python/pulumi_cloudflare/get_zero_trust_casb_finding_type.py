@@ -324,8 +324,8 @@ def get_zero_trust_casb_finding_type(account_id: Optional[_builtins.str] = None,
         vendor=pulumi.get(__ret__, 'vendor'),
         version=pulumi.get(__ret__, 'version'))
 def get_zero_trust_casb_finding_type_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            filter: pulumi.Input[Optional[Optional[Union['GetZeroTrustCasbFindingTypeFilterArgs', 'GetZeroTrustCasbFindingTypeFilterArgsDict', 'outputs.GetZeroTrustCasbFindingTypeFilterResult']]]] = None,
-                                            finding_type_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            filter: pulumi.Input[Optional[Union['GetZeroTrustCasbFindingTypeFilterArgs', 'GetZeroTrustCasbFindingTypeFilterArgsDict', 'outputs.GetZeroTrustCasbFindingTypeFilterResult']]] = None,
+                                            finding_type_id: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustCasbFindingTypeResult]:
     """
     Accepted Permissions

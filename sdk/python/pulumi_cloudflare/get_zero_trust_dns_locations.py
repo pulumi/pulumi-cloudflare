@@ -146,12 +146,12 @@ def get_zero_trust_dns_locations(account_id: Optional[_builtins.str] = None,
         order_by=pulumi.get(__ret__, 'order_by'),
         results=pulumi.get(__ret__, 'results'),
         search=pulumi.get(__ret__, 'search'))
-def get_zero_trust_dns_locations_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        direction: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        filters: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                        max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                        order_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        search: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_zero_trust_dns_locations_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                        direction: pulumi.Input[Optional[_builtins.str]] = None,
+                                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                        max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                                        order_by: pulumi.Input[Optional[_builtins.str]] = None,
+                                        search: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustDnsLocationsResult]:
     """
     Accepted Permissions

@@ -172,8 +172,8 @@ def get_zero_trust_cws_rego_metadata(account_id: Optional[_builtins.str] = None,
         rego_metadata_id=pulumi.get(__ret__, 'rego_metadata_id'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
 def get_zero_trust_cws_rego_metadata_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            filter: pulumi.Input[Optional[Optional[Union['GetZeroTrustCwsRegoMetadataFilterArgs', 'GetZeroTrustCwsRegoMetadataFilterArgsDict', 'outputs.GetZeroTrustCwsRegoMetadataFilterResult']]]] = None,
-                                            rego_metadata_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            filter: pulumi.Input[Optional[Union['GetZeroTrustCwsRegoMetadataFilterArgs', 'GetZeroTrustCwsRegoMetadataFilterArgsDict', 'outputs.GetZeroTrustCwsRegoMetadataFilterResult']]] = None,
+                                            rego_metadata_id: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustCwsRegoMetadataResult]:
     """
     ## Example Usage

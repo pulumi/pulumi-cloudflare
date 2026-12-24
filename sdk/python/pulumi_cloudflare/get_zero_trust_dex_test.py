@@ -252,10 +252,10 @@ def get_zero_trust_dex_test(account_id: Optional[_builtins.str] = None,
         targeted=pulumi.get(__ret__, 'targeted'),
         test_id=pulumi.get(__ret__, 'test_id'),
         updated=pulumi.get(__ret__, 'updated'))
-def get_zero_trust_dex_test_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   dex_test_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   filter: pulumi.Input[Optional[Optional[Union['GetZeroTrustDexTestFilterArgs', 'GetZeroTrustDexTestFilterArgsDict', 'outputs.GetZeroTrustDexTestFilterResult']]]] = None,
-                                   target_policies: pulumi.Input[Optional[Optional[Sequence[Union['GetZeroTrustDexTestTargetPolicyArgs', 'GetZeroTrustDexTestTargetPolicyArgsDict', 'outputs.GetZeroTrustDexTestTargetPolicyResult']]]]] = None,
+def get_zero_trust_dex_test_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   dex_test_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   filter: pulumi.Input[Optional[Union['GetZeroTrustDexTestFilterArgs', 'GetZeroTrustDexTestFilterArgsDict', 'outputs.GetZeroTrustDexTestFilterResult']]] = None,
+                                   target_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetZeroTrustDexTestTargetPolicyArgs', 'GetZeroTrustDexTestTargetPolicyArgsDict', 'outputs.GetZeroTrustDexTestTargetPolicyResult']]]]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustDexTestResult]:
     """
     Accepted Permissions

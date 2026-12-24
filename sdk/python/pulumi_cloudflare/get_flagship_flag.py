@@ -263,8 +263,8 @@ def get_flagship_flag(account_id: Optional[_builtins.str] = None,
         variations=pulumi.get(__ret__, 'variations'))
 def get_flagship_flag_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
                              app_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             filter: pulumi.Input[Optional[Optional[Union['GetFlagshipFlagFilterArgs', 'GetFlagshipFlagFilterArgsDict', 'outputs.GetFlagshipFlagFilterResult']]]] = None,
-                             flag_key: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             filter: pulumi.Input[Optional[Union['GetFlagshipFlagFilterArgs', 'GetFlagshipFlagFilterArgsDict', 'outputs.GetFlagshipFlagFilterResult']]] = None,
+                             flag_key: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFlagshipFlagResult]:
     """
     Accepted Permissions

@@ -529,9 +529,9 @@ def get_zero_trust_device_custom_profile(account_id: Optional[_builtins.str] = N
         tunnel_protocol=pulumi.get(__ret__, 'tunnel_protocol'),
         uninstall_protection=pulumi.get(__ret__, 'uninstall_protection'),
         virtual_networks=pulumi.get(__ret__, 'virtual_networks'))
-def get_zero_trust_device_custom_profile_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                filter: pulumi.Input[Optional[Optional[Union['GetZeroTrustDeviceCustomProfileFilterArgs', 'GetZeroTrustDeviceCustomProfileFilterArgsDict', 'outputs.GetZeroTrustDeviceCustomProfileFilterResult']]]] = None,
-                                                policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_zero_trust_device_custom_profile_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                filter: pulumi.Input[Optional[Union['GetZeroTrustDeviceCustomProfileFilterArgs', 'GetZeroTrustDeviceCustomProfileFilterArgsDict', 'outputs.GetZeroTrustDeviceCustomProfileFilterResult']]] = None,
+                                                policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustDeviceCustomProfileResult]:
     """
     Accepted Permissions

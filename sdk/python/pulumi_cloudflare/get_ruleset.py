@@ -244,11 +244,11 @@ def get_ruleset(account_id: Optional[_builtins.str] = None,
         ruleset_id=pulumi.get(__ret__, 'ruleset_id'),
         version=pulumi.get(__ret__, 'version'),
         zone_id=pulumi.get(__ret__, 'zone_id'))
-def get_ruleset_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       include_rules: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                       ruleset_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_ruleset_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                       id: pulumi.Input[Optional[_builtins.str]] = None,
+                       include_rules: pulumi.Input[Optional[_builtins.bool]] = None,
+                       ruleset_id: pulumi.Input[Optional[_builtins.str]] = None,
+                       zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRulesetResult]:
     """
     > By default, this data source stores every rule of the ruleset in `rules`. A managed ruleset can have thousands of rules, which makes the state large and plans slow. Set `include_rules = false` when you only need the ruleset's other attributes, such as its ID to deploy a managed ruleset. To look up the IDs of all the rulesets in an account or zone, use the `get_rulesets` data source instead, which never includes rules.

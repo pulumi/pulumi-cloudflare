@@ -176,8 +176,8 @@ def get_zero_trust_cws_tenant_structure(account_id: Optional[_builtins.str] = No
         structure_id=pulumi.get(__ret__, 'structure_id'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
 def get_zero_trust_cws_tenant_structure_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                               filter: pulumi.Input[Optional[Optional[Union['GetZeroTrustCwsTenantStructureFilterArgs', 'GetZeroTrustCwsTenantStructureFilterArgsDict', 'outputs.GetZeroTrustCwsTenantStructureFilterResult']]]] = None,
-                                               structure_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                               filter: pulumi.Input[Optional[Union['GetZeroTrustCwsTenantStructureFilterArgs', 'GetZeroTrustCwsTenantStructureFilterArgsDict', 'outputs.GetZeroTrustCwsTenantStructureFilterResult']]] = None,
+                                               structure_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustCwsTenantStructureResult]:
     """
     ## Example Usage

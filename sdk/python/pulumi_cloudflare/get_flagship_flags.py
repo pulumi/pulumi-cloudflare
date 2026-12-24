@@ -141,8 +141,8 @@ def get_flagship_flags(account_id: Optional[_builtins.str] = None,
         results=pulumi.get(__ret__, 'results'))
 def get_flagship_flags_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
                               app_id: pulumi.Input[Optional[_builtins.str]] = None,
-                              limit: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                              max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                              limit: pulumi.Input[Optional[_builtins.int]] = None,
+                              max_items: pulumi.Input[Optional[_builtins.int]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFlagshipFlagsResult]:
     """
     Accepted Permissions

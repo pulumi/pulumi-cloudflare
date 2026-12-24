@@ -149,8 +149,8 @@ def get_zero_trust_cws_basic_auth_credential(account_id: Optional[_builtins.str]
         updated_at=pulumi.get(__ret__, 'updated_at'),
         username=pulumi.get(__ret__, 'username'))
 def get_zero_trust_cws_basic_auth_credential_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                    credential_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                    filter: pulumi.Input[Optional[Optional[Union['GetZeroTrustCwsBasicAuthCredentialFilterArgs', 'GetZeroTrustCwsBasicAuthCredentialFilterArgsDict', 'outputs.GetZeroTrustCwsBasicAuthCredentialFilterResult']]]] = None,
+                                                    credential_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                    filter: pulumi.Input[Optional[Union['GetZeroTrustCwsBasicAuthCredentialFilterArgs', 'GetZeroTrustCwsBasicAuthCredentialFilterArgsDict', 'outputs.GetZeroTrustCwsBasicAuthCredentialFilterResult']]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustCwsBasicAuthCredentialResult]:
     """
     ## Example Usage

@@ -125,8 +125,8 @@ def get_magic_transit_site_wans(account_id: Optional[_builtins.str] = None,
         max_items=pulumi.get(__ret__, 'max_items'),
         results=pulumi.get(__ret__, 'results'),
         site_id=pulumi.get(__ret__, 'site_id'))
-def get_magic_transit_site_wans_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_magic_transit_site_wans_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                       max_items: pulumi.Input[Optional[_builtins.int]] = None,
                                        site_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMagicTransitSiteWansResult]:
     """

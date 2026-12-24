@@ -158,13 +158,13 @@ def get_zero_trust_lists(account_id: Optional[_builtins.str] = None,
         results=pulumi.get(__ret__, 'results'),
         search=pulumi.get(__ret__, 'search'),
         type=pulumi.get(__ret__, 'type'))
-def get_zero_trust_lists_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                direction: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                order_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                search: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_zero_trust_lists_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                direction: pulumi.Input[Optional[_builtins.str]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                                order_by: pulumi.Input[Optional[_builtins.str]] = None,
+                                search: pulumi.Input[Optional[_builtins.str]] = None,
+                                type: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustListsResult]:
     """
     Accepted Permissions

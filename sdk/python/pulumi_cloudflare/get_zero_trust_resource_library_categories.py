@@ -137,9 +137,9 @@ def get_zero_trust_resource_library_categories(account_id: Optional[_builtins.st
         offset=pulumi.get(__ret__, 'offset'),
         results=pulumi.get(__ret__, 'results'))
 def get_zero_trust_resource_library_categories_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                      limit: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                                      max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                                      offset: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                                      limit: pulumi.Input[Optional[_builtins.int]] = None,
+                                                      max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                                                      offset: pulumi.Input[Optional[_builtins.int]] = None,
                                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustResourceLibraryCategoriesResult]:
     """
     Accepted Permissions

@@ -106,8 +106,8 @@ def get_zero_trust_gateway_pacfiles(account_id: Optional[_builtins.str] = None,
         account_id=pulumi.get(__ret__, 'account_id'),
         max_items=pulumi.get(__ret__, 'max_items'),
         results=pulumi.get(__ret__, 'results'))
-def get_zero_trust_gateway_pacfiles_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_zero_trust_gateway_pacfiles_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           max_items: pulumi.Input[Optional[_builtins.int]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustGatewayPacfilesResult]:
     """
     Accepted Permissions

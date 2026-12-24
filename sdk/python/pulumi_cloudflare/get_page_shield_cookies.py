@@ -247,7 +247,7 @@ def get_page_shield_cookies(cookie_id: Optional[_builtins.str] = None,
         type=pulumi.get(__ret__, 'type'),
         zone_id=pulumi.get(__ret__, 'zone_id'))
 def get_page_shield_cookies_output(cookie_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPageShieldCookiesResult]:
     """
     Accepted Permissions

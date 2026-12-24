@@ -117,7 +117,7 @@ def get_email_routing_dns(subdomain: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         subdomain=pulumi.get(__ret__, 'subdomain'),
         zone_id=pulumi.get(__ret__, 'zone_id'))
-def get_email_routing_dns_output(subdomain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_email_routing_dns_output(subdomain: pulumi.Input[Optional[_builtins.str]] = None,
                                  zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEmailRoutingDnsResult]:
     """

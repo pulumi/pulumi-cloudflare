@@ -252,16 +252,16 @@ def get_organizations(containing: Optional[Union['GetOrganizationsContainingArgs
         page_token=pulumi.get(__ret__, 'page_token'),
         parent=pulumi.get(__ret__, 'parent'),
         results=pulumi.get(__ret__, 'results'))
-def get_organizations_output(containing: pulumi.Input[Optional[Optional[Union['GetOrganizationsContainingArgs', 'GetOrganizationsContainingArgsDict', 'outputs.GetOrganizationsContainingResult']]]] = None,
-                             direction: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                             max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                             member: pulumi.Input[Optional[Optional[Union['GetOrganizationsMemberArgs', 'GetOrganizationsMemberArgsDict', 'outputs.GetOrganizationsMemberResult']]]] = None,
-                             name: pulumi.Input[Optional[Optional[Union['GetOrganizationsNameArgs', 'GetOrganizationsNameArgsDict', 'outputs.GetOrganizationsNameResult']]]] = None,
-                             order_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                             page_token: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             parent: pulumi.Input[Optional[Optional[Union['GetOrganizationsParentArgs', 'GetOrganizationsParentArgsDict', 'outputs.GetOrganizationsParentResult']]]] = None,
+def get_organizations_output(containing: pulumi.Input[Optional[Union['GetOrganizationsContainingArgs', 'GetOrganizationsContainingArgsDict', 'outputs.GetOrganizationsContainingResult']]] = None,
+                             direction: pulumi.Input[Optional[_builtins.str]] = None,
+                             ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                             max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                             member: pulumi.Input[Optional[Union['GetOrganizationsMemberArgs', 'GetOrganizationsMemberArgsDict', 'outputs.GetOrganizationsMemberResult']]] = None,
+                             name: pulumi.Input[Optional[Union['GetOrganizationsNameArgs', 'GetOrganizationsNameArgsDict', 'outputs.GetOrganizationsNameResult']]] = None,
+                             order_by: pulumi.Input[Optional[_builtins.str]] = None,
+                             page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                             page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                             parent: pulumi.Input[Optional[Union['GetOrganizationsParentArgs', 'GetOrganizationsParentArgsDict', 'outputs.GetOrganizationsParentResult']]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationsResult]:
     """
     Accepted Permissions

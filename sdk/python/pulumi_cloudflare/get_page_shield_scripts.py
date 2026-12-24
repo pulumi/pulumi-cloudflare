@@ -348,7 +348,7 @@ def get_page_shield_scripts(script_id: Optional[_builtins.str] = None,
         versions=pulumi.get(__ret__, 'versions'),
         zone_id=pulumi.get(__ret__, 'zone_id'))
 def get_page_shield_scripts_output(script_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPageShieldScriptsResult]:
     """
     Accepted Permissions

@@ -132,8 +132,8 @@ def get_worker_versions(account_id: Optional[_builtins.str] = None,
         max_items=pulumi.get(__ret__, 'max_items'),
         results=pulumi.get(__ret__, 'results'),
         worker_id=pulumi.get(__ret__, 'worker_id'))
-def get_worker_versions_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_worker_versions_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               max_items: pulumi.Input[Optional[_builtins.int]] = None,
                                worker_id: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkerVersionsResult]:
     """

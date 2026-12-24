@@ -445,7 +445,7 @@ def get_zero_trust_device_default_profile(account_id: Optional[_builtins.str] = 
         tunnel_protocol=pulumi.get(__ret__, 'tunnel_protocol'),
         uninstall_protection=pulumi.get(__ret__, 'uninstall_protection'),
         virtual_networks=pulumi.get(__ret__, 'virtual_networks'))
-def get_zero_trust_device_default_profile_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_zero_trust_device_default_profile_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustDeviceDefaultProfileResult]:
     """
     ## Example Usage

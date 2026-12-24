@@ -276,7 +276,7 @@ def get_zero_trust_dlp_entry(account_id: Optional[_builtins.str] = None,
         validator_ids=pulumi.get(__ret__, 'validator_ids'),
         variant=pulumi.get(__ret__, 'variant'),
         word_lists=pulumi.get(__ret__, 'word_lists'))
-def get_zero_trust_dlp_entry_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_zero_trust_dlp_entry_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
                                     entry_id: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustDlpEntryResult]:
     """

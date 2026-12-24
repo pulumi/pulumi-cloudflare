@@ -172,7 +172,7 @@ def get_email_routing_catch_all(zone_id: Optional[_builtins.str] = None,
         source=pulumi.get(__ret__, 'source'),
         tag=pulumi.get(__ret__, 'tag'),
         zone_id=pulumi.get(__ret__, 'zone_id'))
-def get_email_routing_catch_all_output(zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_email_routing_catch_all_output(zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEmailRoutingCatchAllResult]:
     """
     Accepted Permissions

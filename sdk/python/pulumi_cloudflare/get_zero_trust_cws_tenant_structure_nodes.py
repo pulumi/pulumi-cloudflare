@@ -223,13 +223,13 @@ def get_zero_trust_cws_tenant_structure_nodes(account_id: Optional[_builtins.str
         results=pulumi.get(__ret__, 'results'),
         structure_id=pulumi.get(__ret__, 'structure_id'))
 def get_zero_trust_cws_tenant_structure_nodes_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                     direction: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                                     name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     native_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     node_kind: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     parent: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                     direction: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                                                     name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     native_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     node_kind: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     order: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     parent: pulumi.Input[Optional[_builtins.str]] = None,
                                                      structure_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustCwsTenantStructureNodesResult]:
     """

@@ -214,8 +214,8 @@ def get_zero_trust_cws_policy_set(account_id: Optional[_builtins.str] = None,
         tags=pulumi.get(__ret__, 'tags'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
 def get_zero_trust_cws_policy_set_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         filter: pulumi.Input[Optional[Optional[Union['GetZeroTrustCwsPolicySetFilterArgs', 'GetZeroTrustCwsPolicySetFilterArgsDict', 'outputs.GetZeroTrustCwsPolicySetFilterResult']]]] = None,
-                                         policy_set_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                         filter: pulumi.Input[Optional[Union['GetZeroTrustCwsPolicySetFilterArgs', 'GetZeroTrustCwsPolicySetFilterArgsDict', 'outputs.GetZeroTrustCwsPolicySetFilterResult']]] = None,
+                                         policy_set_id: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustCwsPolicySetResult]:
     """
     ## Example Usage

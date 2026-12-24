@@ -154,11 +154,11 @@ def get_turnstile_widgets(account_id: Optional[_builtins.str] = None,
         max_items=pulumi.get(__ret__, 'max_items'),
         order=pulumi.get(__ret__, 'order'),
         results=pulumi.get(__ret__, 'results'))
-def get_turnstile_widgets_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 direction: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                 order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_turnstile_widgets_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                                 filter: pulumi.Input[Optional[_builtins.str]] = None,
+                                 max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                                 order: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTurnstileWidgetsResult]:
     """
     Accepted Permissions

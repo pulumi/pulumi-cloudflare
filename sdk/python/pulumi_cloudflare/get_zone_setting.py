@@ -251,7 +251,7 @@ def get_zone_setting(setting_id: Optional[_builtins.str] = None,
         value=pulumi.get(__ret__, 'value'),
         zone_id=pulumi.get(__ret__, 'zone_id'))
 def get_zone_setting_output(setting_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZoneSettingResult]:
     """
     Accepted Permissions

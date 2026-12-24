@@ -36,7 +36,7 @@ import (
 //				CertificateAuthority: pulumi.StringRef("google"),
 //				CustomOriginServer:   pulumi.StringRef("origin2.example.com"),
 //				Direction:            pulumi.StringRef("desc"),
-//				Hostname: cloudflare.GetCustomHostnamesHostname{
+//				Hostname: &cloudflare.GetCustomHostnamesHostname{
 //					Contain:    pulumi.StringRef("example.com"),
 //					Exact:      pulumi.StringRef("app.example.com"),
 //					StartsWith: pulumi.StringRef("app"),

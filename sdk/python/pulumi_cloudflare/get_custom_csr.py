@@ -307,10 +307,10 @@ def get_custom_csr(account_id: Optional[_builtins.str] = None,
         sans=pulumi.get(__ret__, 'sans'),
         state=pulumi.get(__ret__, 'state'),
         zone_id=pulumi.get(__ret__, 'zone_id'))
-def get_custom_csr_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          custom_csr_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          filter: pulumi.Input[Optional[Optional[Union['GetCustomCsrFilterArgs', 'GetCustomCsrFilterArgsDict', 'outputs.GetCustomCsrFilterResult']]]] = None,
-                          zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_custom_csr_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                          custom_csr_id: pulumi.Input[Optional[_builtins.str]] = None,
+                          filter: pulumi.Input[Optional[Union['GetCustomCsrFilterArgs', 'GetCustomCsrFilterArgsDict', 'outputs.GetCustomCsrFilterResult']]] = None,
+                          zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCustomCsrResult]:
     """
     Accepted Permissions

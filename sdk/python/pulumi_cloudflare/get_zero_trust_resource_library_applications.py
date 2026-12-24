@@ -197,14 +197,14 @@ def get_zero_trust_resource_library_applications(account_id: Optional[_builtins.
         results=pulumi.get(__ret__, 'results'),
         search=pulumi.get(__ret__, 'search'))
 def get_zero_trust_resource_library_applications_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                        fields: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        limit: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                                        lookup: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                                        offset: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                                        order_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        search: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                        fields: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        filter: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        limit: pulumi.Input[Optional[_builtins.int]] = None,
+                                                        lookup: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                                                        offset: pulumi.Input[Optional[_builtins.int]] = None,
+                                                        order_by: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        search: pulumi.Input[Optional[_builtins.str]] = None,
                                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustResourceLibraryApplicationsResult]:
     """
     Accepted Permissions

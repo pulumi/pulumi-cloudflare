@@ -113,8 +113,8 @@ def get_ai_search_namespaces(account_id: Optional[_builtins.str] = None,
         results=pulumi.get(__ret__, 'results'),
         search=pulumi.get(__ret__, 'search'))
 def get_ai_search_namespaces_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                    max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                    search: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                                    search: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAiSearchNamespacesResult]:
     """
     Accepted Permissions

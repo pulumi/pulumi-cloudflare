@@ -175,8 +175,8 @@ def get_zero_trust_cws_rego_module(account_id: Optional[_builtins.str] = None,
         rego_source=pulumi.get(__ret__, 'rego_source'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
 def get_zero_trust_cws_rego_module_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                          filter: pulumi.Input[Optional[Optional[Union['GetZeroTrustCwsRegoModuleFilterArgs', 'GetZeroTrustCwsRegoModuleFilterArgsDict', 'outputs.GetZeroTrustCwsRegoModuleFilterResult']]]] = None,
-                                          rego_module_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                          filter: pulumi.Input[Optional[Union['GetZeroTrustCwsRegoModuleFilterArgs', 'GetZeroTrustCwsRegoModuleFilterArgsDict', 'outputs.GetZeroTrustCwsRegoModuleFilterResult']]] = None,
+                                          rego_module_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustCwsRegoModuleResult]:
     """
     ## Example Usage

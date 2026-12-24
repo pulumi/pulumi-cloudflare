@@ -334,7 +334,7 @@ def get_waiting_room_event(event_id: Optional[_builtins.str] = None,
         zone_id=pulumi.get(__ret__, 'zone_id'))
 def get_waiting_room_event_output(event_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   waiting_room_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWaitingRoomEventResult]:
     """
     Accepted Permissions
