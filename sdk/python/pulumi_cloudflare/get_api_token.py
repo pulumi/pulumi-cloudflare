@@ -293,8 +293,8 @@ def get_api_token(filter: Optional[Union['GetApiTokenFilterArgs', 'GetApiTokenFi
         token_id=pulumi.get(__ret__, 'token_id'),
         token_prefix=pulumi.get(__ret__, 'token_prefix'),
         token_suffix=pulumi.get(__ret__, 'token_suffix'))
-def get_api_token_output(filter: pulumi.Input[Optional[Optional[Union['GetApiTokenFilterArgs', 'GetApiTokenFilterArgsDict', 'outputs.GetApiTokenFilterResult']]]] = None,
-                         token_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_api_token_output(filter: pulumi.Input[Optional[Union['GetApiTokenFilterArgs', 'GetApiTokenFilterArgsDict', 'outputs.GetApiTokenFilterResult']]] = None,
+                         token_id: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetApiTokenResult]:
     """
     Accepted Permissions

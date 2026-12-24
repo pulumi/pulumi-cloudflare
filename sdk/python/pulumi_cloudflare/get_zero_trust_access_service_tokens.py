@@ -161,11 +161,11 @@ def get_zero_trust_access_service_tokens(account_id: Optional[_builtins.str] = N
         results=pulumi.get(__ret__, 'results'),
         search=pulumi.get(__ret__, 'search'),
         zone_id=pulumi.get(__ret__, 'zone_id'))
-def get_zero_trust_access_service_tokens_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                                name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                search: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_zero_trust_access_service_tokens_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                                                name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                search: pulumi.Input[Optional[_builtins.str]] = None,
+                                                zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustAccessServiceTokensResult]:
     """
     Accepted Permissions

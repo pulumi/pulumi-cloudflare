@@ -136,8 +136,8 @@ def get_share_recipients(account_id: Optional[_builtins.str] = None,
         results=pulumi.get(__ret__, 'results'),
         share_id=pulumi.get(__ret__, 'share_id'))
 def get_share_recipients_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                include_resources: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                include_resources: pulumi.Input[Optional[_builtins.bool]] = None,
+                                max_items: pulumi.Input[Optional[_builtins.int]] = None,
                                 share_id: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetShareRecipientsResult]:
     """

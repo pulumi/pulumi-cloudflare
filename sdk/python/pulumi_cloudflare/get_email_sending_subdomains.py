@@ -106,7 +106,7 @@ def get_email_sending_subdomains(max_items: Optional[_builtins.int] = None,
         max_items=pulumi.get(__ret__, 'max_items'),
         results=pulumi.get(__ret__, 'results'),
         zone_id=pulumi.get(__ret__, 'zone_id'))
-def get_email_sending_subdomains_output(max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_email_sending_subdomains_output(max_items: pulumi.Input[Optional[_builtins.int]] = None,
                                         zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEmailSendingSubdomainsResult]:
     """

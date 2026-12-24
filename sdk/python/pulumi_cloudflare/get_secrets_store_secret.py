@@ -216,8 +216,8 @@ def get_secrets_store_secret(account_id: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         store_id=pulumi.get(__ret__, 'store_id'))
 def get_secrets_store_secret_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                    filter: pulumi.Input[Optional[Optional[Union['GetSecretsStoreSecretFilterArgs', 'GetSecretsStoreSecretFilterArgsDict', 'outputs.GetSecretsStoreSecretFilterResult']]]] = None,
-                                    secret_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    filter: pulumi.Input[Optional[Union['GetSecretsStoreSecretFilterArgs', 'GetSecretsStoreSecretFilterArgsDict', 'outputs.GetSecretsStoreSecretFilterResult']]] = None,
+                                    secret_id: pulumi.Input[Optional[_builtins.str]] = None,
                                     store_id: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecretsStoreSecretResult]:
     """

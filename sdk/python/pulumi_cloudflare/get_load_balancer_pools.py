@@ -123,9 +123,9 @@ def get_load_balancer_pools(account_id: Optional[_builtins.str] = None,
         max_items=pulumi.get(__ret__, 'max_items'),
         monitor=pulumi.get(__ret__, 'monitor'),
         results=pulumi.get(__ret__, 'results'))
-def get_load_balancer_pools_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                   monitor: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_load_balancer_pools_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                                   monitor: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLoadBalancerPoolsResult]:
     """
     Accepted Permissions

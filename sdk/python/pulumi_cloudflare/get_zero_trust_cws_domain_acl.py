@@ -176,8 +176,8 @@ def get_zero_trust_cws_domain_acl(account_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
 def get_zero_trust_cws_domain_acl_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         domain_acl_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         filter: pulumi.Input[Optional[Optional[Union['GetZeroTrustCwsDomainAclFilterArgs', 'GetZeroTrustCwsDomainAclFilterArgsDict', 'outputs.GetZeroTrustCwsDomainAclFilterResult']]]] = None,
+                                         domain_acl_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                         filter: pulumi.Input[Optional[Union['GetZeroTrustCwsDomainAclFilterArgs', 'GetZeroTrustCwsDomainAclFilterArgsDict', 'outputs.GetZeroTrustCwsDomainAclFilterResult']]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustCwsDomainAclResult]:
     """
     ## Example Usage

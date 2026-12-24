@@ -220,9 +220,9 @@ def get_connectivity_directory_service(account_id: Optional[_builtins.str] = Non
         tls_settings=pulumi.get(__ret__, 'tls_settings'),
         type=pulumi.get(__ret__, 'type'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_connectivity_directory_service_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              filter: pulumi.Input[Optional[Optional[Union['GetConnectivityDirectoryServiceFilterArgs', 'GetConnectivityDirectoryServiceFilterArgsDict', 'outputs.GetConnectivityDirectoryServiceFilterResult']]]] = None,
-                                              service_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_connectivity_directory_service_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                              filter: pulumi.Input[Optional[Union['GetConnectivityDirectoryServiceFilterArgs', 'GetConnectivityDirectoryServiceFilterArgsDict', 'outputs.GetConnectivityDirectoryServiceFilterResult']]] = None,
+                                              service_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConnectivityDirectoryServiceResult]:
     """
     Accepted Permissions

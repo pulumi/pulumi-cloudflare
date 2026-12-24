@@ -265,8 +265,8 @@ def get_zero_trust_casb_integration(account_id: Optional[_builtins.str] = None,
         updated=pulumi.get(__ret__, 'updated'),
         use_cases=pulumi.get(__ret__, 'use_cases'))
 def get_zero_trust_casb_integration_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                           filter: pulumi.Input[Optional[Optional[Union['GetZeroTrustCasbIntegrationFilterArgs', 'GetZeroTrustCasbIntegrationFilterArgsDict', 'outputs.GetZeroTrustCasbIntegrationFilterResult']]]] = None,
-                                           id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                           filter: pulumi.Input[Optional[Union['GetZeroTrustCasbIntegrationFilterArgs', 'GetZeroTrustCasbIntegrationFilterArgsDict', 'outputs.GetZeroTrustCasbIntegrationFilterResult']]] = None,
+                                           id: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustCasbIntegrationResult]:
     """
     ## Example Usage

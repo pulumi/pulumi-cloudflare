@@ -38,16 +38,16 @@ import (
 //				Ids: []string{
 //					"a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
 //				},
-//				Containing: cloudflare.GetOrganizationsContaining{
+//				Containing: &cloudflare.GetOrganizationsContaining{
 //					Account:      pulumi.StringRef("account"),
 //					Organization: pulumi.StringRef("organization"),
 //					User:         pulumi.StringRef("user"),
 //				},
 //				Direction: pulumi.StringRef("asc"),
-//				Member: cloudflare.GetOrganizationsMember{
+//				Member: &cloudflare.GetOrganizationsMember{
 //					Email: pulumi.StringRef("email"),
 //				},
-//				Name: cloudflare.GetOrganizationsName{
+//				Name: &cloudflare.GetOrganizationsName{
 //					Contains:   pulumi.StringRef("contains"),
 //					EndsWith:   pulumi.StringRef("endsWith"),
 //					StartsWith: pulumi.StringRef("startsWith"),
@@ -55,7 +55,7 @@ import (
 //				OrderBy:   pulumi.StringRef("name"),
 //				PageSize:  pulumi.IntRef(0),
 //				PageToken: pulumi.StringRef("page_token"),
-//				Parent: cloudflare.GetOrganizationsParent{
+//				Parent: &cloudflare.GetOrganizationsParent{
 //					Id: pulumi.StringRef("a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8"),
 //				},
 //			}, nil)

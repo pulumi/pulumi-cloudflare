@@ -135,7 +135,7 @@ def get_dns_zone_transfers_tsig(account_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         secret=pulumi.get(__ret__, 'secret'),
         tsig_id=pulumi.get(__ret__, 'tsig_id'))
-def get_dns_zone_transfers_tsig_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_dns_zone_transfers_tsig_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        tsig_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDnsZoneTransfersTsigResult]:
     """

@@ -218,7 +218,7 @@ def get_address_map(account_id: Optional[_builtins.str] = None,
         ips=pulumi.get(__ret__, 'ips'),
         memberships=pulumi.get(__ret__, 'memberships'),
         modified_at=pulumi.get(__ret__, 'modified_at'))
-def get_address_map_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_address_map_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
                            address_map_id: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAddressMapResult]:
     """

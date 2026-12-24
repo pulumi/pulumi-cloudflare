@@ -32,7 +32,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := cloudflare.GetAccountDnsSettingsInternalViews(ctx, &cloudflare.LookupAccountDnsSettingsInternalViewsArgs{
 //				AccountId: pulumi.StringRef("023e105f4ecef8ad9ca31a8372d0c353"),
-//				Name: cloudflare.GetAccountDnsSettingsInternalViewsName{
+//				Name: &cloudflare.GetAccountDnsSettingsInternalViewsName{
 //					Contains:   pulumi.StringRef("view"),
 //					Endswith:   pulumi.StringRef("ew"),
 //					Exact:      pulumi.StringRef("my view"),

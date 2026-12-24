@@ -144,10 +144,10 @@ def get_account_api_token_permission_groups_list(account_id: Optional[_builtins.
         name=pulumi.get(__ret__, 'name'),
         results=pulumi.get(__ret__, 'results'),
         scope=pulumi.get(__ret__, 'scope'))
-def get_account_api_token_permission_groups_list_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                                        name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        scope: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_account_api_token_permission_groups_list_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                                                        name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        scope: pulumi.Input[Optional[_builtins.str]] = None,
                                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccountApiTokenPermissionGroupsListResult]:
     """
     Accepted Permissions

@@ -32,7 +32,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := cloudflare.GetDnsRecords(ctx, &cloudflare.LookupDnsRecordsArgs{
 //				ZoneId: pulumi.StringRef("023e105f4ecef8ad9ca31a8372d0c353"),
-//				Comment: cloudflare.GetDnsRecordsComment{
+//				Comment: &cloudflare.GetDnsRecordsComment{
 //					Absent:     pulumi.StringRef("absent"),
 //					Contains:   pulumi.StringRef("ello, worl"),
 //					Endswith:   pulumi.StringRef("o, world"),
@@ -40,14 +40,14 @@ import (
 //					Present:    pulumi.StringRef("present"),
 //					Startswith: pulumi.StringRef("Hello, w"),
 //				},
-//				Content: cloudflare.GetDnsRecordsContent{
+//				Content: &cloudflare.GetDnsRecordsContent{
 //					Contains:   pulumi.StringRef("7.0.0."),
 //					Endswith:   pulumi.StringRef(".0.1"),
 //					Exact:      pulumi.StringRef("127.0.0.1"),
 //					Startswith: pulumi.StringRef("127.0."),
 //				},
 //				Cursor: pulumi.StringRef("cursor"),
-//				Name: cloudflare.GetDnsRecordsName{
+//				Name: &cloudflare.GetDnsRecordsName{
 //					Contains:   pulumi.StringRef("w.example."),
 //					Endswith:   pulumi.StringRef(".example.com"),
 //					Exact:      pulumi.StringRef("www.example.com"),
@@ -57,7 +57,7 @@ import (
 //				Search:         pulumi.StringRef("www.cloudflare.com"),
 //				ShadowedByName: pulumi.StringRef("sub.example.com"),
 //				ShadowingName:  pulumi.StringRef("www.sub.example.com"),
-//				Tag: cloudflare.GetDnsRecordsTag{
+//				Tag: &cloudflare.GetDnsRecordsTag{
 //					Absent:     pulumi.StringRef("important"),
 //					Contains:   pulumi.StringRef("greeting:ello, worl"),
 //					Endswith:   pulumi.StringRef("greeting:o, world"),

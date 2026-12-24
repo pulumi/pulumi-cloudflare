@@ -375,9 +375,9 @@ def get_load_balancer(load_balancer_id: Optional[_builtins.str] = None,
         ttl=pulumi.get(__ret__, 'ttl'),
         zone_id=pulumi.get(__ret__, 'zone_id'))
 def get_load_balancer_output(load_balancer_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             pop_pools: pulumi.Input[Optional[Optional[Mapping[str, Sequence[_builtins.str]]]]] = None,
-                             region_pools: pulumi.Input[Optional[Optional[Mapping[str, Sequence[_builtins.str]]]]] = None,
-                             zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             pop_pools: pulumi.Input[Optional[Mapping[str, pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]] = None,
+                             region_pools: pulumi.Input[Optional[Mapping[str, pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]] = None,
+                             zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLoadBalancerResult]:
     """
     Accepted Permissions

@@ -176,9 +176,9 @@ def get_ai_search_token(account_id: Optional[_builtins.str] = None,
         modified_at=pulumi.get(__ret__, 'modified_at'),
         modified_by=pulumi.get(__ret__, 'modified_by'),
         name=pulumi.get(__ret__, 'name'))
-def get_ai_search_token_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               filter: pulumi.Input[Optional[Optional[Union['GetAiSearchTokenFilterArgs', 'GetAiSearchTokenFilterArgsDict', 'outputs.GetAiSearchTokenFilterResult']]]] = None,
-                               id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_ai_search_token_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               filter: pulumi.Input[Optional[Union['GetAiSearchTokenFilterArgs', 'GetAiSearchTokenFilterArgsDict', 'outputs.GetAiSearchTokenFilterResult']]] = None,
+                               id: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAiSearchTokenResult]:
     """
     Accepted Permissions

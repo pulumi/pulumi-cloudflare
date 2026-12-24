@@ -96,7 +96,7 @@ def get_schema_validation_operation_settings(operation_id: Optional[_builtins.st
         operation_id=pulumi.get(__ret__, 'operation_id'),
         zone_id=pulumi.get(__ret__, 'zone_id'))
 def get_schema_validation_operation_settings_output(operation_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                    zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                    zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSchemaValidationOperationSettingsResult]:
     """
     Accepted Permissions

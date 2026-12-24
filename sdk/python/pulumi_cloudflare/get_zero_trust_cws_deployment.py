@@ -255,8 +255,8 @@ def get_zero_trust_cws_deployment(account_id: Optional[_builtins.str] = None,
         tags=pulumi.get(__ret__, 'tags'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
 def get_zero_trust_cws_deployment_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         deployment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         filter: pulumi.Input[Optional[Optional[Union['GetZeroTrustCwsDeploymentFilterArgs', 'GetZeroTrustCwsDeploymentFilterArgsDict', 'outputs.GetZeroTrustCwsDeploymentFilterResult']]]] = None,
+                                         deployment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                         filter: pulumi.Input[Optional[Union['GetZeroTrustCwsDeploymentFilterArgs', 'GetZeroTrustCwsDeploymentFilterArgsDict', 'outputs.GetZeroTrustCwsDeploymentFilterResult']]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustCwsDeploymentResult]:
     """
     ## Example Usage

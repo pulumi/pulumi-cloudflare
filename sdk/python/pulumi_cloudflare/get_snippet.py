@@ -133,7 +133,7 @@ def get_snippet(snippet_name: Optional[_builtins.str] = None,
         snippet_name=pulumi.get(__ret__, 'snippet_name'),
         zone_id=pulumi.get(__ret__, 'zone_id'))
 def get_snippet_output(snippet_name: pulumi.Input[Optional[_builtins.str]] = None,
-                       zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                       zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSnippetResult]:
     """
     Accepted Permissions

@@ -116,7 +116,7 @@ def get_zero_trust_dlp_sensitivity_levels(account_id: Optional[_builtins.str] = 
         results=pulumi.get(__ret__, 'results'),
         sensitivity_group_id=pulumi.get(__ret__, 'sensitivity_group_id'))
 def get_zero_trust_dlp_sensitivity_levels_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                 max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                                 max_items: pulumi.Input[Optional[_builtins.int]] = None,
                                                  sensitivity_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustDlpSensitivityLevelsResult]:
     """

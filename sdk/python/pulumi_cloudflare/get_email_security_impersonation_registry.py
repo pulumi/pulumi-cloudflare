@@ -260,9 +260,9 @@ def get_email_security_impersonation_registry(account_id: Optional[_builtins.str
         modified_at=pulumi.get(__ret__, 'modified_at'),
         name=pulumi.get(__ret__, 'name'),
         provenance=pulumi.get(__ret__, 'provenance'))
-def get_email_security_impersonation_registry_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     filter: pulumi.Input[Optional[Optional[Union['GetEmailSecurityImpersonationRegistryFilterArgs', 'GetEmailSecurityImpersonationRegistryFilterArgsDict', 'outputs.GetEmailSecurityImpersonationRegistryFilterResult']]]] = None,
-                                                     impersonation_registry_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_email_security_impersonation_registry_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     filter: pulumi.Input[Optional[Union['GetEmailSecurityImpersonationRegistryFilterArgs', 'GetEmailSecurityImpersonationRegistryFilterArgsDict', 'outputs.GetEmailSecurityImpersonationRegistryFilterResult']]] = None,
+                                                     impersonation_registry_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEmailSecurityImpersonationRegistryResult]:
     """
     Accepted Permissions

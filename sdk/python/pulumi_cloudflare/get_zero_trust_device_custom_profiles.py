@@ -120,9 +120,9 @@ def get_zero_trust_device_custom_profiles(account_id: Optional[_builtins.str] = 
         max_items=pulumi.get(__ret__, 'max_items'),
         profile_type=pulumi.get(__ret__, 'profile_type'),
         results=pulumi.get(__ret__, 'results'))
-def get_zero_trust_device_custom_profiles_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                                 profile_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_zero_trust_device_custom_profiles_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                                                 profile_type: pulumi.Input[Optional[_builtins.str]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustDeviceCustomProfilesResult]:
     """
     Accepted Permissions

@@ -186,11 +186,11 @@ def get_secrets_store_secrets(account_id: Optional[_builtins.str] = None,
         search=pulumi.get(__ret__, 'search'),
         store_id=pulumi.get(__ret__, 'store_id'))
 def get_secrets_store_secrets_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     direction: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                     order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     scopes: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                     search: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     direction: pulumi.Input[Optional[_builtins.str]] = None,
+                                     max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                                     order: pulumi.Input[Optional[_builtins.str]] = None,
+                                     scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                     search: pulumi.Input[Optional[_builtins.str]] = None,
                                      store_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecretsStoreSecretsResult]:
     """

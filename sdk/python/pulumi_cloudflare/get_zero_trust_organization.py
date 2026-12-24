@@ -367,8 +367,8 @@ def get_zero_trust_organization(account_id: Optional[_builtins.str] = None,
         warp_auth_non_browser401=pulumi.get(__ret__, 'warp_auth_non_browser401'),
         warp_auth_session_duration=pulumi.get(__ret__, 'warp_auth_session_duration'),
         zone_id=pulumi.get(__ret__, 'zone_id'))
-def get_zero_trust_organization_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_zero_trust_organization_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                       zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustOrganizationResult]:
     """
     Accepted Permissions

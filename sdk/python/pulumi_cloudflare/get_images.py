@@ -124,9 +124,9 @@ def get_images(account_id: Optional[_builtins.str] = None,
         creator=pulumi.get(__ret__, 'creator'),
         max_items=pulumi.get(__ret__, 'max_items'),
         results=pulumi.get(__ret__, 'results'))
-def get_images_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      creator: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_images_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                      creator: pulumi.Input[Optional[_builtins.str]] = None,
+                      max_items: pulumi.Input[Optional[_builtins.int]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetImagesResult]:
     """
     Accepted Permissions

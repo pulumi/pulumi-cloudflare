@@ -105885,28 +105885,28 @@ class ZoneTracingRulesRuleActionParametersArgs:
 
 
 class GetAccessRuleFilterArgsDict(TypedDict):
-    match: _builtins.str
+    match: pulumi.Input[_builtins.str]
     """
     Defines the search requirements. When set to `all`, all the search requirements must match. When set to `any`, only one of the search requirements has to match.
     Available values: "any", "all".
     """
-    configuration: NotRequired['GetAccessRuleFilterConfigurationArgsDict']
-    direction: NotRequired[_builtins.str]
+    configuration: NotRequired[pulumi.Input[Optional['GetAccessRuleFilterConfigurationArgsDict']]]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Defines the direction used to sort returned rules.
     Available values: "asc", "desc".
     """
-    mode: NotRequired[_builtins.str]
+    mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The action to apply to a matched request.
     Available values: "block", "challenge", "whitelist", "js*challenge", "managed*challenge".
     """
-    notes: NotRequired[_builtins.str]
+    notes: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Defines the string to search for in the notes of existing IP Access rules.
     Notes: For example, the string 'attack' would match IP Access rules with notes 'Attack 26/02' and 'Attack 27/02'. The search is case insensitive.
     """
-    order: NotRequired[_builtins.str]
+    order: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Defines the field used to sort returned rules.
     Available values: "configuration.target", "configuration.value", "mode".
@@ -105915,22 +105915,22 @@ class GetAccessRuleFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetAccessRuleFilterArgs:
     def __init__(__self__, *,
-                 match: _builtins.str,
-                 configuration: Optional['GetAccessRuleFilterConfigurationArgs'] = None,
-                 direction: Optional[_builtins.str] = None,
-                 mode: Optional[_builtins.str] = None,
-                 notes: Optional[_builtins.str] = None,
-                 order: Optional[_builtins.str] = None):
+                 match: pulumi.Input[_builtins.str],
+                 configuration: pulumi.Input[Optional['GetAccessRuleFilterConfigurationArgs']] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 notes: pulumi.Input[Optional[_builtins.str]] = None,
+                 order: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str match: Defines the search requirements. When set to `all`, all the search requirements must match. When set to `any`, only one of the search requirements has to match.
+        :param pulumi.Input[_builtins.str] match: Defines the search requirements. When set to `all`, all the search requirements must match. When set to `any`, only one of the search requirements has to match.
                Available values: "any", "all".
-        :param _builtins.str direction: Defines the direction used to sort returned rules.
+        :param pulumi.Input[_builtins.str] direction: Defines the direction used to sort returned rules.
                Available values: "asc", "desc".
-        :param _builtins.str mode: The action to apply to a matched request.
+        :param pulumi.Input[_builtins.str] mode: The action to apply to a matched request.
                Available values: "block", "challenge", "whitelist", "js*challenge", "managed*challenge".
-        :param _builtins.str notes: Defines the string to search for in the notes of existing IP Access rules.
+        :param pulumi.Input[_builtins.str] notes: Defines the string to search for in the notes of existing IP Access rules.
                Notes: For example, the string 'attack' would match IP Access rules with notes 'Attack 26/02' and 'Attack 27/02'. The search is case insensitive.
-        :param _builtins.str order: Defines the field used to sort returned rules.
+        :param pulumi.Input[_builtins.str] order: Defines the field used to sort returned rules.
                Available values: "configuration.target", "configuration.value", "mode".
         """
         pulumi.set(__self__, "match", match)
@@ -105947,7 +105947,7 @@ class GetAccessRuleFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def match(self) -> _builtins.str:
+    def match(self) -> pulumi.Input[_builtins.str]:
         """
         Defines the search requirements. When set to `all`, all the search requirements must match. When set to `any`, only one of the search requirements has to match.
         Available values: "any", "all".
@@ -105955,21 +105955,21 @@ class GetAccessRuleFilterArgs:
         return pulumi.get(self, "match")
 
     @match.setter
-    def match(self, value: _builtins.str):
+    def match(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "match", value)
 
     @_builtins.property
     @pulumi.getter
-    def configuration(self) -> Optional['GetAccessRuleFilterConfigurationArgs']:
+    def configuration(self) -> pulumi.Input[Optional['GetAccessRuleFilterConfigurationArgs']]:
         return pulumi.get(self, "configuration")
 
     @configuration.setter
-    def configuration(self, value: Optional['GetAccessRuleFilterConfigurationArgs']):
+    def configuration(self, value: pulumi.Input[Optional['GetAccessRuleFilterConfigurationArgs']]):
         pulumi.set(self, "configuration", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Defines the direction used to sort returned rules.
         Available values: "asc", "desc".
@@ -105977,12 +105977,12 @@ class GetAccessRuleFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def mode(self) -> Optional[_builtins.str]:
+    def mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The action to apply to a matched request.
         Available values: "block", "challenge", "whitelist", "js*challenge", "managed*challenge".
@@ -105990,12 +105990,12 @@ class GetAccessRuleFilterArgs:
         return pulumi.get(self, "mode")
 
     @mode.setter
-    def mode(self, value: Optional[_builtins.str]):
+    def mode(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "mode", value)
 
     @_builtins.property
     @pulumi.getter
-    def notes(self) -> Optional[_builtins.str]:
+    def notes(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Defines the string to search for in the notes of existing IP Access rules.
         Notes: For example, the string 'attack' would match IP Access rules with notes 'Attack 26/02' and 'Attack 27/02'. The search is case insensitive.
@@ -106003,12 +106003,12 @@ class GetAccessRuleFilterArgs:
         return pulumi.get(self, "notes")
 
     @notes.setter
-    def notes(self, value: Optional[_builtins.str]):
+    def notes(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "notes", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> Optional[_builtins.str]:
+    def order(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Defines the field used to sort returned rules.
         Available values: "configuration.target", "configuration.value", "mode".
@@ -106016,17 +106016,17 @@ class GetAccessRuleFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: Optional[_builtins.str]):
+    def order(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order", value)
 
 
 class GetAccessRuleFilterConfigurationArgsDict(TypedDict):
-    target: NotRequired[_builtins.str]
+    target: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Defines the target to search in existing rules.
     Available values: "ip", "ip_range", "asn", "country".
     """
-    value: NotRequired[_builtins.str]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Defines the target value to search for in existing rules: an IP address, an IP address range, or a country code, depending on the provided `configuration.target`.
     Notes: You can search for a single IPv4 address, an IP address range with a subnet of '/16' or '/24', or a two-letter ISO-3166-1 alpha-2 country code.
@@ -106035,12 +106035,12 @@ class GetAccessRuleFilterConfigurationArgsDict(TypedDict):
 @pulumi.input_type
 class GetAccessRuleFilterConfigurationArgs:
     def __init__(__self__, *,
-                 target: Optional[_builtins.str] = None,
-                 value: Optional[_builtins.str] = None):
+                 target: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str target: Defines the target to search in existing rules.
+        :param pulumi.Input[_builtins.str] target: Defines the target to search in existing rules.
                Available values: "ip", "ip_range", "asn", "country".
-        :param _builtins.str value: Defines the target value to search for in existing rules: an IP address, an IP address range, or a country code, depending on the provided `configuration.target`.
+        :param pulumi.Input[_builtins.str] value: Defines the target value to search for in existing rules: an IP address, an IP address range, or a country code, depending on the provided `configuration.target`.
                Notes: You can search for a single IPv4 address, an IP address range with a subnet of '/16' or '/24', or a two-letter ISO-3166-1 alpha-2 country code.
         """
         if target is not None:
@@ -106050,7 +106050,7 @@ class GetAccessRuleFilterConfigurationArgs:
 
     @_builtins.property
     @pulumi.getter
-    def target(self) -> Optional[_builtins.str]:
+    def target(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Defines the target to search in existing rules.
         Available values: "ip", "ip_range", "asn", "country".
@@ -106058,12 +106058,12 @@ class GetAccessRuleFilterConfigurationArgs:
         return pulumi.get(self, "target")
 
     @target.setter
-    def target(self, value: Optional[_builtins.str]):
+    def target(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "target", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> Optional[_builtins.str]:
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Defines the target value to search for in existing rules: an IP address, an IP address range, or a country code, depending on the provided `configuration.target`.
         Notes: You can search for a single IPv4 address, an IP address range with a subnet of '/16' or '/24', or a two-letter ISO-3166-1 alpha-2 country code.
@@ -106071,17 +106071,17 @@ class GetAccessRuleFilterConfigurationArgs:
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: Optional[_builtins.str]):
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value", value)
 
 
 class GetAccessRulesConfigurationArgsDict(TypedDict):
-    target: NotRequired[_builtins.str]
+    target: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Defines the target to search in existing rules.
     Available values: "ip", "ip_range", "asn", "country".
     """
-    value: NotRequired[_builtins.str]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Defines the target value to search for in existing rules: an IP address, an IP address range, or a country code, depending on the provided `configuration.target`.
     Notes: You can search for a single IPv4 address, an IP address range with a subnet of '/16' or '/24', or a two-letter ISO-3166-1 alpha-2 country code.
@@ -106090,12 +106090,12 @@ class GetAccessRulesConfigurationArgsDict(TypedDict):
 @pulumi.input_type
 class GetAccessRulesConfigurationArgs:
     def __init__(__self__, *,
-                 target: Optional[_builtins.str] = None,
-                 value: Optional[_builtins.str] = None):
+                 target: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str target: Defines the target to search in existing rules.
+        :param pulumi.Input[_builtins.str] target: Defines the target to search in existing rules.
                Available values: "ip", "ip_range", "asn", "country".
-        :param _builtins.str value: Defines the target value to search for in existing rules: an IP address, an IP address range, or a country code, depending on the provided `configuration.target`.
+        :param pulumi.Input[_builtins.str] value: Defines the target value to search for in existing rules: an IP address, an IP address range, or a country code, depending on the provided `configuration.target`.
                Notes: You can search for a single IPv4 address, an IP address range with a subnet of '/16' or '/24', or a two-letter ISO-3166-1 alpha-2 country code.
         """
         if target is not None:
@@ -106105,7 +106105,7 @@ class GetAccessRulesConfigurationArgs:
 
     @_builtins.property
     @pulumi.getter
-    def target(self) -> Optional[_builtins.str]:
+    def target(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Defines the target to search in existing rules.
         Available values: "ip", "ip_range", "asn", "country".
@@ -106113,12 +106113,12 @@ class GetAccessRulesConfigurationArgs:
         return pulumi.get(self, "target")
 
     @target.setter
-    def target(self, value: Optional[_builtins.str]):
+    def target(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "target", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> Optional[_builtins.str]:
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Defines the target value to search for in existing rules: an IP address, an IP address range, or a country code, depending on the provided `configuration.target`.
         Notes: You can search for a single IPv4 address, an IP address range with a subnet of '/16' or '/24', or a two-letter ISO-3166-1 alpha-2 country code.
@@ -106126,32 +106126,32 @@ class GetAccessRulesConfigurationArgs:
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: Optional[_builtins.str]):
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value", value)
 
 
 class GetAccountDnsSettingsInternalViewFilterArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     Direction to order DNS views in.
     Available values: "asc", "desc".
     """
-    match: _builtins.str
+    match: pulumi.Input[_builtins.str]
     """
     Whether to match all search requirements or at least one (any). If set to `all`, acts like a logical AND between filters. If set to `any`, acts like a logical OR instead.
     Available values: "any", "all".
     """
-    name: NotRequired['GetAccountDnsSettingsInternalViewFilterNameArgsDict']
-    order: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional['GetAccountDnsSettingsInternalViewFilterNameArgsDict']]]
+    order: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Field to order DNS views by.
     Available values: "name", "created*on", "modified*on".
     """
-    zone_id: NotRequired[_builtins.str]
+    zone_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A zone ID that exists in the zones list for the view.
     """
-    zone_name: NotRequired[_builtins.str]
+    zone_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A zone name that exists in the zones list for the view.
     """
@@ -106159,21 +106159,21 @@ class GetAccountDnsSettingsInternalViewFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetAccountDnsSettingsInternalViewFilterArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 match: _builtins.str,
-                 name: Optional['GetAccountDnsSettingsInternalViewFilterNameArgs'] = None,
-                 order: Optional[_builtins.str] = None,
-                 zone_id: Optional[_builtins.str] = None,
-                 zone_name: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[_builtins.str],
+                 match: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[Optional['GetAccountDnsSettingsInternalViewFilterNameArgs']] = None,
+                 order: pulumi.Input[Optional[_builtins.str]] = None,
+                 zone_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 zone_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Direction to order DNS views in.
+        :param pulumi.Input[_builtins.str] direction: Direction to order DNS views in.
                Available values: "asc", "desc".
-        :param _builtins.str match: Whether to match all search requirements or at least one (any). If set to `all`, acts like a logical AND between filters. If set to `any`, acts like a logical OR instead.
+        :param pulumi.Input[_builtins.str] match: Whether to match all search requirements or at least one (any). If set to `all`, acts like a logical AND between filters. If set to `any`, acts like a logical OR instead.
                Available values: "any", "all".
-        :param _builtins.str order: Field to order DNS views by.
+        :param pulumi.Input[_builtins.str] order: Field to order DNS views by.
                Available values: "name", "created*on", "modified*on".
-        :param _builtins.str zone_id: A zone ID that exists in the zones list for the view.
-        :param _builtins.str zone_name: A zone name that exists in the zones list for the view.
+        :param pulumi.Input[_builtins.str] zone_id: A zone ID that exists in the zones list for the view.
+        :param pulumi.Input[_builtins.str] zone_name: A zone name that exists in the zones list for the view.
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "match", match)
@@ -106188,7 +106188,7 @@ class GetAccountDnsSettingsInternalViewFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         Direction to order DNS views in.
         Available values: "asc", "desc".
@@ -106196,12 +106196,12 @@ class GetAccountDnsSettingsInternalViewFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def match(self) -> _builtins.str:
+    def match(self) -> pulumi.Input[_builtins.str]:
         """
         Whether to match all search requirements or at least one (any). If set to `all`, acts like a logical AND between filters. If set to `any`, acts like a logical OR instead.
         Available values: "any", "all".
@@ -106209,21 +106209,21 @@ class GetAccountDnsSettingsInternalViewFilterArgs:
         return pulumi.get(self, "match")
 
     @match.setter
-    def match(self, value: _builtins.str):
+    def match(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "match", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional['GetAccountDnsSettingsInternalViewFilterNameArgs']:
+    def name(self) -> pulumi.Input[Optional['GetAccountDnsSettingsInternalViewFilterNameArgs']]:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional['GetAccountDnsSettingsInternalViewFilterNameArgs']):
+    def name(self, value: pulumi.Input[Optional['GetAccountDnsSettingsInternalViewFilterNameArgs']]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> Optional[_builtins.str]:
+    def order(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Field to order DNS views by.
         Available values: "name", "created*on", "modified*on".
@@ -106231,48 +106231,48 @@ class GetAccountDnsSettingsInternalViewFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: Optional[_builtins.str]):
+    def order(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter(name="zoneId")
-    def zone_id(self) -> Optional[_builtins.str]:
+    def zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A zone ID that exists in the zones list for the view.
         """
         return pulumi.get(self, "zone_id")
 
     @zone_id.setter
-    def zone_id(self, value: Optional[_builtins.str]):
+    def zone_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "zone_id", value)
 
     @_builtins.property
     @pulumi.getter(name="zoneName")
-    def zone_name(self) -> Optional[_builtins.str]:
+    def zone_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A zone name that exists in the zones list for the view.
         """
         return pulumi.get(self, "zone_name")
 
     @zone_name.setter
-    def zone_name(self, value: Optional[_builtins.str]):
+    def zone_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "zone_name", value)
 
 
 class GetAccountDnsSettingsInternalViewFilterNameArgsDict(TypedDict):
-    contains: NotRequired[_builtins.str]
+    contains: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Substring of the DNS view name.
     """
-    endswith: NotRequired[_builtins.str]
+    endswith: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Suffix of the DNS view name.
     """
-    exact: NotRequired[_builtins.str]
+    exact: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Exact value of the DNS view name.
     """
-    startswith: NotRequired[_builtins.str]
+    startswith: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Prefix of the DNS view name.
     """
@@ -106280,15 +106280,15 @@ class GetAccountDnsSettingsInternalViewFilterNameArgsDict(TypedDict):
 @pulumi.input_type
 class GetAccountDnsSettingsInternalViewFilterNameArgs:
     def __init__(__self__, *,
-                 contains: Optional[_builtins.str] = None,
-                 endswith: Optional[_builtins.str] = None,
-                 exact: Optional[_builtins.str] = None,
-                 startswith: Optional[_builtins.str] = None):
+                 contains: pulumi.Input[Optional[_builtins.str]] = None,
+                 endswith: pulumi.Input[Optional[_builtins.str]] = None,
+                 exact: pulumi.Input[Optional[_builtins.str]] = None,
+                 startswith: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str contains: Substring of the DNS view name.
-        :param _builtins.str endswith: Suffix of the DNS view name.
-        :param _builtins.str exact: Exact value of the DNS view name.
-        :param _builtins.str startswith: Prefix of the DNS view name.
+        :param pulumi.Input[_builtins.str] contains: Substring of the DNS view name.
+        :param pulumi.Input[_builtins.str] endswith: Suffix of the DNS view name.
+        :param pulumi.Input[_builtins.str] exact: Exact value of the DNS view name.
+        :param pulumi.Input[_builtins.str] startswith: Prefix of the DNS view name.
         """
         if contains is not None:
             pulumi.set(__self__, "contains", contains)
@@ -106301,67 +106301,67 @@ class GetAccountDnsSettingsInternalViewFilterNameArgs:
 
     @_builtins.property
     @pulumi.getter
-    def contains(self) -> Optional[_builtins.str]:
+    def contains(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Substring of the DNS view name.
         """
         return pulumi.get(self, "contains")
 
     @contains.setter
-    def contains(self, value: Optional[_builtins.str]):
+    def contains(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "contains", value)
 
     @_builtins.property
     @pulumi.getter
-    def endswith(self) -> Optional[_builtins.str]:
+    def endswith(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Suffix of the DNS view name.
         """
         return pulumi.get(self, "endswith")
 
     @endswith.setter
-    def endswith(self, value: Optional[_builtins.str]):
+    def endswith(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "endswith", value)
 
     @_builtins.property
     @pulumi.getter
-    def exact(self) -> Optional[_builtins.str]:
+    def exact(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Exact value of the DNS view name.
         """
         return pulumi.get(self, "exact")
 
     @exact.setter
-    def exact(self, value: Optional[_builtins.str]):
+    def exact(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "exact", value)
 
     @_builtins.property
     @pulumi.getter
-    def startswith(self) -> Optional[_builtins.str]:
+    def startswith(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Prefix of the DNS view name.
         """
         return pulumi.get(self, "startswith")
 
     @startswith.setter
-    def startswith(self, value: Optional[_builtins.str]):
+    def startswith(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "startswith", value)
 
 
 class GetAccountDnsSettingsInternalViewsNameArgsDict(TypedDict):
-    contains: NotRequired[_builtins.str]
+    contains: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Substring of the DNS view name.
     """
-    endswith: NotRequired[_builtins.str]
+    endswith: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Suffix of the DNS view name.
     """
-    exact: NotRequired[_builtins.str]
+    exact: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Exact value of the DNS view name.
     """
-    startswith: NotRequired[_builtins.str]
+    startswith: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Prefix of the DNS view name.
     """
@@ -106369,15 +106369,15 @@ class GetAccountDnsSettingsInternalViewsNameArgsDict(TypedDict):
 @pulumi.input_type
 class GetAccountDnsSettingsInternalViewsNameArgs:
     def __init__(__self__, *,
-                 contains: Optional[_builtins.str] = None,
-                 endswith: Optional[_builtins.str] = None,
-                 exact: Optional[_builtins.str] = None,
-                 startswith: Optional[_builtins.str] = None):
+                 contains: pulumi.Input[Optional[_builtins.str]] = None,
+                 endswith: pulumi.Input[Optional[_builtins.str]] = None,
+                 exact: pulumi.Input[Optional[_builtins.str]] = None,
+                 startswith: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str contains: Substring of the DNS view name.
-        :param _builtins.str endswith: Suffix of the DNS view name.
-        :param _builtins.str exact: Exact value of the DNS view name.
-        :param _builtins.str startswith: Prefix of the DNS view name.
+        :param pulumi.Input[_builtins.str] contains: Substring of the DNS view name.
+        :param pulumi.Input[_builtins.str] endswith: Suffix of the DNS view name.
+        :param pulumi.Input[_builtins.str] exact: Exact value of the DNS view name.
+        :param pulumi.Input[_builtins.str] startswith: Prefix of the DNS view name.
         """
         if contains is not None:
             pulumi.set(__self__, "contains", contains)
@@ -106390,60 +106390,60 @@ class GetAccountDnsSettingsInternalViewsNameArgs:
 
     @_builtins.property
     @pulumi.getter
-    def contains(self) -> Optional[_builtins.str]:
+    def contains(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Substring of the DNS view name.
         """
         return pulumi.get(self, "contains")
 
     @contains.setter
-    def contains(self, value: Optional[_builtins.str]):
+    def contains(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "contains", value)
 
     @_builtins.property
     @pulumi.getter
-    def endswith(self) -> Optional[_builtins.str]:
+    def endswith(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Suffix of the DNS view name.
         """
         return pulumi.get(self, "endswith")
 
     @endswith.setter
-    def endswith(self, value: Optional[_builtins.str]):
+    def endswith(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "endswith", value)
 
     @_builtins.property
     @pulumi.getter
-    def exact(self) -> Optional[_builtins.str]:
+    def exact(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Exact value of the DNS view name.
         """
         return pulumi.get(self, "exact")
 
     @exact.setter
-    def exact(self, value: Optional[_builtins.str]):
+    def exact(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "exact", value)
 
     @_builtins.property
     @pulumi.getter
-    def startswith(self) -> Optional[_builtins.str]:
+    def startswith(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Prefix of the DNS view name.
         """
         return pulumi.get(self, "startswith")
 
     @startswith.setter
-    def startswith(self, value: Optional[_builtins.str]):
+    def startswith(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "startswith", value)
 
 
 class GetAccountFilterArgsDict(TypedDict):
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Direction to order results.
     Available values: "asc", "desc".
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the account.
     """
@@ -106451,12 +106451,12 @@ class GetAccountFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetAccountFilterArgs:
     def __init__(__self__, *,
-                 direction: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Direction to order results.
+        :param pulumi.Input[_builtins.str] direction: Direction to order results.
                Available values: "asc", "desc".
-        :param _builtins.str name: Name of the account.
+        :param pulumi.Input[_builtins.str] name: Name of the account.
         """
         if direction is not None:
             pulumi.set(__self__, "direction", direction)
@@ -106465,7 +106465,7 @@ class GetAccountFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Direction to order results.
         Available values: "asc", "desc".
@@ -106473,34 +106473,34 @@ class GetAccountFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the account.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 class GetAccountMemberFilterArgsDict(TypedDict):
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Direction to order results.
     Available values: "asc", "desc".
     """
-    order: NotRequired[_builtins.str]
+    order: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Field to order results by.
     Available values: "user.first*name", "user.last*name", "user.email", "status".
     """
-    status: NotRequired[_builtins.str]
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A member's status in the account.
     Available values: "accepted", "pending", "rejected".
@@ -106509,15 +106509,15 @@ class GetAccountMemberFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetAccountMemberFilterArgs:
     def __init__(__self__, *,
-                 direction: Optional[_builtins.str] = None,
-                 order: Optional[_builtins.str] = None,
-                 status: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 order: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Direction to order results.
+        :param pulumi.Input[_builtins.str] direction: Direction to order results.
                Available values: "asc", "desc".
-        :param _builtins.str order: Field to order results by.
+        :param pulumi.Input[_builtins.str] order: Field to order results by.
                Available values: "user.first*name", "user.last*name", "user.email", "status".
-        :param _builtins.str status: A member's status in the account.
+        :param pulumi.Input[_builtins.str] status: A member's status in the account.
                Available values: "accepted", "pending", "rejected".
         """
         if direction is not None:
@@ -106529,7 +106529,7 @@ class GetAccountMemberFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Direction to order results.
         Available values: "asc", "desc".
@@ -106537,12 +106537,12 @@ class GetAccountMemberFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> Optional[_builtins.str]:
+    def order(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Field to order results by.
         Available values: "user.first*name", "user.last*name", "user.email", "status".
@@ -106550,12 +106550,12 @@ class GetAccountMemberFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: Optional[_builtins.str]):
+    def order(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[_builtins.str]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A member's status in the account.
         Available values: "accepted", "pending", "rejected".
@@ -106563,16 +106563,16 @@ class GetAccountMemberFilterArgs:
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[_builtins.str]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
 
 class GetAccountTokenFilterArgsDict(TypedDict):
-    include_expired: _builtins.bool
+    include_expired: pulumi.Input[_builtins.bool]
     """
     When true, includes recently-expired tokens in the response.
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Direction to order results.
     Available values: "asc", "desc".
@@ -106581,11 +106581,11 @@ class GetAccountTokenFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetAccountTokenFilterArgs:
     def __init__(__self__, *,
-                 include_expired: _builtins.bool,
-                 direction: Optional[_builtins.str] = None):
+                 include_expired: pulumi.Input[_builtins.bool],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool include_expired: When true, includes recently-expired tokens in the response.
-        :param _builtins.str direction: Direction to order results.
+        :param pulumi.Input[_builtins.bool] include_expired: When true, includes recently-expired tokens in the response.
+        :param pulumi.Input[_builtins.str] direction: Direction to order results.
                Available values: "asc", "desc".
         """
         pulumi.set(__self__, "include_expired", include_expired)
@@ -106594,19 +106594,19 @@ class GetAccountTokenFilterArgs:
 
     @_builtins.property
     @pulumi.getter(name="includeExpired")
-    def include_expired(self) -> _builtins.bool:
+    def include_expired(self) -> pulumi.Input[_builtins.bool]:
         """
         When true, includes recently-expired tokens in the response.
         """
         return pulumi.get(self, "include_expired")
 
     @include_expired.setter
-    def include_expired(self, value: _builtins.bool):
+    def include_expired(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "include_expired", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Direction to order results.
         Available values: "asc", "desc".
@@ -106614,12 +106614,12 @@ class GetAccountTokenFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetAiGatewayFilterArgsDict(TypedDict):
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Search by id
     """
@@ -106627,42 +106627,42 @@ class GetAiGatewayFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetAiGatewayFilterArgs:
     def __init__(__self__, *,
-                 search: Optional[_builtins.str] = None):
+                 search: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str search: Search by id
+        :param pulumi.Input[_builtins.str] search: Search by id
         """
         if search is not None:
             pulumi.set(__self__, "search", search)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Search by id
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
 
 class GetAiSearchInstanceFilterArgsDict(TypedDict):
-    order_by: _builtins.str
+    order_by: pulumi.Input[_builtins.str]
     """
     Field to order results by.
     Available values: "created_at".
     """
-    order_by_direction: _builtins.str
+    order_by_direction: pulumi.Input[_builtins.str]
     """
     Order direction.
     Available values: "asc", "desc".
     """
-    hostname: NotRequired[_builtins.str]
+    hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Return only instances with this exact Search for Agents hostname (case-insensitive).
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter instances whose id contains this string (case-insensitive).
     """
@@ -106670,17 +106670,17 @@ class GetAiSearchInstanceFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetAiSearchInstanceFilterArgs:
     def __init__(__self__, *,
-                 order_by: _builtins.str,
-                 order_by_direction: _builtins.str,
-                 hostname: Optional[_builtins.str] = None,
-                 search: Optional[_builtins.str] = None):
+                 order_by: pulumi.Input[_builtins.str],
+                 order_by_direction: pulumi.Input[_builtins.str],
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str order_by: Field to order results by.
+        :param pulumi.Input[_builtins.str] order_by: Field to order results by.
                Available values: "created_at".
-        :param _builtins.str order_by_direction: Order direction.
+        :param pulumi.Input[_builtins.str] order_by_direction: Order direction.
                Available values: "asc", "desc".
-        :param _builtins.str hostname: Return only instances with this exact Search for Agents hostname (case-insensitive).
-        :param _builtins.str search: Filter instances whose id contains this string (case-insensitive).
+        :param pulumi.Input[_builtins.str] hostname: Return only instances with this exact Search for Agents hostname (case-insensitive).
+        :param pulumi.Input[_builtins.str] search: Filter instances whose id contains this string (case-insensitive).
         """
         pulumi.set(__self__, "order_by", order_by)
         pulumi.set(__self__, "order_by_direction", order_by_direction)
@@ -106691,7 +106691,7 @@ class GetAiSearchInstanceFilterArgs:
 
     @_builtins.property
     @pulumi.getter(name="orderBy")
-    def order_by(self) -> _builtins.str:
+    def order_by(self) -> pulumi.Input[_builtins.str]:
         """
         Field to order results by.
         Available values: "created_at".
@@ -106699,12 +106699,12 @@ class GetAiSearchInstanceFilterArgs:
         return pulumi.get(self, "order_by")
 
     @order_by.setter
-    def order_by(self, value: _builtins.str):
+    def order_by(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order_by", value)
 
     @_builtins.property
     @pulumi.getter(name="orderByDirection")
-    def order_by_direction(self) -> _builtins.str:
+    def order_by_direction(self) -> pulumi.Input[_builtins.str]:
         """
         Order direction.
         Available values: "asc", "desc".
@@ -106712,36 +106712,36 @@ class GetAiSearchInstanceFilterArgs:
         return pulumi.get(self, "order_by_direction")
 
     @order_by_direction.setter
-    def order_by_direction(self, value: _builtins.str):
+    def order_by_direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order_by_direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def hostname(self) -> Optional[_builtins.str]:
+    def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Return only instances with this exact Search for Agents hostname (case-insensitive).
         """
         return pulumi.get(self, "hostname")
 
     @hostname.setter
-    def hostname(self, value: Optional[_builtins.str]):
+    def hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "hostname", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter instances whose id contains this string (case-insensitive).
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
 
 class GetAiSearchNamespaceFilterArgsDict(TypedDict):
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter namespaces whose name or description contains this string (case-insensitive).
     """
@@ -106749,28 +106749,28 @@ class GetAiSearchNamespaceFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetAiSearchNamespaceFilterArgs:
     def __init__(__self__, *,
-                 search: Optional[_builtins.str] = None):
+                 search: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str search: Filter namespaces whose name or description contains this string (case-insensitive).
+        :param pulumi.Input[_builtins.str] search: Filter namespaces whose name or description contains this string (case-insensitive).
         """
         if search is not None:
             pulumi.set(__self__, "search", search)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter namespaces whose name or description contains this string (case-insensitive).
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
 
 class GetAiSearchTokenFilterArgsDict(TypedDict):
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter tokens whose name contains this string (case-insensitive).
     """
@@ -106778,49 +106778,49 @@ class GetAiSearchTokenFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetAiSearchTokenFilterArgs:
     def __init__(__self__, *,
-                 search: Optional[_builtins.str] = None):
+                 search: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str search: Filter tokens whose name contains this string (case-insensitive).
+        :param pulumi.Input[_builtins.str] search: Filter tokens whose name contains this string (case-insensitive).
         """
         if search is not None:
             pulumi.set(__self__, "search", search)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter tokens whose name contains this string (case-insensitive).
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
 
 class GetApiShieldOperationFilterArgsDict(TypedDict):
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Direction to order results.
     Available values: "asc", "desc".
     """
-    endpoint: NotRequired[_builtins.str]
+    endpoint: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter results to only include endpoints containing this pattern.
     """
-    features: NotRequired[Sequence[_builtins.str]]
+    features: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Add feature(s) to the results. The feature name that is given here corresponds to the resulting feature object. Have a look at the top-level object description for more details on the specific meaning.
     """
-    hosts: NotRequired[Sequence[_builtins.str]]
+    hosts: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filter results to only include the specified hosts.
     """
-    methods: NotRequired[Sequence[_builtins.str]]
+    methods: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filter results to only include the specified HTTP methods.
     """
-    order: NotRequired[_builtins.str]
+    order: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Field to order by. When requesting a feature, the feature keys are available for ordering as well, e.g., `thresholds.suggested_threshold`.
     Available values: "method", "host", "endpoint", "thresholds.$key".
@@ -106829,20 +106829,20 @@ class GetApiShieldOperationFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetApiShieldOperationFilterArgs:
     def __init__(__self__, *,
-                 direction: Optional[_builtins.str] = None,
-                 endpoint: Optional[_builtins.str] = None,
-                 features: Optional[Sequence[_builtins.str]] = None,
-                 hosts: Optional[Sequence[_builtins.str]] = None,
-                 methods: Optional[Sequence[_builtins.str]] = None,
-                 order: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 hosts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 methods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 order: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Direction to order results.
+        :param pulumi.Input[_builtins.str] direction: Direction to order results.
                Available values: "asc", "desc".
-        :param _builtins.str endpoint: Filter results to only include endpoints containing this pattern.
-        :param Sequence[_builtins.str] features: Add feature(s) to the results. The feature name that is given here corresponds to the resulting feature object. Have a look at the top-level object description for more details on the specific meaning.
-        :param Sequence[_builtins.str] hosts: Filter results to only include the specified hosts.
-        :param Sequence[_builtins.str] methods: Filter results to only include the specified HTTP methods.
-        :param _builtins.str order: Field to order by. When requesting a feature, the feature keys are available for ordering as well, e.g., `thresholds.suggested_threshold`.
+        :param pulumi.Input[_builtins.str] endpoint: Filter results to only include endpoints containing this pattern.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] features: Add feature(s) to the results. The feature name that is given here corresponds to the resulting feature object. Have a look at the top-level object description for more details on the specific meaning.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] hosts: Filter results to only include the specified hosts.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] methods: Filter results to only include the specified HTTP methods.
+        :param pulumi.Input[_builtins.str] order: Field to order by. When requesting a feature, the feature keys are available for ordering as well, e.g., `thresholds.suggested_threshold`.
                Available values: "method", "host", "endpoint", "thresholds.$key".
         """
         if direction is not None:
@@ -106860,7 +106860,7 @@ class GetApiShieldOperationFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Direction to order results.
         Available values: "asc", "desc".
@@ -106868,60 +106868,60 @@ class GetApiShieldOperationFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def endpoint(self) -> Optional[_builtins.str]:
+    def endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter results to only include endpoints containing this pattern.
         """
         return pulumi.get(self, "endpoint")
 
     @endpoint.setter
-    def endpoint(self, value: Optional[_builtins.str]):
+    def endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "endpoint", value)
 
     @_builtins.property
     @pulumi.getter
-    def features(self) -> Optional[Sequence[_builtins.str]]:
+    def features(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Add feature(s) to the results. The feature name that is given here corresponds to the resulting feature object. Have a look at the top-level object description for more details on the specific meaning.
         """
         return pulumi.get(self, "features")
 
     @features.setter
-    def features(self, value: Optional[Sequence[_builtins.str]]):
+    def features(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "features", value)
 
     @_builtins.property
     @pulumi.getter
-    def hosts(self) -> Optional[Sequence[_builtins.str]]:
+    def hosts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filter results to only include the specified hosts.
         """
         return pulumi.get(self, "hosts")
 
     @hosts.setter
-    def hosts(self, value: Optional[Sequence[_builtins.str]]):
+    def hosts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "hosts", value)
 
     @_builtins.property
     @pulumi.getter
-    def methods(self) -> Optional[Sequence[_builtins.str]]:
+    def methods(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filter results to only include the specified HTTP methods.
         """
         return pulumi.get(self, "methods")
 
     @methods.setter
-    def methods(self, value: Optional[Sequence[_builtins.str]]):
+    def methods(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "methods", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> Optional[_builtins.str]:
+    def order(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Field to order by. When requesting a feature, the feature keys are available for ordering as well, e.g., `thresholds.suggested_threshold`.
         Available values: "method", "host", "endpoint", "thresholds.$key".
@@ -106929,16 +106929,16 @@ class GetApiShieldOperationFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: Optional[_builtins.str]):
+    def order(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order", value)
 
 
 class GetApiTokenFilterArgsDict(TypedDict):
-    include_expired: _builtins.bool
+    include_expired: pulumi.Input[_builtins.bool]
     """
     When true, includes recently-expired tokens in the response.
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Direction to order results.
     Available values: "asc", "desc".
@@ -106947,11 +106947,11 @@ class GetApiTokenFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetApiTokenFilterArgs:
     def __init__(__self__, *,
-                 include_expired: _builtins.bool,
-                 direction: Optional[_builtins.str] = None):
+                 include_expired: pulumi.Input[_builtins.bool],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool include_expired: When true, includes recently-expired tokens in the response.
-        :param _builtins.str direction: Direction to order results.
+        :param pulumi.Input[_builtins.bool] include_expired: When true, includes recently-expired tokens in the response.
+        :param pulumi.Input[_builtins.str] direction: Direction to order results.
                Available values: "asc", "desc".
         """
         pulumi.set(__self__, "include_expired", include_expired)
@@ -106960,19 +106960,19 @@ class GetApiTokenFilterArgs:
 
     @_builtins.property
     @pulumi.getter(name="includeExpired")
-    def include_expired(self) -> _builtins.bool:
+    def include_expired(self) -> pulumi.Input[_builtins.bool]:
         """
         When true, includes recently-expired tokens in the response.
         """
         return pulumi.get(self, "include_expired")
 
     @include_expired.setter
-    def include_expired(self, value: _builtins.bool):
+    def include_expired(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "include_expired", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Direction to order results.
         Available values: "asc", "desc".
@@ -106980,17 +106980,17 @@ class GetApiTokenFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetCertificatePackFilterArgsDict(TypedDict):
-    deploy: NotRequired[_builtins.str]
+    deploy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specify the deployment environment for the certificate packs.
     Available values: "staging", "production".
     """
-    status: NotRequired[_builtins.str]
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Include Certificate Packs of all statuses, not just active ones.
     Available values: "all".
@@ -106999,12 +106999,12 @@ class GetCertificatePackFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetCertificatePackFilterArgs:
     def __init__(__self__, *,
-                 deploy: Optional[_builtins.str] = None,
-                 status: Optional[_builtins.str] = None):
+                 deploy: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str deploy: Specify the deployment environment for the certificate packs.
+        :param pulumi.Input[_builtins.str] deploy: Specify the deployment environment for the certificate packs.
                Available values: "staging", "production".
-        :param _builtins.str status: Include Certificate Packs of all statuses, not just active ones.
+        :param pulumi.Input[_builtins.str] status: Include Certificate Packs of all statuses, not just active ones.
                Available values: "all".
         """
         if deploy is not None:
@@ -107014,7 +107014,7 @@ class GetCertificatePackFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def deploy(self) -> Optional[_builtins.str]:
+    def deploy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specify the deployment environment for the certificate packs.
         Available values: "staging", "production".
@@ -107022,12 +107022,12 @@ class GetCertificatePackFilterArgs:
         return pulumi.get(self, "deploy")
 
     @deploy.setter
-    def deploy(self, value: Optional[_builtins.str]):
+    def deploy(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "deploy", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[_builtins.str]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Include Certificate Packs of all statuses, not just active ones.
         Available values: "all".
@@ -107035,20 +107035,20 @@ class GetCertificatePackFilterArgs:
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[_builtins.str]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
 
 class GetClientCertificateFilterArgsDict(TypedDict):
-    limit: NotRequired[_builtins.int]
+    limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Limit to the number of records returned.
     """
-    offset: NotRequired[_builtins.int]
+    offset: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Offset the results.
     """
-    status: NotRequired[_builtins.str]
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Client Certitifcate Status to filter results by.
     Available values: "all", "active", "pending*reactivation", "pending*revocation", "revoked".
@@ -107057,13 +107057,13 @@ class GetClientCertificateFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetClientCertificateFilterArgs:
     def __init__(__self__, *,
-                 limit: Optional[_builtins.int] = None,
-                 offset: Optional[_builtins.int] = None,
-                 status: Optional[_builtins.str] = None):
+                 limit: pulumi.Input[Optional[_builtins.int]] = None,
+                 offset: pulumi.Input[Optional[_builtins.int]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int limit: Limit to the number of records returned.
-        :param _builtins.int offset: Offset the results.
-        :param _builtins.str status: Client Certitifcate Status to filter results by.
+        :param pulumi.Input[_builtins.int] limit: Limit to the number of records returned.
+        :param pulumi.Input[_builtins.int] offset: Offset the results.
+        :param pulumi.Input[_builtins.str] status: Client Certitifcate Status to filter results by.
                Available values: "all", "active", "pending*reactivation", "pending*revocation", "revoked".
         """
         if limit is not None:
@@ -107075,31 +107075,31 @@ class GetClientCertificateFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def limit(self) -> Optional[_builtins.int]:
+    def limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Limit to the number of records returned.
         """
         return pulumi.get(self, "limit")
 
     @limit.setter
-    def limit(self, value: Optional[_builtins.int]):
+    def limit(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "limit", value)
 
     @_builtins.property
     @pulumi.getter
-    def offset(self) -> Optional[_builtins.int]:
+    def offset(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Offset the results.
         """
         return pulumi.get(self, "offset")
 
     @offset.setter
-    def offset(self, value: Optional[_builtins.int]):
+    def offset(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "offset", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[_builtins.str]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Client Certitifcate Status to filter results by.
         Available values: "all", "active", "pending*reactivation", "pending*revocation", "revoked".
@@ -107107,49 +107107,49 @@ class GetClientCertificateFilterArgs:
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[_builtins.str]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
 
 class GetCloudforceOneRequestFilterArgsDict(TypedDict):
-    page: _builtins.int
+    page: pulumi.Input[_builtins.int]
     """
     Page number of results.
     """
-    per_page: _builtins.int
+    per_page: pulumi.Input[_builtins.int]
     """
     Number of results per page.
     """
-    completed_after: NotRequired[_builtins.str]
+    completed_after: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Retrieve requests completed after this time.
     """
-    completed_before: NotRequired[_builtins.str]
+    completed_before: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Retrieve requests completed before this time.
     """
-    created_after: NotRequired[_builtins.str]
+    created_after: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Retrieve requests created after this time.
     """
-    created_before: NotRequired[_builtins.str]
+    created_before: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Retrieve requests created before this time.
     """
-    request_type: NotRequired[_builtins.str]
+    request_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Requested information from request.
     """
-    sort_by: NotRequired[_builtins.str]
+    sort_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Field to sort results by.
     """
-    sort_order: NotRequired[_builtins.str]
+    sort_order: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Sort order (asc or desc).
     Available values: "asc", "desc".
     """
-    status: NotRequired[_builtins.str]
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Request Status.
     Available values: "open", "accepted", "reported", "approved", "completed", "declined".
@@ -107158,28 +107158,28 @@ class GetCloudforceOneRequestFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetCloudforceOneRequestFilterArgs:
     def __init__(__self__, *,
-                 page: _builtins.int,
-                 per_page: _builtins.int,
-                 completed_after: Optional[_builtins.str] = None,
-                 completed_before: Optional[_builtins.str] = None,
-                 created_after: Optional[_builtins.str] = None,
-                 created_before: Optional[_builtins.str] = None,
-                 request_type: Optional[_builtins.str] = None,
-                 sort_by: Optional[_builtins.str] = None,
-                 sort_order: Optional[_builtins.str] = None,
-                 status: Optional[_builtins.str] = None):
+                 page: pulumi.Input[_builtins.int],
+                 per_page: pulumi.Input[_builtins.int],
+                 completed_after: pulumi.Input[Optional[_builtins.str]] = None,
+                 completed_before: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_after: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_before: pulumi.Input[Optional[_builtins.str]] = None,
+                 request_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 sort_by: pulumi.Input[Optional[_builtins.str]] = None,
+                 sort_order: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int page: Page number of results.
-        :param _builtins.int per_page: Number of results per page.
-        :param _builtins.str completed_after: Retrieve requests completed after this time.
-        :param _builtins.str completed_before: Retrieve requests completed before this time.
-        :param _builtins.str created_after: Retrieve requests created after this time.
-        :param _builtins.str created_before: Retrieve requests created before this time.
-        :param _builtins.str request_type: Requested information from request.
-        :param _builtins.str sort_by: Field to sort results by.
-        :param _builtins.str sort_order: Sort order (asc or desc).
+        :param pulumi.Input[_builtins.int] page: Page number of results.
+        :param pulumi.Input[_builtins.int] per_page: Number of results per page.
+        :param pulumi.Input[_builtins.str] completed_after: Retrieve requests completed after this time.
+        :param pulumi.Input[_builtins.str] completed_before: Retrieve requests completed before this time.
+        :param pulumi.Input[_builtins.str] created_after: Retrieve requests created after this time.
+        :param pulumi.Input[_builtins.str] created_before: Retrieve requests created before this time.
+        :param pulumi.Input[_builtins.str] request_type: Requested information from request.
+        :param pulumi.Input[_builtins.str] sort_by: Field to sort results by.
+        :param pulumi.Input[_builtins.str] sort_order: Sort order (asc or desc).
                Available values: "asc", "desc".
-        :param _builtins.str status: Request Status.
+        :param pulumi.Input[_builtins.str] status: Request Status.
                Available values: "open", "accepted", "reported", "approved", "completed", "declined".
         """
         pulumi.set(__self__, "page", page)
@@ -107203,103 +107203,103 @@ class GetCloudforceOneRequestFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> _builtins.int:
+    def page(self) -> pulumi.Input[_builtins.int]:
         """
         Page number of results.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: _builtins.int):
+    def page(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> _builtins.int:
+    def per_page(self) -> pulumi.Input[_builtins.int]:
         """
         Number of results per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: _builtins.int):
+    def per_page(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter(name="completedAfter")
-    def completed_after(self) -> Optional[_builtins.str]:
+    def completed_after(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Retrieve requests completed after this time.
         """
         return pulumi.get(self, "completed_after")
 
     @completed_after.setter
-    def completed_after(self, value: Optional[_builtins.str]):
+    def completed_after(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "completed_after", value)
 
     @_builtins.property
     @pulumi.getter(name="completedBefore")
-    def completed_before(self) -> Optional[_builtins.str]:
+    def completed_before(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Retrieve requests completed before this time.
         """
         return pulumi.get(self, "completed_before")
 
     @completed_before.setter
-    def completed_before(self, value: Optional[_builtins.str]):
+    def completed_before(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "completed_before", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAfter")
-    def created_after(self) -> Optional[_builtins.str]:
+    def created_after(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Retrieve requests created after this time.
         """
         return pulumi.get(self, "created_after")
 
     @created_after.setter
-    def created_after(self, value: Optional[_builtins.str]):
+    def created_after(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_after", value)
 
     @_builtins.property
     @pulumi.getter(name="createdBefore")
-    def created_before(self) -> Optional[_builtins.str]:
+    def created_before(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Retrieve requests created before this time.
         """
         return pulumi.get(self, "created_before")
 
     @created_before.setter
-    def created_before(self, value: Optional[_builtins.str]):
+    def created_before(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_before", value)
 
     @_builtins.property
     @pulumi.getter(name="requestType")
-    def request_type(self) -> Optional[_builtins.str]:
+    def request_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Requested information from request.
         """
         return pulumi.get(self, "request_type")
 
     @request_type.setter
-    def request_type(self, value: Optional[_builtins.str]):
+    def request_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "request_type", value)
 
     @_builtins.property
     @pulumi.getter(name="sortBy")
-    def sort_by(self) -> Optional[_builtins.str]:
+    def sort_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Field to sort results by.
         """
         return pulumi.get(self, "sort_by")
 
     @sort_by.setter
-    def sort_by(self, value: Optional[_builtins.str]):
+    def sort_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "sort_by", value)
 
     @_builtins.property
     @pulumi.getter(name="sortOrder")
-    def sort_order(self) -> Optional[_builtins.str]:
+    def sort_order(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Sort order (asc or desc).
         Available values: "asc", "desc".
@@ -107307,12 +107307,12 @@ class GetCloudforceOneRequestFilterArgs:
         return pulumi.get(self, "sort_order")
 
     @sort_order.setter
-    def sort_order(self, value: Optional[_builtins.str]):
+    def sort_order(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "sort_order", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[_builtins.str]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Request Status.
         Available values: "open", "accepted", "reported", "approved", "completed", "declined".
@@ -107320,12 +107320,12 @@ class GetCloudforceOneRequestFilterArgs:
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[_builtins.str]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
 
 class GetConnectivityDirectoryServiceFilterArgsDict(TypedDict):
-    type: NotRequired[_builtins.str]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Available values: "tcp", "http".
     """
@@ -107333,23 +107333,23 @@ class GetConnectivityDirectoryServiceFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetConnectivityDirectoryServiceFilterArgs:
     def __init__(__self__, *,
-                 type: Optional[_builtins.str] = None):
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str type: Available values: "tcp", "http".
+        :param pulumi.Input[_builtins.str] type: Available values: "tcp", "http".
         """
         if type is not None:
             pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[_builtins.str]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Available values: "tcp", "http".
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[_builtins.str]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
 
@@ -107363,46 +107363,46 @@ class GetCustomCsrFilterArgs:
 
 
 class GetCustomHostnameFilterArgsDict(TypedDict):
-    order: _builtins.str
+    order: pulumi.Input[_builtins.str]
     """
     Field to order hostnames by.
     Available values: "ssl", "ssl_status".
     """
-    ssl: _builtins.int
+    ssl: pulumi.Input[_builtins.int]
     """
     Whether to filter hostnames based on if they have SSL enabled.
     Available values: 0, 1.
     """
-    certificate_authority: NotRequired[_builtins.str]
+    certificate_authority: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by the certificate authority that issued the SSL certificate.
     Available values: "google", "lets*encrypt", "ssl*com".
     """
-    custom_origin_server: NotRequired[_builtins.str]
+    custom_origin_server: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by custom origin server name.
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Direction to order hostnames.
     Available values: "asc", "desc".
     """
-    hostname: NotRequired['GetCustomHostnameFilterHostnameArgsDict']
-    hostname_status: NotRequired[_builtins.str]
+    hostname: NotRequired[pulumi.Input[Optional['GetCustomHostnameFilterHostnameArgsDict']]]
+    hostname_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by the hostname's activation status.
     Available values: "active", "pending", "active*redeploying", "moved", "pending*deletion", "deleted", "pending*blocked", "pending*migration", "pending*provisioned", "test*pending", "test*active", "test*active*apex", "test*blocked", "test_failed", "provisioned", "blocked".
     """
-    id: NotRequired[_builtins.str]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Hostname ID to match against. This ID was generated and returned during the initial custom_hostname creation. This parameter cannot be used with the 'hostname', 'hostname.exact', 'hostname.contain', or 'hostname.startsWith' parameters.
     """
-    ssl_status: NotRequired[_builtins.str]
+    ssl_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by SSL certificate status.
     Available values: "initializing", "pending*validation", "deleted", "pending*issuance", "pending*deployment", "pending*deletion", "pending*expiration", "expired", "active", "initializing*timed*out", "validation*timed*out", "issuance*timed*out", "deployment*timed*out", "deletion*timed*out", "pending*cleanup", "staging*deployment", "staging*active", "deactivating", "inactive", "backup*issued", "holding*deployment".
     """
-    wildcard: NotRequired[_builtins.bool]
+    wildcard: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Filter by whether the custom hostname is a wildcard hostname.
     """
@@ -107410,32 +107410,32 @@ class GetCustomHostnameFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetCustomHostnameFilterArgs:
     def __init__(__self__, *,
-                 order: _builtins.str,
-                 ssl: _builtins.int,
-                 certificate_authority: Optional[_builtins.str] = None,
-                 custom_origin_server: Optional[_builtins.str] = None,
-                 direction: Optional[_builtins.str] = None,
-                 hostname: Optional['GetCustomHostnameFilterHostnameArgs'] = None,
-                 hostname_status: Optional[_builtins.str] = None,
-                 id: Optional[_builtins.str] = None,
-                 ssl_status: Optional[_builtins.str] = None,
-                 wildcard: Optional[_builtins.bool] = None):
+                 order: pulumi.Input[_builtins.str],
+                 ssl: pulumi.Input[_builtins.int],
+                 certificate_authority: pulumi.Input[Optional[_builtins.str]] = None,
+                 custom_origin_server: pulumi.Input[Optional[_builtins.str]] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 hostname: pulumi.Input[Optional['GetCustomHostnameFilterHostnameArgs']] = None,
+                 hostname_status: pulumi.Input[Optional[_builtins.str]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 ssl_status: pulumi.Input[Optional[_builtins.str]] = None,
+                 wildcard: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str order: Field to order hostnames by.
+        :param pulumi.Input[_builtins.str] order: Field to order hostnames by.
                Available values: "ssl", "ssl_status".
-        :param _builtins.int ssl: Whether to filter hostnames based on if they have SSL enabled.
+        :param pulumi.Input[_builtins.int] ssl: Whether to filter hostnames based on if they have SSL enabled.
                Available values: 0, 1.
-        :param _builtins.str certificate_authority: Filter by the certificate authority that issued the SSL certificate.
+        :param pulumi.Input[_builtins.str] certificate_authority: Filter by the certificate authority that issued the SSL certificate.
                Available values: "google", "lets*encrypt", "ssl*com".
-        :param _builtins.str custom_origin_server: Filter by custom origin server name.
-        :param _builtins.str direction: Direction to order hostnames.
+        :param pulumi.Input[_builtins.str] custom_origin_server: Filter by custom origin server name.
+        :param pulumi.Input[_builtins.str] direction: Direction to order hostnames.
                Available values: "asc", "desc".
-        :param _builtins.str hostname_status: Filter by the hostname's activation status.
+        :param pulumi.Input[_builtins.str] hostname_status: Filter by the hostname's activation status.
                Available values: "active", "pending", "active*redeploying", "moved", "pending*deletion", "deleted", "pending*blocked", "pending*migration", "pending*provisioned", "test*pending", "test*active", "test*active*apex", "test*blocked", "test_failed", "provisioned", "blocked".
-        :param _builtins.str id: Hostname ID to match against. This ID was generated and returned during the initial custom_hostname creation. This parameter cannot be used with the 'hostname', 'hostname.exact', 'hostname.contain', or 'hostname.startsWith' parameters.
-        :param _builtins.str ssl_status: Filter by SSL certificate status.
+        :param pulumi.Input[_builtins.str] id: Hostname ID to match against. This ID was generated and returned during the initial custom_hostname creation. This parameter cannot be used with the 'hostname', 'hostname.exact', 'hostname.contain', or 'hostname.startsWith' parameters.
+        :param pulumi.Input[_builtins.str] ssl_status: Filter by SSL certificate status.
                Available values: "initializing", "pending*validation", "deleted", "pending*issuance", "pending*deployment", "pending*deletion", "pending*expiration", "expired", "active", "initializing*timed*out", "validation*timed*out", "issuance*timed*out", "deployment*timed*out", "deletion*timed*out", "pending*cleanup", "staging*deployment", "staging*active", "deactivating", "inactive", "backup*issued", "holding*deployment".
-        :param _builtins.bool wildcard: Filter by whether the custom hostname is a wildcard hostname.
+        :param pulumi.Input[_builtins.bool] wildcard: Filter by whether the custom hostname is a wildcard hostname.
         """
         pulumi.set(__self__, "order", order)
         pulumi.set(__self__, "ssl", ssl)
@@ -107458,7 +107458,7 @@ class GetCustomHostnameFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> _builtins.str:
+    def order(self) -> pulumi.Input[_builtins.str]:
         """
         Field to order hostnames by.
         Available values: "ssl", "ssl_status".
@@ -107466,12 +107466,12 @@ class GetCustomHostnameFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: _builtins.str):
+    def order(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter
-    def ssl(self) -> _builtins.int:
+    def ssl(self) -> pulumi.Input[_builtins.int]:
         """
         Whether to filter hostnames based on if they have SSL enabled.
         Available values: 0, 1.
@@ -107479,12 +107479,12 @@ class GetCustomHostnameFilterArgs:
         return pulumi.get(self, "ssl")
 
     @ssl.setter
-    def ssl(self, value: _builtins.int):
+    def ssl(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "ssl", value)
 
     @_builtins.property
     @pulumi.getter(name="certificateAuthority")
-    def certificate_authority(self) -> Optional[_builtins.str]:
+    def certificate_authority(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by the certificate authority that issued the SSL certificate.
         Available values: "google", "lets*encrypt", "ssl*com".
@@ -107492,24 +107492,24 @@ class GetCustomHostnameFilterArgs:
         return pulumi.get(self, "certificate_authority")
 
     @certificate_authority.setter
-    def certificate_authority(self, value: Optional[_builtins.str]):
+    def certificate_authority(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "certificate_authority", value)
 
     @_builtins.property
     @pulumi.getter(name="customOriginServer")
-    def custom_origin_server(self) -> Optional[_builtins.str]:
+    def custom_origin_server(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by custom origin server name.
         """
         return pulumi.get(self, "custom_origin_server")
 
     @custom_origin_server.setter
-    def custom_origin_server(self, value: Optional[_builtins.str]):
+    def custom_origin_server(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "custom_origin_server", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Direction to order hostnames.
         Available values: "asc", "desc".
@@ -107517,21 +107517,21 @@ class GetCustomHostnameFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def hostname(self) -> Optional['GetCustomHostnameFilterHostnameArgs']:
+    def hostname(self) -> pulumi.Input[Optional['GetCustomHostnameFilterHostnameArgs']]:
         return pulumi.get(self, "hostname")
 
     @hostname.setter
-    def hostname(self, value: Optional['GetCustomHostnameFilterHostnameArgs']):
+    def hostname(self, value: pulumi.Input[Optional['GetCustomHostnameFilterHostnameArgs']]):
         pulumi.set(self, "hostname", value)
 
     @_builtins.property
     @pulumi.getter(name="hostnameStatus")
-    def hostname_status(self) -> Optional[_builtins.str]:
+    def hostname_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by the hostname's activation status.
         Available values: "active", "pending", "active*redeploying", "moved", "pending*deletion", "deleted", "pending*blocked", "pending*migration", "pending*provisioned", "test*pending", "test*active", "test*active*apex", "test*blocked", "test_failed", "provisioned", "blocked".
@@ -107539,24 +107539,24 @@ class GetCustomHostnameFilterArgs:
         return pulumi.get(self, "hostname_status")
 
     @hostname_status.setter
-    def hostname_status(self, value: Optional[_builtins.str]):
+    def hostname_status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "hostname_status", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Hostname ID to match against. This ID was generated and returned during the initial custom_hostname creation. This parameter cannot be used with the 'hostname', 'hostname.exact', 'hostname.contain', or 'hostname.startsWith' parameters.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: Optional[_builtins.str]):
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter(name="sslStatus")
-    def ssl_status(self) -> Optional[_builtins.str]:
+    def ssl_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by SSL certificate status.
         Available values: "initializing", "pending*validation", "deleted", "pending*issuance", "pending*deployment", "pending*deletion", "pending*expiration", "expired", "active", "initializing*timed*out", "validation*timed*out", "issuance*timed*out", "deployment*timed*out", "deletion*timed*out", "pending*cleanup", "staging*deployment", "staging*active", "deactivating", "inactive", "backup*issued", "holding*deployment".
@@ -107564,32 +107564,32 @@ class GetCustomHostnameFilterArgs:
         return pulumi.get(self, "ssl_status")
 
     @ssl_status.setter
-    def ssl_status(self, value: Optional[_builtins.str]):
+    def ssl_status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ssl_status", value)
 
     @_builtins.property
     @pulumi.getter
-    def wildcard(self) -> Optional[_builtins.bool]:
+    def wildcard(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Filter by whether the custom hostname is a wildcard hostname.
         """
         return pulumi.get(self, "wildcard")
 
     @wildcard.setter
-    def wildcard(self, value: Optional[_builtins.bool]):
+    def wildcard(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "wildcard", value)
 
 
 class GetCustomHostnameFilterHostnameArgsDict(TypedDict):
-    contain: NotRequired[_builtins.str]
+    contain: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filters hostnames by a substring match on the hostname value. This parameter cannot be used with the 'id', 'hostname', 'hostname.exact', or 'hostname.startsWith' parameters.
     """
-    exact: NotRequired[_builtins.str]
+    exact: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Fully qualified domain name to match against. This parameter cannot be used with the 'id', 'hostname', 'hostname.contain', or 'hostname.startsWith' parameters.
     """
-    starts_with: NotRequired[_builtins.str]
+    starts_with: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filters hostnames by a prefix match on the hostname value. This parameter cannot be used with the 'id', 'hostname', 'hostname.exact', or 'hostname.contain' parameters.
     """
@@ -107597,13 +107597,13 @@ class GetCustomHostnameFilterHostnameArgsDict(TypedDict):
 @pulumi.input_type
 class GetCustomHostnameFilterHostnameArgs:
     def __init__(__self__, *,
-                 contain: Optional[_builtins.str] = None,
-                 exact: Optional[_builtins.str] = None,
-                 starts_with: Optional[_builtins.str] = None):
+                 contain: pulumi.Input[Optional[_builtins.str]] = None,
+                 exact: pulumi.Input[Optional[_builtins.str]] = None,
+                 starts_with: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str contain: Filters hostnames by a substring match on the hostname value. This parameter cannot be used with the 'id', 'hostname', 'hostname.exact', or 'hostname.startsWith' parameters.
-        :param _builtins.str exact: Fully qualified domain name to match against. This parameter cannot be used with the 'id', 'hostname', 'hostname.contain', or 'hostname.startsWith' parameters.
-        :param _builtins.str starts_with: Filters hostnames by a prefix match on the hostname value. This parameter cannot be used with the 'id', 'hostname', 'hostname.exact', or 'hostname.contain' parameters.
+        :param pulumi.Input[_builtins.str] contain: Filters hostnames by a substring match on the hostname value. This parameter cannot be used with the 'id', 'hostname', 'hostname.exact', or 'hostname.startsWith' parameters.
+        :param pulumi.Input[_builtins.str] exact: Fully qualified domain name to match against. This parameter cannot be used with the 'id', 'hostname', 'hostname.contain', or 'hostname.startsWith' parameters.
+        :param pulumi.Input[_builtins.str] starts_with: Filters hostnames by a prefix match on the hostname value. This parameter cannot be used with the 'id', 'hostname', 'hostname.exact', or 'hostname.contain' parameters.
         """
         if contain is not None:
             pulumi.set(__self__, "contain", contain)
@@ -107614,51 +107614,51 @@ class GetCustomHostnameFilterHostnameArgs:
 
     @_builtins.property
     @pulumi.getter
-    def contain(self) -> Optional[_builtins.str]:
+    def contain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filters hostnames by a substring match on the hostname value. This parameter cannot be used with the 'id', 'hostname', 'hostname.exact', or 'hostname.startsWith' parameters.
         """
         return pulumi.get(self, "contain")
 
     @contain.setter
-    def contain(self, value: Optional[_builtins.str]):
+    def contain(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "contain", value)
 
     @_builtins.property
     @pulumi.getter
-    def exact(self) -> Optional[_builtins.str]:
+    def exact(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Fully qualified domain name to match against. This parameter cannot be used with the 'id', 'hostname', 'hostname.contain', or 'hostname.startsWith' parameters.
         """
         return pulumi.get(self, "exact")
 
     @exact.setter
-    def exact(self, value: Optional[_builtins.str]):
+    def exact(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "exact", value)
 
     @_builtins.property
     @pulumi.getter(name="startsWith")
-    def starts_with(self) -> Optional[_builtins.str]:
+    def starts_with(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filters hostnames by a prefix match on the hostname value. This parameter cannot be used with the 'id', 'hostname', 'hostname.exact', or 'hostname.contain' parameters.
         """
         return pulumi.get(self, "starts_with")
 
     @starts_with.setter
-    def starts_with(self, value: Optional[_builtins.str]):
+    def starts_with(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "starts_with", value)
 
 
 class GetCustomHostnamesHostnameArgsDict(TypedDict):
-    contain: NotRequired[_builtins.str]
+    contain: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filters hostnames by a substring match on the hostname value. This parameter cannot be used with the 'id', 'hostname', 'hostname.exact', or 'hostname.startsWith' parameters.
     """
-    exact: NotRequired[_builtins.str]
+    exact: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Fully qualified domain name to match against. This parameter cannot be used with the 'id', 'hostname', 'hostname.contain', or 'hostname.startsWith' parameters.
     """
-    starts_with: NotRequired[_builtins.str]
+    starts_with: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filters hostnames by a prefix match on the hostname value. This parameter cannot be used with the 'id', 'hostname', 'hostname.exact', or 'hostname.contain' parameters.
     """
@@ -107666,13 +107666,13 @@ class GetCustomHostnamesHostnameArgsDict(TypedDict):
 @pulumi.input_type
 class GetCustomHostnamesHostnameArgs:
     def __init__(__self__, *,
-                 contain: Optional[_builtins.str] = None,
-                 exact: Optional[_builtins.str] = None,
-                 starts_with: Optional[_builtins.str] = None):
+                 contain: pulumi.Input[Optional[_builtins.str]] = None,
+                 exact: pulumi.Input[Optional[_builtins.str]] = None,
+                 starts_with: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str contain: Filters hostnames by a substring match on the hostname value. This parameter cannot be used with the 'id', 'hostname', 'hostname.exact', or 'hostname.startsWith' parameters.
-        :param _builtins.str exact: Fully qualified domain name to match against. This parameter cannot be used with the 'id', 'hostname', 'hostname.contain', or 'hostname.startsWith' parameters.
-        :param _builtins.str starts_with: Filters hostnames by a prefix match on the hostname value. This parameter cannot be used with the 'id', 'hostname', 'hostname.exact', or 'hostname.contain' parameters.
+        :param pulumi.Input[_builtins.str] contain: Filters hostnames by a substring match on the hostname value. This parameter cannot be used with the 'id', 'hostname', 'hostname.exact', or 'hostname.startsWith' parameters.
+        :param pulumi.Input[_builtins.str] exact: Fully qualified domain name to match against. This parameter cannot be used with the 'id', 'hostname', 'hostname.contain', or 'hostname.startsWith' parameters.
+        :param pulumi.Input[_builtins.str] starts_with: Filters hostnames by a prefix match on the hostname value. This parameter cannot be used with the 'id', 'hostname', 'hostname.exact', or 'hostname.contain' parameters.
         """
         if contain is not None:
             pulumi.set(__self__, "contain", contain)
@@ -107683,47 +107683,47 @@ class GetCustomHostnamesHostnameArgs:
 
     @_builtins.property
     @pulumi.getter
-    def contain(self) -> Optional[_builtins.str]:
+    def contain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filters hostnames by a substring match on the hostname value. This parameter cannot be used with the 'id', 'hostname', 'hostname.exact', or 'hostname.startsWith' parameters.
         """
         return pulumi.get(self, "contain")
 
     @contain.setter
-    def contain(self, value: Optional[_builtins.str]):
+    def contain(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "contain", value)
 
     @_builtins.property
     @pulumi.getter
-    def exact(self) -> Optional[_builtins.str]:
+    def exact(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Fully qualified domain name to match against. This parameter cannot be used with the 'id', 'hostname', 'hostname.contain', or 'hostname.startsWith' parameters.
         """
         return pulumi.get(self, "exact")
 
     @exact.setter
-    def exact(self, value: Optional[_builtins.str]):
+    def exact(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "exact", value)
 
     @_builtins.property
     @pulumi.getter(name="startsWith")
-    def starts_with(self) -> Optional[_builtins.str]:
+    def starts_with(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filters hostnames by a prefix match on the hostname value. This parameter cannot be used with the 'id', 'hostname', 'hostname.exact', or 'hostname.contain' parameters.
         """
         return pulumi.get(self, "starts_with")
 
     @starts_with.setter
-    def starts_with(self, value: Optional[_builtins.str]):
+    def starts_with(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "starts_with", value)
 
 
 class GetCustomOriginTrustStoreFilterArgsDict(TypedDict):
-    limit: NotRequired[_builtins.int]
+    limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Limit to the number of records returned.
     """
-    offset: NotRequired[_builtins.int]
+    offset: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Offset the results.
     """
@@ -107731,11 +107731,11 @@ class GetCustomOriginTrustStoreFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetCustomOriginTrustStoreFilterArgs:
     def __init__(__self__, *,
-                 limit: Optional[_builtins.int] = None,
-                 offset: Optional[_builtins.int] = None):
+                 limit: pulumi.Input[Optional[_builtins.int]] = None,
+                 offset: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param _builtins.int limit: Limit to the number of records returned.
-        :param _builtins.int offset: Offset the results.
+        :param pulumi.Input[_builtins.int] limit: Limit to the number of records returned.
+        :param pulumi.Input[_builtins.int] offset: Offset the results.
         """
         if limit is not None:
             pulumi.set(__self__, "limit", limit)
@@ -107744,36 +107744,36 @@ class GetCustomOriginTrustStoreFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def limit(self) -> Optional[_builtins.int]:
+    def limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Limit to the number of records returned.
         """
         return pulumi.get(self, "limit")
 
     @limit.setter
-    def limit(self, value: Optional[_builtins.int]):
+    def limit(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "limit", value)
 
     @_builtins.property
     @pulumi.getter
-    def offset(self) -> Optional[_builtins.int]:
+    def offset(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Offset the results.
         """
         return pulumi.get(self, "offset")
 
     @offset.setter
-    def offset(self, value: Optional[_builtins.int]):
+    def offset(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "offset", value)
 
 
 class GetCustomSslFilterArgsDict(TypedDict):
-    match: _builtins.str
+    match: pulumi.Input[_builtins.str]
     """
     Whether to match all search requirements or at least one (any).
     Available values: "any", "all".
     """
-    status: NotRequired[_builtins.str]
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Status of the zone's custom SSL.
     Available values: "active", "expired", "deleted", "pending", "initializing".
@@ -107782,12 +107782,12 @@ class GetCustomSslFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetCustomSslFilterArgs:
     def __init__(__self__, *,
-                 match: _builtins.str,
-                 status: Optional[_builtins.str] = None):
+                 match: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str match: Whether to match all search requirements or at least one (any).
+        :param pulumi.Input[_builtins.str] match: Whether to match all search requirements or at least one (any).
                Available values: "any", "all".
-        :param _builtins.str status: Status of the zone's custom SSL.
+        :param pulumi.Input[_builtins.str] status: Status of the zone's custom SSL.
                Available values: "active", "expired", "deleted", "pending", "initializing".
         """
         pulumi.set(__self__, "match", match)
@@ -107796,7 +107796,7 @@ class GetCustomSslFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def match(self) -> _builtins.str:
+    def match(self) -> pulumi.Input[_builtins.str]:
         """
         Whether to match all search requirements or at least one (any).
         Available values: "any", "all".
@@ -107804,12 +107804,12 @@ class GetCustomSslFilterArgs:
         return pulumi.get(self, "match")
 
     @match.setter
-    def match(self, value: _builtins.str):
+    def match(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "match", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[_builtins.str]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Status of the zone's custom SSL.
         Available values: "active", "expired", "deleted", "pending", "initializing".
@@ -107817,16 +107817,16 @@ class GetCustomSslFilterArgs:
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[_builtins.str]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
 
 class GetD1DatabaseFilterArgsDict(TypedDict):
-    fields: NotRequired[Sequence[_builtins.str]]
+    fields: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Comma-separated list of fields to include for each database. When omitted, every field except `recommendation_count` is returned.
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     a database name to search for.
     """
@@ -107834,11 +107834,11 @@ class GetD1DatabaseFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetD1DatabaseFilterArgs:
     def __init__(__self__, *,
-                 fields: Optional[Sequence[_builtins.str]] = None,
-                 name: Optional[_builtins.str] = None):
+                 fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param Sequence[_builtins.str] fields: Comma-separated list of fields to include for each database. When omitted, every field except `recommendation_count` is returned.
-        :param _builtins.str name: a database name to search for.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fields: Comma-separated list of fields to include for each database. When omitted, every field except `recommendation_count` is returned.
+        :param pulumi.Input[_builtins.str] name: a database name to search for.
         """
         if fields is not None:
             pulumi.set(__self__, "fields", fields)
@@ -107847,79 +107847,79 @@ class GetD1DatabaseFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def fields(self) -> Optional[Sequence[_builtins.str]]:
+    def fields(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Comma-separated list of fields to include for each database. When omitted, every field except `recommendation_count` is returned.
         """
         return pulumi.get(self, "fields")
 
     @fields.setter
-    def fields(self, value: Optional[Sequence[_builtins.str]]):
+    def fields(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "fields", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         a database name to search for.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 class GetDnsRecordFilterArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     Direction to order DNS records in.
     Available values: "asc", "desc".
     """
-    match: _builtins.str
+    match: pulumi.Input[_builtins.str]
     """
     Whether to match all search requirements or at least one (any). If set to `all`, acts like a logical AND between filters. If set to `any`, acts like a logical OR instead. Note that the interaction between tag filters is controlled by the `tag-match` parameter instead.
     Available values: "any", "all".
     """
-    order: _builtins.str
+    order: pulumi.Input[_builtins.str]
     """
     Field to order DNS records by.
     Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
     """
-    proxied: _builtins.bool
+    proxied: pulumi.Input[_builtins.bool]
     """
     Whether the record is receiving the performance and security benefits of Cloudflare.
     """
-    tag_match: _builtins.str
+    tag_match: pulumi.Input[_builtins.str]
     """
     Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
     Available values: "any", "all".
     """
-    comment: NotRequired['GetDnsRecordFilterCommentArgsDict']
-    content: NotRequired['GetDnsRecordFilterContentArgsDict']
-    cursor: NotRequired[_builtins.str]
+    comment: NotRequired[pulumi.Input[Optional['GetDnsRecordFilterCommentArgsDict']]]
+    content: NotRequired[pulumi.Input[Optional['GetDnsRecordFilterContentArgsDict']]]
+    cursor: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prev_cursor`.
     """
-    name: NotRequired['GetDnsRecordFilterNameArgsDict']
-    prev_cursor: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional['GetDnsRecordFilterNameArgsDict']]]
+    prev_cursor: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Allows searching in multiple properties of a DNS record simultaneously. This parameter is intended for human users, not automation. Its exact behavior is intentionally left unspecified and is subject to change in the future. This parameter works independently of the `match` setting. For automated searches, please use the other available parameters.
     """
-    shadowed_by_name: NotRequired[_builtins.str]
+    shadowed_by_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filters the response to records at or below the specified NS delegation name. NS, DS, and NSEC records at the delegation name are excluded because they are not shadowed by that delegation. Those record types are included only when they exist below the delegation. The value must be a non-apex subdomain of the zone. Requires `include_shadow_metadata=true`. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
     """
-    shadowing_name: NotRequired[_builtins.str]
+    shadowing_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns NS records that shadow the given name, searching at the name itself and each of its ancestor names within the zone, excluding the zone apex. The value must be a subdomain of the zone; the zone apex is not accepted. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
     """
-    tag: NotRequired['GetDnsRecordFilterTagArgsDict']
-    type: NotRequired[_builtins.str]
+    tag: NotRequired[pulumi.Input[Optional['GetDnsRecordFilterTagArgsDict']]]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Record type.
     Available values: "A", "AAAA", "CAA", "CERT", "CNAME", "DNSKEY", "DS", "HTTPS", "LOC", "MX", "NAPTR", "NS", "OPENPGPKEY", "PTR", "SMIMEA", "SRV", "SSHFP", "SVCB", "TLSA", "TXT", "URI".
@@ -107928,37 +107928,37 @@ class GetDnsRecordFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetDnsRecordFilterArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 match: _builtins.str,
-                 order: _builtins.str,
-                 proxied: _builtins.bool,
-                 tag_match: _builtins.str,
-                 comment: Optional['GetDnsRecordFilterCommentArgs'] = None,
-                 content: Optional['GetDnsRecordFilterContentArgs'] = None,
-                 cursor: Optional[_builtins.str] = None,
-                 name: Optional['GetDnsRecordFilterNameArgs'] = None,
-                 prev_cursor: Optional[_builtins.str] = None,
-                 search: Optional[_builtins.str] = None,
-                 shadowed_by_name: Optional[_builtins.str] = None,
-                 shadowing_name: Optional[_builtins.str] = None,
-                 tag: Optional['GetDnsRecordFilterTagArgs'] = None,
-                 type: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[_builtins.str],
+                 match: pulumi.Input[_builtins.str],
+                 order: pulumi.Input[_builtins.str],
+                 proxied: pulumi.Input[_builtins.bool],
+                 tag_match: pulumi.Input[_builtins.str],
+                 comment: pulumi.Input[Optional['GetDnsRecordFilterCommentArgs']] = None,
+                 content: pulumi.Input[Optional['GetDnsRecordFilterContentArgs']] = None,
+                 cursor: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional['GetDnsRecordFilterNameArgs']] = None,
+                 prev_cursor: pulumi.Input[Optional[_builtins.str]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None,
+                 shadowed_by_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 shadowing_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 tag: pulumi.Input[Optional['GetDnsRecordFilterTagArgs']] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Direction to order DNS records in.
+        :param pulumi.Input[_builtins.str] direction: Direction to order DNS records in.
                Available values: "asc", "desc".
-        :param _builtins.str match: Whether to match all search requirements or at least one (any). If set to `all`, acts like a logical AND between filters. If set to `any`, acts like a logical OR instead. Note that the interaction between tag filters is controlled by the `tag-match` parameter instead.
+        :param pulumi.Input[_builtins.str] match: Whether to match all search requirements or at least one (any). If set to `all`, acts like a logical AND between filters. If set to `any`, acts like a logical OR instead. Note that the interaction between tag filters is controlled by the `tag-match` parameter instead.
                Available values: "any", "all".
-        :param _builtins.str order: Field to order DNS records by.
+        :param pulumi.Input[_builtins.str] order: Field to order DNS records by.
                Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
-        :param _builtins.bool proxied: Whether the record is receiving the performance and security benefits of Cloudflare.
-        :param _builtins.str tag_match: Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
+        :param pulumi.Input[_builtins.bool] proxied: Whether the record is receiving the performance and security benefits of Cloudflare.
+        :param pulumi.Input[_builtins.str] tag_match: Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
                Available values: "any", "all".
-        :param _builtins.str cursor: Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prev_cursor`.
-        :param _builtins.str prev_cursor: Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
-        :param _builtins.str search: Allows searching in multiple properties of a DNS record simultaneously. This parameter is intended for human users, not automation. Its exact behavior is intentionally left unspecified and is subject to change in the future. This parameter works independently of the `match` setting. For automated searches, please use the other available parameters.
-        :param _builtins.str shadowed_by_name: Filters the response to records at or below the specified NS delegation name. NS, DS, and NSEC records at the delegation name are excluded because they are not shadowed by that delegation. Those record types are included only when they exist below the delegation. The value must be a non-apex subdomain of the zone. Requires `include_shadow_metadata=true`. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
-        :param _builtins.str shadowing_name: Returns NS records that shadow the given name, searching at the name itself and each of its ancestor names within the zone, excluding the zone apex. The value must be a subdomain of the zone; the zone apex is not accepted. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
-        :param _builtins.str type: Record type.
+        :param pulumi.Input[_builtins.str] cursor: Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prev_cursor`.
+        :param pulumi.Input[_builtins.str] prev_cursor: Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
+        :param pulumi.Input[_builtins.str] search: Allows searching in multiple properties of a DNS record simultaneously. This parameter is intended for human users, not automation. Its exact behavior is intentionally left unspecified and is subject to change in the future. This parameter works independently of the `match` setting. For automated searches, please use the other available parameters.
+        :param pulumi.Input[_builtins.str] shadowed_by_name: Filters the response to records at or below the specified NS delegation name. NS, DS, and NSEC records at the delegation name are excluded because they are not shadowed by that delegation. Those record types are included only when they exist below the delegation. The value must be a non-apex subdomain of the zone. Requires `include_shadow_metadata=true`. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
+        :param pulumi.Input[_builtins.str] shadowing_name: Returns NS records that shadow the given name, searching at the name itself and each of its ancestor names within the zone, excluding the zone apex. The value must be a subdomain of the zone; the zone apex is not accepted. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
+        :param pulumi.Input[_builtins.str] type: Record type.
                Available values: "A", "AAAA", "CAA", "CERT", "CNAME", "DNSKEY", "DS", "HTTPS", "LOC", "MX", "NAPTR", "NS", "OPENPGPKEY", "PTR", "SMIMEA", "SRV", "SSHFP", "SVCB", "TLSA", "TXT", "URI".
         """
         pulumi.set(__self__, "direction", direction)
@@ -107989,7 +107989,7 @@ class GetDnsRecordFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         Direction to order DNS records in.
         Available values: "asc", "desc".
@@ -107997,12 +107997,12 @@ class GetDnsRecordFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def match(self) -> _builtins.str:
+    def match(self) -> pulumi.Input[_builtins.str]:
         """
         Whether to match all search requirements or at least one (any). If set to `all`, acts like a logical AND between filters. If set to `any`, acts like a logical OR instead. Note that the interaction between tag filters is controlled by the `tag-match` parameter instead.
         Available values: "any", "all".
@@ -108010,12 +108010,12 @@ class GetDnsRecordFilterArgs:
         return pulumi.get(self, "match")
 
     @match.setter
-    def match(self, value: _builtins.str):
+    def match(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "match", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> _builtins.str:
+    def order(self) -> pulumi.Input[_builtins.str]:
         """
         Field to order DNS records by.
         Available values: "type", "name", "content", "ttl", "proxied", "created*on", "modified*on".
@@ -108023,24 +108023,24 @@ class GetDnsRecordFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: _builtins.str):
+    def order(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter
-    def proxied(self) -> _builtins.bool:
+    def proxied(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether the record is receiving the performance and security benefits of Cloudflare.
         """
         return pulumi.get(self, "proxied")
 
     @proxied.setter
-    def proxied(self, value: _builtins.bool):
+    def proxied(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "proxied", value)
 
     @_builtins.property
     @pulumi.getter(name="tagMatch")
-    def tag_match(self) -> _builtins.str:
+    def tag_match(self) -> pulumi.Input[_builtins.str]:
         """
         Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter.
         Available values: "any", "all".
@@ -108048,108 +108048,108 @@ class GetDnsRecordFilterArgs:
         return pulumi.get(self, "tag_match")
 
     @tag_match.setter
-    def tag_match(self, value: _builtins.str):
+    def tag_match(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tag_match", value)
 
     @_builtins.property
     @pulumi.getter
-    def comment(self) -> Optional['GetDnsRecordFilterCommentArgs']:
+    def comment(self) -> pulumi.Input[Optional['GetDnsRecordFilterCommentArgs']]:
         return pulumi.get(self, "comment")
 
     @comment.setter
-    def comment(self, value: Optional['GetDnsRecordFilterCommentArgs']):
+    def comment(self, value: pulumi.Input[Optional['GetDnsRecordFilterCommentArgs']]):
         pulumi.set(self, "comment", value)
 
     @_builtins.property
     @pulumi.getter
-    def content(self) -> Optional['GetDnsRecordFilterContentArgs']:
+    def content(self) -> pulumi.Input[Optional['GetDnsRecordFilterContentArgs']]:
         return pulumi.get(self, "content")
 
     @content.setter
-    def content(self, value: Optional['GetDnsRecordFilterContentArgs']):
+    def content(self, value: pulumi.Input[Optional['GetDnsRecordFilterContentArgs']]):
         pulumi.set(self, "content", value)
 
     @_builtins.property
     @pulumi.getter
-    def cursor(self) -> Optional[_builtins.str]:
+    def cursor(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prev_cursor`.
         """
         return pulumi.get(self, "cursor")
 
     @cursor.setter
-    def cursor(self, value: Optional[_builtins.str]):
+    def cursor(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cursor", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional['GetDnsRecordFilterNameArgs']:
+    def name(self) -> pulumi.Input[Optional['GetDnsRecordFilterNameArgs']]:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional['GetDnsRecordFilterNameArgs']):
+    def name(self, value: pulumi.Input[Optional['GetDnsRecordFilterNameArgs']]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="prevCursor")
-    def prev_cursor(self) -> Optional[_builtins.str]:
+    def prev_cursor(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.
         """
         return pulumi.get(self, "prev_cursor")
 
     @prev_cursor.setter
-    def prev_cursor(self, value: Optional[_builtins.str]):
+    def prev_cursor(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "prev_cursor", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Allows searching in multiple properties of a DNS record simultaneously. This parameter is intended for human users, not automation. Its exact behavior is intentionally left unspecified and is subject to change in the future. This parameter works independently of the `match` setting. For automated searches, please use the other available parameters.
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
     @_builtins.property
     @pulumi.getter(name="shadowedByName")
-    def shadowed_by_name(self) -> Optional[_builtins.str]:
+    def shadowed_by_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filters the response to records at or below the specified NS delegation name. NS, DS, and NSEC records at the delegation name are excluded because they are not shadowed by that delegation. Those record types are included only when they exist below the delegation. The value must be a non-apex subdomain of the zone. Requires `include_shadow_metadata=true`. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
         """
         return pulumi.get(self, "shadowed_by_name")
 
     @shadowed_by_name.setter
-    def shadowed_by_name(self, value: Optional[_builtins.str]):
+    def shadowed_by_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "shadowed_by_name", value)
 
     @_builtins.property
     @pulumi.getter(name="shadowingName")
-    def shadowing_name(self) -> Optional[_builtins.str]:
+    def shadowing_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns NS records that shadow the given name, searching at the name itself and each of its ancestor names within the zone, excluding the zone apex. The value must be a subdomain of the zone; the zone apex is not accepted. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
         """
         return pulumi.get(self, "shadowing_name")
 
     @shadowing_name.setter
-    def shadowing_name(self, value: Optional[_builtins.str]):
+    def shadowing_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "shadowing_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def tag(self) -> Optional['GetDnsRecordFilterTagArgs']:
+    def tag(self) -> pulumi.Input[Optional['GetDnsRecordFilterTagArgs']]:
         return pulumi.get(self, "tag")
 
     @tag.setter
-    def tag(self, value: Optional['GetDnsRecordFilterTagArgs']):
+    def tag(self, value: pulumi.Input[Optional['GetDnsRecordFilterTagArgs']]):
         pulumi.set(self, "tag", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[_builtins.str]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Record type.
         Available values: "A", "AAAA", "CAA", "CERT", "CNAME", "DNSKEY", "DS", "HTTPS", "LOC", "MX", "NAPTR", "NS", "OPENPGPKEY", "PTR", "SMIMEA", "SRV", "SSHFP", "SVCB", "TLSA", "TXT", "URI".
@@ -108157,32 +108157,32 @@ class GetDnsRecordFilterArgs:
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[_builtins.str]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
 
 class GetDnsRecordFilterCommentArgsDict(TypedDict):
-    absent: NotRequired[_builtins.str]
+    absent: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     If this parameter is present, only records *without* a comment are returned.
     """
-    contains: NotRequired[_builtins.str]
+    contains: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Substring of the DNS record comment. Comment filters are case-insensitive.
     """
-    endswith: NotRequired[_builtins.str]
+    endswith: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Suffix of the DNS record comment. Comment filters are case-insensitive.
     """
-    exact: NotRequired[_builtins.str]
+    exact: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Exact value of the DNS record comment. Comment filters are case-insensitive.
     """
-    present: NotRequired[_builtins.str]
+    present: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     If this parameter is present, only records *with* a comment are returned.
     """
-    startswith: NotRequired[_builtins.str]
+    startswith: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Prefix of the DNS record comment. Comment filters are case-insensitive.
     """
@@ -108190,19 +108190,19 @@ class GetDnsRecordFilterCommentArgsDict(TypedDict):
 @pulumi.input_type
 class GetDnsRecordFilterCommentArgs:
     def __init__(__self__, *,
-                 absent: Optional[_builtins.str] = None,
-                 contains: Optional[_builtins.str] = None,
-                 endswith: Optional[_builtins.str] = None,
-                 exact: Optional[_builtins.str] = None,
-                 present: Optional[_builtins.str] = None,
-                 startswith: Optional[_builtins.str] = None):
+                 absent: pulumi.Input[Optional[_builtins.str]] = None,
+                 contains: pulumi.Input[Optional[_builtins.str]] = None,
+                 endswith: pulumi.Input[Optional[_builtins.str]] = None,
+                 exact: pulumi.Input[Optional[_builtins.str]] = None,
+                 present: pulumi.Input[Optional[_builtins.str]] = None,
+                 startswith: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str absent: If this parameter is present, only records *without* a comment are returned.
-        :param _builtins.str contains: Substring of the DNS record comment. Comment filters are case-insensitive.
-        :param _builtins.str endswith: Suffix of the DNS record comment. Comment filters are case-insensitive.
-        :param _builtins.str exact: Exact value of the DNS record comment. Comment filters are case-insensitive.
-        :param _builtins.str present: If this parameter is present, only records *with* a comment are returned.
-        :param _builtins.str startswith: Prefix of the DNS record comment. Comment filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] absent: If this parameter is present, only records *without* a comment are returned.
+        :param pulumi.Input[_builtins.str] contains: Substring of the DNS record comment. Comment filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] endswith: Suffix of the DNS record comment. Comment filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] exact: Exact value of the DNS record comment. Comment filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] present: If this parameter is present, only records *with* a comment are returned.
+        :param pulumi.Input[_builtins.str] startswith: Prefix of the DNS record comment. Comment filters are case-insensitive.
         """
         if absent is not None:
             pulumi.set(__self__, "absent", absent)
@@ -108219,91 +108219,91 @@ class GetDnsRecordFilterCommentArgs:
 
     @_builtins.property
     @pulumi.getter
-    def absent(self) -> Optional[_builtins.str]:
+    def absent(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         If this parameter is present, only records *without* a comment are returned.
         """
         return pulumi.get(self, "absent")
 
     @absent.setter
-    def absent(self, value: Optional[_builtins.str]):
+    def absent(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "absent", value)
 
     @_builtins.property
     @pulumi.getter
-    def contains(self) -> Optional[_builtins.str]:
+    def contains(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Substring of the DNS record comment. Comment filters are case-insensitive.
         """
         return pulumi.get(self, "contains")
 
     @contains.setter
-    def contains(self, value: Optional[_builtins.str]):
+    def contains(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "contains", value)
 
     @_builtins.property
     @pulumi.getter
-    def endswith(self) -> Optional[_builtins.str]:
+    def endswith(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Suffix of the DNS record comment. Comment filters are case-insensitive.
         """
         return pulumi.get(self, "endswith")
 
     @endswith.setter
-    def endswith(self, value: Optional[_builtins.str]):
+    def endswith(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "endswith", value)
 
     @_builtins.property
     @pulumi.getter
-    def exact(self) -> Optional[_builtins.str]:
+    def exact(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Exact value of the DNS record comment. Comment filters are case-insensitive.
         """
         return pulumi.get(self, "exact")
 
     @exact.setter
-    def exact(self, value: Optional[_builtins.str]):
+    def exact(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "exact", value)
 
     @_builtins.property
     @pulumi.getter
-    def present(self) -> Optional[_builtins.str]:
+    def present(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         If this parameter is present, only records *with* a comment are returned.
         """
         return pulumi.get(self, "present")
 
     @present.setter
-    def present(self, value: Optional[_builtins.str]):
+    def present(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "present", value)
 
     @_builtins.property
     @pulumi.getter
-    def startswith(self) -> Optional[_builtins.str]:
+    def startswith(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Prefix of the DNS record comment. Comment filters are case-insensitive.
         """
         return pulumi.get(self, "startswith")
 
     @startswith.setter
-    def startswith(self, value: Optional[_builtins.str]):
+    def startswith(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "startswith", value)
 
 
 class GetDnsRecordFilterContentArgsDict(TypedDict):
-    contains: NotRequired[_builtins.str]
+    contains: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Substring of the DNS record content. Content filters are case-insensitive.
     """
-    endswith: NotRequired[_builtins.str]
+    endswith: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Suffix of the DNS record content. Content filters are case-insensitive.
     """
-    exact: NotRequired[_builtins.str]
+    exact: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Exact value of the DNS record content. Content filters are case-insensitive.
     """
-    startswith: NotRequired[_builtins.str]
+    startswith: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Prefix of the DNS record content. Content filters are case-insensitive.
     """
@@ -108311,15 +108311,15 @@ class GetDnsRecordFilterContentArgsDict(TypedDict):
 @pulumi.input_type
 class GetDnsRecordFilterContentArgs:
     def __init__(__self__, *,
-                 contains: Optional[_builtins.str] = None,
-                 endswith: Optional[_builtins.str] = None,
-                 exact: Optional[_builtins.str] = None,
-                 startswith: Optional[_builtins.str] = None):
+                 contains: pulumi.Input[Optional[_builtins.str]] = None,
+                 endswith: pulumi.Input[Optional[_builtins.str]] = None,
+                 exact: pulumi.Input[Optional[_builtins.str]] = None,
+                 startswith: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str contains: Substring of the DNS record content. Content filters are case-insensitive.
-        :param _builtins.str endswith: Suffix of the DNS record content. Content filters are case-insensitive.
-        :param _builtins.str exact: Exact value of the DNS record content. Content filters are case-insensitive.
-        :param _builtins.str startswith: Prefix of the DNS record content. Content filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] contains: Substring of the DNS record content. Content filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] endswith: Suffix of the DNS record content. Content filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] exact: Exact value of the DNS record content. Content filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] startswith: Prefix of the DNS record content. Content filters are case-insensitive.
         """
         if contains is not None:
             pulumi.set(__self__, "contains", contains)
@@ -108332,67 +108332,67 @@ class GetDnsRecordFilterContentArgs:
 
     @_builtins.property
     @pulumi.getter
-    def contains(self) -> Optional[_builtins.str]:
+    def contains(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Substring of the DNS record content. Content filters are case-insensitive.
         """
         return pulumi.get(self, "contains")
 
     @contains.setter
-    def contains(self, value: Optional[_builtins.str]):
+    def contains(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "contains", value)
 
     @_builtins.property
     @pulumi.getter
-    def endswith(self) -> Optional[_builtins.str]:
+    def endswith(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Suffix of the DNS record content. Content filters are case-insensitive.
         """
         return pulumi.get(self, "endswith")
 
     @endswith.setter
-    def endswith(self, value: Optional[_builtins.str]):
+    def endswith(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "endswith", value)
 
     @_builtins.property
     @pulumi.getter
-    def exact(self) -> Optional[_builtins.str]:
+    def exact(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Exact value of the DNS record content. Content filters are case-insensitive.
         """
         return pulumi.get(self, "exact")
 
     @exact.setter
-    def exact(self, value: Optional[_builtins.str]):
+    def exact(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "exact", value)
 
     @_builtins.property
     @pulumi.getter
-    def startswith(self) -> Optional[_builtins.str]:
+    def startswith(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Prefix of the DNS record content. Content filters are case-insensitive.
         """
         return pulumi.get(self, "startswith")
 
     @startswith.setter
-    def startswith(self, value: Optional[_builtins.str]):
+    def startswith(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "startswith", value)
 
 
 class GetDnsRecordFilterNameArgsDict(TypedDict):
-    contains: NotRequired[_builtins.str]
+    contains: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Substring of the DNS record name. Name filters are case-insensitive.
     """
-    endswith: NotRequired[_builtins.str]
+    endswith: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Suffix of the DNS record name. Name filters are case-insensitive.
     """
-    exact: NotRequired[_builtins.str]
+    exact: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Exact value of the DNS record name. Name filters are case-insensitive.
     """
-    startswith: NotRequired[_builtins.str]
+    startswith: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Prefix of the DNS record name. Name filters are case-insensitive.
     """
@@ -108400,15 +108400,15 @@ class GetDnsRecordFilterNameArgsDict(TypedDict):
 @pulumi.input_type
 class GetDnsRecordFilterNameArgs:
     def __init__(__self__, *,
-                 contains: Optional[_builtins.str] = None,
-                 endswith: Optional[_builtins.str] = None,
-                 exact: Optional[_builtins.str] = None,
-                 startswith: Optional[_builtins.str] = None):
+                 contains: pulumi.Input[Optional[_builtins.str]] = None,
+                 endswith: pulumi.Input[Optional[_builtins.str]] = None,
+                 exact: pulumi.Input[Optional[_builtins.str]] = None,
+                 startswith: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str contains: Substring of the DNS record name. Name filters are case-insensitive.
-        :param _builtins.str endswith: Suffix of the DNS record name. Name filters are case-insensitive.
-        :param _builtins.str exact: Exact value of the DNS record name. Name filters are case-insensitive.
-        :param _builtins.str startswith: Prefix of the DNS record name. Name filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] contains: Substring of the DNS record name. Name filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] endswith: Suffix of the DNS record name. Name filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] exact: Exact value of the DNS record name. Name filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] startswith: Prefix of the DNS record name. Name filters are case-insensitive.
         """
         if contains is not None:
             pulumi.set(__self__, "contains", contains)
@@ -108421,75 +108421,75 @@ class GetDnsRecordFilterNameArgs:
 
     @_builtins.property
     @pulumi.getter
-    def contains(self) -> Optional[_builtins.str]:
+    def contains(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Substring of the DNS record name. Name filters are case-insensitive.
         """
         return pulumi.get(self, "contains")
 
     @contains.setter
-    def contains(self, value: Optional[_builtins.str]):
+    def contains(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "contains", value)
 
     @_builtins.property
     @pulumi.getter
-    def endswith(self) -> Optional[_builtins.str]:
+    def endswith(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Suffix of the DNS record name. Name filters are case-insensitive.
         """
         return pulumi.get(self, "endswith")
 
     @endswith.setter
-    def endswith(self, value: Optional[_builtins.str]):
+    def endswith(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "endswith", value)
 
     @_builtins.property
     @pulumi.getter
-    def exact(self) -> Optional[_builtins.str]:
+    def exact(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Exact value of the DNS record name. Name filters are case-insensitive.
         """
         return pulumi.get(self, "exact")
 
     @exact.setter
-    def exact(self, value: Optional[_builtins.str]):
+    def exact(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "exact", value)
 
     @_builtins.property
     @pulumi.getter
-    def startswith(self) -> Optional[_builtins.str]:
+    def startswith(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Prefix of the DNS record name. Name filters are case-insensitive.
         """
         return pulumi.get(self, "startswith")
 
     @startswith.setter
-    def startswith(self, value: Optional[_builtins.str]):
+    def startswith(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "startswith", value)
 
 
 class GetDnsRecordFilterTagArgsDict(TypedDict):
-    absent: NotRequired[_builtins.str]
+    absent: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of a tag which must *not* be present on the DNS record. Tag filters are case-insensitive.
     """
-    contains: NotRequired[_builtins.str]
+    contains: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value contains `<tag-value>`. Tag filters are case-insensitive.
     """
-    endswith: NotRequired[_builtins.str]
+    endswith: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value ends with `<tag-value>`. Tag filters are case-insensitive.
     """
-    exact: NotRequired[_builtins.str]
+    exact: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value is `<tag-value>`. Tag filters are case-insensitive.
     """
-    present: NotRequired[_builtins.str]
+    present: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of a tag which must be present on the DNS record. Tag filters are case-insensitive.
     """
-    startswith: NotRequired[_builtins.str]
+    startswith: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value starts with `<tag-value>`. Tag filters are case-insensitive.
     """
@@ -108497,19 +108497,19 @@ class GetDnsRecordFilterTagArgsDict(TypedDict):
 @pulumi.input_type
 class GetDnsRecordFilterTagArgs:
     def __init__(__self__, *,
-                 absent: Optional[_builtins.str] = None,
-                 contains: Optional[_builtins.str] = None,
-                 endswith: Optional[_builtins.str] = None,
-                 exact: Optional[_builtins.str] = None,
-                 present: Optional[_builtins.str] = None,
-                 startswith: Optional[_builtins.str] = None):
+                 absent: pulumi.Input[Optional[_builtins.str]] = None,
+                 contains: pulumi.Input[Optional[_builtins.str]] = None,
+                 endswith: pulumi.Input[Optional[_builtins.str]] = None,
+                 exact: pulumi.Input[Optional[_builtins.str]] = None,
+                 present: pulumi.Input[Optional[_builtins.str]] = None,
+                 startswith: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str absent: Name of a tag which must *not* be present on the DNS record. Tag filters are case-insensitive.
-        :param _builtins.str contains: A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value contains `<tag-value>`. Tag filters are case-insensitive.
-        :param _builtins.str endswith: A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value ends with `<tag-value>`. Tag filters are case-insensitive.
-        :param _builtins.str exact: A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value is `<tag-value>`. Tag filters are case-insensitive.
-        :param _builtins.str present: Name of a tag which must be present on the DNS record. Tag filters are case-insensitive.
-        :param _builtins.str startswith: A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value starts with `<tag-value>`. Tag filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] absent: Name of a tag which must *not* be present on the DNS record. Tag filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] contains: A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value contains `<tag-value>`. Tag filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] endswith: A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value ends with `<tag-value>`. Tag filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] exact: A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value is `<tag-value>`. Tag filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] present: Name of a tag which must be present on the DNS record. Tag filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] startswith: A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value starts with `<tag-value>`. Tag filters are case-insensitive.
         """
         if absent is not None:
             pulumi.set(__self__, "absent", absent)
@@ -108526,99 +108526,99 @@ class GetDnsRecordFilterTagArgs:
 
     @_builtins.property
     @pulumi.getter
-    def absent(self) -> Optional[_builtins.str]:
+    def absent(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of a tag which must *not* be present on the DNS record. Tag filters are case-insensitive.
         """
         return pulumi.get(self, "absent")
 
     @absent.setter
-    def absent(self, value: Optional[_builtins.str]):
+    def absent(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "absent", value)
 
     @_builtins.property
     @pulumi.getter
-    def contains(self) -> Optional[_builtins.str]:
+    def contains(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value contains `<tag-value>`. Tag filters are case-insensitive.
         """
         return pulumi.get(self, "contains")
 
     @contains.setter
-    def contains(self, value: Optional[_builtins.str]):
+    def contains(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "contains", value)
 
     @_builtins.property
     @pulumi.getter
-    def endswith(self) -> Optional[_builtins.str]:
+    def endswith(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value ends with `<tag-value>`. Tag filters are case-insensitive.
         """
         return pulumi.get(self, "endswith")
 
     @endswith.setter
-    def endswith(self, value: Optional[_builtins.str]):
+    def endswith(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "endswith", value)
 
     @_builtins.property
     @pulumi.getter
-    def exact(self) -> Optional[_builtins.str]:
+    def exact(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value is `<tag-value>`. Tag filters are case-insensitive.
         """
         return pulumi.get(self, "exact")
 
     @exact.setter
-    def exact(self, value: Optional[_builtins.str]):
+    def exact(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "exact", value)
 
     @_builtins.property
     @pulumi.getter
-    def present(self) -> Optional[_builtins.str]:
+    def present(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of a tag which must be present on the DNS record. Tag filters are case-insensitive.
         """
         return pulumi.get(self, "present")
 
     @present.setter
-    def present(self, value: Optional[_builtins.str]):
+    def present(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "present", value)
 
     @_builtins.property
     @pulumi.getter
-    def startswith(self) -> Optional[_builtins.str]:
+    def startswith(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value starts with `<tag-value>`. Tag filters are case-insensitive.
         """
         return pulumi.get(self, "startswith")
 
     @startswith.setter
-    def startswith(self, value: Optional[_builtins.str]):
+    def startswith(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "startswith", value)
 
 
 class GetDnsRecordsCommentArgsDict(TypedDict):
-    absent: NotRequired[_builtins.str]
+    absent: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     If this parameter is present, only records *without* a comment are returned.
     """
-    contains: NotRequired[_builtins.str]
+    contains: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Substring of the DNS record comment. Comment filters are case-insensitive.
     """
-    endswith: NotRequired[_builtins.str]
+    endswith: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Suffix of the DNS record comment. Comment filters are case-insensitive.
     """
-    exact: NotRequired[_builtins.str]
+    exact: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Exact value of the DNS record comment. Comment filters are case-insensitive.
     """
-    present: NotRequired[_builtins.str]
+    present: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     If this parameter is present, only records *with* a comment are returned.
     """
-    startswith: NotRequired[_builtins.str]
+    startswith: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Prefix of the DNS record comment. Comment filters are case-insensitive.
     """
@@ -108626,19 +108626,19 @@ class GetDnsRecordsCommentArgsDict(TypedDict):
 @pulumi.input_type
 class GetDnsRecordsCommentArgs:
     def __init__(__self__, *,
-                 absent: Optional[_builtins.str] = None,
-                 contains: Optional[_builtins.str] = None,
-                 endswith: Optional[_builtins.str] = None,
-                 exact: Optional[_builtins.str] = None,
-                 present: Optional[_builtins.str] = None,
-                 startswith: Optional[_builtins.str] = None):
+                 absent: pulumi.Input[Optional[_builtins.str]] = None,
+                 contains: pulumi.Input[Optional[_builtins.str]] = None,
+                 endswith: pulumi.Input[Optional[_builtins.str]] = None,
+                 exact: pulumi.Input[Optional[_builtins.str]] = None,
+                 present: pulumi.Input[Optional[_builtins.str]] = None,
+                 startswith: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str absent: If this parameter is present, only records *without* a comment are returned.
-        :param _builtins.str contains: Substring of the DNS record comment. Comment filters are case-insensitive.
-        :param _builtins.str endswith: Suffix of the DNS record comment. Comment filters are case-insensitive.
-        :param _builtins.str exact: Exact value of the DNS record comment. Comment filters are case-insensitive.
-        :param _builtins.str present: If this parameter is present, only records *with* a comment are returned.
-        :param _builtins.str startswith: Prefix of the DNS record comment. Comment filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] absent: If this parameter is present, only records *without* a comment are returned.
+        :param pulumi.Input[_builtins.str] contains: Substring of the DNS record comment. Comment filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] endswith: Suffix of the DNS record comment. Comment filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] exact: Exact value of the DNS record comment. Comment filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] present: If this parameter is present, only records *with* a comment are returned.
+        :param pulumi.Input[_builtins.str] startswith: Prefix of the DNS record comment. Comment filters are case-insensitive.
         """
         if absent is not None:
             pulumi.set(__self__, "absent", absent)
@@ -108655,91 +108655,91 @@ class GetDnsRecordsCommentArgs:
 
     @_builtins.property
     @pulumi.getter
-    def absent(self) -> Optional[_builtins.str]:
+    def absent(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         If this parameter is present, only records *without* a comment are returned.
         """
         return pulumi.get(self, "absent")
 
     @absent.setter
-    def absent(self, value: Optional[_builtins.str]):
+    def absent(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "absent", value)
 
     @_builtins.property
     @pulumi.getter
-    def contains(self) -> Optional[_builtins.str]:
+    def contains(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Substring of the DNS record comment. Comment filters are case-insensitive.
         """
         return pulumi.get(self, "contains")
 
     @contains.setter
-    def contains(self, value: Optional[_builtins.str]):
+    def contains(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "contains", value)
 
     @_builtins.property
     @pulumi.getter
-    def endswith(self) -> Optional[_builtins.str]:
+    def endswith(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Suffix of the DNS record comment. Comment filters are case-insensitive.
         """
         return pulumi.get(self, "endswith")
 
     @endswith.setter
-    def endswith(self, value: Optional[_builtins.str]):
+    def endswith(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "endswith", value)
 
     @_builtins.property
     @pulumi.getter
-    def exact(self) -> Optional[_builtins.str]:
+    def exact(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Exact value of the DNS record comment. Comment filters are case-insensitive.
         """
         return pulumi.get(self, "exact")
 
     @exact.setter
-    def exact(self, value: Optional[_builtins.str]):
+    def exact(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "exact", value)
 
     @_builtins.property
     @pulumi.getter
-    def present(self) -> Optional[_builtins.str]:
+    def present(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         If this parameter is present, only records *with* a comment are returned.
         """
         return pulumi.get(self, "present")
 
     @present.setter
-    def present(self, value: Optional[_builtins.str]):
+    def present(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "present", value)
 
     @_builtins.property
     @pulumi.getter
-    def startswith(self) -> Optional[_builtins.str]:
+    def startswith(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Prefix of the DNS record comment. Comment filters are case-insensitive.
         """
         return pulumi.get(self, "startswith")
 
     @startswith.setter
-    def startswith(self, value: Optional[_builtins.str]):
+    def startswith(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "startswith", value)
 
 
 class GetDnsRecordsContentArgsDict(TypedDict):
-    contains: NotRequired[_builtins.str]
+    contains: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Substring of the DNS record content. Content filters are case-insensitive.
     """
-    endswith: NotRequired[_builtins.str]
+    endswith: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Suffix of the DNS record content. Content filters are case-insensitive.
     """
-    exact: NotRequired[_builtins.str]
+    exact: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Exact value of the DNS record content. Content filters are case-insensitive.
     """
-    startswith: NotRequired[_builtins.str]
+    startswith: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Prefix of the DNS record content. Content filters are case-insensitive.
     """
@@ -108747,15 +108747,15 @@ class GetDnsRecordsContentArgsDict(TypedDict):
 @pulumi.input_type
 class GetDnsRecordsContentArgs:
     def __init__(__self__, *,
-                 contains: Optional[_builtins.str] = None,
-                 endswith: Optional[_builtins.str] = None,
-                 exact: Optional[_builtins.str] = None,
-                 startswith: Optional[_builtins.str] = None):
+                 contains: pulumi.Input[Optional[_builtins.str]] = None,
+                 endswith: pulumi.Input[Optional[_builtins.str]] = None,
+                 exact: pulumi.Input[Optional[_builtins.str]] = None,
+                 startswith: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str contains: Substring of the DNS record content. Content filters are case-insensitive.
-        :param _builtins.str endswith: Suffix of the DNS record content. Content filters are case-insensitive.
-        :param _builtins.str exact: Exact value of the DNS record content. Content filters are case-insensitive.
-        :param _builtins.str startswith: Prefix of the DNS record content. Content filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] contains: Substring of the DNS record content. Content filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] endswith: Suffix of the DNS record content. Content filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] exact: Exact value of the DNS record content. Content filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] startswith: Prefix of the DNS record content. Content filters are case-insensitive.
         """
         if contains is not None:
             pulumi.set(__self__, "contains", contains)
@@ -108768,67 +108768,67 @@ class GetDnsRecordsContentArgs:
 
     @_builtins.property
     @pulumi.getter
-    def contains(self) -> Optional[_builtins.str]:
+    def contains(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Substring of the DNS record content. Content filters are case-insensitive.
         """
         return pulumi.get(self, "contains")
 
     @contains.setter
-    def contains(self, value: Optional[_builtins.str]):
+    def contains(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "contains", value)
 
     @_builtins.property
     @pulumi.getter
-    def endswith(self) -> Optional[_builtins.str]:
+    def endswith(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Suffix of the DNS record content. Content filters are case-insensitive.
         """
         return pulumi.get(self, "endswith")
 
     @endswith.setter
-    def endswith(self, value: Optional[_builtins.str]):
+    def endswith(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "endswith", value)
 
     @_builtins.property
     @pulumi.getter
-    def exact(self) -> Optional[_builtins.str]:
+    def exact(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Exact value of the DNS record content. Content filters are case-insensitive.
         """
         return pulumi.get(self, "exact")
 
     @exact.setter
-    def exact(self, value: Optional[_builtins.str]):
+    def exact(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "exact", value)
 
     @_builtins.property
     @pulumi.getter
-    def startswith(self) -> Optional[_builtins.str]:
+    def startswith(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Prefix of the DNS record content. Content filters are case-insensitive.
         """
         return pulumi.get(self, "startswith")
 
     @startswith.setter
-    def startswith(self, value: Optional[_builtins.str]):
+    def startswith(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "startswith", value)
 
 
 class GetDnsRecordsNameArgsDict(TypedDict):
-    contains: NotRequired[_builtins.str]
+    contains: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Substring of the DNS record name. Name filters are case-insensitive.
     """
-    endswith: NotRequired[_builtins.str]
+    endswith: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Suffix of the DNS record name. Name filters are case-insensitive.
     """
-    exact: NotRequired[_builtins.str]
+    exact: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Exact value of the DNS record name. Name filters are case-insensitive.
     """
-    startswith: NotRequired[_builtins.str]
+    startswith: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Prefix of the DNS record name. Name filters are case-insensitive.
     """
@@ -108836,15 +108836,15 @@ class GetDnsRecordsNameArgsDict(TypedDict):
 @pulumi.input_type
 class GetDnsRecordsNameArgs:
     def __init__(__self__, *,
-                 contains: Optional[_builtins.str] = None,
-                 endswith: Optional[_builtins.str] = None,
-                 exact: Optional[_builtins.str] = None,
-                 startswith: Optional[_builtins.str] = None):
+                 contains: pulumi.Input[Optional[_builtins.str]] = None,
+                 endswith: pulumi.Input[Optional[_builtins.str]] = None,
+                 exact: pulumi.Input[Optional[_builtins.str]] = None,
+                 startswith: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str contains: Substring of the DNS record name. Name filters are case-insensitive.
-        :param _builtins.str endswith: Suffix of the DNS record name. Name filters are case-insensitive.
-        :param _builtins.str exact: Exact value of the DNS record name. Name filters are case-insensitive.
-        :param _builtins.str startswith: Prefix of the DNS record name. Name filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] contains: Substring of the DNS record name. Name filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] endswith: Suffix of the DNS record name. Name filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] exact: Exact value of the DNS record name. Name filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] startswith: Prefix of the DNS record name. Name filters are case-insensitive.
         """
         if contains is not None:
             pulumi.set(__self__, "contains", contains)
@@ -108857,75 +108857,75 @@ class GetDnsRecordsNameArgs:
 
     @_builtins.property
     @pulumi.getter
-    def contains(self) -> Optional[_builtins.str]:
+    def contains(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Substring of the DNS record name. Name filters are case-insensitive.
         """
         return pulumi.get(self, "contains")
 
     @contains.setter
-    def contains(self, value: Optional[_builtins.str]):
+    def contains(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "contains", value)
 
     @_builtins.property
     @pulumi.getter
-    def endswith(self) -> Optional[_builtins.str]:
+    def endswith(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Suffix of the DNS record name. Name filters are case-insensitive.
         """
         return pulumi.get(self, "endswith")
 
     @endswith.setter
-    def endswith(self, value: Optional[_builtins.str]):
+    def endswith(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "endswith", value)
 
     @_builtins.property
     @pulumi.getter
-    def exact(self) -> Optional[_builtins.str]:
+    def exact(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Exact value of the DNS record name. Name filters are case-insensitive.
         """
         return pulumi.get(self, "exact")
 
     @exact.setter
-    def exact(self, value: Optional[_builtins.str]):
+    def exact(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "exact", value)
 
     @_builtins.property
     @pulumi.getter
-    def startswith(self) -> Optional[_builtins.str]:
+    def startswith(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Prefix of the DNS record name. Name filters are case-insensitive.
         """
         return pulumi.get(self, "startswith")
 
     @startswith.setter
-    def startswith(self, value: Optional[_builtins.str]):
+    def startswith(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "startswith", value)
 
 
 class GetDnsRecordsTagArgsDict(TypedDict):
-    absent: NotRequired[_builtins.str]
+    absent: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of a tag which must *not* be present on the DNS record. Tag filters are case-insensitive.
     """
-    contains: NotRequired[_builtins.str]
+    contains: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value contains `<tag-value>`. Tag filters are case-insensitive.
     """
-    endswith: NotRequired[_builtins.str]
+    endswith: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value ends with `<tag-value>`. Tag filters are case-insensitive.
     """
-    exact: NotRequired[_builtins.str]
+    exact: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value is `<tag-value>`. Tag filters are case-insensitive.
     """
-    present: NotRequired[_builtins.str]
+    present: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of a tag which must be present on the DNS record. Tag filters are case-insensitive.
     """
-    startswith: NotRequired[_builtins.str]
+    startswith: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value starts with `<tag-value>`. Tag filters are case-insensitive.
     """
@@ -108933,19 +108933,19 @@ class GetDnsRecordsTagArgsDict(TypedDict):
 @pulumi.input_type
 class GetDnsRecordsTagArgs:
     def __init__(__self__, *,
-                 absent: Optional[_builtins.str] = None,
-                 contains: Optional[_builtins.str] = None,
-                 endswith: Optional[_builtins.str] = None,
-                 exact: Optional[_builtins.str] = None,
-                 present: Optional[_builtins.str] = None,
-                 startswith: Optional[_builtins.str] = None):
+                 absent: pulumi.Input[Optional[_builtins.str]] = None,
+                 contains: pulumi.Input[Optional[_builtins.str]] = None,
+                 endswith: pulumi.Input[Optional[_builtins.str]] = None,
+                 exact: pulumi.Input[Optional[_builtins.str]] = None,
+                 present: pulumi.Input[Optional[_builtins.str]] = None,
+                 startswith: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str absent: Name of a tag which must *not* be present on the DNS record. Tag filters are case-insensitive.
-        :param _builtins.str contains: A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value contains `<tag-value>`. Tag filters are case-insensitive.
-        :param _builtins.str endswith: A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value ends with `<tag-value>`. Tag filters are case-insensitive.
-        :param _builtins.str exact: A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value is `<tag-value>`. Tag filters are case-insensitive.
-        :param _builtins.str present: Name of a tag which must be present on the DNS record. Tag filters are case-insensitive.
-        :param _builtins.str startswith: A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value starts with `<tag-value>`. Tag filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] absent: Name of a tag which must *not* be present on the DNS record. Tag filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] contains: A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value contains `<tag-value>`. Tag filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] endswith: A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value ends with `<tag-value>`. Tag filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] exact: A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value is `<tag-value>`. Tag filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] present: Name of a tag which must be present on the DNS record. Tag filters are case-insensitive.
+        :param pulumi.Input[_builtins.str] startswith: A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value starts with `<tag-value>`. Tag filters are case-insensitive.
         """
         if absent is not None:
             pulumi.set(__self__, "absent", absent)
@@ -108962,84 +108962,84 @@ class GetDnsRecordsTagArgs:
 
     @_builtins.property
     @pulumi.getter
-    def absent(self) -> Optional[_builtins.str]:
+    def absent(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of a tag which must *not* be present on the DNS record. Tag filters are case-insensitive.
         """
         return pulumi.get(self, "absent")
 
     @absent.setter
-    def absent(self, value: Optional[_builtins.str]):
+    def absent(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "absent", value)
 
     @_builtins.property
     @pulumi.getter
-    def contains(self) -> Optional[_builtins.str]:
+    def contains(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value contains `<tag-value>`. Tag filters are case-insensitive.
         """
         return pulumi.get(self, "contains")
 
     @contains.setter
-    def contains(self, value: Optional[_builtins.str]):
+    def contains(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "contains", value)
 
     @_builtins.property
     @pulumi.getter
-    def endswith(self) -> Optional[_builtins.str]:
+    def endswith(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value ends with `<tag-value>`. Tag filters are case-insensitive.
         """
         return pulumi.get(self, "endswith")
 
     @endswith.setter
-    def endswith(self, value: Optional[_builtins.str]):
+    def endswith(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "endswith", value)
 
     @_builtins.property
     @pulumi.getter
-    def exact(self) -> Optional[_builtins.str]:
+    def exact(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value is `<tag-value>`. Tag filters are case-insensitive.
         """
         return pulumi.get(self, "exact")
 
     @exact.setter
-    def exact(self, value: Optional[_builtins.str]):
+    def exact(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "exact", value)
 
     @_builtins.property
     @pulumi.getter
-    def present(self) -> Optional[_builtins.str]:
+    def present(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of a tag which must be present on the DNS record. Tag filters are case-insensitive.
         """
         return pulumi.get(self, "present")
 
     @present.setter
-    def present(self, value: Optional[_builtins.str]):
+    def present(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "present", value)
 
     @_builtins.property
     @pulumi.getter
-    def startswith(self) -> Optional[_builtins.str]:
+    def startswith(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value starts with `<tag-value>`. Tag filters are case-insensitive.
         """
         return pulumi.get(self, "startswith")
 
     @startswith.setter
-    def startswith(self, value: Optional[_builtins.str]):
+    def startswith(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "startswith", value)
 
 
 class GetEmailRoutingAddressFilterArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     Sorts results in an ascending or descending order.
     Available values: "asc", "desc".
     """
-    verified: _builtins.bool
+    verified: pulumi.Input[_builtins.bool]
     """
     Filter by verified destination addresses.
     """
@@ -109047,19 +109047,19 @@ class GetEmailRoutingAddressFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetEmailRoutingAddressFilterArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 verified: _builtins.bool):
+                 direction: pulumi.Input[_builtins.str],
+                 verified: pulumi.Input[_builtins.bool]):
         """
-        :param _builtins.str direction: Sorts results in an ascending or descending order.
+        :param pulumi.Input[_builtins.str] direction: Sorts results in an ascending or descending order.
                Available values: "asc", "desc".
-        :param _builtins.bool verified: Filter by verified destination addresses.
+        :param pulumi.Input[_builtins.bool] verified: Filter by verified destination addresses.
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "verified", verified)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         Sorts results in an ascending or descending order.
         Available values: "asc", "desc".
@@ -109067,24 +109067,24 @@ class GetEmailRoutingAddressFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def verified(self) -> _builtins.bool:
+    def verified(self) -> pulumi.Input[_builtins.bool]:
         """
         Filter by verified destination addresses.
         """
         return pulumi.get(self, "verified")
 
     @verified.setter
-    def verified(self, value: _builtins.bool):
+    def verified(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "verified", value)
 
 
 class GetEmailRoutingRuleFilterArgsDict(TypedDict):
-    enabled: NotRequired[_builtins.bool]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Filter by enabled routing rules.
     """
@@ -109092,67 +109092,67 @@ class GetEmailRoutingRuleFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetEmailRoutingRuleFilterArgs:
     def __init__(__self__, *,
-                 enabled: Optional[_builtins.bool] = None):
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.bool enabled: Filter by enabled routing rules.
+        :param pulumi.Input[_builtins.bool] enabled: Filter by enabled routing rules.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[_builtins.bool]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Filter by enabled routing rules.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[_builtins.bool]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
 
 class GetEmailSecurityAllowPolicyFilterArgsDict(TypedDict):
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sorting direction.
     Available values: "asc", "desc".
     """
-    expired: NotRequired[_builtins.bool]
+    expired: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Filter to return only expired policies (`true`) or only policies that still apply (`false`). Omit to return both.
     """
-    is_acceptable_sender: NotRequired[_builtins.bool]
+    is_acceptable_sender: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Filter to show only policies where messages from the sender are exempted from Spam, Spoof, and Bulk dispositions (not Malicious or Suspicious).
     """
-    is_exempt_recipient: NotRequired[_builtins.bool]
+    is_exempt_recipient: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Filter to show only policies where messages to the recipient bypass all detections.
     """
-    is_trusted_sender: NotRequired[_builtins.bool]
+    is_trusted_sender: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Filter to show only policies where messages from the sender bypass all detections and link following.
     """
-    order: NotRequired[_builtins.str]
+    order: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Field to sort by.
     Available values: "pattern", "created_at".
     """
-    pattern: NotRequired[_builtins.str]
+    pattern: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by exact pattern value.
     """
-    pattern_type: NotRequired[_builtins.str]
+    pattern_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by pattern type.
     Available values: "EMAIL", "DOMAIN", "IP", "UNKNOWN".
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Search term for filtering records. Behavior may change.
     """
-    verify_sender: NotRequired[_builtins.bool]
+    verify_sender: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Filter to show only policies that enforce DMARC, SPF, or DKIM authentication.
     """
@@ -109160,30 +109160,30 @@ class GetEmailSecurityAllowPolicyFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetEmailSecurityAllowPolicyFilterArgs:
     def __init__(__self__, *,
-                 direction: Optional[_builtins.str] = None,
-                 expired: Optional[_builtins.bool] = None,
-                 is_acceptable_sender: Optional[_builtins.bool] = None,
-                 is_exempt_recipient: Optional[_builtins.bool] = None,
-                 is_trusted_sender: Optional[_builtins.bool] = None,
-                 order: Optional[_builtins.str] = None,
-                 pattern: Optional[_builtins.str] = None,
-                 pattern_type: Optional[_builtins.str] = None,
-                 search: Optional[_builtins.str] = None,
-                 verify_sender: Optional[_builtins.bool] = None):
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 expired: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_acceptable_sender: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_exempt_recipient: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_trusted_sender: pulumi.Input[Optional[_builtins.bool]] = None,
+                 order: pulumi.Input[Optional[_builtins.str]] = None,
+                 pattern: pulumi.Input[Optional[_builtins.str]] = None,
+                 pattern_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None,
+                 verify_sender: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str direction: The sorting direction.
+        :param pulumi.Input[_builtins.str] direction: The sorting direction.
                Available values: "asc", "desc".
-        :param _builtins.bool expired: Filter to return only expired policies (`true`) or only policies that still apply (`false`). Omit to return both.
-        :param _builtins.bool is_acceptable_sender: Filter to show only policies where messages from the sender are exempted from Spam, Spoof, and Bulk dispositions (not Malicious or Suspicious).
-        :param _builtins.bool is_exempt_recipient: Filter to show only policies where messages to the recipient bypass all detections.
-        :param _builtins.bool is_trusted_sender: Filter to show only policies where messages from the sender bypass all detections and link following.
-        :param _builtins.str order: Field to sort by.
+        :param pulumi.Input[_builtins.bool] expired: Filter to return only expired policies (`true`) or only policies that still apply (`false`). Omit to return both.
+        :param pulumi.Input[_builtins.bool] is_acceptable_sender: Filter to show only policies where messages from the sender are exempted from Spam, Spoof, and Bulk dispositions (not Malicious or Suspicious).
+        :param pulumi.Input[_builtins.bool] is_exempt_recipient: Filter to show only policies where messages to the recipient bypass all detections.
+        :param pulumi.Input[_builtins.bool] is_trusted_sender: Filter to show only policies where messages from the sender bypass all detections and link following.
+        :param pulumi.Input[_builtins.str] order: Field to sort by.
                Available values: "pattern", "created_at".
-        :param _builtins.str pattern: Filter by exact pattern value.
-        :param _builtins.str pattern_type: Filter by pattern type.
+        :param pulumi.Input[_builtins.str] pattern: Filter by exact pattern value.
+        :param pulumi.Input[_builtins.str] pattern_type: Filter by pattern type.
                Available values: "EMAIL", "DOMAIN", "IP", "UNKNOWN".
-        :param _builtins.str search: Search term for filtering records. Behavior may change.
-        :param _builtins.bool verify_sender: Filter to show only policies that enforce DMARC, SPF, or DKIM authentication.
+        :param pulumi.Input[_builtins.str] search: Search term for filtering records. Behavior may change.
+        :param pulumi.Input[_builtins.bool] verify_sender: Filter to show only policies that enforce DMARC, SPF, or DKIM authentication.
         """
         if direction is not None:
             pulumi.set(__self__, "direction", direction)
@@ -109208,7 +109208,7 @@ class GetEmailSecurityAllowPolicyFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sorting direction.
         Available values: "asc", "desc".
@@ -109216,60 +109216,60 @@ class GetEmailSecurityAllowPolicyFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def expired(self) -> Optional[_builtins.bool]:
+    def expired(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Filter to return only expired policies (`true`) or only policies that still apply (`false`). Omit to return both.
         """
         return pulumi.get(self, "expired")
 
     @expired.setter
-    def expired(self, value: Optional[_builtins.bool]):
+    def expired(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "expired", value)
 
     @_builtins.property
     @pulumi.getter(name="isAcceptableSender")
-    def is_acceptable_sender(self) -> Optional[_builtins.bool]:
+    def is_acceptable_sender(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Filter to show only policies where messages from the sender are exempted from Spam, Spoof, and Bulk dispositions (not Malicious or Suspicious).
         """
         return pulumi.get(self, "is_acceptable_sender")
 
     @is_acceptable_sender.setter
-    def is_acceptable_sender(self, value: Optional[_builtins.bool]):
+    def is_acceptable_sender(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_acceptable_sender", value)
 
     @_builtins.property
     @pulumi.getter(name="isExemptRecipient")
-    def is_exempt_recipient(self) -> Optional[_builtins.bool]:
+    def is_exempt_recipient(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Filter to show only policies where messages to the recipient bypass all detections.
         """
         return pulumi.get(self, "is_exempt_recipient")
 
     @is_exempt_recipient.setter
-    def is_exempt_recipient(self, value: Optional[_builtins.bool]):
+    def is_exempt_recipient(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_exempt_recipient", value)
 
     @_builtins.property
     @pulumi.getter(name="isTrustedSender")
-    def is_trusted_sender(self) -> Optional[_builtins.bool]:
+    def is_trusted_sender(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Filter to show only policies where messages from the sender bypass all detections and link following.
         """
         return pulumi.get(self, "is_trusted_sender")
 
     @is_trusted_sender.setter
-    def is_trusted_sender(self, value: Optional[_builtins.bool]):
+    def is_trusted_sender(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_trusted_sender", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> Optional[_builtins.str]:
+    def order(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Field to sort by.
         Available values: "pattern", "created_at".
@@ -109277,24 +109277,24 @@ class GetEmailSecurityAllowPolicyFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: Optional[_builtins.str]):
+    def order(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter
-    def pattern(self) -> Optional[_builtins.str]:
+    def pattern(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by exact pattern value.
         """
         return pulumi.get(self, "pattern")
 
     @pattern.setter
-    def pattern(self, value: Optional[_builtins.str]):
+    def pattern(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "pattern", value)
 
     @_builtins.property
     @pulumi.getter(name="patternType")
-    def pattern_type(self) -> Optional[_builtins.str]:
+    def pattern_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by pattern type.
         Available values: "EMAIL", "DOMAIN", "IP", "UNKNOWN".
@@ -109302,59 +109302,59 @@ class GetEmailSecurityAllowPolicyFilterArgs:
         return pulumi.get(self, "pattern_type")
 
     @pattern_type.setter
-    def pattern_type(self, value: Optional[_builtins.str]):
+    def pattern_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "pattern_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Search term for filtering records. Behavior may change.
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
     @_builtins.property
     @pulumi.getter(name="verifySender")
-    def verify_sender(self) -> Optional[_builtins.bool]:
+    def verify_sender(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Filter to show only policies that enforce DMARC, SPF, or DKIM authentication.
         """
         return pulumi.get(self, "verify_sender")
 
     @verify_sender.setter
-    def verify_sender(self, value: Optional[_builtins.bool]):
+    def verify_sender(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "verify_sender", value)
 
 
 class GetEmailSecurityBlockSenderFilterArgsDict(TypedDict):
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sorting direction.
     Available values: "asc", "desc".
     """
-    expired: NotRequired[_builtins.bool]
+    expired: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Filter to return only expired patterns (`true`) or only patterns that still apply (`false`). Omit to return both.
     """
-    order: NotRequired[_builtins.str]
+    order: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Field to sort by.
     Available values: "pattern", "created_at".
     """
-    pattern: NotRequired[_builtins.str]
+    pattern: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by pattern value.
     """
-    pattern_type: NotRequired[_builtins.str]
+    pattern_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by pattern type.
     Available values: "EMAIL", "DOMAIN", "IP", "UNKNOWN".
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Search term for filtering records. Behavior may change.
     """
@@ -109362,22 +109362,22 @@ class GetEmailSecurityBlockSenderFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetEmailSecurityBlockSenderFilterArgs:
     def __init__(__self__, *,
-                 direction: Optional[_builtins.str] = None,
-                 expired: Optional[_builtins.bool] = None,
-                 order: Optional[_builtins.str] = None,
-                 pattern: Optional[_builtins.str] = None,
-                 pattern_type: Optional[_builtins.str] = None,
-                 search: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 expired: pulumi.Input[Optional[_builtins.bool]] = None,
+                 order: pulumi.Input[Optional[_builtins.str]] = None,
+                 pattern: pulumi.Input[Optional[_builtins.str]] = None,
+                 pattern_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: The sorting direction.
+        :param pulumi.Input[_builtins.str] direction: The sorting direction.
                Available values: "asc", "desc".
-        :param _builtins.bool expired: Filter to return only expired patterns (`true`) or only patterns that still apply (`false`). Omit to return both.
-        :param _builtins.str order: Field to sort by.
+        :param pulumi.Input[_builtins.bool] expired: Filter to return only expired patterns (`true`) or only patterns that still apply (`false`). Omit to return both.
+        :param pulumi.Input[_builtins.str] order: Field to sort by.
                Available values: "pattern", "created_at".
-        :param _builtins.str pattern: Filter by pattern value.
-        :param _builtins.str pattern_type: Filter by pattern type.
+        :param pulumi.Input[_builtins.str] pattern: Filter by pattern value.
+        :param pulumi.Input[_builtins.str] pattern_type: Filter by pattern type.
                Available values: "EMAIL", "DOMAIN", "IP", "UNKNOWN".
-        :param _builtins.str search: Search term for filtering records. Behavior may change.
+        :param pulumi.Input[_builtins.str] search: Search term for filtering records. Behavior may change.
         """
         if direction is not None:
             pulumi.set(__self__, "direction", direction)
@@ -109394,7 +109394,7 @@ class GetEmailSecurityBlockSenderFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sorting direction.
         Available values: "asc", "desc".
@@ -109402,24 +109402,24 @@ class GetEmailSecurityBlockSenderFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def expired(self) -> Optional[_builtins.bool]:
+    def expired(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Filter to return only expired patterns (`true`) or only patterns that still apply (`false`). Omit to return both.
         """
         return pulumi.get(self, "expired")
 
     @expired.setter
-    def expired(self, value: Optional[_builtins.bool]):
+    def expired(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "expired", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> Optional[_builtins.str]:
+    def order(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Field to sort by.
         Available values: "pattern", "created_at".
@@ -109427,24 +109427,24 @@ class GetEmailSecurityBlockSenderFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: Optional[_builtins.str]):
+    def order(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter
-    def pattern(self) -> Optional[_builtins.str]:
+    def pattern(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by pattern value.
         """
         return pulumi.get(self, "pattern")
 
     @pattern.setter
-    def pattern(self, value: Optional[_builtins.str]):
+    def pattern(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "pattern", value)
 
     @_builtins.property
     @pulumi.getter(name="patternType")
-    def pattern_type(self) -> Optional[_builtins.str]:
+    def pattern_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by pattern type.
         Available values: "EMAIL", "DOMAIN", "IP", "UNKNOWN".
@@ -109452,56 +109452,56 @@ class GetEmailSecurityBlockSenderFilterArgs:
         return pulumi.get(self, "pattern_type")
 
     @pattern_type.setter
-    def pattern_type(self, value: Optional[_builtins.str]):
+    def pattern_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "pattern_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Search term for filtering records. Behavior may change.
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
 
 class GetEmailSecurityDomainFilterArgsDict(TypedDict):
-    active_delivery_mode: NotRequired[_builtins.str]
+    active_delivery_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Currently active delivery mode to filter by.
     Available values: "DIRECT", "BCC", "JOURNAL", "API", "RETRO_SCAN".
     """
-    allowed_delivery_mode: NotRequired[_builtins.str]
+    allowed_delivery_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Delivery mode to filter by.
     Available values: "DIRECT", "BCC", "JOURNAL", "API", "RETRO_SCAN".
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sorting direction.
     Available values: "asc", "desc".
     """
-    domains: NotRequired[Sequence[_builtins.str]]
+    domains: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Domain names to filter by.
     """
-    integration_id: NotRequired[_builtins.str]
+    integration_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Integration ID to filter by.
     """
-    order: NotRequired[_builtins.str]
+    order: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Field to sort by.
     Available values: "domain", "created_at".
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Search term for filtering records. Behavior may change.
     """
-    status: NotRequired[_builtins.str]
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filters response to domains with the provided status.
     Available values: "PENDING", "ACTIVE", "FAILED", "TIMEOUT".
@@ -109510,27 +109510,27 @@ class GetEmailSecurityDomainFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetEmailSecurityDomainFilterArgs:
     def __init__(__self__, *,
-                 active_delivery_mode: Optional[_builtins.str] = None,
-                 allowed_delivery_mode: Optional[_builtins.str] = None,
-                 direction: Optional[_builtins.str] = None,
-                 domains: Optional[Sequence[_builtins.str]] = None,
-                 integration_id: Optional[_builtins.str] = None,
-                 order: Optional[_builtins.str] = None,
-                 search: Optional[_builtins.str] = None,
-                 status: Optional[_builtins.str] = None):
+                 active_delivery_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 allowed_delivery_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 domains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 integration_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 order: pulumi.Input[Optional[_builtins.str]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str active_delivery_mode: Currently active delivery mode to filter by.
+        :param pulumi.Input[_builtins.str] active_delivery_mode: Currently active delivery mode to filter by.
                Available values: "DIRECT", "BCC", "JOURNAL", "API", "RETRO_SCAN".
-        :param _builtins.str allowed_delivery_mode: Delivery mode to filter by.
+        :param pulumi.Input[_builtins.str] allowed_delivery_mode: Delivery mode to filter by.
                Available values: "DIRECT", "BCC", "JOURNAL", "API", "RETRO_SCAN".
-        :param _builtins.str direction: The sorting direction.
+        :param pulumi.Input[_builtins.str] direction: The sorting direction.
                Available values: "asc", "desc".
-        :param Sequence[_builtins.str] domains: Domain names to filter by.
-        :param _builtins.str integration_id: Integration ID to filter by.
-        :param _builtins.str order: Field to sort by.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domains: Domain names to filter by.
+        :param pulumi.Input[_builtins.str] integration_id: Integration ID to filter by.
+        :param pulumi.Input[_builtins.str] order: Field to sort by.
                Available values: "domain", "created_at".
-        :param _builtins.str search: Search term for filtering records. Behavior may change.
-        :param _builtins.str status: Filters response to domains with the provided status.
+        :param pulumi.Input[_builtins.str] search: Search term for filtering records. Behavior may change.
+        :param pulumi.Input[_builtins.str] status: Filters response to domains with the provided status.
                Available values: "PENDING", "ACTIVE", "FAILED", "TIMEOUT".
         """
         if active_delivery_mode is not None:
@@ -109552,7 +109552,7 @@ class GetEmailSecurityDomainFilterArgs:
 
     @_builtins.property
     @pulumi.getter(name="activeDeliveryMode")
-    def active_delivery_mode(self) -> Optional[_builtins.str]:
+    def active_delivery_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Currently active delivery mode to filter by.
         Available values: "DIRECT", "BCC", "JOURNAL", "API", "RETRO_SCAN".
@@ -109560,12 +109560,12 @@ class GetEmailSecurityDomainFilterArgs:
         return pulumi.get(self, "active_delivery_mode")
 
     @active_delivery_mode.setter
-    def active_delivery_mode(self, value: Optional[_builtins.str]):
+    def active_delivery_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "active_delivery_mode", value)
 
     @_builtins.property
     @pulumi.getter(name="allowedDeliveryMode")
-    def allowed_delivery_mode(self) -> Optional[_builtins.str]:
+    def allowed_delivery_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Delivery mode to filter by.
         Available values: "DIRECT", "BCC", "JOURNAL", "API", "RETRO_SCAN".
@@ -109573,12 +109573,12 @@ class GetEmailSecurityDomainFilterArgs:
         return pulumi.get(self, "allowed_delivery_mode")
 
     @allowed_delivery_mode.setter
-    def allowed_delivery_mode(self, value: Optional[_builtins.str]):
+    def allowed_delivery_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "allowed_delivery_mode", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sorting direction.
         Available values: "asc", "desc".
@@ -109586,36 +109586,36 @@ class GetEmailSecurityDomainFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def domains(self) -> Optional[Sequence[_builtins.str]]:
+    def domains(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Domain names to filter by.
         """
         return pulumi.get(self, "domains")
 
     @domains.setter
-    def domains(self, value: Optional[Sequence[_builtins.str]]):
+    def domains(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "domains", value)
 
     @_builtins.property
     @pulumi.getter(name="integrationId")
-    def integration_id(self) -> Optional[_builtins.str]:
+    def integration_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Integration ID to filter by.
         """
         return pulumi.get(self, "integration_id")
 
     @integration_id.setter
-    def integration_id(self, value: Optional[_builtins.str]):
+    def integration_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "integration_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> Optional[_builtins.str]:
+    def order(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Field to sort by.
         Available values: "domain", "created_at".
@@ -109623,24 +109623,24 @@ class GetEmailSecurityDomainFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: Optional[_builtins.str]):
+    def order(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Search term for filtering records. Behavior may change.
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[_builtins.str]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filters response to domains with the provided status.
         Available values: "PENDING", "ACTIVE", "FAILED", "TIMEOUT".
@@ -109648,26 +109648,26 @@ class GetEmailSecurityDomainFilterArgs:
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[_builtins.str]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
 
 class GetEmailSecurityImpersonationRegistryFilterArgsDict(TypedDict):
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sorting direction.
     Available values: "asc", "desc".
     """
-    order: NotRequired[_builtins.str]
+    order: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Field to sort by.
     Available values: "name", "email", "created_at".
     """
-    provenance: NotRequired[_builtins.str]
+    provenance: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Available values: "A1S*INTERNAL", "SNOOPY-CASB*OFFICE*365", "SNOOPY-OFFICE*365", "SNOOPY-GOOGLE_DIRECTORY".
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Search term for filtering records. Behavior may change.
     """
@@ -109675,17 +109675,17 @@ class GetEmailSecurityImpersonationRegistryFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetEmailSecurityImpersonationRegistryFilterArgs:
     def __init__(__self__, *,
-                 direction: Optional[_builtins.str] = None,
-                 order: Optional[_builtins.str] = None,
-                 provenance: Optional[_builtins.str] = None,
-                 search: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 order: pulumi.Input[Optional[_builtins.str]] = None,
+                 provenance: pulumi.Input[Optional[_builtins.str]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: The sorting direction.
+        :param pulumi.Input[_builtins.str] direction: The sorting direction.
                Available values: "asc", "desc".
-        :param _builtins.str order: Field to sort by.
+        :param pulumi.Input[_builtins.str] order: Field to sort by.
                Available values: "name", "email", "created_at".
-        :param _builtins.str provenance: Available values: "A1S*INTERNAL", "SNOOPY-CASB*OFFICE*365", "SNOOPY-OFFICE*365", "SNOOPY-GOOGLE_DIRECTORY".
-        :param _builtins.str search: Search term for filtering records. Behavior may change.
+        :param pulumi.Input[_builtins.str] provenance: Available values: "A1S*INTERNAL", "SNOOPY-CASB*OFFICE*365", "SNOOPY-OFFICE*365", "SNOOPY-GOOGLE_DIRECTORY".
+        :param pulumi.Input[_builtins.str] search: Search term for filtering records. Behavior may change.
         """
         if direction is not None:
             pulumi.set(__self__, "direction", direction)
@@ -109698,7 +109698,7 @@ class GetEmailSecurityImpersonationRegistryFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sorting direction.
         Available values: "asc", "desc".
@@ -109706,12 +109706,12 @@ class GetEmailSecurityImpersonationRegistryFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> Optional[_builtins.str]:
+    def order(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Field to sort by.
         Available values: "name", "email", "created_at".
@@ -109719,55 +109719,55 @@ class GetEmailSecurityImpersonationRegistryFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: Optional[_builtins.str]):
+    def order(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter
-    def provenance(self) -> Optional[_builtins.str]:
+    def provenance(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Available values: "A1S*INTERNAL", "SNOOPY-CASB*OFFICE*365", "SNOOPY-OFFICE*365", "SNOOPY-GOOGLE_DIRECTORY".
         """
         return pulumi.get(self, "provenance")
 
     @provenance.setter
-    def provenance(self, value: Optional[_builtins.str]):
+    def provenance(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "provenance", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Search term for filtering records. Behavior may change.
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
 
 class GetEmailSecurityTrustedDomainsFilterArgsDict(TypedDict):
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sorting direction.
     Available values: "asc", "desc".
     """
-    is_recent: NotRequired[_builtins.bool]
+    is_recent: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Filter to show only recently registered domains that are trusted to prevent triggering Suspicious or Malicious dispositions.
     """
-    is_similarity: NotRequired[_builtins.bool]
+    is_similarity: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Filter to show only proximity domains (partner or approved domains with similar spelling to connected domains) that prevent Spoof dispositions.
     """
-    order: NotRequired[_builtins.str]
+    order: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Field to sort by.
     Available values: "pattern", "created_at".
     """
-    pattern: NotRequired[_builtins.str]
-    search: NotRequired[_builtins.str]
+    pattern: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Search term for filtering records. Behavior may change.
     """
@@ -109775,20 +109775,20 @@ class GetEmailSecurityTrustedDomainsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetEmailSecurityTrustedDomainsFilterArgs:
     def __init__(__self__, *,
-                 direction: Optional[_builtins.str] = None,
-                 is_recent: Optional[_builtins.bool] = None,
-                 is_similarity: Optional[_builtins.bool] = None,
-                 order: Optional[_builtins.str] = None,
-                 pattern: Optional[_builtins.str] = None,
-                 search: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_recent: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_similarity: pulumi.Input[Optional[_builtins.bool]] = None,
+                 order: pulumi.Input[Optional[_builtins.str]] = None,
+                 pattern: pulumi.Input[Optional[_builtins.str]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: The sorting direction.
+        :param pulumi.Input[_builtins.str] direction: The sorting direction.
                Available values: "asc", "desc".
-        :param _builtins.bool is_recent: Filter to show only recently registered domains that are trusted to prevent triggering Suspicious or Malicious dispositions.
-        :param _builtins.bool is_similarity: Filter to show only proximity domains (partner or approved domains with similar spelling to connected domains) that prevent Spoof dispositions.
-        :param _builtins.str order: Field to sort by.
+        :param pulumi.Input[_builtins.bool] is_recent: Filter to show only recently registered domains that are trusted to prevent triggering Suspicious or Malicious dispositions.
+        :param pulumi.Input[_builtins.bool] is_similarity: Filter to show only proximity domains (partner or approved domains with similar spelling to connected domains) that prevent Spoof dispositions.
+        :param pulumi.Input[_builtins.str] order: Field to sort by.
                Available values: "pattern", "created_at".
-        :param _builtins.str search: Search term for filtering records. Behavior may change.
+        :param pulumi.Input[_builtins.str] search: Search term for filtering records. Behavior may change.
         """
         if direction is not None:
             pulumi.set(__self__, "direction", direction)
@@ -109805,7 +109805,7 @@ class GetEmailSecurityTrustedDomainsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sorting direction.
         Available values: "asc", "desc".
@@ -109813,36 +109813,36 @@ class GetEmailSecurityTrustedDomainsFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter(name="isRecent")
-    def is_recent(self) -> Optional[_builtins.bool]:
+    def is_recent(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Filter to show only recently registered domains that are trusted to prevent triggering Suspicious or Malicious dispositions.
         """
         return pulumi.get(self, "is_recent")
 
     @is_recent.setter
-    def is_recent(self, value: Optional[_builtins.bool]):
+    def is_recent(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_recent", value)
 
     @_builtins.property
     @pulumi.getter(name="isSimilarity")
-    def is_similarity(self) -> Optional[_builtins.bool]:
+    def is_similarity(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Filter to show only proximity domains (partner or approved domains with similar spelling to connected domains) that prevent Spoof dispositions.
         """
         return pulumi.get(self, "is_similarity")
 
     @is_similarity.setter
-    def is_similarity(self, value: Optional[_builtins.bool]):
+    def is_similarity(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_similarity", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> Optional[_builtins.str]:
+    def order(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Field to sort by.
         Available values: "pattern", "created_at".
@@ -109850,49 +109850,49 @@ class GetEmailSecurityTrustedDomainsFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: Optional[_builtins.str]):
+    def order(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter
-    def pattern(self) -> Optional[_builtins.str]:
+    def pattern(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "pattern")
 
     @pattern.setter
-    def pattern(self, value: Optional[_builtins.str]):
+    def pattern(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "pattern", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Search term for filtering records. Behavior may change.
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
 
 class GetFilterFilterArgsDict(TypedDict):
-    description: NotRequired[_builtins.str]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A case-insensitive string to find in the description.
     """
-    expression: NotRequired[_builtins.str]
+    expression: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A case-insensitive string to find in the expression.
     """
-    id: NotRequired[_builtins.str]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The unique identifier of the filter.
     """
-    paused: NotRequired[_builtins.bool]
+    paused: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When true, indicates that the filter is currently paused.
     """
-    ref: NotRequired[_builtins.str]
+    ref: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The filter ref (a short reference tag) to search for. Must be an exact match.
     """
@@ -109900,17 +109900,17 @@ class GetFilterFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetFilterFilterArgs:
     def __init__(__self__, *,
-                 description: Optional[_builtins.str] = None,
-                 expression: Optional[_builtins.str] = None,
-                 id: Optional[_builtins.str] = None,
-                 paused: Optional[_builtins.bool] = None,
-                 ref: Optional[_builtins.str] = None):
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 expression: pulumi.Input[Optional[_builtins.str]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 paused: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ref: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str description: A case-insensitive string to find in the description.
-        :param _builtins.str expression: A case-insensitive string to find in the expression.
-        :param _builtins.str id: The unique identifier of the filter.
-        :param _builtins.bool paused: When true, indicates that the filter is currently paused.
-        :param _builtins.str ref: The filter ref (a short reference tag) to search for. Must be an exact match.
+        :param pulumi.Input[_builtins.str] description: A case-insensitive string to find in the description.
+        :param pulumi.Input[_builtins.str] expression: A case-insensitive string to find in the expression.
+        :param pulumi.Input[_builtins.str] id: The unique identifier of the filter.
+        :param pulumi.Input[_builtins.bool] paused: When true, indicates that the filter is currently paused.
+        :param pulumi.Input[_builtins.str] ref: The filter ref (a short reference tag) to search for. Must be an exact match.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -109925,67 +109925,67 @@ class GetFilterFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A case-insensitive string to find in the description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[_builtins.str]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def expression(self) -> Optional[_builtins.str]:
+    def expression(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A case-insensitive string to find in the expression.
         """
         return pulumi.get(self, "expression")
 
     @expression.setter
-    def expression(self, value: Optional[_builtins.str]):
+    def expression(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "expression", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The unique identifier of the filter.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: Optional[_builtins.str]):
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def paused(self) -> Optional[_builtins.bool]:
+    def paused(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When true, indicates that the filter is currently paused.
         """
         return pulumi.get(self, "paused")
 
     @paused.setter
-    def paused(self, value: Optional[_builtins.bool]):
+    def paused(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "paused", value)
 
     @_builtins.property
     @pulumi.getter
-    def ref(self) -> Optional[_builtins.str]:
+    def ref(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The filter ref (a short reference tag) to search for. Must be an exact match.
         """
         return pulumi.get(self, "ref")
 
     @ref.setter
-    def ref(self, value: Optional[_builtins.str]):
+    def ref(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ref", value)
 
 
 class GetFlagshipFlagFilterArgsDict(TypedDict):
-    limit: NotRequired[_builtins.int]
+    limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Max items to return (1–200).
     """
@@ -109993,28 +109993,28 @@ class GetFlagshipFlagFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetFlagshipFlagFilterArgs:
     def __init__(__self__, *,
-                 limit: Optional[_builtins.int] = None):
+                 limit: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param _builtins.int limit: Max items to return (1–200).
+        :param pulumi.Input[_builtins.int] limit: Max items to return (1–200).
         """
         if limit is not None:
             pulumi.set(__self__, "limit", limit)
 
     @_builtins.property
     @pulumi.getter
-    def limit(self) -> Optional[_builtins.int]:
+    def limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Max items to return (1–200).
         """
         return pulumi.get(self, "limit")
 
     @limit.setter
-    def limit(self, value: Optional[_builtins.int]):
+    def limit(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "limit", value)
 
 
 class GetLoadBalancerPoolFilterArgsDict(TypedDict):
-    monitor: NotRequired[_builtins.str]
+    monitor: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The ID of the Monitor to use for checking the health of origins within this pool.
     """
@@ -110022,28 +110022,28 @@ class GetLoadBalancerPoolFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetLoadBalancerPoolFilterArgs:
     def __init__(__self__, *,
-                 monitor: Optional[_builtins.str] = None):
+                 monitor: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str monitor: The ID of the Monitor to use for checking the health of origins within this pool.
+        :param pulumi.Input[_builtins.str] monitor: The ID of the Monitor to use for checking the health of origins within this pool.
         """
         if monitor is not None:
             pulumi.set(__self__, "monitor", monitor)
 
     @_builtins.property
     @pulumi.getter
-    def monitor(self) -> Optional[_builtins.str]:
+    def monitor(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the Monitor to use for checking the health of origins within this pool.
         """
         return pulumi.get(self, "monitor")
 
     @monitor.setter
-    def monitor(self, value: Optional[_builtins.str]):
+    def monitor(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "monitor", value)
 
 
 class GetMagicTransitConnectorFilterArgsDict(TypedDict):
-    device_type: NotRequired[_builtins.str]
+    device_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter connectors by device type.
     Available values: "MANAGED", "LICENSED".
@@ -110052,9 +110052,9 @@ class GetMagicTransitConnectorFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetMagicTransitConnectorFilterArgs:
     def __init__(__self__, *,
-                 device_type: Optional[_builtins.str] = None):
+                 device_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str device_type: Filter connectors by device type.
+        :param pulumi.Input[_builtins.str] device_type: Filter connectors by device type.
                Available values: "MANAGED", "LICENSED".
         """
         if device_type is not None:
@@ -110062,7 +110062,7 @@ class GetMagicTransitConnectorFilterArgs:
 
     @_builtins.property
     @pulumi.getter(name="deviceType")
-    def device_type(self) -> Optional[_builtins.str]:
+    def device_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter connectors by device type.
         Available values: "MANAGED", "LICENSED".
@@ -110070,12 +110070,12 @@ class GetMagicTransitConnectorFilterArgs:
         return pulumi.get(self, "device_type")
 
     @device_type.setter
-    def device_type(self, value: Optional[_builtins.str]):
+    def device_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "device_type", value)
 
 
 class GetMagicTransitSiteFilterArgsDict(TypedDict):
-    connectorid: NotRequired[_builtins.str]
+    connectorid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Identifier
     """
@@ -110083,44 +110083,44 @@ class GetMagicTransitSiteFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetMagicTransitSiteFilterArgs:
     def __init__(__self__, *,
-                 connectorid: Optional[_builtins.str] = None):
+                 connectorid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str connectorid: Identifier
+        :param pulumi.Input[_builtins.str] connectorid: Identifier
         """
         if connectorid is not None:
             pulumi.set(__self__, "connectorid", connectorid)
 
     @_builtins.property
     @pulumi.getter
-    def connectorid(self) -> Optional[_builtins.str]:
+    def connectorid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Identifier
         """
         return pulumi.get(self, "connectorid")
 
     @connectorid.setter
-    def connectorid(self, value: Optional[_builtins.str]):
+    def connectorid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "connectorid", value)
 
 
 class GetMoqRelayFilterArgsDict(TypedDict):
-    asc: _builtins.bool
+    asc: pulumi.Input[_builtins.bool]
     """
     Sort order by `created`. When true, results are returned oldest-first
     (ascending); otherwise newest-first (descending, the default).
     """
-    per_page: _builtins.int
+    per_page: pulumi.Input[_builtins.int]
     """
     Maximum number of relays to return per page. Values above the maximum are
     clamped to it rather than rejected.
     """
-    created_after: NotRequired[_builtins.str]
+    created_after: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Cursor for pagination. Returns relays created strictly after this
     RFC 3339 timestamp (typically the `created` value of the last item
     on the current page, to fetch the next page).
     """
-    created_before: NotRequired[_builtins.str]
+    created_before: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Cursor for pagination. Returns relays created strictly before this
     RFC 3339 timestamp (typically the `created` value of the first item
@@ -110130,19 +110130,19 @@ class GetMoqRelayFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetMoqRelayFilterArgs:
     def __init__(__self__, *,
-                 asc: _builtins.bool,
-                 per_page: _builtins.int,
-                 created_after: Optional[_builtins.str] = None,
-                 created_before: Optional[_builtins.str] = None):
+                 asc: pulumi.Input[_builtins.bool],
+                 per_page: pulumi.Input[_builtins.int],
+                 created_after: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_before: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool asc: Sort order by `created`. When true, results are returned oldest-first
+        :param pulumi.Input[_builtins.bool] asc: Sort order by `created`. When true, results are returned oldest-first
                (ascending); otherwise newest-first (descending, the default).
-        :param _builtins.int per_page: Maximum number of relays to return per page. Values above the maximum are
+        :param pulumi.Input[_builtins.int] per_page: Maximum number of relays to return per page. Values above the maximum are
                clamped to it rather than rejected.
-        :param _builtins.str created_after: Cursor for pagination. Returns relays created strictly after this
+        :param pulumi.Input[_builtins.str] created_after: Cursor for pagination. Returns relays created strictly after this
                RFC 3339 timestamp (typically the `created` value of the last item
                on the current page, to fetch the next page).
-        :param _builtins.str created_before: Cursor for pagination. Returns relays created strictly before this
+        :param pulumi.Input[_builtins.str] created_before: Cursor for pagination. Returns relays created strictly before this
                RFC 3339 timestamp (typically the `created` value of the first item
                on the current page, to fetch the previous page).
         """
@@ -110155,7 +110155,7 @@ class GetMoqRelayFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def asc(self) -> _builtins.bool:
+    def asc(self) -> pulumi.Input[_builtins.bool]:
         """
         Sort order by `created`. When true, results are returned oldest-first
         (ascending); otherwise newest-first (descending, the default).
@@ -110163,12 +110163,12 @@ class GetMoqRelayFilterArgs:
         return pulumi.get(self, "asc")
 
     @asc.setter
-    def asc(self, value: _builtins.bool):
+    def asc(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "asc", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> _builtins.int:
+    def per_page(self) -> pulumi.Input[_builtins.int]:
         """
         Maximum number of relays to return per page. Values above the maximum are
         clamped to it rather than rejected.
@@ -110176,12 +110176,12 @@ class GetMoqRelayFilterArgs:
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: _builtins.int):
+    def per_page(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAfter")
-    def created_after(self) -> Optional[_builtins.str]:
+    def created_after(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Cursor for pagination. Returns relays created strictly after this
         RFC 3339 timestamp (typically the `created` value of the last item
@@ -110190,12 +110190,12 @@ class GetMoqRelayFilterArgs:
         return pulumi.get(self, "created_after")
 
     @created_after.setter
-    def created_after(self, value: Optional[_builtins.str]):
+    def created_after(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_after", value)
 
     @_builtins.property
     @pulumi.getter(name="createdBefore")
-    def created_before(self) -> Optional[_builtins.str]:
+    def created_before(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Cursor for pagination. Returns relays created strictly before this
         RFC 3339 timestamp (typically the `created` value of the first item
@@ -110204,65 +110204,65 @@ class GetMoqRelayFilterArgs:
         return pulumi.get(self, "created_before")
 
     @created_before.setter
-    def created_before(self, value: Optional[_builtins.str]):
+    def created_before(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_before", value)
 
 
 class GetOrganizationFilterArgsDict(TypedDict):
-    containing: NotRequired['GetOrganizationFilterContainingArgsDict']
-    direction: NotRequired[_builtins.str]
+    containing: NotRequired[pulumi.Input[Optional['GetOrganizationFilterContainingArgsDict']]]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Sort direction for the `order_by` field. Defaults to `asc` when `order_by` is
     specified.
     Available values: "asc", "desc".
     """
-    ids: NotRequired[Sequence[_builtins.str]]
+    ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Only return organizations with the specified IDs (ex. id=foo&id=bar). Send multiple elements
     by repeating the query value.
     """
-    member: NotRequired['GetOrganizationFilterMemberArgsDict']
-    name: NotRequired['GetOrganizationFilterNameArgsDict']
-    order_by: NotRequired[_builtins.str]
+    member: NotRequired[pulumi.Input[Optional['GetOrganizationFilterMemberArgsDict']]]
+    name: NotRequired[pulumi.Input[Optional['GetOrganizationFilterNameArgsDict']]]
+    order_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Field to order results by. Currently supported values: `name`.
     When not specified, results are ordered by hierarchy.
     Available values: "name".
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The amount of items to return. Defaults to 10.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An opaque token returned from the last list response that when
     provided will retrieve the next page.
     """
-    parent: NotRequired['GetOrganizationFilterParentArgsDict']
+    parent: NotRequired[pulumi.Input[Optional['GetOrganizationFilterParentArgsDict']]]
 
 @pulumi.input_type
 class GetOrganizationFilterArgs:
     def __init__(__self__, *,
-                 containing: Optional['GetOrganizationFilterContainingArgs'] = None,
-                 direction: Optional[_builtins.str] = None,
-                 ids: Optional[Sequence[_builtins.str]] = None,
-                 member: Optional['GetOrganizationFilterMemberArgs'] = None,
-                 name: Optional['GetOrganizationFilterNameArgs'] = None,
-                 order_by: Optional[_builtins.str] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None,
-                 parent: Optional['GetOrganizationFilterParentArgs'] = None):
+                 containing: pulumi.Input[Optional['GetOrganizationFilterContainingArgs']] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 member: pulumi.Input[Optional['GetOrganizationFilterMemberArgs']] = None,
+                 name: pulumi.Input[Optional['GetOrganizationFilterNameArgs']] = None,
+                 order_by: pulumi.Input[Optional[_builtins.str]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 parent: pulumi.Input[Optional['GetOrganizationFilterParentArgs']] = None):
         """
-        :param _builtins.str direction: Sort direction for the `order_by` field. Defaults to `asc` when `order_by` is
+        :param pulumi.Input[_builtins.str] direction: Sort direction for the `order_by` field. Defaults to `asc` when `order_by` is
                specified.
                Available values: "asc", "desc".
-        :param Sequence[_builtins.str] ids: Only return organizations with the specified IDs (ex. id=foo&id=bar). Send multiple elements
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ids: Only return organizations with the specified IDs (ex. id=foo&id=bar). Send multiple elements
                by repeating the query value.
-        :param _builtins.str order_by: Field to order results by. Currently supported values: `name`.
+        :param pulumi.Input[_builtins.str] order_by: Field to order results by. Currently supported values: `name`.
                When not specified, results are ordered by hierarchy.
                Available values: "name".
-        :param _builtins.int page_size: The amount of items to return. Defaults to 10.
-        :param _builtins.str page_token: An opaque token returned from the last list response that when
+        :param pulumi.Input[_builtins.int] page_size: The amount of items to return. Defaults to 10.
+        :param pulumi.Input[_builtins.str] page_token: An opaque token returned from the last list response that when
                provided will retrieve the next page.
         """
         if containing is not None:
@@ -110286,16 +110286,16 @@ class GetOrganizationFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def containing(self) -> Optional['GetOrganizationFilterContainingArgs']:
+    def containing(self) -> pulumi.Input[Optional['GetOrganizationFilterContainingArgs']]:
         return pulumi.get(self, "containing")
 
     @containing.setter
-    def containing(self, value: Optional['GetOrganizationFilterContainingArgs']):
+    def containing(self, value: pulumi.Input[Optional['GetOrganizationFilterContainingArgs']]):
         pulumi.set(self, "containing", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Sort direction for the `order_by` field. Defaults to `asc` when `order_by` is
         specified.
@@ -110304,12 +110304,12 @@ class GetOrganizationFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def ids(self) -> Optional[Sequence[_builtins.str]]:
+    def ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Only return organizations with the specified IDs (ex. id=foo&id=bar). Send multiple elements
         by repeating the query value.
@@ -110317,30 +110317,30 @@ class GetOrganizationFilterArgs:
         return pulumi.get(self, "ids")
 
     @ids.setter
-    def ids(self, value: Optional[Sequence[_builtins.str]]):
+    def ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "ids", value)
 
     @_builtins.property
     @pulumi.getter
-    def member(self) -> Optional['GetOrganizationFilterMemberArgs']:
+    def member(self) -> pulumi.Input[Optional['GetOrganizationFilterMemberArgs']]:
         return pulumi.get(self, "member")
 
     @member.setter
-    def member(self, value: Optional['GetOrganizationFilterMemberArgs']):
+    def member(self, value: pulumi.Input[Optional['GetOrganizationFilterMemberArgs']]):
         pulumi.set(self, "member", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional['GetOrganizationFilterNameArgs']:
+    def name(self) -> pulumi.Input[Optional['GetOrganizationFilterNameArgs']]:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional['GetOrganizationFilterNameArgs']):
+    def name(self, value: pulumi.Input[Optional['GetOrganizationFilterNameArgs']]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="orderBy")
-    def order_by(self) -> Optional[_builtins.str]:
+    def order_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Field to order results by. Currently supported values: `name`.
         When not specified, results are ordered by hierarchy.
@@ -110349,24 +110349,24 @@ class GetOrganizationFilterArgs:
         return pulumi.get(self, "order_by")
 
     @order_by.setter
-    def order_by(self, value: Optional[_builtins.str]):
+    def order_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order_by", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The amount of items to return. Defaults to 10.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An opaque token returned from the last list response that when
         provided will retrieve the next page.
@@ -110374,31 +110374,31 @@ class GetOrganizationFilterArgs:
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def parent(self) -> Optional['GetOrganizationFilterParentArgs']:
+    def parent(self) -> pulumi.Input[Optional['GetOrganizationFilterParentArgs']]:
         return pulumi.get(self, "parent")
 
     @parent.setter
-    def parent(self, value: Optional['GetOrganizationFilterParentArgs']):
+    def parent(self, value: pulumi.Input[Optional['GetOrganizationFilterParentArgs']]):
         pulumi.set(self, "parent", value)
 
 
 class GetOrganizationFilterContainingArgsDict(TypedDict):
-    account: NotRequired[_builtins.str]
+    account: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter the list of organizations to the ones that contain this particular
     account.
     """
-    organization: NotRequired[_builtins.str]
+    organization: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter the list of organizations to the ones that contain this particular
     organization.
     """
-    user: NotRequired[_builtins.str]
+    user: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter the list of organizations to the ones that contain this particular
     user.
@@ -110407,15 +110407,15 @@ class GetOrganizationFilterContainingArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationFilterContainingArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.str] = None,
-                 organization: Optional[_builtins.str] = None,
-                 user: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.str]] = None,
+                 organization: pulumi.Input[Optional[_builtins.str]] = None,
+                 user: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str account: Filter the list of organizations to the ones that contain this particular
+        :param pulumi.Input[_builtins.str] account: Filter the list of organizations to the ones that contain this particular
                account.
-        :param _builtins.str organization: Filter the list of organizations to the ones that contain this particular
+        :param pulumi.Input[_builtins.str] organization: Filter the list of organizations to the ones that contain this particular
                organization.
-        :param _builtins.str user: Filter the list of organizations to the ones that contain this particular
+        :param pulumi.Input[_builtins.str] user: Filter the list of organizations to the ones that contain this particular
                user.
         """
         if account is not None:
@@ -110427,7 +110427,7 @@ class GetOrganizationFilterContainingArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.str]:
+    def account(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter the list of organizations to the ones that contain this particular
         account.
@@ -110435,12 +110435,12 @@ class GetOrganizationFilterContainingArgs:
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.str]):
+    def account(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def organization(self) -> Optional[_builtins.str]:
+    def organization(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter the list of organizations to the ones that contain this particular
         organization.
@@ -110448,12 +110448,12 @@ class GetOrganizationFilterContainingArgs:
         return pulumi.get(self, "organization")
 
     @organization.setter
-    def organization(self, value: Optional[_builtins.str]):
+    def organization(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "organization", value)
 
     @_builtins.property
     @pulumi.getter
-    def user(self) -> Optional[_builtins.str]:
+    def user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter the list of organizations to the ones that contain this particular
         user.
@@ -110461,12 +110461,12 @@ class GetOrganizationFilterContainingArgs:
         return pulumi.get(self, "user")
 
     @user.setter
-    def user(self, value: Optional[_builtins.str]):
+    def user(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user", value)
 
 
 class GetOrganizationFilterMemberArgsDict(TypedDict):
-    email: NotRequired[_builtins.str]
+    email: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter organizations to those where the given user, by email, is an active member of
     that exact organization. This does not include hierarchy-derived access.
@@ -110475,9 +110475,9 @@ class GetOrganizationFilterMemberArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationFilterMemberArgs:
     def __init__(__self__, *,
-                 email: Optional[_builtins.str] = None):
+                 email: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str email: Filter organizations to those where the given user, by email, is an active member of
+        :param pulumi.Input[_builtins.str] email: Filter organizations to those where the given user, by email, is an active member of
                that exact organization. This does not include hierarchy-derived access.
         """
         if email is not None:
@@ -110485,7 +110485,7 @@ class GetOrganizationFilterMemberArgs:
 
     @_builtins.property
     @pulumi.getter
-    def email(self) -> Optional[_builtins.str]:
+    def email(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter organizations to those where the given user, by email, is an active member of
         that exact organization. This does not include hierarchy-derived access.
@@ -110493,22 +110493,22 @@ class GetOrganizationFilterMemberArgs:
         return pulumi.get(self, "email")
 
     @email.setter
-    def email(self, value: Optional[_builtins.str]):
+    def email(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "email", value)
 
 
 class GetOrganizationFilterNameArgsDict(TypedDict):
-    contains: NotRequired[_builtins.str]
+    contains: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     (case-insensitive) Filter the list of organizations to where the name contains a particular
     string.
     """
-    ends_with: NotRequired[_builtins.str]
+    ends_with: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     (case-insensitive) Filter the list of organizations to where the name ends with a particular
     string.
     """
-    starts_with: NotRequired[_builtins.str]
+    starts_with: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     (case-insensitive) Filter the list of organizations to where the name starts with a
     particular string.
@@ -110517,15 +110517,15 @@ class GetOrganizationFilterNameArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationFilterNameArgs:
     def __init__(__self__, *,
-                 contains: Optional[_builtins.str] = None,
-                 ends_with: Optional[_builtins.str] = None,
-                 starts_with: Optional[_builtins.str] = None):
+                 contains: pulumi.Input[Optional[_builtins.str]] = None,
+                 ends_with: pulumi.Input[Optional[_builtins.str]] = None,
+                 starts_with: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str contains: (case-insensitive) Filter the list of organizations to where the name contains a particular
+        :param pulumi.Input[_builtins.str] contains: (case-insensitive) Filter the list of organizations to where the name contains a particular
                string.
-        :param _builtins.str ends_with: (case-insensitive) Filter the list of organizations to where the name ends with a particular
+        :param pulumi.Input[_builtins.str] ends_with: (case-insensitive) Filter the list of organizations to where the name ends with a particular
                string.
-        :param _builtins.str starts_with: (case-insensitive) Filter the list of organizations to where the name starts with a
+        :param pulumi.Input[_builtins.str] starts_with: (case-insensitive) Filter the list of organizations to where the name starts with a
                particular string.
         """
         if contains is not None:
@@ -110537,7 +110537,7 @@ class GetOrganizationFilterNameArgs:
 
     @_builtins.property
     @pulumi.getter
-    def contains(self) -> Optional[_builtins.str]:
+    def contains(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         (case-insensitive) Filter the list of organizations to where the name contains a particular
         string.
@@ -110545,12 +110545,12 @@ class GetOrganizationFilterNameArgs:
         return pulumi.get(self, "contains")
 
     @contains.setter
-    def contains(self, value: Optional[_builtins.str]):
+    def contains(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "contains", value)
 
     @_builtins.property
     @pulumi.getter(name="endsWith")
-    def ends_with(self) -> Optional[_builtins.str]:
+    def ends_with(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         (case-insensitive) Filter the list of organizations to where the name ends with a particular
         string.
@@ -110558,12 +110558,12 @@ class GetOrganizationFilterNameArgs:
         return pulumi.get(self, "ends_with")
 
     @ends_with.setter
-    def ends_with(self, value: Optional[_builtins.str]):
+    def ends_with(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ends_with", value)
 
     @_builtins.property
     @pulumi.getter(name="startsWith")
-    def starts_with(self) -> Optional[_builtins.str]:
+    def starts_with(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         (case-insensitive) Filter the list of organizations to where the name starts with a
         particular string.
@@ -110571,12 +110571,12 @@ class GetOrganizationFilterNameArgs:
         return pulumi.get(self, "starts_with")
 
     @starts_with.setter
-    def starts_with(self, value: Optional[_builtins.str]):
+    def starts_with(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "starts_with", value)
 
 
 class GetOrganizationFilterParentArgsDict(TypedDict):
-    id: NotRequired[_builtins.str]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter the list of organizations to the ones that are a sub-organization
     of the specified organization.
@@ -110585,9 +110585,9 @@ class GetOrganizationFilterParentArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationFilterParentArgs:
     def __init__(__self__, *,
-                 id: Optional[_builtins.str] = None):
+                 id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str id: Filter the list of organizations to the ones that are a sub-organization
+        :param pulumi.Input[_builtins.str] id: Filter the list of organizations to the ones that are a sub-organization
                of the specified organization.
         """
         if id is not None:
@@ -110595,7 +110595,7 @@ class GetOrganizationFilterParentArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter the list of organizations to the ones that are a sub-organization
         of the specified organization.
@@ -110603,22 +110603,22 @@ class GetOrganizationFilterParentArgs:
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: Optional[_builtins.str]):
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id", value)
 
 
 class GetOrganizationsContainingArgsDict(TypedDict):
-    account: NotRequired[_builtins.str]
+    account: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter the list of organizations to the ones that contain this particular
     account.
     """
-    organization: NotRequired[_builtins.str]
+    organization: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter the list of organizations to the ones that contain this particular
     organization.
     """
-    user: NotRequired[_builtins.str]
+    user: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter the list of organizations to the ones that contain this particular
     user.
@@ -110627,15 +110627,15 @@ class GetOrganizationsContainingArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationsContainingArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.str] = None,
-                 organization: Optional[_builtins.str] = None,
-                 user: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.str]] = None,
+                 organization: pulumi.Input[Optional[_builtins.str]] = None,
+                 user: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str account: Filter the list of organizations to the ones that contain this particular
+        :param pulumi.Input[_builtins.str] account: Filter the list of organizations to the ones that contain this particular
                account.
-        :param _builtins.str organization: Filter the list of organizations to the ones that contain this particular
+        :param pulumi.Input[_builtins.str] organization: Filter the list of organizations to the ones that contain this particular
                organization.
-        :param _builtins.str user: Filter the list of organizations to the ones that contain this particular
+        :param pulumi.Input[_builtins.str] user: Filter the list of organizations to the ones that contain this particular
                user.
         """
         if account is not None:
@@ -110647,7 +110647,7 @@ class GetOrganizationsContainingArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.str]:
+    def account(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter the list of organizations to the ones that contain this particular
         account.
@@ -110655,12 +110655,12 @@ class GetOrganizationsContainingArgs:
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.str]):
+    def account(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def organization(self) -> Optional[_builtins.str]:
+    def organization(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter the list of organizations to the ones that contain this particular
         organization.
@@ -110668,12 +110668,12 @@ class GetOrganizationsContainingArgs:
         return pulumi.get(self, "organization")
 
     @organization.setter
-    def organization(self, value: Optional[_builtins.str]):
+    def organization(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "organization", value)
 
     @_builtins.property
     @pulumi.getter
-    def user(self) -> Optional[_builtins.str]:
+    def user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter the list of organizations to the ones that contain this particular
         user.
@@ -110681,12 +110681,12 @@ class GetOrganizationsContainingArgs:
         return pulumi.get(self, "user")
 
     @user.setter
-    def user(self, value: Optional[_builtins.str]):
+    def user(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user", value)
 
 
 class GetOrganizationsMemberArgsDict(TypedDict):
-    email: NotRequired[_builtins.str]
+    email: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter organizations to those where the given user, by email, is an active member of
     that exact organization. This does not include hierarchy-derived access.
@@ -110695,9 +110695,9 @@ class GetOrganizationsMemberArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationsMemberArgs:
     def __init__(__self__, *,
-                 email: Optional[_builtins.str] = None):
+                 email: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str email: Filter organizations to those where the given user, by email, is an active member of
+        :param pulumi.Input[_builtins.str] email: Filter organizations to those where the given user, by email, is an active member of
                that exact organization. This does not include hierarchy-derived access.
         """
         if email is not None:
@@ -110705,7 +110705,7 @@ class GetOrganizationsMemberArgs:
 
     @_builtins.property
     @pulumi.getter
-    def email(self) -> Optional[_builtins.str]:
+    def email(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter organizations to those where the given user, by email, is an active member of
         that exact organization. This does not include hierarchy-derived access.
@@ -110713,22 +110713,22 @@ class GetOrganizationsMemberArgs:
         return pulumi.get(self, "email")
 
     @email.setter
-    def email(self, value: Optional[_builtins.str]):
+    def email(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "email", value)
 
 
 class GetOrganizationsNameArgsDict(TypedDict):
-    contains: NotRequired[_builtins.str]
+    contains: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     (case-insensitive) Filter the list of organizations to where the name contains a particular
     string.
     """
-    ends_with: NotRequired[_builtins.str]
+    ends_with: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     (case-insensitive) Filter the list of organizations to where the name ends with a particular
     string.
     """
-    starts_with: NotRequired[_builtins.str]
+    starts_with: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     (case-insensitive) Filter the list of organizations to where the name starts with a
     particular string.
@@ -110737,15 +110737,15 @@ class GetOrganizationsNameArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationsNameArgs:
     def __init__(__self__, *,
-                 contains: Optional[_builtins.str] = None,
-                 ends_with: Optional[_builtins.str] = None,
-                 starts_with: Optional[_builtins.str] = None):
+                 contains: pulumi.Input[Optional[_builtins.str]] = None,
+                 ends_with: pulumi.Input[Optional[_builtins.str]] = None,
+                 starts_with: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str contains: (case-insensitive) Filter the list of organizations to where the name contains a particular
+        :param pulumi.Input[_builtins.str] contains: (case-insensitive) Filter the list of organizations to where the name contains a particular
                string.
-        :param _builtins.str ends_with: (case-insensitive) Filter the list of organizations to where the name ends with a particular
+        :param pulumi.Input[_builtins.str] ends_with: (case-insensitive) Filter the list of organizations to where the name ends with a particular
                string.
-        :param _builtins.str starts_with: (case-insensitive) Filter the list of organizations to where the name starts with a
+        :param pulumi.Input[_builtins.str] starts_with: (case-insensitive) Filter the list of organizations to where the name starts with a
                particular string.
         """
         if contains is not None:
@@ -110757,7 +110757,7 @@ class GetOrganizationsNameArgs:
 
     @_builtins.property
     @pulumi.getter
-    def contains(self) -> Optional[_builtins.str]:
+    def contains(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         (case-insensitive) Filter the list of organizations to where the name contains a particular
         string.
@@ -110765,12 +110765,12 @@ class GetOrganizationsNameArgs:
         return pulumi.get(self, "contains")
 
     @contains.setter
-    def contains(self, value: Optional[_builtins.str]):
+    def contains(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "contains", value)
 
     @_builtins.property
     @pulumi.getter(name="endsWith")
-    def ends_with(self) -> Optional[_builtins.str]:
+    def ends_with(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         (case-insensitive) Filter the list of organizations to where the name ends with a particular
         string.
@@ -110778,12 +110778,12 @@ class GetOrganizationsNameArgs:
         return pulumi.get(self, "ends_with")
 
     @ends_with.setter
-    def ends_with(self, value: Optional[_builtins.str]):
+    def ends_with(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ends_with", value)
 
     @_builtins.property
     @pulumi.getter(name="startsWith")
-    def starts_with(self) -> Optional[_builtins.str]:
+    def starts_with(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         (case-insensitive) Filter the list of organizations to where the name starts with a
         particular string.
@@ -110791,12 +110791,12 @@ class GetOrganizationsNameArgs:
         return pulumi.get(self, "starts_with")
 
     @starts_with.setter
-    def starts_with(self, value: Optional[_builtins.str]):
+    def starts_with(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "starts_with", value)
 
 
 class GetOrganizationsParentArgsDict(TypedDict):
-    id: NotRequired[_builtins.str]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter the list of organizations to the ones that are a sub-organization
     of the specified organization.
@@ -110805,9 +110805,9 @@ class GetOrganizationsParentArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationsParentArgs:
     def __init__(__self__, *,
-                 id: Optional[_builtins.str] = None):
+                 id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str id: Filter the list of organizations to the ones that are a sub-organization
+        :param pulumi.Input[_builtins.str] id: Filter the list of organizations to the ones that are a sub-organization
                of the specified organization.
         """
         if id is not None:
@@ -110815,7 +110815,7 @@ class GetOrganizationsParentArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter the list of organizations to the ones that are a sub-organization
         of the specified organization.
@@ -110823,12 +110823,12 @@ class GetOrganizationsParentArgs:
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: Optional[_builtins.str]):
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id", value)
 
 
 class GetOriginCaCertificateFilterArgsDict(TypedDict):
-    zone_id: _builtins.str
+    zone_id: pulumi.Input[_builtins.str]
     """
     Identifier.
     """
@@ -110836,54 +110836,54 @@ class GetOriginCaCertificateFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetOriginCaCertificateFilterArgs:
     def __init__(__self__, *,
-                 zone_id: _builtins.str):
+                 zone_id: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str zone_id: Identifier.
+        :param pulumi.Input[_builtins.str] zone_id: Identifier.
         """
         pulumi.set(__self__, "zone_id", zone_id)
 
     @_builtins.property
     @pulumi.getter(name="zoneId")
-    def zone_id(self) -> _builtins.str:
+    def zone_id(self) -> pulumi.Input[_builtins.str]:
         """
         Identifier.
         """
         return pulumi.get(self, "zone_id")
 
     @zone_id.setter
-    def zone_id(self, value: _builtins.str):
+    def zone_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "zone_id", value)
 
 
 class GetPipelineSinkFilterArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     Sort direction.
     Available values: "asc", "desc".
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filters sinks by name (case-insensitive substring).
     """
-    order_by: NotRequired[_builtins.str]
+    order_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Sorts sinks by this field. Defaults to `created_at`.
     Available values: "name", "created_at".
     """
-    pipeline_id: NotRequired[_builtins.str]
+    pipeline_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetPipelineSinkFilterArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 name: Optional[_builtins.str] = None,
-                 order_by: Optional[_builtins.str] = None,
-                 pipeline_id: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 order_by: pulumi.Input[Optional[_builtins.str]] = None,
+                 pipeline_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Sort direction.
+        :param pulumi.Input[_builtins.str] direction: Sort direction.
                Available values: "asc", "desc".
-        :param _builtins.str name: Filters sinks by name (case-insensitive substring).
-        :param _builtins.str order_by: Sorts sinks by this field. Defaults to `created_at`.
+        :param pulumi.Input[_builtins.str] name: Filters sinks by name (case-insensitive substring).
+        :param pulumi.Input[_builtins.str] order_by: Sorts sinks by this field. Defaults to `created_at`.
                Available values: "name", "created_at".
         """
         pulumi.set(__self__, "direction", direction)
@@ -110896,7 +110896,7 @@ class GetPipelineSinkFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         Sort direction.
         Available values: "asc", "desc".
@@ -110904,24 +110904,24 @@ class GetPipelineSinkFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filters sinks by name (case-insensitive substring).
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="orderBy")
-    def order_by(self) -> Optional[_builtins.str]:
+    def order_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Sorts sinks by this field. Defaults to `created_at`.
         Available values: "name", "created_at".
@@ -110929,35 +110929,35 @@ class GetPipelineSinkFilterArgs:
         return pulumi.get(self, "order_by")
 
     @order_by.setter
-    def order_by(self, value: Optional[_builtins.str]):
+    def order_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order_by", value)
 
     @_builtins.property
     @pulumi.getter(name="pipelineId")
-    def pipeline_id(self) -> Optional[_builtins.str]:
+    def pipeline_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "pipeline_id")
 
     @pipeline_id.setter
-    def pipeline_id(self, value: Optional[_builtins.str]):
+    def pipeline_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "pipeline_id", value)
 
 
 class GetPipelineStreamFilterArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     Sort direction.
     Available values: "asc", "desc".
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filters streams by name (case-insensitive substring).
     """
-    order_by: NotRequired[_builtins.str]
+    order_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Sorts streams by this field. Defaults to `created_at`.
     Available values: "name", "created_at".
     """
-    pipeline_id: NotRequired[_builtins.str]
+    pipeline_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies the public ID of the pipeline.
     """
@@ -110965,17 +110965,17 @@ class GetPipelineStreamFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetPipelineStreamFilterArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 name: Optional[_builtins.str] = None,
-                 order_by: Optional[_builtins.str] = None,
-                 pipeline_id: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 order_by: pulumi.Input[Optional[_builtins.str]] = None,
+                 pipeline_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Sort direction.
+        :param pulumi.Input[_builtins.str] direction: Sort direction.
                Available values: "asc", "desc".
-        :param _builtins.str name: Filters streams by name (case-insensitive substring).
-        :param _builtins.str order_by: Sorts streams by this field. Defaults to `created_at`.
+        :param pulumi.Input[_builtins.str] name: Filters streams by name (case-insensitive substring).
+        :param pulumi.Input[_builtins.str] order_by: Sorts streams by this field. Defaults to `created_at`.
                Available values: "name", "created_at".
-        :param _builtins.str pipeline_id: Specifies the public ID of the pipeline.
+        :param pulumi.Input[_builtins.str] pipeline_id: Specifies the public ID of the pipeline.
         """
         pulumi.set(__self__, "direction", direction)
         if name is not None:
@@ -110987,7 +110987,7 @@ class GetPipelineStreamFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         Sort direction.
         Available values: "asc", "desc".
@@ -110995,24 +110995,24 @@ class GetPipelineStreamFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filters streams by name (case-insensitive substring).
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="orderBy")
-    def order_by(self) -> Optional[_builtins.str]:
+    def order_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Sorts streams by this field. Defaults to `created_at`.
         Available values: "name", "created_at".
@@ -111020,24 +111020,24 @@ class GetPipelineStreamFilterArgs:
         return pulumi.get(self, "order_by")
 
     @order_by.setter
-    def order_by(self, value: Optional[_builtins.str]):
+    def order_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order_by", value)
 
     @_builtins.property
     @pulumi.getter(name="pipelineId")
-    def pipeline_id(self) -> Optional[_builtins.str]:
+    def pipeline_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies the public ID of the pipeline.
         """
         return pulumi.get(self, "pipeline_id")
 
     @pipeline_id.setter
-    def pipeline_id(self, value: Optional[_builtins.str]):
+    def pipeline_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "pipeline_id", value)
 
 
 class GetSchemaValidationSchemasFilterArgsDict(TypedDict):
-    validation_enabled: NotRequired[_builtins.bool]
+    validation_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Filter for enabled schemas
     """
@@ -111045,33 +111045,33 @@ class GetSchemaValidationSchemasFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetSchemaValidationSchemasFilterArgs:
     def __init__(__self__, *,
-                 validation_enabled: Optional[_builtins.bool] = None):
+                 validation_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.bool validation_enabled: Filter for enabled schemas
+        :param pulumi.Input[_builtins.bool] validation_enabled: Filter for enabled schemas
         """
         if validation_enabled is not None:
             pulumi.set(__self__, "validation_enabled", validation_enabled)
 
     @_builtins.property
     @pulumi.getter(name="validationEnabled")
-    def validation_enabled(self) -> Optional[_builtins.bool]:
+    def validation_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Filter for enabled schemas
         """
         return pulumi.get(self, "validation_enabled")
 
     @validation_enabled.setter
-    def validation_enabled(self, value: Optional[_builtins.bool]):
+    def validation_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "validation_enabled", value)
 
 
 class GetSecretsStoreFilterArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     Direction to sort objects.
     Available values: "asc", "desc".
     """
-    order: _builtins.str
+    order: pulumi.Input[_builtins.str]
     """
     Order stores by values in the given field.
     Available values: "name", "created", "modified".
@@ -111080,12 +111080,12 @@ class GetSecretsStoreFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetSecretsStoreFilterArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 order: _builtins.str):
+                 direction: pulumi.Input[_builtins.str],
+                 order: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str direction: Direction to sort objects.
+        :param pulumi.Input[_builtins.str] direction: Direction to sort objects.
                Available values: "asc", "desc".
-        :param _builtins.str order: Order stores by values in the given field.
+        :param pulumi.Input[_builtins.str] order: Order stores by values in the given field.
                Available values: "name", "created", "modified".
         """
         pulumi.set(__self__, "direction", direction)
@@ -111093,7 +111093,7 @@ class GetSecretsStoreFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         Direction to sort objects.
         Available values: "asc", "desc".
@@ -111101,12 +111101,12 @@ class GetSecretsStoreFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> _builtins.str:
+    def order(self) -> pulumi.Input[_builtins.str]:
         """
         Order stores by values in the given field.
         Available values: "name", "created", "modified".
@@ -111114,26 +111114,26 @@ class GetSecretsStoreFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: _builtins.str):
+    def order(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order", value)
 
 
 class GetSecretsStoreSecretFilterArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     Direction to sort objects.
     Available values: "asc", "desc".
     """
-    order: _builtins.str
+    order: pulumi.Input[_builtins.str]
     """
     Order secrets by values in the given field.
     Available values: "name", "comment", "created", "modified", "status".
     """
-    scopes: NotRequired[Sequence[_builtins.str]]
+    scopes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Only secrets with the given scopes will be returned.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Search secrets using a filter string, filtering across name and comment.
     """
@@ -111141,17 +111141,17 @@ class GetSecretsStoreSecretFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetSecretsStoreSecretFilterArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 order: _builtins.str,
-                 scopes: Optional[Sequence[_builtins.str]] = None,
-                 search: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[_builtins.str],
+                 order: pulumi.Input[_builtins.str],
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Direction to sort objects.
+        :param pulumi.Input[_builtins.str] direction: Direction to sort objects.
                Available values: "asc", "desc".
-        :param _builtins.str order: Order secrets by values in the given field.
+        :param pulumi.Input[_builtins.str] order: Order secrets by values in the given field.
                Available values: "name", "comment", "created", "modified", "status".
-        :param Sequence[_builtins.str] scopes: Only secrets with the given scopes will be returned.
-        :param _builtins.str search: Search secrets using a filter string, filtering across name and comment.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: Only secrets with the given scopes will be returned.
+        :param pulumi.Input[_builtins.str] search: Search secrets using a filter string, filtering across name and comment.
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "order", order)
@@ -111162,7 +111162,7 @@ class GetSecretsStoreSecretFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         Direction to sort objects.
         Available values: "asc", "desc".
@@ -111170,12 +111170,12 @@ class GetSecretsStoreSecretFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> _builtins.str:
+    def order(self) -> pulumi.Input[_builtins.str]:
         """
         Order secrets by values in the given field.
         Available values: "name", "comment", "created", "modified", "status".
@@ -111183,69 +111183,69 @@ class GetSecretsStoreSecretFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: _builtins.str):
+    def order(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter
-    def scopes(self) -> Optional[Sequence[_builtins.str]]:
+    def scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Only secrets with the given scopes will be returned.
         """
         return pulumi.get(self, "scopes")
 
     @scopes.setter
-    def scopes(self, value: Optional[Sequence[_builtins.str]]):
+    def scopes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "scopes", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Search secrets using a filter string, filtering across name and comment.
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
 
 class GetShareFilterArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     Direction to sort objects.
     Available values: "asc", "desc".
     """
-    order: _builtins.str
+    order: pulumi.Input[_builtins.str]
     """
     Order shares by values in the given field.
     Available values: "name", "created".
     """
-    include_tags_from: NotRequired[_builtins.str]
+    include_tags_from: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Include share tags in the response. `api` reads tags from the tag service; `mirror` reads a local, eventually consistent replica. If the tag lookup fails, the response omits `tags`.
     Available values: "api", "mirror".
     """
-    kind: NotRequired[_builtins.str]
+    kind: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter shares by kind.
     Available values: "sent", "received".
     """
-    resource_types: NotRequired[Sequence[_builtins.str]]
+    resource_types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filter share resources by resource_types.
     """
-    status: NotRequired[_builtins.str]
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter shares by status.
     Available values: "active", "deleting", "deleted".
     """
-    tags: NotRequired[Sequence[_builtins.str]]
+    tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filter shares by tag. Each value is either `key=value` (matches shares whose tags contain that key/value pair) or `key` alone (matches shares that have any value for that key). May be repeated; multiple `tag` parameters are ANDed together. Maximum 20 `tag` parameters per request.
     """
-    target_type: NotRequired[_builtins.str]
+    target_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter shares by target_type.
     Available values: "account", "organization".
@@ -111254,28 +111254,28 @@ class GetShareFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetShareFilterArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 order: _builtins.str,
-                 include_tags_from: Optional[_builtins.str] = None,
-                 kind: Optional[_builtins.str] = None,
-                 resource_types: Optional[Sequence[_builtins.str]] = None,
-                 status: Optional[_builtins.str] = None,
-                 tags: Optional[Sequence[_builtins.str]] = None,
-                 target_type: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[_builtins.str],
+                 order: pulumi.Input[_builtins.str],
+                 include_tags_from: pulumi.Input[Optional[_builtins.str]] = None,
+                 kind: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 target_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Direction to sort objects.
+        :param pulumi.Input[_builtins.str] direction: Direction to sort objects.
                Available values: "asc", "desc".
-        :param _builtins.str order: Order shares by values in the given field.
+        :param pulumi.Input[_builtins.str] order: Order shares by values in the given field.
                Available values: "name", "created".
-        :param _builtins.str include_tags_from: Include share tags in the response. `api` reads tags from the tag service; `mirror` reads a local, eventually consistent replica. If the tag lookup fails, the response omits `tags`.
+        :param pulumi.Input[_builtins.str] include_tags_from: Include share tags in the response. `api` reads tags from the tag service; `mirror` reads a local, eventually consistent replica. If the tag lookup fails, the response omits `tags`.
                Available values: "api", "mirror".
-        :param _builtins.str kind: Filter shares by kind.
+        :param pulumi.Input[_builtins.str] kind: Filter shares by kind.
                Available values: "sent", "received".
-        :param Sequence[_builtins.str] resource_types: Filter share resources by resource_types.
-        :param _builtins.str status: Filter shares by status.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_types: Filter share resources by resource_types.
+        :param pulumi.Input[_builtins.str] status: Filter shares by status.
                Available values: "active", "deleting", "deleted".
-        :param Sequence[_builtins.str] tags: Filter shares by tag. Each value is either `key=value` (matches shares whose tags contain that key/value pair) or `key` alone (matches shares that have any value for that key). May be repeated; multiple `tag` parameters are ANDed together. Maximum 20 `tag` parameters per request.
-        :param _builtins.str target_type: Filter shares by target_type.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: Filter shares by tag. Each value is either `key=value` (matches shares whose tags contain that key/value pair) or `key` alone (matches shares that have any value for that key). May be repeated; multiple `tag` parameters are ANDed together. Maximum 20 `tag` parameters per request.
+        :param pulumi.Input[_builtins.str] target_type: Filter shares by target_type.
                Available values: "account", "organization".
         """
         pulumi.set(__self__, "direction", direction)
@@ -111295,7 +111295,7 @@ class GetShareFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         Direction to sort objects.
         Available values: "asc", "desc".
@@ -111303,12 +111303,12 @@ class GetShareFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> _builtins.str:
+    def order(self) -> pulumi.Input[_builtins.str]:
         """
         Order shares by values in the given field.
         Available values: "name", "created".
@@ -111316,12 +111316,12 @@ class GetShareFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: _builtins.str):
+    def order(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter(name="includeTagsFrom")
-    def include_tags_from(self) -> Optional[_builtins.str]:
+    def include_tags_from(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Include share tags in the response. `api` reads tags from the tag service; `mirror` reads a local, eventually consistent replica. If the tag lookup fails, the response omits `tags`.
         Available values: "api", "mirror".
@@ -111329,12 +111329,12 @@ class GetShareFilterArgs:
         return pulumi.get(self, "include_tags_from")
 
     @include_tags_from.setter
-    def include_tags_from(self, value: Optional[_builtins.str]):
+    def include_tags_from(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "include_tags_from", value)
 
     @_builtins.property
     @pulumi.getter
-    def kind(self) -> Optional[_builtins.str]:
+    def kind(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter shares by kind.
         Available values: "sent", "received".
@@ -111342,24 +111342,24 @@ class GetShareFilterArgs:
         return pulumi.get(self, "kind")
 
     @kind.setter
-    def kind(self, value: Optional[_builtins.str]):
+    def kind(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "kind", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceTypes")
-    def resource_types(self) -> Optional[Sequence[_builtins.str]]:
+    def resource_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filter share resources by resource_types.
         """
         return pulumi.get(self, "resource_types")
 
     @resource_types.setter
-    def resource_types(self, value: Optional[Sequence[_builtins.str]]):
+    def resource_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "resource_types", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[_builtins.str]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter shares by status.
         Available values: "active", "deleting", "deleted".
@@ -111367,24 +111367,24 @@ class GetShareFilterArgs:
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[_builtins.str]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional[Sequence[_builtins.str]]:
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filter shares by tag. Each value is either `key=value` (matches shares whose tags contain that key/value pair) or `key` alone (matches shares that have any value for that key). May be repeated; multiple `tag` parameters are ANDed together. Maximum 20 `tag` parameters per request.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Optional[Sequence[_builtins.str]]):
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
 
     @_builtins.property
     @pulumi.getter(name="targetType")
-    def target_type(self) -> Optional[_builtins.str]:
+    def target_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter shares by target_type.
         Available values: "account", "organization".
@@ -111392,17 +111392,17 @@ class GetShareFilterArgs:
         return pulumi.get(self, "target_type")
 
     @target_type.setter
-    def target_type(self, value: Optional[_builtins.str]):
+    def target_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "target_type", value)
 
 
 class GetShareResourceFilterArgsDict(TypedDict):
-    resource_type: NotRequired[_builtins.str]
+    resource_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter share resources by resource_type.
     Available values: "custom-ruleset", "gateway-policy", "gateway-destination-ip", "gateway-block-page-settings", "gateway-extended-email-matching", "idp-federation-grant", "trust-grant".
     """
-    status: NotRequired[_builtins.str]
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter share resources by status.
     Available values: "active", "deleting", "deleted".
@@ -111411,12 +111411,12 @@ class GetShareResourceFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetShareResourceFilterArgs:
     def __init__(__self__, *,
-                 resource_type: Optional[_builtins.str] = None,
-                 status: Optional[_builtins.str] = None):
+                 resource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str resource_type: Filter share resources by resource_type.
+        :param pulumi.Input[_builtins.str] resource_type: Filter share resources by resource_type.
                Available values: "custom-ruleset", "gateway-policy", "gateway-destination-ip", "gateway-block-page-settings", "gateway-extended-email-matching", "idp-federation-grant", "trust-grant".
-        :param _builtins.str status: Filter share resources by status.
+        :param pulumi.Input[_builtins.str] status: Filter share resources by status.
                Available values: "active", "deleting", "deleted".
         """
         if resource_type is not None:
@@ -111426,7 +111426,7 @@ class GetShareResourceFilterArgs:
 
     @_builtins.property
     @pulumi.getter(name="resourceType")
-    def resource_type(self) -> Optional[_builtins.str]:
+    def resource_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter share resources by resource_type.
         Available values: "custom-ruleset", "gateway-policy", "gateway-destination-ip", "gateway-block-page-settings", "gateway-extended-email-matching", "idp-federation-grant", "trust-grant".
@@ -111434,12 +111434,12 @@ class GetShareResourceFilterArgs:
         return pulumi.get(self, "resource_type")
 
     @resource_type.setter
-    def resource_type(self, value: Optional[_builtins.str]):
+    def resource_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "resource_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[_builtins.str]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter share resources by status.
         Available values: "active", "deleting", "deleted".
@@ -111447,17 +111447,17 @@ class GetShareResourceFilterArgs:
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[_builtins.str]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
 
 class GetSpectrumApplicationFilterArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     Sets the direction by which results are ordered.
     Available values: "asc", "desc".
     """
-    order: _builtins.str
+    order: pulumi.Input[_builtins.str]
     """
     Application field by which results are ordered.
     Available values: "protocol", "app*id", "created*on", "modified_on", "dns".
@@ -111466,12 +111466,12 @@ class GetSpectrumApplicationFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetSpectrumApplicationFilterArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 order: _builtins.str):
+                 direction: pulumi.Input[_builtins.str],
+                 order: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str direction: Sets the direction by which results are ordered.
+        :param pulumi.Input[_builtins.str] direction: Sets the direction by which results are ordered.
                Available values: "asc", "desc".
-        :param _builtins.str order: Application field by which results are ordered.
+        :param pulumi.Input[_builtins.str] order: Application field by which results are ordered.
                Available values: "protocol", "app*id", "created*on", "modified_on", "dns".
         """
         pulumi.set(__self__, "direction", direction)
@@ -111479,7 +111479,7 @@ class GetSpectrumApplicationFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         Sets the direction by which results are ordered.
         Available values: "asc", "desc".
@@ -111487,12 +111487,12 @@ class GetSpectrumApplicationFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> _builtins.str:
+    def order(self) -> pulumi.Input[_builtins.str]:
         """
         Application field by which results are ordered.
         Available values: "protocol", "app*id", "created*on", "modified_on", "dns".
@@ -111500,33 +111500,33 @@ class GetSpectrumApplicationFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: _builtins.str):
+    def order(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order", value)
 
 
 class GetTokenValidationRulesFilterArgsDict(TypedDict):
-    action: NotRequired[_builtins.str]
+    action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Action to take on requests that match operations included in `selector` and fail `expression`.
     Available values: "log", "block".
     """
-    enabled: NotRequired[_builtins.bool]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Toggle rule on or off.
     """
-    host: NotRequired[_builtins.str]
+    host: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Select rules with this host in `include`.
     """
-    hostname: NotRequired[_builtins.str]
+    hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Select rules with this host in `include`.
     """
-    id: NotRequired[_builtins.str]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Select rules with these IDs.
     """
-    token_configurations: NotRequired[Sequence[_builtins.str]]
+    token_configurations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Select rules using any of these token configurations.
     """
@@ -111534,20 +111534,20 @@ class GetTokenValidationRulesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetTokenValidationRulesFilterArgs:
     def __init__(__self__, *,
-                 action: Optional[_builtins.str] = None,
-                 enabled: Optional[_builtins.bool] = None,
-                 host: Optional[_builtins.str] = None,
-                 hostname: Optional[_builtins.str] = None,
-                 id: Optional[_builtins.str] = None,
-                 token_configurations: Optional[Sequence[_builtins.str]] = None):
+                 action: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 host: pulumi.Input[Optional[_builtins.str]] = None,
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.str action: Action to take on requests that match operations included in `selector` and fail `expression`.
+        :param pulumi.Input[_builtins.str] action: Action to take on requests that match operations included in `selector` and fail `expression`.
                Available values: "log", "block".
-        :param _builtins.bool enabled: Toggle rule on or off.
-        :param _builtins.str host: Select rules with this host in `include`.
-        :param _builtins.str hostname: Select rules with this host in `include`.
-        :param _builtins.str id: Select rules with these IDs.
-        :param Sequence[_builtins.str] token_configurations: Select rules using any of these token configurations.
+        :param pulumi.Input[_builtins.bool] enabled: Toggle rule on or off.
+        :param pulumi.Input[_builtins.str] host: Select rules with this host in `include`.
+        :param pulumi.Input[_builtins.str] hostname: Select rules with this host in `include`.
+        :param pulumi.Input[_builtins.str] id: Select rules with these IDs.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] token_configurations: Select rules using any of these token configurations.
         """
         if action is not None:
             pulumi.set(__self__, "action", action)
@@ -111564,7 +111564,7 @@ class GetTokenValidationRulesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def action(self) -> Optional[_builtins.str]:
+    def action(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Action to take on requests that match operations included in `selector` and fail `expression`.
         Available values: "log", "block".
@@ -111572,83 +111572,83 @@ class GetTokenValidationRulesFilterArgs:
         return pulumi.get(self, "action")
 
     @action.setter
-    def action(self, value: Optional[_builtins.str]):
+    def action(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "action", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[_builtins.bool]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Toggle rule on or off.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[_builtins.bool]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def host(self) -> Optional[_builtins.str]:
+    def host(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Select rules with this host in `include`.
         """
         return pulumi.get(self, "host")
 
     @host.setter
-    def host(self, value: Optional[_builtins.str]):
+    def host(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "host", value)
 
     @_builtins.property
     @pulumi.getter
-    def hostname(self) -> Optional[_builtins.str]:
+    def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Select rules with this host in `include`.
         """
         return pulumi.get(self, "hostname")
 
     @hostname.setter
-    def hostname(self, value: Optional[_builtins.str]):
+    def hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "hostname", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Select rules with these IDs.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: Optional[_builtins.str]):
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter(name="tokenConfigurations")
-    def token_configurations(self) -> Optional[Sequence[_builtins.str]]:
+    def token_configurations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Select rules using any of these token configurations.
         """
         return pulumi.get(self, "token_configurations")
 
     @token_configurations.setter
-    def token_configurations(self, value: Optional[Sequence[_builtins.str]]):
+    def token_configurations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "token_configurations", value)
 
 
 class GetTurnstileWidgetFilterArgsDict(TypedDict):
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Direction to order widgets.
     Available values: "asc", "desc".
     """
-    filter: NotRequired[_builtins.str]
+    filter: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter widgets by field. The `name` field uses case-insensitive
     substring matching; `sitekey` uses exact matching.
     Format: `field:value`
     """
-    order: NotRequired[_builtins.str]
+    order: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Field to order widgets by.
     Available values: "id", "sitekey", "name", "created_on", "modified_on".
@@ -111657,16 +111657,16 @@ class GetTurnstileWidgetFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetTurnstileWidgetFilterArgs:
     def __init__(__self__, *,
-                 direction: Optional[_builtins.str] = None,
-                 filter: Optional[_builtins.str] = None,
-                 order: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 filter: pulumi.Input[Optional[_builtins.str]] = None,
+                 order: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Direction to order widgets.
+        :param pulumi.Input[_builtins.str] direction: Direction to order widgets.
                Available values: "asc", "desc".
-        :param _builtins.str filter: Filter widgets by field. The `name` field uses case-insensitive
+        :param pulumi.Input[_builtins.str] filter: Filter widgets by field. The `name` field uses case-insensitive
                substring matching; `sitekey` uses exact matching.
                Format: `field:value`
-        :param _builtins.str order: Field to order widgets by.
+        :param pulumi.Input[_builtins.str] order: Field to order widgets by.
                Available values: "id", "sitekey", "name", "created_on", "modified_on".
         """
         if direction is not None:
@@ -111678,7 +111678,7 @@ class GetTurnstileWidgetFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Direction to order widgets.
         Available values: "asc", "desc".
@@ -111686,12 +111686,12 @@ class GetTurnstileWidgetFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def filter(self) -> Optional[_builtins.str]:
+    def filter(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter widgets by field. The `name` field uses case-insensitive
         substring matching; `sitekey` uses exact matching.
@@ -111700,12 +111700,12 @@ class GetTurnstileWidgetFilterArgs:
         return pulumi.get(self, "filter")
 
     @filter.setter
-    def filter(self, value: Optional[_builtins.str]):
+    def filter(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "filter", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> Optional[_builtins.str]:
+    def order(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Field to order widgets by.
         Available values: "id", "sitekey", "name", "created_on", "modified_on".
@@ -111713,20 +111713,20 @@ class GetTurnstileWidgetFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: Optional[_builtins.str]):
+    def order(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order", value)
 
 
 class GetUserAgentBlockingRuleFilterArgsDict(TypedDict):
-    description: NotRequired[_builtins.str]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string to search for in the description of existing rules.
     """
-    paused: NotRequired[_builtins.bool]
+    paused: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When true, indicates that the rule is currently paused.
     """
-    user_agent: NotRequired[_builtins.str]
+    user_agent: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string to search for in the user agent values of existing rules.
     """
@@ -111734,13 +111734,13 @@ class GetUserAgentBlockingRuleFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetUserAgentBlockingRuleFilterArgs:
     def __init__(__self__, *,
-                 description: Optional[_builtins.str] = None,
-                 paused: Optional[_builtins.bool] = None,
-                 user_agent: Optional[_builtins.str] = None):
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 paused: pulumi.Input[Optional[_builtins.bool]] = None,
+                 user_agent: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str description: A string to search for in the description of existing rules.
-        :param _builtins.bool paused: When true, indicates that the rule is currently paused.
-        :param _builtins.str user_agent: A string to search for in the user agent values of existing rules.
+        :param pulumi.Input[_builtins.str] description: A string to search for in the description of existing rules.
+        :param pulumi.Input[_builtins.bool] paused: When true, indicates that the rule is currently paused.
+        :param pulumi.Input[_builtins.str] user_agent: A string to search for in the user agent values of existing rules.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -111751,56 +111751,56 @@ class GetUserAgentBlockingRuleFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string to search for in the description of existing rules.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[_builtins.str]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def paused(self) -> Optional[_builtins.bool]:
+    def paused(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When true, indicates that the rule is currently paused.
         """
         return pulumi.get(self, "paused")
 
     @paused.setter
-    def paused(self, value: Optional[_builtins.bool]):
+    def paused(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "paused", value)
 
     @_builtins.property
     @pulumi.getter(name="userAgent")
-    def user_agent(self) -> Optional[_builtins.str]:
+    def user_agent(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string to search for in the user agent values of existing rules.
         """
         return pulumi.get(self, "user_agent")
 
     @user_agent.setter
-    def user_agent(self, value: Optional[_builtins.str]):
+    def user_agent(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_agent", value)
 
 
 class GetUserGroupFilterArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     The sort order of returned user groups by name (ascending or descending).
     Available values: "asc", "desc".
     """
-    fuzzy_name: NotRequired[_builtins.str]
+    fuzzy_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string used for searching for user groups containing that substring.
     """
-    id: NotRequired[_builtins.str]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     ID of the user group to be fetched.
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the user group to be fetched.
     """
@@ -111808,16 +111808,16 @@ class GetUserGroupFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetUserGroupFilterArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 fuzzy_name: Optional[_builtins.str] = None,
-                 id: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[_builtins.str],
+                 fuzzy_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: The sort order of returned user groups by name (ascending or descending).
+        :param pulumi.Input[_builtins.str] direction: The sort order of returned user groups by name (ascending or descending).
                Available values: "asc", "desc".
-        :param _builtins.str fuzzy_name: A string used for searching for user groups containing that substring.
-        :param _builtins.str id: ID of the user group to be fetched.
-        :param _builtins.str name: Name of the user group to be fetched.
+        :param pulumi.Input[_builtins.str] fuzzy_name: A string used for searching for user groups containing that substring.
+        :param pulumi.Input[_builtins.str] id: ID of the user group to be fetched.
+        :param pulumi.Input[_builtins.str] name: Name of the user group to be fetched.
         """
         pulumi.set(__self__, "direction", direction)
         if fuzzy_name is not None:
@@ -111829,7 +111829,7 @@ class GetUserGroupFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         The sort order of returned user groups by name (ascending or descending).
         Available values: "asc", "desc".
@@ -111837,48 +111837,48 @@ class GetUserGroupFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter(name="fuzzyName")
-    def fuzzy_name(self) -> Optional[_builtins.str]:
+    def fuzzy_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string used for searching for user groups containing that substring.
         """
         return pulumi.get(self, "fuzzy_name")
 
     @fuzzy_name.setter
-    def fuzzy_name(self, value: Optional[_builtins.str]):
+    def fuzzy_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "fuzzy_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ID of the user group to be fetched.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: Optional[_builtins.str]):
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the user group to be fetched.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 class GetWebAnalyticsSiteFilterArgsDict(TypedDict):
-    order_by: NotRequired[_builtins.str]
+    order_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The property used to sort the list of results.
     Available values: "host", "created".
@@ -111887,9 +111887,9 @@ class GetWebAnalyticsSiteFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetWebAnalyticsSiteFilterArgs:
     def __init__(__self__, *,
-                 order_by: Optional[_builtins.str] = None):
+                 order_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str order_by: The property used to sort the list of results.
+        :param pulumi.Input[_builtins.str] order_by: The property used to sort the list of results.
                Available values: "host", "created".
         """
         if order_by is not None:
@@ -111897,7 +111897,7 @@ class GetWebAnalyticsSiteFilterArgs:
 
     @_builtins.property
     @pulumi.getter(name="orderBy")
-    def order_by(self) -> Optional[_builtins.str]:
+    def order_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The property used to sort the list of results.
         Available values: "host", "created".
@@ -111905,17 +111905,17 @@ class GetWebAnalyticsSiteFilterArgs:
         return pulumi.get(self, "order_by")
 
     @order_by.setter
-    def order_by(self, value: Optional[_builtins.str]):
+    def order_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order_by", value)
 
 
 class GetWorkerFilterArgsDict(TypedDict):
-    order: _builtins.str
+    order: pulumi.Input[_builtins.str]
     """
     Sort direction.
     Available values: "asc", "desc".
     """
-    order_by: _builtins.str
+    order_by: pulumi.Input[_builtins.str]
     """
     Property to sort results by.
     Available values: "deployed*on", "updated*on", "created_on", "name".
@@ -111924,12 +111924,12 @@ class GetWorkerFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetWorkerFilterArgs:
     def __init__(__self__, *,
-                 order: _builtins.str,
-                 order_by: _builtins.str):
+                 order: pulumi.Input[_builtins.str],
+                 order_by: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str order: Sort direction.
+        :param pulumi.Input[_builtins.str] order: Sort direction.
                Available values: "asc", "desc".
-        :param _builtins.str order_by: Property to sort results by.
+        :param pulumi.Input[_builtins.str] order_by: Property to sort results by.
                Available values: "deployed*on", "updated*on", "created_on", "name".
         """
         pulumi.set(__self__, "order", order)
@@ -111937,7 +111937,7 @@ class GetWorkerFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> _builtins.str:
+    def order(self) -> pulumi.Input[_builtins.str]:
         """
         Sort direction.
         Available values: "asc", "desc".
@@ -111945,12 +111945,12 @@ class GetWorkerFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: _builtins.str):
+    def order(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter(name="orderBy")
-    def order_by(self) -> _builtins.str:
+    def order_by(self) -> pulumi.Input[_builtins.str]:
         """
         Property to sort results by.
         Available values: "deployed*on", "updated*on", "created_on", "name".
@@ -111958,36 +111958,36 @@ class GetWorkerFilterArgs:
         return pulumi.get(self, "order_by")
 
     @order_by.setter
-    def order_by(self, value: _builtins.str):
+    def order_by(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order_by", value)
 
 
 class GetWorkersCustomDomainFilterArgsDict(TypedDict):
-    enabled: NotRequired[_builtins.bool]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether the configured hostname is routable for the domain.
     """
-    environment: NotRequired[_builtins.str]
+    environment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Worker environment associated with the domain.
     """
-    hostname: NotRequired[_builtins.str]
+    hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Hostname of the domain.
     """
-    previews_enabled: NotRequired[_builtins.bool]
+    previews_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether previews are routable for the domain.
     """
-    service: NotRequired[_builtins.str]
+    service: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the Worker associated with the domain.
     """
-    zone_id: NotRequired[_builtins.str]
+    zone_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     ID of the zone containing the domain hostname.
     """
-    zone_name: NotRequired[_builtins.str]
+    zone_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the zone containing the domain hostname.
     """
@@ -111995,21 +111995,21 @@ class GetWorkersCustomDomainFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetWorkersCustomDomainFilterArgs:
     def __init__(__self__, *,
-                 enabled: Optional[_builtins.bool] = None,
-                 environment: Optional[_builtins.str] = None,
-                 hostname: Optional[_builtins.str] = None,
-                 previews_enabled: Optional[_builtins.bool] = None,
-                 service: Optional[_builtins.str] = None,
-                 zone_id: Optional[_builtins.str] = None,
-                 zone_name: Optional[_builtins.str] = None):
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 environment: pulumi.Input[Optional[_builtins.str]] = None,
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 previews_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 service: pulumi.Input[Optional[_builtins.str]] = None,
+                 zone_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 zone_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool enabled: Whether the configured hostname is routable for the domain.
-        :param _builtins.str environment: Worker environment associated with the domain.
-        :param _builtins.str hostname: Hostname of the domain.
-        :param _builtins.bool previews_enabled: Whether previews are routable for the domain.
-        :param _builtins.str service: Name of the Worker associated with the domain.
-        :param _builtins.str zone_id: ID of the zone containing the domain hostname.
-        :param _builtins.str zone_name: Name of the zone containing the domain hostname.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the configured hostname is routable for the domain.
+        :param pulumi.Input[_builtins.str] environment: Worker environment associated with the domain.
+        :param pulumi.Input[_builtins.str] hostname: Hostname of the domain.
+        :param pulumi.Input[_builtins.bool] previews_enabled: Whether previews are routable for the domain.
+        :param pulumi.Input[_builtins.str] service: Name of the Worker associated with the domain.
+        :param pulumi.Input[_builtins.str] zone_id: ID of the zone containing the domain hostname.
+        :param pulumi.Input[_builtins.str] zone_name: Name of the zone containing the domain hostname.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -112028,96 +112028,96 @@ class GetWorkersCustomDomainFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[_builtins.bool]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the configured hostname is routable for the domain.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[_builtins.bool]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def environment(self) -> Optional[_builtins.str]:
+    def environment(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Worker environment associated with the domain.
         """
         return pulumi.get(self, "environment")
 
     @environment.setter
-    def environment(self, value: Optional[_builtins.str]):
+    def environment(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "environment", value)
 
     @_builtins.property
     @pulumi.getter
-    def hostname(self) -> Optional[_builtins.str]:
+    def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Hostname of the domain.
         """
         return pulumi.get(self, "hostname")
 
     @hostname.setter
-    def hostname(self, value: Optional[_builtins.str]):
+    def hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "hostname", value)
 
     @_builtins.property
     @pulumi.getter(name="previewsEnabled")
-    def previews_enabled(self) -> Optional[_builtins.bool]:
+    def previews_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether previews are routable for the domain.
         """
         return pulumi.get(self, "previews_enabled")
 
     @previews_enabled.setter
-    def previews_enabled(self, value: Optional[_builtins.bool]):
+    def previews_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "previews_enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def service(self) -> Optional[_builtins.str]:
+    def service(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the Worker associated with the domain.
         """
         return pulumi.get(self, "service")
 
     @service.setter
-    def service(self, value: Optional[_builtins.str]):
+    def service(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "service", value)
 
     @_builtins.property
     @pulumi.getter(name="zoneId")
-    def zone_id(self) -> Optional[_builtins.str]:
+    def zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ID of the zone containing the domain hostname.
         """
         return pulumi.get(self, "zone_id")
 
     @zone_id.setter
-    def zone_id(self, value: Optional[_builtins.str]):
+    def zone_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "zone_id", value)
 
     @_builtins.property
     @pulumi.getter(name="zoneName")
-    def zone_name(self) -> Optional[_builtins.str]:
+    def zone_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the zone containing the domain hostname.
         """
         return pulumi.get(self, "zone_name")
 
     @zone_name.setter
-    def zone_name(self, value: Optional[_builtins.str]):
+    def zone_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "zone_name", value)
 
 
 class GetWorkersKvNamespaceFilterArgsDict(TypedDict):
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Sort namespaces in ascending (`asc`) or descending (`desc`) order.
     Available values: "asc", "desc".
     """
-    order: NotRequired[_builtins.str]
+    order: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Namespace field to sort by (`id` or `title`).
     Available values: "id", "title".
@@ -112126,12 +112126,12 @@ class GetWorkersKvNamespaceFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetWorkersKvNamespaceFilterArgs:
     def __init__(__self__, *,
-                 direction: Optional[_builtins.str] = None,
-                 order: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 order: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Sort namespaces in ascending (`asc`) or descending (`desc`) order.
+        :param pulumi.Input[_builtins.str] direction: Sort namespaces in ascending (`asc`) or descending (`desc`) order.
                Available values: "asc", "desc".
-        :param _builtins.str order: Namespace field to sort by (`id` or `title`).
+        :param pulumi.Input[_builtins.str] order: Namespace field to sort by (`id` or `title`).
                Available values: "id", "title".
         """
         if direction is not None:
@@ -112141,7 +112141,7 @@ class GetWorkersKvNamespaceFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Sort namespaces in ascending (`asc`) or descending (`desc`) order.
         Available values: "asc", "desc".
@@ -112149,12 +112149,12 @@ class GetWorkersKvNamespaceFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> Optional[_builtins.str]:
+    def order(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Namespace field to sort by (`id` or `title`).
         Available values: "id", "title".
@@ -112162,12 +112162,12 @@ class GetWorkersKvNamespaceFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: Optional[_builtins.str]):
+    def order(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order", value)
 
 
 class GetWorkersScriptFilterArgsDict(TypedDict):
-    tags: NotRequired[_builtins.str]
+    tags: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter scripts by tags. Format: comma-separated list of tag:allowed pairs where allowed is 'yes' or 'no'.
     """
@@ -112175,28 +112175,28 @@ class GetWorkersScriptFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetWorkersScriptFilterArgs:
     def __init__(__self__, *,
-                 tags: Optional[_builtins.str] = None):
+                 tags: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str tags: Filter scripts by tags. Format: comma-separated list of tag:allowed pairs where allowed is 'yes' or 'no'.
+        :param pulumi.Input[_builtins.str] tags: Filter scripts by tags. Format: comma-separated list of tag:allowed pairs where allowed is 'yes' or 'no'.
         """
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional[_builtins.str]:
+    def tags(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter scripts by tags. Format: comma-separated list of tag:allowed pairs where allowed is 'yes' or 'no'.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Optional[_builtins.str]):
+    def tags(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "tags", value)
 
 
 class GetWorkflowFilterArgsDict(TypedDict):
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Allows filtering workflows` name.
     """
@@ -112204,28 +112204,28 @@ class GetWorkflowFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetWorkflowFilterArgs:
     def __init__(__self__, *,
-                 search: Optional[_builtins.str] = None):
+                 search: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str search: Allows filtering workflows` name.
+        :param pulumi.Input[_builtins.str] search: Allows filtering workflows` name.
         """
         if search is not None:
             pulumi.set(__self__, "search", search)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Allows filtering workflows` name.
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
 
 class GetZeroTrustAccessAiControlsMcpPortalFilterArgsDict(TypedDict):
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Search by id, name, hostname
     """
@@ -112233,28 +112233,28 @@ class GetZeroTrustAccessAiControlsMcpPortalFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustAccessAiControlsMcpPortalFilterArgs:
     def __init__(__self__, *,
-                 search: Optional[_builtins.str] = None):
+                 search: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str search: Search by id, name, hostname
+        :param pulumi.Input[_builtins.str] search: Search by id, name, hostname
         """
         if search is not None:
             pulumi.set(__self__, "search", search)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Search by id, name, hostname
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
 
 class GetZeroTrustAccessAiControlsMcpServerFilterArgsDict(TypedDict):
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Search by id, name
     """
@@ -112262,44 +112262,44 @@ class GetZeroTrustAccessAiControlsMcpServerFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustAccessAiControlsMcpServerFilterArgs:
     def __init__(__self__, *,
-                 search: Optional[_builtins.str] = None):
+                 search: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str search: Search by id, name
+        :param pulumi.Input[_builtins.str] search: Search by id, name
         """
         if search is not None:
             pulumi.set(__self__, "search", search)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Search by id, name
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
 
 class GetZeroTrustAccessApplicationFilterArgsDict(TypedDict):
-    aud: NotRequired[_builtins.str]
+    aud: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The aud of the app.
     """
-    domain: NotRequired[_builtins.str]
+    domain: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The domain of the app.
     """
-    exact: NotRequired[_builtins.bool]
+    exact: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     True for only exact string matches against passed name/domain query parameters.
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the app.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Search for apps by other listed query parameters.
     """
@@ -112307,17 +112307,17 @@ class GetZeroTrustAccessApplicationFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustAccessApplicationFilterArgs:
     def __init__(__self__, *,
-                 aud: Optional[_builtins.str] = None,
-                 domain: Optional[_builtins.str] = None,
-                 exact: Optional[_builtins.bool] = None,
-                 name: Optional[_builtins.str] = None,
-                 search: Optional[_builtins.str] = None):
+                 aud: pulumi.Input[Optional[_builtins.str]] = None,
+                 domain: pulumi.Input[Optional[_builtins.str]] = None,
+                 exact: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str aud: The aud of the app.
-        :param _builtins.str domain: The domain of the app.
-        :param _builtins.bool exact: True for only exact string matches against passed name/domain query parameters.
-        :param _builtins.str name: The name of the app.
-        :param _builtins.str search: Search for apps by other listed query parameters.
+        :param pulumi.Input[_builtins.str] aud: The aud of the app.
+        :param pulumi.Input[_builtins.str] domain: The domain of the app.
+        :param pulumi.Input[_builtins.bool] exact: True for only exact string matches against passed name/domain query parameters.
+        :param pulumi.Input[_builtins.str] name: The name of the app.
+        :param pulumi.Input[_builtins.str] search: Search for apps by other listed query parameters.
         """
         if aud is not None:
             pulumi.set(__self__, "aud", aud)
@@ -112332,71 +112332,71 @@ class GetZeroTrustAccessApplicationFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def aud(self) -> Optional[_builtins.str]:
+    def aud(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The aud of the app.
         """
         return pulumi.get(self, "aud")
 
     @aud.setter
-    def aud(self, value: Optional[_builtins.str]):
+    def aud(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "aud", value)
 
     @_builtins.property
     @pulumi.getter
-    def domain(self) -> Optional[_builtins.str]:
+    def domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The domain of the app.
         """
         return pulumi.get(self, "domain")
 
     @domain.setter
-    def domain(self, value: Optional[_builtins.str]):
+    def domain(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "domain", value)
 
     @_builtins.property
     @pulumi.getter
-    def exact(self) -> Optional[_builtins.bool]:
+    def exact(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         True for only exact string matches against passed name/domain query parameters.
         """
         return pulumi.get(self, "exact")
 
     @exact.setter
-    def exact(self, value: Optional[_builtins.bool]):
+    def exact(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "exact", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the app.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Search for apps by other listed query parameters.
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
 
 class GetZeroTrustAccessGroupFilterArgsDict(TypedDict):
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the group.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Search for groups by other listed query parameters.
     """
@@ -112404,11 +112404,11 @@ class GetZeroTrustAccessGroupFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustAccessGroupFilterArgs:
     def __init__(__self__, *,
-                 name: Optional[_builtins.str] = None,
-                 search: Optional[_builtins.str] = None):
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the group.
-        :param _builtins.str search: Search for groups by other listed query parameters.
+        :param pulumi.Input[_builtins.str] name: The name of the group.
+        :param pulumi.Input[_builtins.str] search: Search for groups by other listed query parameters.
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
@@ -112417,31 +112417,31 @@ class GetZeroTrustAccessGroupFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the group.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Search for groups by other listed query parameters.
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
 
 class GetZeroTrustAccessIdentityProviderFilterArgsDict(TypedDict):
-    scim_enabled: NotRequired[_builtins.str]
+    scim_enabled: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Indicates to Access to only retrieve identity providers that have the System for Cross-Domain Identity Management (SCIM) enabled.
     """
@@ -112449,112 +112449,112 @@ class GetZeroTrustAccessIdentityProviderFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustAccessIdentityProviderFilterArgs:
     def __init__(__self__, *,
-                 scim_enabled: Optional[_builtins.str] = None):
+                 scim_enabled: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str scim_enabled: Indicates to Access to only retrieve identity providers that have the System for Cross-Domain Identity Management (SCIM) enabled.
+        :param pulumi.Input[_builtins.str] scim_enabled: Indicates to Access to only retrieve identity providers that have the System for Cross-Domain Identity Management (SCIM) enabled.
         """
         if scim_enabled is not None:
             pulumi.set(__self__, "scim_enabled", scim_enabled)
 
     @_builtins.property
     @pulumi.getter(name="scimEnabled")
-    def scim_enabled(self) -> Optional[_builtins.str]:
+    def scim_enabled(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Indicates to Access to only retrieve identity providers that have the System for Cross-Domain Identity Management (SCIM) enabled.
         """
         return pulumi.get(self, "scim_enabled")
 
     @scim_enabled.setter
-    def scim_enabled(self, value: Optional[_builtins.str]):
+    def scim_enabled(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "scim_enabled", value)
 
 
 class GetZeroTrustAccessInfrastructureTargetFilterArgsDict(TypedDict):
-    created_after: NotRequired[_builtins.str]
+    created_after: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Date and time at which the target was created after (inclusive)
     """
-    created_before: NotRequired[_builtins.str]
+    created_before: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Date and time at which the target was created before (inclusive)
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sorting direction.
     Available values: "asc", "desc".
     """
-    hostname: NotRequired[_builtins.str]
+    hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Hostname of a target
     """
-    hostname_contains: NotRequired[_builtins.str]
+    hostname_contains: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Partial match to the hostname of a target
     """
-    ip_like: NotRequired[_builtins.str]
+    ip_like: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filters for targets whose IP addresses look like the specified string.
     Supports `*` as a wildcard character
     """
-    ip_v4: NotRequired[_builtins.str]
+    ip_v4: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     IPv4 address of the target
     """
-    ip_v6: NotRequired[_builtins.str]
+    ip_v6: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     IPv6 address of the target
     """
-    ips: NotRequired[Sequence[_builtins.str]]
+    ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filters for targets that have any of the following IP addresses. Specify
     `ips` multiple times in query parameter to build list of candidates.
     """
-    ipv4_end: NotRequired[_builtins.str]
+    ipv4_end: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Defines an IPv4 filter range's ending value (inclusive). Requires
     `ipv4_start` to be specified as well.
     """
-    ipv4_start: NotRequired[_builtins.str]
+    ipv4_start: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Defines an IPv4 filter range's starting value (inclusive). Requires
     `ipv4_end` to be specified as well.
     """
-    ipv6_end: NotRequired[_builtins.str]
+    ipv6_end: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Defines an IPv6 filter range's ending value (inclusive). Requires
     `ipv6_start` to be specified as well.
     """
-    ipv6_start: NotRequired[_builtins.str]
+    ipv6_start: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Defines an IPv6 filter range's starting value (inclusive). Requires
     `ipv6_end` to be specified as well.
     """
-    modified_after: NotRequired[_builtins.str]
+    modified_after: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Date and time at which the target was modified after (inclusive)
     """
-    modified_before: NotRequired[_builtins.str]
+    modified_before: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Date and time at which the target was modified before (inclusive)
     """
-    order: NotRequired[_builtins.str]
+    order: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The field to sort by.
     Available values: "hostname", "created_at".
     """
-    tags: NotRequired[Sequence[_builtins.str]]
+    tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filter by tag key:value pairs. Multiple `tag` params are AND'd.
     Format: `tag=key:value` (e.g., `tag=environment:production`).
     Key and value must both be non-empty; `tag=:value` and `tag=key:` return 400.
     """
-    target_ids: NotRequired[Sequence[_builtins.str]]
+    target_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filters for targets that have any of the following UUIDs. Specify
     `target_ids` multiple times in query parameter to build list of
     candidates.
     """
-    virtual_network_id: NotRequired[_builtins.str]
+    virtual_network_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Private virtual network identifier of the target
     """
@@ -112562,57 +112562,57 @@ class GetZeroTrustAccessInfrastructureTargetFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustAccessInfrastructureTargetFilterArgs:
     def __init__(__self__, *,
-                 created_after: Optional[_builtins.str] = None,
-                 created_before: Optional[_builtins.str] = None,
-                 direction: Optional[_builtins.str] = None,
-                 hostname: Optional[_builtins.str] = None,
-                 hostname_contains: Optional[_builtins.str] = None,
-                 ip_like: Optional[_builtins.str] = None,
-                 ip_v4: Optional[_builtins.str] = None,
-                 ip_v6: Optional[_builtins.str] = None,
-                 ips: Optional[Sequence[_builtins.str]] = None,
-                 ipv4_end: Optional[_builtins.str] = None,
-                 ipv4_start: Optional[_builtins.str] = None,
-                 ipv6_end: Optional[_builtins.str] = None,
-                 ipv6_start: Optional[_builtins.str] = None,
-                 modified_after: Optional[_builtins.str] = None,
-                 modified_before: Optional[_builtins.str] = None,
-                 order: Optional[_builtins.str] = None,
-                 tags: Optional[Sequence[_builtins.str]] = None,
-                 target_ids: Optional[Sequence[_builtins.str]] = None,
-                 virtual_network_id: Optional[_builtins.str] = None):
+                 created_after: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_before: pulumi.Input[Optional[_builtins.str]] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 hostname_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                 ip_like: pulumi.Input[Optional[_builtins.str]] = None,
+                 ip_v4: pulumi.Input[Optional[_builtins.str]] = None,
+                 ip_v6: pulumi.Input[Optional[_builtins.str]] = None,
+                 ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 ipv4_end: pulumi.Input[Optional[_builtins.str]] = None,
+                 ipv4_start: pulumi.Input[Optional[_builtins.str]] = None,
+                 ipv6_end: pulumi.Input[Optional[_builtins.str]] = None,
+                 ipv6_start: pulumi.Input[Optional[_builtins.str]] = None,
+                 modified_after: pulumi.Input[Optional[_builtins.str]] = None,
+                 modified_before: pulumi.Input[Optional[_builtins.str]] = None,
+                 order: pulumi.Input[Optional[_builtins.str]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 target_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 virtual_network_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_after: Date and time at which the target was created after (inclusive)
-        :param _builtins.str created_before: Date and time at which the target was created before (inclusive)
-        :param _builtins.str direction: The sorting direction.
+        :param pulumi.Input[_builtins.str] created_after: Date and time at which the target was created after (inclusive)
+        :param pulumi.Input[_builtins.str] created_before: Date and time at which the target was created before (inclusive)
+        :param pulumi.Input[_builtins.str] direction: The sorting direction.
                Available values: "asc", "desc".
-        :param _builtins.str hostname: Hostname of a target
-        :param _builtins.str hostname_contains: Partial match to the hostname of a target
-        :param _builtins.str ip_like: Filters for targets whose IP addresses look like the specified string.
+        :param pulumi.Input[_builtins.str] hostname: Hostname of a target
+        :param pulumi.Input[_builtins.str] hostname_contains: Partial match to the hostname of a target
+        :param pulumi.Input[_builtins.str] ip_like: Filters for targets whose IP addresses look like the specified string.
                Supports `*` as a wildcard character
-        :param _builtins.str ip_v4: IPv4 address of the target
-        :param _builtins.str ip_v6: IPv6 address of the target
-        :param Sequence[_builtins.str] ips: Filters for targets that have any of the following IP addresses. Specify
+        :param pulumi.Input[_builtins.str] ip_v4: IPv4 address of the target
+        :param pulumi.Input[_builtins.str] ip_v6: IPv6 address of the target
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ips: Filters for targets that have any of the following IP addresses. Specify
                `ips` multiple times in query parameter to build list of candidates.
-        :param _builtins.str ipv4_end: Defines an IPv4 filter range's ending value (inclusive). Requires
+        :param pulumi.Input[_builtins.str] ipv4_end: Defines an IPv4 filter range's ending value (inclusive). Requires
                `ipv4_start` to be specified as well.
-        :param _builtins.str ipv4_start: Defines an IPv4 filter range's starting value (inclusive). Requires
+        :param pulumi.Input[_builtins.str] ipv4_start: Defines an IPv4 filter range's starting value (inclusive). Requires
                `ipv4_end` to be specified as well.
-        :param _builtins.str ipv6_end: Defines an IPv6 filter range's ending value (inclusive). Requires
+        :param pulumi.Input[_builtins.str] ipv6_end: Defines an IPv6 filter range's ending value (inclusive). Requires
                `ipv6_start` to be specified as well.
-        :param _builtins.str ipv6_start: Defines an IPv6 filter range's starting value (inclusive). Requires
+        :param pulumi.Input[_builtins.str] ipv6_start: Defines an IPv6 filter range's starting value (inclusive). Requires
                `ipv6_end` to be specified as well.
-        :param _builtins.str modified_after: Date and time at which the target was modified after (inclusive)
-        :param _builtins.str modified_before: Date and time at which the target was modified before (inclusive)
-        :param _builtins.str order: The field to sort by.
+        :param pulumi.Input[_builtins.str] modified_after: Date and time at which the target was modified after (inclusive)
+        :param pulumi.Input[_builtins.str] modified_before: Date and time at which the target was modified before (inclusive)
+        :param pulumi.Input[_builtins.str] order: The field to sort by.
                Available values: "hostname", "created_at".
-        :param Sequence[_builtins.str] tags: Filter by tag key:value pairs. Multiple `tag` params are AND'd.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: Filter by tag key:value pairs. Multiple `tag` params are AND'd.
                Format: `tag=key:value` (e.g., `tag=environment:production`).
                Key and value must both be non-empty; `tag=:value` and `tag=key:` return 400.
-        :param Sequence[_builtins.str] target_ids: Filters for targets that have any of the following UUIDs. Specify
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] target_ids: Filters for targets that have any of the following UUIDs. Specify
                `target_ids` multiple times in query parameter to build list of
                candidates.
-        :param _builtins.str virtual_network_id: Private virtual network identifier of the target
+        :param pulumi.Input[_builtins.str] virtual_network_id: Private virtual network identifier of the target
         """
         if created_after is not None:
             pulumi.set(__self__, "created_after", created_after)
@@ -112655,31 +112655,31 @@ class GetZeroTrustAccessInfrastructureTargetFilterArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAfter")
-    def created_after(self) -> Optional[_builtins.str]:
+    def created_after(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Date and time at which the target was created after (inclusive)
         """
         return pulumi.get(self, "created_after")
 
     @created_after.setter
-    def created_after(self, value: Optional[_builtins.str]):
+    def created_after(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_after", value)
 
     @_builtins.property
     @pulumi.getter(name="createdBefore")
-    def created_before(self) -> Optional[_builtins.str]:
+    def created_before(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Date and time at which the target was created before (inclusive)
         """
         return pulumi.get(self, "created_before")
 
     @created_before.setter
-    def created_before(self, value: Optional[_builtins.str]):
+    def created_before(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_before", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sorting direction.
         Available values: "asc", "desc".
@@ -112687,36 +112687,36 @@ class GetZeroTrustAccessInfrastructureTargetFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def hostname(self) -> Optional[_builtins.str]:
+    def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Hostname of a target
         """
         return pulumi.get(self, "hostname")
 
     @hostname.setter
-    def hostname(self, value: Optional[_builtins.str]):
+    def hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "hostname", value)
 
     @_builtins.property
     @pulumi.getter(name="hostnameContains")
-    def hostname_contains(self) -> Optional[_builtins.str]:
+    def hostname_contains(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Partial match to the hostname of a target
         """
         return pulumi.get(self, "hostname_contains")
 
     @hostname_contains.setter
-    def hostname_contains(self, value: Optional[_builtins.str]):
+    def hostname_contains(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "hostname_contains", value)
 
     @_builtins.property
     @pulumi.getter(name="ipLike")
-    def ip_like(self) -> Optional[_builtins.str]:
+    def ip_like(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filters for targets whose IP addresses look like the specified string.
         Supports `*` as a wildcard character
@@ -112724,36 +112724,36 @@ class GetZeroTrustAccessInfrastructureTargetFilterArgs:
         return pulumi.get(self, "ip_like")
 
     @ip_like.setter
-    def ip_like(self, value: Optional[_builtins.str]):
+    def ip_like(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ip_like", value)
 
     @_builtins.property
     @pulumi.getter(name="ipV4")
-    def ip_v4(self) -> Optional[_builtins.str]:
+    def ip_v4(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         IPv4 address of the target
         """
         return pulumi.get(self, "ip_v4")
 
     @ip_v4.setter
-    def ip_v4(self, value: Optional[_builtins.str]):
+    def ip_v4(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ip_v4", value)
 
     @_builtins.property
     @pulumi.getter(name="ipV6")
-    def ip_v6(self) -> Optional[_builtins.str]:
+    def ip_v6(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         IPv6 address of the target
         """
         return pulumi.get(self, "ip_v6")
 
     @ip_v6.setter
-    def ip_v6(self, value: Optional[_builtins.str]):
+    def ip_v6(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ip_v6", value)
 
     @_builtins.property
     @pulumi.getter
-    def ips(self) -> Optional[Sequence[_builtins.str]]:
+    def ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filters for targets that have any of the following IP addresses. Specify
         `ips` multiple times in query parameter to build list of candidates.
@@ -112761,12 +112761,12 @@ class GetZeroTrustAccessInfrastructureTargetFilterArgs:
         return pulumi.get(self, "ips")
 
     @ips.setter
-    def ips(self, value: Optional[Sequence[_builtins.str]]):
+    def ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "ips", value)
 
     @_builtins.property
     @pulumi.getter(name="ipv4End")
-    def ipv4_end(self) -> Optional[_builtins.str]:
+    def ipv4_end(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Defines an IPv4 filter range's ending value (inclusive). Requires
         `ipv4_start` to be specified as well.
@@ -112774,12 +112774,12 @@ class GetZeroTrustAccessInfrastructureTargetFilterArgs:
         return pulumi.get(self, "ipv4_end")
 
     @ipv4_end.setter
-    def ipv4_end(self, value: Optional[_builtins.str]):
+    def ipv4_end(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ipv4_end", value)
 
     @_builtins.property
     @pulumi.getter(name="ipv4Start")
-    def ipv4_start(self) -> Optional[_builtins.str]:
+    def ipv4_start(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Defines an IPv4 filter range's starting value (inclusive). Requires
         `ipv4_end` to be specified as well.
@@ -112787,12 +112787,12 @@ class GetZeroTrustAccessInfrastructureTargetFilterArgs:
         return pulumi.get(self, "ipv4_start")
 
     @ipv4_start.setter
-    def ipv4_start(self, value: Optional[_builtins.str]):
+    def ipv4_start(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ipv4_start", value)
 
     @_builtins.property
     @pulumi.getter(name="ipv6End")
-    def ipv6_end(self) -> Optional[_builtins.str]:
+    def ipv6_end(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Defines an IPv6 filter range's ending value (inclusive). Requires
         `ipv6_start` to be specified as well.
@@ -112800,12 +112800,12 @@ class GetZeroTrustAccessInfrastructureTargetFilterArgs:
         return pulumi.get(self, "ipv6_end")
 
     @ipv6_end.setter
-    def ipv6_end(self, value: Optional[_builtins.str]):
+    def ipv6_end(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ipv6_end", value)
 
     @_builtins.property
     @pulumi.getter(name="ipv6Start")
-    def ipv6_start(self) -> Optional[_builtins.str]:
+    def ipv6_start(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Defines an IPv6 filter range's starting value (inclusive). Requires
         `ipv6_end` to be specified as well.
@@ -112813,36 +112813,36 @@ class GetZeroTrustAccessInfrastructureTargetFilterArgs:
         return pulumi.get(self, "ipv6_start")
 
     @ipv6_start.setter
-    def ipv6_start(self, value: Optional[_builtins.str]):
+    def ipv6_start(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ipv6_start", value)
 
     @_builtins.property
     @pulumi.getter(name="modifiedAfter")
-    def modified_after(self) -> Optional[_builtins.str]:
+    def modified_after(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Date and time at which the target was modified after (inclusive)
         """
         return pulumi.get(self, "modified_after")
 
     @modified_after.setter
-    def modified_after(self, value: Optional[_builtins.str]):
+    def modified_after(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "modified_after", value)
 
     @_builtins.property
     @pulumi.getter(name="modifiedBefore")
-    def modified_before(self) -> Optional[_builtins.str]:
+    def modified_before(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Date and time at which the target was modified before (inclusive)
         """
         return pulumi.get(self, "modified_before")
 
     @modified_before.setter
-    def modified_before(self, value: Optional[_builtins.str]):
+    def modified_before(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "modified_before", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> Optional[_builtins.str]:
+    def order(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The field to sort by.
         Available values: "hostname", "created_at".
@@ -112850,12 +112850,12 @@ class GetZeroTrustAccessInfrastructureTargetFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: Optional[_builtins.str]):
+    def order(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional[Sequence[_builtins.str]]:
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filter by tag key:value pairs. Multiple `tag` params are AND'd.
         Format: `tag=key:value` (e.g., `tag=environment:production`).
@@ -112864,12 +112864,12 @@ class GetZeroTrustAccessInfrastructureTargetFilterArgs:
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Optional[Sequence[_builtins.str]]):
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
 
     @_builtins.property
     @pulumi.getter(name="targetIds")
-    def target_ids(self) -> Optional[Sequence[_builtins.str]]:
+    def target_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filters for targets that have any of the following UUIDs. Specify
         `target_ids` multiple times in query parameter to build list of
@@ -112878,28 +112878,28 @@ class GetZeroTrustAccessInfrastructureTargetFilterArgs:
         return pulumi.get(self, "target_ids")
 
     @target_ids.setter
-    def target_ids(self, value: Optional[Sequence[_builtins.str]]):
+    def target_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "target_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="virtualNetworkId")
-    def virtual_network_id(self) -> Optional[_builtins.str]:
+    def virtual_network_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Private virtual network identifier of the target
         """
         return pulumi.get(self, "virtual_network_id")
 
     @virtual_network_id.setter
-    def virtual_network_id(self, value: Optional[_builtins.str]):
+    def virtual_network_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "virtual_network_id", value)
 
 
 class GetZeroTrustAccessServiceTokenFilterArgsDict(TypedDict):
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the service token.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Search for service tokens by other listed query parameters.
     """
@@ -112907,11 +112907,11 @@ class GetZeroTrustAccessServiceTokenFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustAccessServiceTokenFilterArgs:
     def __init__(__self__, *,
-                 name: Optional[_builtins.str] = None,
-                 search: Optional[_builtins.str] = None):
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the service token.
-        :param _builtins.str search: Search for service tokens by other listed query parameters.
+        :param pulumi.Input[_builtins.str] name: The name of the service token.
+        :param pulumi.Input[_builtins.str] search: Search for service tokens by other listed query parameters.
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
@@ -112920,45 +112920,45 @@ class GetZeroTrustAccessServiceTokenFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the service token.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Search for service tokens by other listed query parameters.
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
 
 class GetZeroTrustCasbFindingTypeFilterArgsDict(TypedDict):
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Sort direction for the primary field. Defaults to 'desc'.
     Ties are resolved by case-insensitive name, then ID, both ascending regardless of direction.
     Available values: "asc", "desc".
     """
-    max_updated_at: NotRequired[_builtins.str]
+    max_updated_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Return only finding types updated at or before this RFC 3339 timestamp (inclusive).
     """
-    min_updated_at: NotRequired[_builtins.str]
+    min_updated_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Return only finding types updated at or after this RFC 3339 timestamp (inclusive).
     """
-    order: NotRequired[_builtins.str]
+    order: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Field to sort by (case-insensitive). Defaults to 'created'.
     Name and vendor sorting is case-insensitive; vendor uses friendly provider names.
@@ -112966,27 +112966,27 @@ class GetZeroTrustCasbFindingTypeFilterArgsDict(TypedDict):
     severity Low, Medium, High, Critical.
     Available values: "created", "updated", "match_count", "name", "vendor", "type", "origin", "severity".
     """
-    origins: NotRequired[Sequence[_builtins.str]]
+    origins: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filter finding types by origin. Supports multiple comma-separated, case-insensitive values.
     """
-    quarantined: NotRequired[_builtins.bool]
+    quarantined: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When true, return only quarantined finding types; when false, return only non-quarantined finding types. Omit to return both.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter finding types by name or ID (case-insensitive substring match).
     """
-    severities: NotRequired[Sequence[_builtins.str]]
+    severities: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filter finding types by severity. Supports multiple comma-separated, case-insensitive values.
     """
-    types: NotRequired[Sequence[_builtins.str]]
+    types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filter finding types by category type. Supports multiple comma-separated, case-insensitive values.
     """
-    vendors: NotRequired[Sequence[_builtins.str]]
+    vendors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filter finding types by vendor. Supports multiple comma-separated values. Each value may be either the vendor enum (GOOGLE_WORKSPACE) or the friendly name returned by the read routes (Google Workspace).
     """
@@ -112994,33 +112994,33 @@ class GetZeroTrustCasbFindingTypeFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustCasbFindingTypeFilterArgs:
     def __init__(__self__, *,
-                 direction: Optional[_builtins.str] = None,
-                 max_updated_at: Optional[_builtins.str] = None,
-                 min_updated_at: Optional[_builtins.str] = None,
-                 order: Optional[_builtins.str] = None,
-                 origins: Optional[Sequence[_builtins.str]] = None,
-                 quarantined: Optional[_builtins.bool] = None,
-                 search: Optional[_builtins.str] = None,
-                 severities: Optional[Sequence[_builtins.str]] = None,
-                 types: Optional[Sequence[_builtins.str]] = None,
-                 vendors: Optional[Sequence[_builtins.str]] = None):
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 max_updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 min_updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 order: pulumi.Input[Optional[_builtins.str]] = None,
+                 origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 quarantined: pulumi.Input[Optional[_builtins.bool]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None,
+                 severities: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 vendors: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.str direction: Sort direction for the primary field. Defaults to 'desc'.
+        :param pulumi.Input[_builtins.str] direction: Sort direction for the primary field. Defaults to 'desc'.
                Ties are resolved by case-insensitive name, then ID, both ascending regardless of direction.
                Available values: "asc", "desc".
-        :param _builtins.str max_updated_at: Return only finding types updated at or before this RFC 3339 timestamp (inclusive).
-        :param _builtins.str min_updated_at: Return only finding types updated at or after this RFC 3339 timestamp (inclusive).
-        :param _builtins.str order: Field to sort by (case-insensitive). Defaults to 'created'.
+        :param pulumi.Input[_builtins.str] max_updated_at: Return only finding types updated at or before this RFC 3339 timestamp (inclusive).
+        :param pulumi.Input[_builtins.str] min_updated_at: Return only finding types updated at or after this RFC 3339 timestamp (inclusive).
+        :param pulumi.Input[_builtins.str] order: Field to sort by (case-insensitive). Defaults to 'created'.
                Name and vendor sorting is case-insensitive; vendor uses friendly provider names.
                Ascending order: type Content then Posture; origin custom then system;
                severity Low, Medium, High, Critical.
                Available values: "created", "updated", "match_count", "name", "vendor", "type", "origin", "severity".
-        :param Sequence[_builtins.str] origins: Filter finding types by origin. Supports multiple comma-separated, case-insensitive values.
-        :param _builtins.bool quarantined: When true, return only quarantined finding types; when false, return only non-quarantined finding types. Omit to return both.
-        :param _builtins.str search: Filter finding types by name or ID (case-insensitive substring match).
-        :param Sequence[_builtins.str] severities: Filter finding types by severity. Supports multiple comma-separated, case-insensitive values.
-        :param Sequence[_builtins.str] types: Filter finding types by category type. Supports multiple comma-separated, case-insensitive values.
-        :param Sequence[_builtins.str] vendors: Filter finding types by vendor. Supports multiple comma-separated values. Each value may be either the vendor enum (GOOGLE_WORKSPACE) or the friendly name returned by the read routes (Google Workspace).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] origins: Filter finding types by origin. Supports multiple comma-separated, case-insensitive values.
+        :param pulumi.Input[_builtins.bool] quarantined: When true, return only quarantined finding types; when false, return only non-quarantined finding types. Omit to return both.
+        :param pulumi.Input[_builtins.str] search: Filter finding types by name or ID (case-insensitive substring match).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] severities: Filter finding types by severity. Supports multiple comma-separated, case-insensitive values.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] types: Filter finding types by category type. Supports multiple comma-separated, case-insensitive values.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vendors: Filter finding types by vendor. Supports multiple comma-separated values. Each value may be either the vendor enum (GOOGLE_WORKSPACE) or the friendly name returned by the read routes (Google Workspace).
         """
         if direction is not None:
             pulumi.set(__self__, "direction", direction)
@@ -113045,7 +113045,7 @@ class GetZeroTrustCasbFindingTypeFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Sort direction for the primary field. Defaults to 'desc'.
         Ties are resolved by case-insensitive name, then ID, both ascending regardless of direction.
@@ -113054,36 +113054,36 @@ class GetZeroTrustCasbFindingTypeFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter(name="maxUpdatedAt")
-    def max_updated_at(self) -> Optional[_builtins.str]:
+    def max_updated_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Return only finding types updated at or before this RFC 3339 timestamp (inclusive).
         """
         return pulumi.get(self, "max_updated_at")
 
     @max_updated_at.setter
-    def max_updated_at(self, value: Optional[_builtins.str]):
+    def max_updated_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "max_updated_at", value)
 
     @_builtins.property
     @pulumi.getter(name="minUpdatedAt")
-    def min_updated_at(self) -> Optional[_builtins.str]:
+    def min_updated_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Return only finding types updated at or after this RFC 3339 timestamp (inclusive).
         """
         return pulumi.get(self, "min_updated_at")
 
     @min_updated_at.setter
-    def min_updated_at(self, value: Optional[_builtins.str]):
+    def min_updated_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "min_updated_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> Optional[_builtins.str]:
+    def order(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Field to sort by (case-insensitive). Defaults to 'created'.
         Name and vendor sorting is case-insensitive; vendor uses friendly provider names.
@@ -113094,119 +113094,119 @@ class GetZeroTrustCasbFindingTypeFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: Optional[_builtins.str]):
+    def order(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter
-    def origins(self) -> Optional[Sequence[_builtins.str]]:
+    def origins(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filter finding types by origin. Supports multiple comma-separated, case-insensitive values.
         """
         return pulumi.get(self, "origins")
 
     @origins.setter
-    def origins(self, value: Optional[Sequence[_builtins.str]]):
+    def origins(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "origins", value)
 
     @_builtins.property
     @pulumi.getter
-    def quarantined(self) -> Optional[_builtins.bool]:
+    def quarantined(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When true, return only quarantined finding types; when false, return only non-quarantined finding types. Omit to return both.
         """
         return pulumi.get(self, "quarantined")
 
     @quarantined.setter
-    def quarantined(self, value: Optional[_builtins.bool]):
+    def quarantined(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "quarantined", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter finding types by name or ID (case-insensitive substring match).
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
     @_builtins.property
     @pulumi.getter
-    def severities(self) -> Optional[Sequence[_builtins.str]]:
+    def severities(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filter finding types by severity. Supports multiple comma-separated, case-insensitive values.
         """
         return pulumi.get(self, "severities")
 
     @severities.setter
-    def severities(self, value: Optional[Sequence[_builtins.str]]):
+    def severities(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "severities", value)
 
     @_builtins.property
     @pulumi.getter
-    def types(self) -> Optional[Sequence[_builtins.str]]:
+    def types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filter finding types by category type. Supports multiple comma-separated, case-insensitive values.
         """
         return pulumi.get(self, "types")
 
     @types.setter
-    def types(self, value: Optional[Sequence[_builtins.str]]):
+    def types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "types", value)
 
     @_builtins.property
     @pulumi.getter
-    def vendors(self) -> Optional[Sequence[_builtins.str]]:
+    def vendors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filter finding types by vendor. Supports multiple comma-separated values. Each value may be either the vendor enum (GOOGLE_WORKSPACE) or the friendly name returned by the read routes (Google Workspace).
         """
         return pulumi.get(self, "vendors")
 
     @vendors.setter
-    def vendors(self, value: Optional[Sequence[_builtins.str]]):
+    def vendors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "vendors", value)
 
 
 class GetZeroTrustCasbIntegrationFilterArgsDict(TypedDict):
-    application: NotRequired[_builtins.str]
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by application/vendor (e.g., GOOGLE*WORKSPACE, MICROSOFT*INTERNAL).
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Direction to order results.
     Available values: "asc", "desc".
     """
-    dlp_enabled: NotRequired[_builtins.bool]
+    dlp_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Filter by DLP enabled status (true/false).
     """
-    order: NotRequired[_builtins.str]
+    order: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Field to order results by.
     Available values: "application", "created", "name", "status".
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number within the paginated result set.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of results per page.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Search integrations by name or application.
     """
-    status: NotRequired[_builtins.str]
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by integration status.
     Available values: "Healthy", "Initializing", "Offline", "Unhealthy".
     """
-    use_cases: NotRequired[_builtins.str]
+    use_cases: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by one enabled use case (for example, casb or ces).
     """
@@ -113214,28 +113214,28 @@ class GetZeroTrustCasbIntegrationFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustCasbIntegrationFilterArgs:
     def __init__(__self__, *,
-                 application: Optional[_builtins.str] = None,
-                 direction: Optional[_builtins.str] = None,
-                 dlp_enabled: Optional[_builtins.bool] = None,
-                 order: Optional[_builtins.str] = None,
-                 page: Optional[_builtins.int] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 search: Optional[_builtins.str] = None,
-                 status: Optional[_builtins.str] = None,
-                 use_cases: Optional[_builtins.str] = None):
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 dlp_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 order: pulumi.Input[Optional[_builtins.str]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_cases: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str application: Filter by application/vendor (e.g., GOOGLE*WORKSPACE, MICROSOFT*INTERNAL).
-        :param _builtins.str direction: Direction to order results.
+        :param pulumi.Input[_builtins.str] application: Filter by application/vendor (e.g., GOOGLE*WORKSPACE, MICROSOFT*INTERNAL).
+        :param pulumi.Input[_builtins.str] direction: Direction to order results.
                Available values: "asc", "desc".
-        :param _builtins.bool dlp_enabled: Filter by DLP enabled status (true/false).
-        :param _builtins.str order: Field to order results by.
+        :param pulumi.Input[_builtins.bool] dlp_enabled: Filter by DLP enabled status (true/false).
+        :param pulumi.Input[_builtins.str] order: Field to order results by.
                Available values: "application", "created", "name", "status".
-        :param _builtins.int page: Page number within the paginated result set.
-        :param _builtins.int page_size: Number of results per page.
-        :param _builtins.str search: Search integrations by name or application.
-        :param _builtins.str status: Filter by integration status.
+        :param pulumi.Input[_builtins.int] page: Page number within the paginated result set.
+        :param pulumi.Input[_builtins.int] page_size: Number of results per page.
+        :param pulumi.Input[_builtins.str] search: Search integrations by name or application.
+        :param pulumi.Input[_builtins.str] status: Filter by integration status.
                Available values: "Healthy", "Initializing", "Offline", "Unhealthy".
-        :param _builtins.str use_cases: Filter by one enabled use case (for example, casb or ces).
+        :param pulumi.Input[_builtins.str] use_cases: Filter by one enabled use case (for example, casb or ces).
         """
         if application is not None:
             pulumi.set(__self__, "application", application)
@@ -113258,19 +113258,19 @@ class GetZeroTrustCasbIntegrationFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def application(self) -> Optional[_builtins.str]:
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by application/vendor (e.g., GOOGLE*WORKSPACE, MICROSOFT*INTERNAL).
         """
         return pulumi.get(self, "application")
 
     @application.setter
-    def application(self, value: Optional[_builtins.str]):
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Direction to order results.
         Available values: "asc", "desc".
@@ -113278,24 +113278,24 @@ class GetZeroTrustCasbIntegrationFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter(name="dlpEnabled")
-    def dlp_enabled(self) -> Optional[_builtins.bool]:
+    def dlp_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Filter by DLP enabled status (true/false).
         """
         return pulumi.get(self, "dlp_enabled")
 
     @dlp_enabled.setter
-    def dlp_enabled(self, value: Optional[_builtins.bool]):
+    def dlp_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "dlp_enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> Optional[_builtins.str]:
+    def order(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Field to order results by.
         Available values: "application", "created", "name", "status".
@@ -113303,48 +113303,48 @@ class GetZeroTrustCasbIntegrationFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: Optional[_builtins.str]):
+    def order(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number within the paginated result set.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of results per page.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Search integrations by name or application.
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[_builtins.str]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by integration status.
         Available values: "Healthy", "Initializing", "Offline", "Unhealthy".
@@ -113352,38 +113352,38 @@ class GetZeroTrustCasbIntegrationFilterArgs:
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[_builtins.str]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter(name="useCases")
-    def use_cases(self) -> Optional[_builtins.str]:
+    def use_cases(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by one enabled use case (for example, casb or ces).
         """
         return pulumi.get(self, "use_cases")
 
     @use_cases.setter
-    def use_cases(self, value: Optional[_builtins.str]):
+    def use_cases(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "use_cases", value)
 
 
 class GetZeroTrustCwsBasicAuthCredentialFilterArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     Sort direction (default: asc)
     Available values: "asc", "desc".
     """
-    order: _builtins.str
+    order: pulumi.Input[_builtins.str]
     """
     Field to order results by (default: created*at)
     Available values: "username", "created*at", "updated_at".
     """
-    deployment_id: NotRequired[_builtins.str]
+    deployment_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter to credentials attached to this deployment
     """
-    username: NotRequired[_builtins.str]
+    username: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by username (case-insensitive substring match)
     """
@@ -113391,17 +113391,17 @@ class GetZeroTrustCwsBasicAuthCredentialFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustCwsBasicAuthCredentialFilterArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 order: _builtins.str,
-                 deployment_id: Optional[_builtins.str] = None,
-                 username: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[_builtins.str],
+                 order: pulumi.Input[_builtins.str],
+                 deployment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 username: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Sort direction (default: asc)
+        :param pulumi.Input[_builtins.str] direction: Sort direction (default: asc)
                Available values: "asc", "desc".
-        :param _builtins.str order: Field to order results by (default: created*at)
+        :param pulumi.Input[_builtins.str] order: Field to order results by (default: created*at)
                Available values: "username", "created*at", "updated_at".
-        :param _builtins.str deployment_id: Filter to credentials attached to this deployment
-        :param _builtins.str username: Filter by username (case-insensitive substring match)
+        :param pulumi.Input[_builtins.str] deployment_id: Filter to credentials attached to this deployment
+        :param pulumi.Input[_builtins.str] username: Filter by username (case-insensitive substring match)
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "order", order)
@@ -113412,7 +113412,7 @@ class GetZeroTrustCwsBasicAuthCredentialFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         Sort direction (default: asc)
         Available values: "asc", "desc".
@@ -113420,12 +113420,12 @@ class GetZeroTrustCwsBasicAuthCredentialFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> _builtins.str:
+    def order(self) -> pulumi.Input[_builtins.str]:
         """
         Field to order results by (default: created*at)
         Available values: "username", "created*at", "updated_at".
@@ -113433,41 +113433,41 @@ class GetZeroTrustCwsBasicAuthCredentialFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: _builtins.str):
+    def order(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter(name="deploymentId")
-    def deployment_id(self) -> Optional[_builtins.str]:
+    def deployment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter to credentials attached to this deployment
         """
         return pulumi.get(self, "deployment_id")
 
     @deployment_id.setter
-    def deployment_id(self, value: Optional[_builtins.str]):
+    def deployment_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "deployment_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def username(self) -> Optional[_builtins.str]:
+    def username(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by username (case-insensitive substring match)
         """
         return pulumi.get(self, "username")
 
     @username.setter
-    def username(self, value: Optional[_builtins.str]):
+    def username(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "username", value)
 
 
 class GetZeroTrustCwsBasicAuthSecretFilterArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     Sort direction (default: asc)
     Available values: "asc", "desc".
     """
-    order: _builtins.str
+    order: pulumi.Input[_builtins.str]
     """
     Field to order results by (default: created*at)
     Available values: "created*at".
@@ -113476,12 +113476,12 @@ class GetZeroTrustCwsBasicAuthSecretFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustCwsBasicAuthSecretFilterArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 order: _builtins.str):
+                 direction: pulumi.Input[_builtins.str],
+                 order: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str direction: Sort direction (default: asc)
+        :param pulumi.Input[_builtins.str] direction: Sort direction (default: asc)
                Available values: "asc", "desc".
-        :param _builtins.str order: Field to order results by (default: created*at)
+        :param pulumi.Input[_builtins.str] order: Field to order results by (default: created*at)
                Available values: "created*at".
         """
         pulumi.set(__self__, "direction", direction)
@@ -113489,7 +113489,7 @@ class GetZeroTrustCwsBasicAuthSecretFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         Sort direction (default: asc)
         Available values: "asc", "desc".
@@ -113497,12 +113497,12 @@ class GetZeroTrustCwsBasicAuthSecretFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> _builtins.str:
+    def order(self) -> pulumi.Input[_builtins.str]:
         """
         Field to order results by (default: created*at)
         Available values: "created*at".
@@ -113510,22 +113510,22 @@ class GetZeroTrustCwsBasicAuthSecretFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: _builtins.str):
+    def order(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order", value)
 
 
 class GetZeroTrustCwsDeploymentFilterArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     Sort direction (default: asc)
     Available values: "asc", "desc".
     """
-    order: _builtins.str
+    order: pulumi.Input[_builtins.str]
     """
     Field to order results by (default: created*at)
     Available values: "name", "created*at", "updated_at".
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by deployment name (case-insensitive substring match)
     """
@@ -113533,15 +113533,15 @@ class GetZeroTrustCwsDeploymentFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustCwsDeploymentFilterArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 order: _builtins.str,
-                 name: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[_builtins.str],
+                 order: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Sort direction (default: asc)
+        :param pulumi.Input[_builtins.str] direction: Sort direction (default: asc)
                Available values: "asc", "desc".
-        :param _builtins.str order: Field to order results by (default: created*at)
+        :param pulumi.Input[_builtins.str] order: Field to order results by (default: created*at)
                Available values: "name", "created*at", "updated_at".
-        :param _builtins.str name: Filter by deployment name (case-insensitive substring match)
+        :param pulumi.Input[_builtins.str] name: Filter by deployment name (case-insensitive substring match)
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "order", order)
@@ -113550,7 +113550,7 @@ class GetZeroTrustCwsDeploymentFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         Sort direction (default: asc)
         Available values: "asc", "desc".
@@ -113558,12 +113558,12 @@ class GetZeroTrustCwsDeploymentFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> _builtins.str:
+    def order(self) -> pulumi.Input[_builtins.str]:
         """
         Field to order results by (default: created*at)
         Available values: "name", "created*at", "updated_at".
@@ -113571,38 +113571,38 @@ class GetZeroTrustCwsDeploymentFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: _builtins.str):
+    def order(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by deployment name (case-insensitive substring match)
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 class GetZeroTrustCwsDomainAclFilterArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     Sort direction (default: asc)
     Available values: "asc", "desc".
     """
-    order: _builtins.str
+    order: pulumi.Input[_builtins.str]
     """
     Field to order results by (default: created*at)
     Available values: "name", "created*at", "updated_at".
     """
-    deployment_id: NotRequired[_builtins.str]
+    deployment_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter to domain ACLs attached to this deployment
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by domain ACL name (case-insensitive substring match)
     """
@@ -113610,17 +113610,17 @@ class GetZeroTrustCwsDomainAclFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustCwsDomainAclFilterArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 order: _builtins.str,
-                 deployment_id: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[_builtins.str],
+                 order: pulumi.Input[_builtins.str],
+                 deployment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Sort direction (default: asc)
+        :param pulumi.Input[_builtins.str] direction: Sort direction (default: asc)
                Available values: "asc", "desc".
-        :param _builtins.str order: Field to order results by (default: created*at)
+        :param pulumi.Input[_builtins.str] order: Field to order results by (default: created*at)
                Available values: "name", "created*at", "updated_at".
-        :param _builtins.str deployment_id: Filter to domain ACLs attached to this deployment
-        :param _builtins.str name: Filter by domain ACL name (case-insensitive substring match)
+        :param pulumi.Input[_builtins.str] deployment_id: Filter to domain ACLs attached to this deployment
+        :param pulumi.Input[_builtins.str] name: Filter by domain ACL name (case-insensitive substring match)
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "order", order)
@@ -113631,7 +113631,7 @@ class GetZeroTrustCwsDomainAclFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         Sort direction (default: asc)
         Available values: "asc", "desc".
@@ -113639,12 +113639,12 @@ class GetZeroTrustCwsDomainAclFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> _builtins.str:
+    def order(self) -> pulumi.Input[_builtins.str]:
         """
         Field to order results by (default: created*at)
         Available values: "name", "created*at", "updated_at".
@@ -113652,54 +113652,54 @@ class GetZeroTrustCwsDomainAclFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: _builtins.str):
+    def order(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter(name="deploymentId")
-    def deployment_id(self) -> Optional[_builtins.str]:
+    def deployment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter to domain ACLs attached to this deployment
         """
         return pulumi.get(self, "deployment_id")
 
     @deployment_id.setter
-    def deployment_id(self, value: Optional[_builtins.str]):
+    def deployment_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "deployment_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by domain ACL name (case-insensitive substring match)
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 class GetZeroTrustCwsPolicyFindOneByArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     Sort direction (default: asc)
     Available values: "asc", "desc".
     """
-    order: _builtins.str
+    order: pulumi.Input[_builtins.str]
     """
     Field to order results by (default: created*at)
     Available values: "name", "created*at", "updated_at".
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by policy name (case-insensitive substring match)
     """
-    package_path: NotRequired[_builtins.str]
+    package_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by package path (case-sensitive literal substring match)
     """
-    policy_set_id: NotRequired[_builtins.str]
+    policy_set_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter to policies attached to (members of) this policy set
     """
@@ -113707,19 +113707,19 @@ class GetZeroTrustCwsPolicyFindOneByArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustCwsPolicyFindOneByArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 order: _builtins.str,
-                 name: Optional[_builtins.str] = None,
-                 package_path: Optional[_builtins.str] = None,
-                 policy_set_id: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[_builtins.str],
+                 order: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 package_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 policy_set_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Sort direction (default: asc)
+        :param pulumi.Input[_builtins.str] direction: Sort direction (default: asc)
                Available values: "asc", "desc".
-        :param _builtins.str order: Field to order results by (default: created*at)
+        :param pulumi.Input[_builtins.str] order: Field to order results by (default: created*at)
                Available values: "name", "created*at", "updated_at".
-        :param _builtins.str name: Filter by policy name (case-insensitive substring match)
-        :param _builtins.str package_path: Filter by package path (case-sensitive literal substring match)
-        :param _builtins.str policy_set_id: Filter to policies attached to (members of) this policy set
+        :param pulumi.Input[_builtins.str] name: Filter by policy name (case-insensitive substring match)
+        :param pulumi.Input[_builtins.str] package_path: Filter by package path (case-sensitive literal substring match)
+        :param pulumi.Input[_builtins.str] policy_set_id: Filter to policies attached to (members of) this policy set
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "order", order)
@@ -113732,7 +113732,7 @@ class GetZeroTrustCwsPolicyFindOneByArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         Sort direction (default: asc)
         Available values: "asc", "desc".
@@ -113740,12 +113740,12 @@ class GetZeroTrustCwsPolicyFindOneByArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> _builtins.str:
+    def order(self) -> pulumi.Input[_builtins.str]:
         """
         Field to order results by (default: created*at)
         Available values: "name", "created*at", "updated_at".
@@ -113753,62 +113753,62 @@ class GetZeroTrustCwsPolicyFindOneByArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: _builtins.str):
+    def order(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by policy name (case-insensitive substring match)
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="packagePath")
-    def package_path(self) -> Optional[_builtins.str]:
+    def package_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by package path (case-sensitive literal substring match)
         """
         return pulumi.get(self, "package_path")
 
     @package_path.setter
-    def package_path(self, value: Optional[_builtins.str]):
+    def package_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "package_path", value)
 
     @_builtins.property
     @pulumi.getter(name="policySetId")
-    def policy_set_id(self) -> Optional[_builtins.str]:
+    def policy_set_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter to policies attached to (members of) this policy set
         """
         return pulumi.get(self, "policy_set_id")
 
     @policy_set_id.setter
-    def policy_set_id(self, value: Optional[_builtins.str]):
+    def policy_set_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "policy_set_id", value)
 
 
 class GetZeroTrustCwsPolicySetFilterArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     Sort direction (default: asc)
     Available values: "asc", "desc".
     """
-    order: _builtins.str
+    order: pulumi.Input[_builtins.str]
     """
     Field to order results by (default: created*at)
     Available values: "name", "created*at", "updated_at".
     """
-    deployment_id: NotRequired[_builtins.str]
+    deployment_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter to policy sets attached to this deployment
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by policy set name (case-insensitive substring match)
     """
@@ -113816,17 +113816,17 @@ class GetZeroTrustCwsPolicySetFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustCwsPolicySetFilterArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 order: _builtins.str,
-                 deployment_id: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[_builtins.str],
+                 order: pulumi.Input[_builtins.str],
+                 deployment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Sort direction (default: asc)
+        :param pulumi.Input[_builtins.str] direction: Sort direction (default: asc)
                Available values: "asc", "desc".
-        :param _builtins.str order: Field to order results by (default: created*at)
+        :param pulumi.Input[_builtins.str] order: Field to order results by (default: created*at)
                Available values: "name", "created*at", "updated_at".
-        :param _builtins.str deployment_id: Filter to policy sets attached to this deployment
-        :param _builtins.str name: Filter by policy set name (case-insensitive substring match)
+        :param pulumi.Input[_builtins.str] deployment_id: Filter to policy sets attached to this deployment
+        :param pulumi.Input[_builtins.str] name: Filter by policy set name (case-insensitive substring match)
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "order", order)
@@ -113837,7 +113837,7 @@ class GetZeroTrustCwsPolicySetFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         Sort direction (default: asc)
         Available values: "asc", "desc".
@@ -113845,12 +113845,12 @@ class GetZeroTrustCwsPolicySetFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> _builtins.str:
+    def order(self) -> pulumi.Input[_builtins.str]:
         """
         Field to order results by (default: created*at)
         Available values: "name", "created*at", "updated_at".
@@ -113858,50 +113858,50 @@ class GetZeroTrustCwsPolicySetFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: _builtins.str):
+    def order(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter(name="deploymentId")
-    def deployment_id(self) -> Optional[_builtins.str]:
+    def deployment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter to policy sets attached to this deployment
         """
         return pulumi.get(self, "deployment_id")
 
     @deployment_id.setter
-    def deployment_id(self, value: Optional[_builtins.str]):
+    def deployment_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "deployment_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by policy set name (case-insensitive substring match)
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 class GetZeroTrustCwsRegoMetadataFilterArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     Sort direction (default: asc)
     Available values: "asc", "desc".
     """
-    order: _builtins.str
+    order: pulumi.Input[_builtins.str]
     """
     Field to order results by (default: created*at)
     Available values: "name", "created*at", "updated_at".
     """
-    import_path: NotRequired[_builtins.str]
+    import_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by import path (case-sensitive literal substring match)
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by rego metadata name (case-insensitive substring match)
     """
@@ -113909,17 +113909,17 @@ class GetZeroTrustCwsRegoMetadataFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustCwsRegoMetadataFilterArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 order: _builtins.str,
-                 import_path: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[_builtins.str],
+                 order: pulumi.Input[_builtins.str],
+                 import_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Sort direction (default: asc)
+        :param pulumi.Input[_builtins.str] direction: Sort direction (default: asc)
                Available values: "asc", "desc".
-        :param _builtins.str order: Field to order results by (default: created*at)
+        :param pulumi.Input[_builtins.str] order: Field to order results by (default: created*at)
                Available values: "name", "created*at", "updated_at".
-        :param _builtins.str import_path: Filter by import path (case-sensitive literal substring match)
-        :param _builtins.str name: Filter by rego metadata name (case-insensitive substring match)
+        :param pulumi.Input[_builtins.str] import_path: Filter by import path (case-sensitive literal substring match)
+        :param pulumi.Input[_builtins.str] name: Filter by rego metadata name (case-insensitive substring match)
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "order", order)
@@ -113930,7 +113930,7 @@ class GetZeroTrustCwsRegoMetadataFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         Sort direction (default: asc)
         Available values: "asc", "desc".
@@ -113938,12 +113938,12 @@ class GetZeroTrustCwsRegoMetadataFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> _builtins.str:
+    def order(self) -> pulumi.Input[_builtins.str]:
         """
         Field to order results by (default: created*at)
         Available values: "name", "created*at", "updated_at".
@@ -113951,50 +113951,50 @@ class GetZeroTrustCwsRegoMetadataFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: _builtins.str):
+    def order(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter(name="importPath")
-    def import_path(self) -> Optional[_builtins.str]:
+    def import_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by import path (case-sensitive literal substring match)
         """
         return pulumi.get(self, "import_path")
 
     @import_path.setter
-    def import_path(self, value: Optional[_builtins.str]):
+    def import_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "import_path", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by rego metadata name (case-insensitive substring match)
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 class GetZeroTrustCwsRegoModuleFilterArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     Sort direction (default: asc)
     Available values: "asc", "desc".
     """
-    order: _builtins.str
+    order: pulumi.Input[_builtins.str]
     """
     Field to order results by (default: created*at)
     Available values: "name", "created*at", "updated_at".
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by Rego module name (case-insensitive substring match)
     """
-    package_path: NotRequired[_builtins.str]
+    package_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by package path (case-sensitive literal substring match)
     """
@@ -114002,17 +114002,17 @@ class GetZeroTrustCwsRegoModuleFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustCwsRegoModuleFilterArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 order: _builtins.str,
-                 name: Optional[_builtins.str] = None,
-                 package_path: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[_builtins.str],
+                 order: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 package_path: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Sort direction (default: asc)
+        :param pulumi.Input[_builtins.str] direction: Sort direction (default: asc)
                Available values: "asc", "desc".
-        :param _builtins.str order: Field to order results by (default: created*at)
+        :param pulumi.Input[_builtins.str] order: Field to order results by (default: created*at)
                Available values: "name", "created*at", "updated_at".
-        :param _builtins.str name: Filter by Rego module name (case-insensitive substring match)
-        :param _builtins.str package_path: Filter by package path (case-sensitive literal substring match)
+        :param pulumi.Input[_builtins.str] name: Filter by Rego module name (case-insensitive substring match)
+        :param pulumi.Input[_builtins.str] package_path: Filter by package path (case-sensitive literal substring match)
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "order", order)
@@ -114023,7 +114023,7 @@ class GetZeroTrustCwsRegoModuleFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         Sort direction (default: asc)
         Available values: "asc", "desc".
@@ -114031,12 +114031,12 @@ class GetZeroTrustCwsRegoModuleFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> _builtins.str:
+    def order(self) -> pulumi.Input[_builtins.str]:
         """
         Field to order results by (default: created*at)
         Available values: "name", "created*at", "updated_at".
@@ -114044,50 +114044,50 @@ class GetZeroTrustCwsRegoModuleFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: _builtins.str):
+    def order(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by Rego module name (case-insensitive substring match)
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="packagePath")
-    def package_path(self) -> Optional[_builtins.str]:
+    def package_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by package path (case-sensitive literal substring match)
         """
         return pulumi.get(self, "package_path")
 
     @package_path.setter
-    def package_path(self, value: Optional[_builtins.str]):
+    def package_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "package_path", value)
 
 
 class GetZeroTrustCwsTenantStructureFilterArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     Sort direction (default: asc)
     Available values: "asc", "desc".
     """
-    order: _builtins.str
+    order: pulumi.Input[_builtins.str]
     """
     Field to order results by (default: created*at)
     Available values: "name", "created*at", "updated_at".
     """
-    import_path: NotRequired[_builtins.str]
+    import_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by import path (case-sensitive literal substring match)
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by tenant structure name (case-insensitive substring match)
     """
@@ -114095,17 +114095,17 @@ class GetZeroTrustCwsTenantStructureFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustCwsTenantStructureFilterArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 order: _builtins.str,
-                 import_path: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[_builtins.str],
+                 order: pulumi.Input[_builtins.str],
+                 import_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Sort direction (default: asc)
+        :param pulumi.Input[_builtins.str] direction: Sort direction (default: asc)
                Available values: "asc", "desc".
-        :param _builtins.str order: Field to order results by (default: created*at)
+        :param pulumi.Input[_builtins.str] order: Field to order results by (default: created*at)
                Available values: "name", "created*at", "updated_at".
-        :param _builtins.str import_path: Filter by import path (case-sensitive literal substring match)
-        :param _builtins.str name: Filter by tenant structure name (case-insensitive substring match)
+        :param pulumi.Input[_builtins.str] import_path: Filter by import path (case-sensitive literal substring match)
+        :param pulumi.Input[_builtins.str] name: Filter by tenant structure name (case-insensitive substring match)
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "order", order)
@@ -114116,7 +114116,7 @@ class GetZeroTrustCwsTenantStructureFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         Sort direction (default: asc)
         Available values: "asc", "desc".
@@ -114124,12 +114124,12 @@ class GetZeroTrustCwsTenantStructureFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> _builtins.str:
+    def order(self) -> pulumi.Input[_builtins.str]:
         """
         Field to order results by (default: created*at)
         Available values: "name", "created*at", "updated_at".
@@ -114137,58 +114137,58 @@ class GetZeroTrustCwsTenantStructureFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: _builtins.str):
+    def order(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter(name="importPath")
-    def import_path(self) -> Optional[_builtins.str]:
+    def import_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by import path (case-sensitive literal substring match)
         """
         return pulumi.get(self, "import_path")
 
     @import_path.setter
-    def import_path(self, value: Optional[_builtins.str]):
+    def import_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "import_path", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by tenant structure name (case-insensitive substring match)
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 class GetZeroTrustCwsTenantStructureNodeFilterArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     Sort direction (default: asc)
     Available values: "asc", "desc".
     """
-    order: _builtins.str
+    order: pulumi.Input[_builtins.str]
     """
     Field to order results by (default: created*at)
     Available values: "name", "created*at", "updated_at".
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by node name (case-insensitive substring match)
     """
-    native_id: NotRequired[_builtins.str]
+    native_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by exact cloud-native identifier
     """
-    node_kind: NotRequired[_builtins.str]
+    node_kind: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by exact node kind
     """
-    parent: NotRequired[_builtins.str]
+    parent: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by exact parent native ID
     """
@@ -114196,21 +114196,21 @@ class GetZeroTrustCwsTenantStructureNodeFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustCwsTenantStructureNodeFilterArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 order: _builtins.str,
-                 name: Optional[_builtins.str] = None,
-                 native_id: Optional[_builtins.str] = None,
-                 node_kind: Optional[_builtins.str] = None,
-                 parent: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[_builtins.str],
+                 order: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 native_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_kind: pulumi.Input[Optional[_builtins.str]] = None,
+                 parent: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Sort direction (default: asc)
+        :param pulumi.Input[_builtins.str] direction: Sort direction (default: asc)
                Available values: "asc", "desc".
-        :param _builtins.str order: Field to order results by (default: created*at)
+        :param pulumi.Input[_builtins.str] order: Field to order results by (default: created*at)
                Available values: "name", "created*at", "updated_at".
-        :param _builtins.str name: Filter by node name (case-insensitive substring match)
-        :param _builtins.str native_id: Filter by exact cloud-native identifier
-        :param _builtins.str node_kind: Filter by exact node kind
-        :param _builtins.str parent: Filter by exact parent native ID
+        :param pulumi.Input[_builtins.str] name: Filter by node name (case-insensitive substring match)
+        :param pulumi.Input[_builtins.str] native_id: Filter by exact cloud-native identifier
+        :param pulumi.Input[_builtins.str] node_kind: Filter by exact node kind
+        :param pulumi.Input[_builtins.str] parent: Filter by exact parent native ID
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "order", order)
@@ -114225,7 +114225,7 @@ class GetZeroTrustCwsTenantStructureNodeFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         Sort direction (default: asc)
         Available values: "asc", "desc".
@@ -114233,12 +114233,12 @@ class GetZeroTrustCwsTenantStructureNodeFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> _builtins.str:
+    def order(self) -> pulumi.Input[_builtins.str]:
         """
         Field to order results by (default: created*at)
         Available values: "name", "created*at", "updated_at".
@@ -114246,74 +114246,74 @@ class GetZeroTrustCwsTenantStructureNodeFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: _builtins.str):
+    def order(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by node name (case-insensitive substring match)
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="nativeId")
-    def native_id(self) -> Optional[_builtins.str]:
+    def native_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by exact cloud-native identifier
         """
         return pulumi.get(self, "native_id")
 
     @native_id.setter
-    def native_id(self, value: Optional[_builtins.str]):
+    def native_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "native_id", value)
 
     @_builtins.property
     @pulumi.getter(name="nodeKind")
-    def node_kind(self) -> Optional[_builtins.str]:
+    def node_kind(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by exact node kind
         """
         return pulumi.get(self, "node_kind")
 
     @node_kind.setter
-    def node_kind(self, value: Optional[_builtins.str]):
+    def node_kind(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "node_kind", value)
 
     @_builtins.property
     @pulumi.getter
-    def parent(self) -> Optional[_builtins.str]:
+    def parent(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by exact parent native ID
         """
         return pulumi.get(self, "parent")
 
     @parent.setter
-    def parent(self, value: Optional[_builtins.str]):
+    def parent(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "parent", value)
 
 
 class GetZeroTrustCwsWorkloadFindOneByArgsDict(TypedDict):
-    direction: _builtins.str
+    direction: pulumi.Input[_builtins.str]
     """
     Sort direction (default: asc)
     Available values: "asc", "desc".
     """
-    order: _builtins.str
+    order: pulumi.Input[_builtins.str]
     """
     Field to order results by (default: created*at)
     Available values: "name", "created*at", "updated_at".
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by workload name (case-insensitive substring match)
     """
-    policy_set_id: NotRequired[_builtins.str]
+    policy_set_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter to workloads attached to this policy set
     """
@@ -114321,17 +114321,17 @@ class GetZeroTrustCwsWorkloadFindOneByArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustCwsWorkloadFindOneByArgs:
     def __init__(__self__, *,
-                 direction: _builtins.str,
-                 order: _builtins.str,
-                 name: Optional[_builtins.str] = None,
-                 policy_set_id: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[_builtins.str],
+                 order: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 policy_set_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Sort direction (default: asc)
+        :param pulumi.Input[_builtins.str] direction: Sort direction (default: asc)
                Available values: "asc", "desc".
-        :param _builtins.str order: Field to order results by (default: created*at)
+        :param pulumi.Input[_builtins.str] order: Field to order results by (default: created*at)
                Available values: "name", "created*at", "updated_at".
-        :param _builtins.str name: Filter by workload name (case-insensitive substring match)
-        :param _builtins.str policy_set_id: Filter to workloads attached to this policy set
+        :param pulumi.Input[_builtins.str] name: Filter by workload name (case-insensitive substring match)
+        :param pulumi.Input[_builtins.str] policy_set_id: Filter to workloads attached to this policy set
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "order", order)
@@ -114342,7 +114342,7 @@ class GetZeroTrustCwsWorkloadFindOneByArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> _builtins.str:
+    def direction(self) -> pulumi.Input[_builtins.str]:
         """
         Sort direction (default: asc)
         Available values: "asc", "desc".
@@ -114350,12 +114350,12 @@ class GetZeroTrustCwsWorkloadFindOneByArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: _builtins.str):
+    def direction(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> _builtins.str:
+    def order(self) -> pulumi.Input[_builtins.str]:
         """
         Field to order results by (default: created*at)
         Available values: "name", "created*at", "updated_at".
@@ -114363,36 +114363,36 @@ class GetZeroTrustCwsWorkloadFindOneByArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: _builtins.str):
+    def order(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by workload name (case-insensitive substring match)
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="policySetId")
-    def policy_set_id(self) -> Optional[_builtins.str]:
+    def policy_set_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter to workloads attached to this policy set
         """
         return pulumi.get(self, "policy_set_id")
 
     @policy_set_id.setter
-    def policy_set_id(self, value: Optional[_builtins.str]):
+    def policy_set_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "policy_set_id", value)
 
 
 class GetZeroTrustDeviceCustomProfileFilterArgsDict(TypedDict):
-    profile_type: _builtins.str
+    profile_type: pulumi.Input[_builtins.str]
     """
     Filter profiles by client type. When omitted, only WARP profiles are returned.
     Available values: "warp", "browser_extension".
@@ -114401,16 +114401,16 @@ class GetZeroTrustDeviceCustomProfileFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustDeviceCustomProfileFilterArgs:
     def __init__(__self__, *,
-                 profile_type: _builtins.str):
+                 profile_type: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str profile_type: Filter profiles by client type. When omitted, only WARP profiles are returned.
+        :param pulumi.Input[_builtins.str] profile_type: Filter profiles by client type. When omitted, only WARP profiles are returned.
                Available values: "warp", "browser_extension".
         """
         pulumi.set(__self__, "profile_type", profile_type)
 
     @_builtins.property
     @pulumi.getter(name="profileType")
-    def profile_type(self) -> _builtins.str:
+    def profile_type(self) -> pulumi.Input[_builtins.str]:
         """
         Filter profiles by client type. When omitted, only WARP profiles are returned.
         Available values: "warp", "browser_extension".
@@ -114418,12 +114418,12 @@ class GetZeroTrustDeviceCustomProfileFilterArgs:
         return pulumi.get(self, "profile_type")
 
     @profile_type.setter
-    def profile_type(self, value: _builtins.str):
+    def profile_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "profile_type", value)
 
 
 class GetZeroTrustDeviceIpProfileFilterArgsDict(TypedDict):
-    per_page: _builtins.int
+    per_page: pulumi.Input[_builtins.int]
     """
     The number of IP profiles to return per page.
     """
@@ -114431,32 +114431,32 @@ class GetZeroTrustDeviceIpProfileFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustDeviceIpProfileFilterArgs:
     def __init__(__self__, *,
-                 per_page: _builtins.int):
+                 per_page: pulumi.Input[_builtins.int]):
         """
-        :param _builtins.int per_page: The number of IP profiles to return per page.
+        :param pulumi.Input[_builtins.int] per_page: The number of IP profiles to return per page.
         """
         pulumi.set(__self__, "per_page", per_page)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> _builtins.int:
+    def per_page(self) -> pulumi.Input[_builtins.int]:
         """
         The number of IP profiles to return per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: _builtins.int):
+    def per_page(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "per_page", value)
 
 
 class GetZeroTrustDexTestFilterArgsDict(TypedDict):
-    kind: NotRequired[_builtins.str]
+    kind: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by test type.
     Available values: "http", "traceroute".
     """
-    test_name: NotRequired[_builtins.str]
+    test_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by test name.
     """
@@ -114464,12 +114464,12 @@ class GetZeroTrustDexTestFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustDexTestFilterArgs:
     def __init__(__self__, *,
-                 kind: Optional[_builtins.str] = None,
-                 test_name: Optional[_builtins.str] = None):
+                 kind: pulumi.Input[Optional[_builtins.str]] = None,
+                 test_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str kind: Filter by test type.
+        :param pulumi.Input[_builtins.str] kind: Filter by test type.
                Available values: "http", "traceroute".
-        :param _builtins.str test_name: Filter by test name.
+        :param pulumi.Input[_builtins.str] test_name: Filter by test name.
         """
         if kind is not None:
             pulumi.set(__self__, "kind", kind)
@@ -114478,7 +114478,7 @@ class GetZeroTrustDexTestFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def kind(self) -> Optional[_builtins.str]:
+    def kind(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by test type.
         Available values: "http", "traceroute".
@@ -114486,32 +114486,32 @@ class GetZeroTrustDexTestFilterArgs:
         return pulumi.get(self, "kind")
 
     @kind.setter
-    def kind(self, value: Optional[_builtins.str]):
+    def kind(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "kind", value)
 
     @_builtins.property
     @pulumi.getter(name="testName")
-    def test_name(self) -> Optional[_builtins.str]:
+    def test_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by test name.
         """
         return pulumi.get(self, "test_name")
 
     @test_name.setter
-    def test_name(self, value: Optional[_builtins.str]):
+    def test_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "test_name", value)
 
 
 class GetZeroTrustDexTestTargetPolicyArgsDict(TypedDict):
-    default: _builtins.bool
+    default: pulumi.Input[_builtins.bool]
     """
     Whether the DEX rule is the account default.
     """
-    id: _builtins.str
+    id: pulumi.Input[_builtins.str]
     """
     The id of the DEX rule.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the DEX rule.
     """
@@ -114519,13 +114519,13 @@ class GetZeroTrustDexTestTargetPolicyArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustDexTestTargetPolicyArgs:
     def __init__(__self__, *,
-                 default: _builtins.bool,
-                 id: _builtins.str,
-                 name: _builtins.str):
+                 default: pulumi.Input[_builtins.bool],
+                 id: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.bool default: Whether the DEX rule is the account default.
-        :param _builtins.str id: The id of the DEX rule.
-        :param _builtins.str name: The name of the DEX rule.
+        :param pulumi.Input[_builtins.bool] default: Whether the DEX rule is the account default.
+        :param pulumi.Input[_builtins.str] id: The id of the DEX rule.
+        :param pulumi.Input[_builtins.str] name: The name of the DEX rule.
         """
         pulumi.set(__self__, "default", default)
         pulumi.set(__self__, "id", id)
@@ -114533,43 +114533,43 @@ class GetZeroTrustDexTestTargetPolicyArgs:
 
     @_builtins.property
     @pulumi.getter
-    def default(self) -> _builtins.bool:
+    def default(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether the DEX rule is the account default.
         """
         return pulumi.get(self, "default")
 
     @default.setter
-    def default(self, value: _builtins.bool):
+    def default(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "default", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.str:
+    def id(self) -> pulumi.Input[_builtins.str]:
         """
         The id of the DEX rule.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.str):
+    def id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the DEX rule.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
 
 class GetZeroTrustDnsLocationFilterArgsDict(TypedDict):
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Sort direction. Only takes effect when `order_by` is also provided; it
     is ignored otherwise. When `direction` is omitted the effective
@@ -114579,7 +114579,7 @@ class GetZeroTrustDnsLocationFilterArgsDict(TypedDict):
       * `desc` — descending.
         Available values: "asc", "desc".
     """
-    filters: NotRequired[Sequence[_builtins.str]]
+    filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filter the returned locations by one or more `field:value` pairs.
     Repeat the parameter to apply multiple filters; they are combined with
@@ -114595,7 +114595,7 @@ class GetZeroTrustDnsLocationFilterArgsDict(TypedDict):
       * `name`/`id` accept any value;
       * `is_default` only accepts `true` or `false`; any other value returns `400`
     """
-    order_by: NotRequired[_builtins.str]
+    order_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Field to sort the returned locations by. When omitted, the order of
     results is unspecified. Supported values:
@@ -114604,7 +114604,7 @@ class GetZeroTrustDnsLocationFilterArgsDict(TypedDict):
       * `updated_at` — sort by last-modified time; defaults to descending unless `direction` is set.
         Available values: "name", "created_at", "updated_at".
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Case-insensitive substring match on the location name. When combined
     with `filter`, both must match (logical AND).
@@ -114613,19 +114613,19 @@ class GetZeroTrustDnsLocationFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustDnsLocationFilterArgs:
     def __init__(__self__, *,
-                 direction: Optional[_builtins.str] = None,
-                 filters: Optional[Sequence[_builtins.str]] = None,
-                 order_by: Optional[_builtins.str] = None,
-                 search: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 order_by: pulumi.Input[Optional[_builtins.str]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Sort direction. Only takes effect when `order_by` is also provided; it
+        :param pulumi.Input[_builtins.str] direction: Sort direction. Only takes effect when `order_by` is also provided; it
                is ignored otherwise. When `direction` is omitted the effective
                direction is field-specific: `created_at` and `updated_at` default to
                descending (newest first); `name` defaults to ascending.
                  * `asc` — ascending.
                  * `desc` — descending.
                    Available values: "asc", "desc".
-        :param Sequence[_builtins.str] filters: Filter the returned locations by one or more `field:value` pairs.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] filters: Filter the returned locations by one or more `field:value` pairs.
                Repeat the parameter to apply multiple filters; they are combined with
                logical AND (a location must satisfy every filter to be returned).
                
@@ -114638,13 +114638,13 @@ class GetZeroTrustDnsLocationFilterArgs:
                  * the field must be one of `name`, `id`, or `is_default`;
                  * `name`/`id` accept any value;
                  * `is_default` only accepts `true` or `false`; any other value returns `400`
-        :param _builtins.str order_by: Field to sort the returned locations by. When omitted, the order of
+        :param pulumi.Input[_builtins.str] order_by: Field to sort the returned locations by. When omitted, the order of
                results is unspecified. Supported values:
                  * `name` — sort alphabetically by location name.
                  * `created_at` — sort by creation time; defaults to descending unless `direction` is set.
                  * `updated_at` — sort by last-modified time; defaults to descending unless `direction` is set.
                    Available values: "name", "created_at", "updated_at".
-        :param _builtins.str search: Case-insensitive substring match on the location name. When combined
+        :param pulumi.Input[_builtins.str] search: Case-insensitive substring match on the location name. When combined
                with `filter`, both must match (logical AND).
         """
         if direction is not None:
@@ -114658,7 +114658,7 @@ class GetZeroTrustDnsLocationFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Sort direction. Only takes effect when `order_by` is also provided; it
         is ignored otherwise. When `direction` is omitted the effective
@@ -114671,12 +114671,12 @@ class GetZeroTrustDnsLocationFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def filters(self) -> Optional[Sequence[_builtins.str]]:
+    def filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filter the returned locations by one or more `field:value` pairs.
         Repeat the parameter to apply multiple filters; they are combined with
@@ -114695,12 +114695,12 @@ class GetZeroTrustDnsLocationFilterArgs:
         return pulumi.get(self, "filters")
 
     @filters.setter
-    def filters(self, value: Optional[Sequence[_builtins.str]]):
+    def filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "filters", value)
 
     @_builtins.property
     @pulumi.getter(name="orderBy")
-    def order_by(self) -> Optional[_builtins.str]:
+    def order_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Field to sort the returned locations by. When omitted, the order of
         results is unspecified. Supported values:
@@ -114712,12 +114712,12 @@ class GetZeroTrustDnsLocationFilterArgs:
         return pulumi.get(self, "order_by")
 
     @order_by.setter
-    def order_by(self, value: Optional[_builtins.str]):
+    def order_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order_by", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Case-insensitive substring match on the location name. When combined
         with `filter`, both must match (logical AND).
@@ -114725,30 +114725,30 @@ class GetZeroTrustDnsLocationFilterArgs:
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
 
 class GetZeroTrustGatewayPolicyFilterArgsDict(TypedDict):
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Sort direction. When `order_by` is omitted, this controls the direction
     of the existing precedence ordering. Shared rules remain first in either
     direction. Accepted values are `asc` and `desc`.
     Available values: "asc", "desc".
     """
-    filters: NotRequired[Sequence[_builtins.str]]
+    filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filter the returned rules by one or more `field:value` pairs. Repeat the
     parameter to combine filters with logical AND.
     """
-    order_by: NotRequired[_builtins.str]
+    order_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Field to sort the returned rules by. Supported values are `name`,
     `created_at`, `updated_at`, and `precedence`.
     Available values: "name", "created_at", "updated_at", "precedence".
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Case-insensitive substring search across rule name and description.
     """
@@ -114756,21 +114756,21 @@ class GetZeroTrustGatewayPolicyFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustGatewayPolicyFilterArgs:
     def __init__(__self__, *,
-                 direction: Optional[_builtins.str] = None,
-                 filters: Optional[Sequence[_builtins.str]] = None,
-                 order_by: Optional[_builtins.str] = None,
-                 search: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 order_by: pulumi.Input[Optional[_builtins.str]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Sort direction. When `order_by` is omitted, this controls the direction
+        :param pulumi.Input[_builtins.str] direction: Sort direction. When `order_by` is omitted, this controls the direction
                of the existing precedence ordering. Shared rules remain first in either
                direction. Accepted values are `asc` and `desc`.
                Available values: "asc", "desc".
-        :param Sequence[_builtins.str] filters: Filter the returned rules by one or more `field:value` pairs. Repeat the
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] filters: Filter the returned rules by one or more `field:value` pairs. Repeat the
                parameter to combine filters with logical AND.
-        :param _builtins.str order_by: Field to sort the returned rules by. Supported values are `name`,
+        :param pulumi.Input[_builtins.str] order_by: Field to sort the returned rules by. Supported values are `name`,
                `created_at`, `updated_at`, and `precedence`.
                Available values: "name", "created_at", "updated_at", "precedence".
-        :param _builtins.str search: Case-insensitive substring search across rule name and description.
+        :param pulumi.Input[_builtins.str] search: Case-insensitive substring search across rule name and description.
         """
         if direction is not None:
             pulumi.set(__self__, "direction", direction)
@@ -114783,7 +114783,7 @@ class GetZeroTrustGatewayPolicyFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Sort direction. When `order_by` is omitted, this controls the direction
         of the existing precedence ordering. Shared rules remain first in either
@@ -114793,12 +114793,12 @@ class GetZeroTrustGatewayPolicyFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def filters(self) -> Optional[Sequence[_builtins.str]]:
+    def filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filter the returned rules by one or more `field:value` pairs. Repeat the
         parameter to combine filters with logical AND.
@@ -114806,12 +114806,12 @@ class GetZeroTrustGatewayPolicyFilterArgs:
         return pulumi.get(self, "filters")
 
     @filters.setter
-    def filters(self, value: Optional[Sequence[_builtins.str]]):
+    def filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "filters", value)
 
     @_builtins.property
     @pulumi.getter(name="orderBy")
-    def order_by(self) -> Optional[_builtins.str]:
+    def order_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Field to sort the returned rules by. Supported values are `name`,
         `created_at`, `updated_at`, and `precedence`.
@@ -114820,24 +114820,24 @@ class GetZeroTrustGatewayPolicyFilterArgs:
         return pulumi.get(self, "order_by")
 
     @order_by.setter
-    def order_by(self, value: Optional[_builtins.str]):
+    def order_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order_by", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Case-insensitive substring search across rule name and description.
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
 
 class GetZeroTrustGatewayProxyEndpointFilterArgsDict(TypedDict):
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Sort direction. Only takes effect when `order_by` is also provided; it
     is ignored otherwise. When `direction` is omitted the effective
@@ -114847,7 +114847,7 @@ class GetZeroTrustGatewayProxyEndpointFilterArgsDict(TypedDict):
       * `desc` — descending.
         Available values: "asc", "desc".
     """
-    filters: NotRequired[Sequence[_builtins.str]]
+    filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filter the returned proxy endpoints by one or more `field:value` pairs.
     Repeat the parameter to apply multiple filters; they are combined with
@@ -114862,7 +114862,7 @@ class GetZeroTrustGatewayProxyEndpointFilterArgsDict(TypedDict):
     must be one of `name`, `id`, or `kind`; `name`/`id` accept any value,
     while `kind` only accepts `ip` or `identity`.
     """
-    order_by: NotRequired[_builtins.str]
+    order_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Field to sort the returned endpoints by. When omitted, the order of
     results is unspecified. Supported values:
@@ -114871,7 +114871,7 @@ class GetZeroTrustGatewayProxyEndpointFilterArgsDict(TypedDict):
       * `updated_at` — sort by last-modified time; defaults to descending unless `direction` is set.
         Available values: "name", "created_at", "updated_at".
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Case-insensitive substring match on the endpoint name. When combined
     with `filter`, both must match (logical AND).
@@ -114880,19 +114880,19 @@ class GetZeroTrustGatewayProxyEndpointFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustGatewayProxyEndpointFilterArgs:
     def __init__(__self__, *,
-                 direction: Optional[_builtins.str] = None,
-                 filters: Optional[Sequence[_builtins.str]] = None,
-                 order_by: Optional[_builtins.str] = None,
-                 search: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 order_by: pulumi.Input[Optional[_builtins.str]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Sort direction. Only takes effect when `order_by` is also provided; it
+        :param pulumi.Input[_builtins.str] direction: Sort direction. Only takes effect when `order_by` is also provided; it
                is ignored otherwise. When `direction` is omitted the effective
                direction is field-specific: `created_at` and `updated_at` default to
                descending (newest first); `name` defaults to ascending.
                  * `asc` — ascending.
                  * `desc` — descending.
                    Available values: "asc", "desc".
-        :param Sequence[_builtins.str] filters: Filter the returned proxy endpoints by one or more `field:value` pairs.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] filters: Filter the returned proxy endpoints by one or more `field:value` pairs.
                Repeat the parameter to apply multiple filters; they are combined with
                logical AND (an endpoint must satisfy every filter to be returned).
                
@@ -114904,13 +114904,13 @@ class GetZeroTrustGatewayProxyEndpointFilterArgs:
                Each entry must match one of the per-field patterns below: the field
                must be one of `name`, `id`, or `kind`; `name`/`id` accept any value,
                while `kind` only accepts `ip` or `identity`.
-        :param _builtins.str order_by: Field to sort the returned endpoints by. When omitted, the order of
+        :param pulumi.Input[_builtins.str] order_by: Field to sort the returned endpoints by. When omitted, the order of
                results is unspecified. Supported values:
                  * `name` — sort alphabetically by endpoint name.
                  * `created_at` — sort by creation time; defaults to descending unless `direction` is set.
                  * `updated_at` — sort by last-modified time; defaults to descending unless `direction` is set.
                    Available values: "name", "created_at", "updated_at".
-        :param _builtins.str search: Case-insensitive substring match on the endpoint name. When combined
+        :param pulumi.Input[_builtins.str] search: Case-insensitive substring match on the endpoint name. When combined
                with `filter`, both must match (logical AND).
         """
         if direction is not None:
@@ -114924,7 +114924,7 @@ class GetZeroTrustGatewayProxyEndpointFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Sort direction. Only takes effect when `order_by` is also provided; it
         is ignored otherwise. When `direction` is omitted the effective
@@ -114937,12 +114937,12 @@ class GetZeroTrustGatewayProxyEndpointFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def filters(self) -> Optional[Sequence[_builtins.str]]:
+    def filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filter the returned proxy endpoints by one or more `field:value` pairs.
         Repeat the parameter to apply multiple filters; they are combined with
@@ -114960,12 +114960,12 @@ class GetZeroTrustGatewayProxyEndpointFilterArgs:
         return pulumi.get(self, "filters")
 
     @filters.setter
-    def filters(self, value: Optional[Sequence[_builtins.str]]):
+    def filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "filters", value)
 
     @_builtins.property
     @pulumi.getter(name="orderBy")
-    def order_by(self) -> Optional[_builtins.str]:
+    def order_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Field to sort the returned endpoints by. When omitted, the order of
         results is unspecified. Supported values:
@@ -114977,12 +114977,12 @@ class GetZeroTrustGatewayProxyEndpointFilterArgs:
         return pulumi.get(self, "order_by")
 
     @order_by.setter
-    def order_by(self, value: Optional[_builtins.str]):
+    def order_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order_by", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Case-insensitive substring match on the endpoint name. When combined
         with `filter`, both must match (logical AND).
@@ -114990,12 +114990,12 @@ class GetZeroTrustGatewayProxyEndpointFilterArgs:
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
 
 class GetZeroTrustListFilterArgsDict(TypedDict):
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Sort direction. Applies to the field named in `order_by`; when `order_by`
     is omitted it applies to the default `created_at` ordering. When
@@ -115008,7 +115008,7 @@ class GetZeroTrustListFilterArgsDict(TypedDict):
       * `desc` — descending.
         Available values: "asc", "desc".
     """
-    filters: NotRequired[Sequence[_builtins.str]]
+    filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filter the returned lists by one or more `field:value` pairs.
     Repeat the parameter to apply multiple filters; they are combined with
@@ -115026,7 +115026,7 @@ class GetZeroTrustListFilterArgsDict(TypedDict):
     `type` is restricted to the valid list type values, and `item_count` must be
     a non-negative integer.
     """
-    order_by: NotRequired[_builtins.str]
+    order_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Field to sort the returned lists by. When omitted, results are ordered by
     `created_at` in ascending order (i.e. creation order) for backwards
@@ -115037,12 +115037,12 @@ class GetZeroTrustListFilterArgsDict(TypedDict):
       * `item_count` — sort by number of items in the list.
         Available values: "name", "created_at", "updated_at", "item_count".
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Case-insensitive substring match on the list name or description. When
     combined with `filter`, both must match (logical AND).
     """
-    type: NotRequired[_builtins.str]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specify the list type.
     Available values: "SERIAL", "URL", "DOMAIN", "EMAIL", "IP", "CATEGORY", "LOCATION", "DEVICE", "AAGUID".
@@ -115051,13 +115051,13 @@ class GetZeroTrustListFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustListFilterArgs:
     def __init__(__self__, *,
-                 direction: Optional[_builtins.str] = None,
-                 filters: Optional[Sequence[_builtins.str]] = None,
-                 order_by: Optional[_builtins.str] = None,
-                 search: Optional[_builtins.str] = None,
-                 type: Optional[_builtins.str] = None):
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 order_by: pulumi.Input[Optional[_builtins.str]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str direction: Sort direction. Applies to the field named in `order_by`; when `order_by`
+        :param pulumi.Input[_builtins.str] direction: Sort direction. Applies to the field named in `order_by`; when `order_by`
                is omitted it applies to the default `created_at` ordering. When
                `direction` is omitted the default is field-specific: explicitly choosing
                `created_at` or `updated_at` defaults to descending (newest first); `name`
@@ -115067,7 +115067,7 @@ class GetZeroTrustListFilterArgs:
                  * `asc` — ascending.
                  * `desc` — descending.
                    Available values: "asc", "desc".
-        :param Sequence[_builtins.str] filters: Filter the returned lists by one or more `field:value` pairs.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] filters: Filter the returned lists by one or more `field:value` pairs.
                Repeat the parameter to apply multiple filters; they are combined with
                logical AND (a list must satisfy every filter to be returned).
                
@@ -115082,7 +115082,7 @@ class GetZeroTrustListFilterArgs:
                one of `name`, `id`, `type`, or `item_count`; `name`/`id` accept any value,
                `type` is restricted to the valid list type values, and `item_count` must be
                a non-negative integer.
-        :param _builtins.str order_by: Field to sort the returned lists by. When omitted, results are ordered by
+        :param pulumi.Input[_builtins.str] order_by: Field to sort the returned lists by. When omitted, results are ordered by
                `created_at` in ascending order (i.e. creation order) for backwards
                compatibility. Supported values:
                  * `name` — sort alphabetically by list name.
@@ -115090,9 +115090,9 @@ class GetZeroTrustListFilterArgs:
                  * `updated_at` — sort by last-modified time; defaults to descending unless `direction` is set.
                  * `item_count` — sort by number of items in the list.
                    Available values: "name", "created_at", "updated_at", "item_count".
-        :param _builtins.str search: Case-insensitive substring match on the list name or description. When
+        :param pulumi.Input[_builtins.str] search: Case-insensitive substring match on the list name or description. When
                combined with `filter`, both must match (logical AND).
-        :param _builtins.str type: Specify the list type.
+        :param pulumi.Input[_builtins.str] type: Specify the list type.
                Available values: "SERIAL", "URL", "DOMAIN", "EMAIL", "IP", "CATEGORY", "LOCATION", "DEVICE", "AAGUID".
         """
         if direction is not None:
@@ -115108,7 +115108,7 @@ class GetZeroTrustListFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Sort direction. Applies to the field named in `order_by`; when `order_by`
         is omitted it applies to the default `created_at` ordering. When
@@ -115124,12 +115124,12 @@ class GetZeroTrustListFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def filters(self) -> Optional[Sequence[_builtins.str]]:
+    def filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filter the returned lists by one or more `field:value` pairs.
         Repeat the parameter to apply multiple filters; they are combined with
@@ -115150,12 +115150,12 @@ class GetZeroTrustListFilterArgs:
         return pulumi.get(self, "filters")
 
     @filters.setter
-    def filters(self, value: Optional[Sequence[_builtins.str]]):
+    def filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "filters", value)
 
     @_builtins.property
     @pulumi.getter(name="orderBy")
-    def order_by(self) -> Optional[_builtins.str]:
+    def order_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Field to sort the returned lists by. When omitted, results are ordered by
         `created_at` in ascending order (i.e. creation order) for backwards
@@ -115169,12 +115169,12 @@ class GetZeroTrustListFilterArgs:
         return pulumi.get(self, "order_by")
 
     @order_by.setter
-    def order_by(self, value: Optional[_builtins.str]):
+    def order_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order_by", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Case-insensitive substring match on the list name or description. When
         combined with `filter`, both must match (logical AND).
@@ -115182,12 +115182,12 @@ class GetZeroTrustListFilterArgs:
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[_builtins.str]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specify the list type.
         Available values: "SERIAL", "URL", "DOMAIN", "EMAIL", "IP", "CATEGORY", "LOCATION", "DEVICE", "AAGUID".
@@ -115195,32 +115195,32 @@ class GetZeroTrustListFilterArgs:
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[_builtins.str]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
 
 class GetZeroTrustNetworkHostnameRouteFilterArgsDict(TypedDict):
-    is_deleted: _builtins.bool
+    is_deleted: pulumi.Input[_builtins.bool]
     """
     If `true`, only return deleted hostname routes. If `false`, exclude deleted hostname routes.
     """
-    comment: NotRequired[_builtins.str]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     If set, only list hostname routes with the given comment.
     """
-    existed_at: NotRequired[_builtins.str]
+    existed_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     If provided, include only resources that were created (and not deleted) before this time. URL encoded.
     """
-    hostname: NotRequired[_builtins.str]
+    hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     If set, only list hostname routes that contain a substring of the given value, the filter is case-insensitive.
     """
-    id: NotRequired[_builtins.str]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The hostname route ID.
     """
-    tunnel_id: NotRequired[_builtins.str]
+    tunnel_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     If set, only list hostname routes that point to a specific tunnel.
     """
@@ -115228,19 +115228,19 @@ class GetZeroTrustNetworkHostnameRouteFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustNetworkHostnameRouteFilterArgs:
     def __init__(__self__, *,
-                 is_deleted: _builtins.bool,
-                 comment: Optional[_builtins.str] = None,
-                 existed_at: Optional[_builtins.str] = None,
-                 hostname: Optional[_builtins.str] = None,
-                 id: Optional[_builtins.str] = None,
-                 tunnel_id: Optional[_builtins.str] = None):
+                 is_deleted: pulumi.Input[_builtins.bool],
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 existed_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 tunnel_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool is_deleted: If `true`, only return deleted hostname routes. If `false`, exclude deleted hostname routes.
-        :param _builtins.str comment: If set, only list hostname routes with the given comment.
-        :param _builtins.str existed_at: If provided, include only resources that were created (and not deleted) before this time. URL encoded.
-        :param _builtins.str hostname: If set, only list hostname routes that contain a substring of the given value, the filter is case-insensitive.
-        :param _builtins.str id: The hostname route ID.
-        :param _builtins.str tunnel_id: If set, only list hostname routes that point to a specific tunnel.
+        :param pulumi.Input[_builtins.bool] is_deleted: If `true`, only return deleted hostname routes. If `false`, exclude deleted hostname routes.
+        :param pulumi.Input[_builtins.str] comment: If set, only list hostname routes with the given comment.
+        :param pulumi.Input[_builtins.str] existed_at: If provided, include only resources that were created (and not deleted) before this time. URL encoded.
+        :param pulumi.Input[_builtins.str] hostname: If set, only list hostname routes that contain a substring of the given value, the filter is case-insensitive.
+        :param pulumi.Input[_builtins.str] id: The hostname route ID.
+        :param pulumi.Input[_builtins.str] tunnel_id: If set, only list hostname routes that point to a specific tunnel.
         """
         pulumi.set(__self__, "is_deleted", is_deleted)
         if comment is not None:
@@ -115256,94 +115256,94 @@ class GetZeroTrustNetworkHostnameRouteFilterArgs:
 
     @_builtins.property
     @pulumi.getter(name="isDeleted")
-    def is_deleted(self) -> _builtins.bool:
+    def is_deleted(self) -> pulumi.Input[_builtins.bool]:
         """
         If `true`, only return deleted hostname routes. If `false`, exclude deleted hostname routes.
         """
         return pulumi.get(self, "is_deleted")
 
     @is_deleted.setter
-    def is_deleted(self, value: _builtins.bool):
+    def is_deleted(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "is_deleted", value)
 
     @_builtins.property
     @pulumi.getter
-    def comment(self) -> Optional[_builtins.str]:
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         If set, only list hostname routes with the given comment.
         """
         return pulumi.get(self, "comment")
 
     @comment.setter
-    def comment(self, value: Optional[_builtins.str]):
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "comment", value)
 
     @_builtins.property
     @pulumi.getter(name="existedAt")
-    def existed_at(self) -> Optional[_builtins.str]:
+    def existed_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         If provided, include only resources that were created (and not deleted) before this time. URL encoded.
         """
         return pulumi.get(self, "existed_at")
 
     @existed_at.setter
-    def existed_at(self, value: Optional[_builtins.str]):
+    def existed_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "existed_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def hostname(self) -> Optional[_builtins.str]:
+    def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         If set, only list hostname routes that contain a substring of the given value, the filter is case-insensitive.
         """
         return pulumi.get(self, "hostname")
 
     @hostname.setter
-    def hostname(self, value: Optional[_builtins.str]):
+    def hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "hostname", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The hostname route ID.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: Optional[_builtins.str]):
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter(name="tunnelId")
-    def tunnel_id(self) -> Optional[_builtins.str]:
+    def tunnel_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         If set, only list hostname routes that point to a specific tunnel.
         """
         return pulumi.get(self, "tunnel_id")
 
     @tunnel_id.setter
-    def tunnel_id(self, value: Optional[_builtins.str]):
+    def tunnel_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "tunnel_id", value)
 
 
 class GetZeroTrustResourceLibraryApplicationFilterArgsDict(TypedDict):
-    limit: _builtins.int
+    limit: pulumi.Input[_builtins.int]
     """
     Number of results to return. Defaults to 25; values are clamped to 1–250.
     """
-    offset: _builtins.int
+    offset: pulumi.Input[_builtins.int]
     """
     Number of results to skip. Defaults to 0; negative values are clamped to 0. Ignored when `cursor` is provided.
     """
-    fields: NotRequired[_builtins.str]
+    fields: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Return only the listed properties on each application, as a comma-separated list.
     Use this to keep responses small when you only need part of each application, for
     example populating a picker with `fields=id,name` instead of downloading every
     hostname and IP subnet.
     """
-    filter: NotRequired[_builtins.str]
+    filter: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter applications using `key:value` format. Supported filter keys:
     - `name`: application name (for example, `name:HR`).
@@ -115357,7 +115357,7 @@ class GetZeroTrustResourceLibraryApplicationFilterArgsDict(TypedDict):
     - `supported`: supported Cloudflare product. Values: `GATEWAY`, `ACCESS`, `CASB`.
     - `review_status`: account-specific Gateway review status. Values: `approved`, `unapproved`, `in_review`, `unreviewed`.
     """
-    lookup: NotRequired[_builtins.str]
+    lookup: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Find complete, case-insensitive application name mentions in a phrase or
     rule sentence. Misspelled names do not match. Returns matching applications
@@ -115367,7 +115367,7 @@ class GetZeroTrustResourceLibraryApplicationFilterArgsDict(TypedDict):
     with lookup. Results are ranked by relevance, so `order_by` is ignored.
     To keep the text out of URLs, send it to `POST .../applications/lookup` instead.
     """
-    order_by: NotRequired[_builtins.str]
+    order_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Order results using field:direction format. Supported fields are name, id, human_id,
     category_id, application_type, application_confidence_score, and gen_ai_score.
@@ -115375,7 +115375,7 @@ class GetZeroTrustResourceLibraryApplicationFilterArgsDict(TypedDict):
     the letters A to Z, and ties sort by id. Ignored when search is provided; results are
     ranked by relevance instead. Also ignored when lookup is provided.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Fuzzy search across application name and hostnames. Results are ranked by relevance. Must be between 2 and 200 characters. Can be combined with filter parameters.
     """
@@ -115383,21 +115383,21 @@ class GetZeroTrustResourceLibraryApplicationFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustResourceLibraryApplicationFilterArgs:
     def __init__(__self__, *,
-                 limit: _builtins.int,
-                 offset: _builtins.int,
-                 fields: Optional[_builtins.str] = None,
-                 filter: Optional[_builtins.str] = None,
-                 lookup: Optional[_builtins.str] = None,
-                 order_by: Optional[_builtins.str] = None,
-                 search: Optional[_builtins.str] = None):
+                 limit: pulumi.Input[_builtins.int],
+                 offset: pulumi.Input[_builtins.int],
+                 fields: pulumi.Input[Optional[_builtins.str]] = None,
+                 filter: pulumi.Input[Optional[_builtins.str]] = None,
+                 lookup: pulumi.Input[Optional[_builtins.str]] = None,
+                 order_by: pulumi.Input[Optional[_builtins.str]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int limit: Number of results to return. Defaults to 25; values are clamped to 1–250.
-        :param _builtins.int offset: Number of results to skip. Defaults to 0; negative values are clamped to 0. Ignored when `cursor` is provided.
-        :param _builtins.str fields: Return only the listed properties on each application, as a comma-separated list.
+        :param pulumi.Input[_builtins.int] limit: Number of results to return. Defaults to 25; values are clamped to 1–250.
+        :param pulumi.Input[_builtins.int] offset: Number of results to skip. Defaults to 0; negative values are clamped to 0. Ignored when `cursor` is provided.
+        :param pulumi.Input[_builtins.str] fields: Return only the listed properties on each application, as a comma-separated list.
                Use this to keep responses small when you only need part of each application, for
                example populating a picker with `fields=id,name` instead of downloading every
                hostname and IP subnet.
-        :param _builtins.str filter: Filter applications using `key:value` format. Supported filter keys:
+        :param pulumi.Input[_builtins.str] filter: Filter applications using `key:value` format. Supported filter keys:
                - `name`: application name (for example, `name:HR`).
                - `id`: application ID (for example, `id:498`).
                - `human_id`: human-readable ID (for example, `human_id:HR`).
@@ -115408,19 +115408,19 @@ class GetZeroTrustResourceLibraryApplicationFilterArgs:
                - `category_name`: category name (for example, `category_name:HR`).
                - `supported`: supported Cloudflare product. Values: `GATEWAY`, `ACCESS`, `CASB`.
                - `review_status`: account-specific Gateway review status. Values: `approved`, `unapproved`, `in_review`, `unreviewed`.
-        :param _builtins.str lookup: Find complete, case-insensitive application name mentions in a phrase or
+        :param pulumi.Input[_builtins.str] lookup: Find complete, case-insensitive application name mentions in a phrase or
                rule sentence. Misspelled names do not match. Returns matching applications
                ranked by relevance. Must be between 2 and 1000 characters, with no control
                characters other than tab and line breaks. Uses the same
                filters, fields, and pagination as listing. `search` cannot be combined
                with lookup. Results are ranked by relevance, so `order_by` is ignored.
                To keep the text out of URLs, send it to `POST .../applications/lookup` instead.
-        :param _builtins.str order_by: Order results using field:direction format. Supported fields are name, id, human_id,
+        :param pulumi.Input[_builtins.str] order_by: Order results using field:direction format. Supported fields are name, id, human_id,
                category_id, application_type, application_confidence_score, and gen_ai_score.
                Supported directions are asc and desc. name and application_type ignore the case of
                the letters A to Z, and ties sort by id. Ignored when search is provided; results are
                ranked by relevance instead. Also ignored when lookup is provided.
-        :param _builtins.str search: Fuzzy search across application name and hostnames. Results are ranked by relevance. Must be between 2 and 200 characters. Can be combined with filter parameters.
+        :param pulumi.Input[_builtins.str] search: Fuzzy search across application name and hostnames. Results are ranked by relevance. Must be between 2 and 200 characters. Can be combined with filter parameters.
         """
         pulumi.set(__self__, "limit", limit)
         pulumi.set(__self__, "offset", offset)
@@ -115437,31 +115437,31 @@ class GetZeroTrustResourceLibraryApplicationFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def limit(self) -> _builtins.int:
+    def limit(self) -> pulumi.Input[_builtins.int]:
         """
         Number of results to return. Defaults to 25; values are clamped to 1–250.
         """
         return pulumi.get(self, "limit")
 
     @limit.setter
-    def limit(self, value: _builtins.int):
+    def limit(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "limit", value)
 
     @_builtins.property
     @pulumi.getter
-    def offset(self) -> _builtins.int:
+    def offset(self) -> pulumi.Input[_builtins.int]:
         """
         Number of results to skip. Defaults to 0; negative values are clamped to 0. Ignored when `cursor` is provided.
         """
         return pulumi.get(self, "offset")
 
     @offset.setter
-    def offset(self, value: _builtins.int):
+    def offset(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "offset", value)
 
     @_builtins.property
     @pulumi.getter
-    def fields(self) -> Optional[_builtins.str]:
+    def fields(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Return only the listed properties on each application, as a comma-separated list.
         Use this to keep responses small when you only need part of each application, for
@@ -115471,12 +115471,12 @@ class GetZeroTrustResourceLibraryApplicationFilterArgs:
         return pulumi.get(self, "fields")
 
     @fields.setter
-    def fields(self, value: Optional[_builtins.str]):
+    def fields(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "fields", value)
 
     @_builtins.property
     @pulumi.getter
-    def filter(self) -> Optional[_builtins.str]:
+    def filter(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter applications using `key:value` format. Supported filter keys:
         - `name`: application name (for example, `name:HR`).
@@ -115493,12 +115493,12 @@ class GetZeroTrustResourceLibraryApplicationFilterArgs:
         return pulumi.get(self, "filter")
 
     @filter.setter
-    def filter(self, value: Optional[_builtins.str]):
+    def filter(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "filter", value)
 
     @_builtins.property
     @pulumi.getter
-    def lookup(self) -> Optional[_builtins.str]:
+    def lookup(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Find complete, case-insensitive application name mentions in a phrase or
         rule sentence. Misspelled names do not match. Returns matching applications
@@ -115511,12 +115511,12 @@ class GetZeroTrustResourceLibraryApplicationFilterArgs:
         return pulumi.get(self, "lookup")
 
     @lookup.setter
-    def lookup(self, value: Optional[_builtins.str]):
+    def lookup(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "lookup", value)
 
     @_builtins.property
     @pulumi.getter(name="orderBy")
-    def order_by(self) -> Optional[_builtins.str]:
+    def order_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Order results using field:direction format. Supported fields are name, id, human_id,
         category_id, application_type, application_confidence_score, and gen_ai_score.
@@ -115527,68 +115527,68 @@ class GetZeroTrustResourceLibraryApplicationFilterArgs:
         return pulumi.get(self, "order_by")
 
     @order_by.setter
-    def order_by(self, value: Optional[_builtins.str]):
+    def order_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order_by", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Fuzzy search across application name and hostnames. Results are ranked by relevance. Must be between 2 and 200 characters. Can be combined with filter parameters.
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
 
 class GetZeroTrustTunnelCloudflaredFilterArgsDict(TypedDict):
-    exclude_prefix: NotRequired[_builtins.str]
-    existed_at: NotRequired[_builtins.str]
+    exclude_prefix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    existed_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     If provided, include only resources that were created (and not deleted) before this time. URL encoded.
     """
-    include_prefix: NotRequired[_builtins.str]
-    is_deleted: NotRequired[_builtins.bool]
+    include_prefix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    is_deleted: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     If `true`, only include deleted tunnels. If `false`, exclude deleted tunnels. If empty, all tunnels will be included.
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A user-friendly name for a tunnel.
     """
-    status: NotRequired[_builtins.str]
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The status of the tunnel. Valid values are `inactive` (tunnel has never been run), `degraded` (tunnel is active and able to serve traffic but in an unhealthy state), `healthy` (tunnel is active and able to serve traffic), or `down` (tunnel can not serve traffic as it has no connections to the Cloudflare Edge).
     Available values: "inactive", "degraded", "healthy", "down".
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     UUID of the tunnel.
     """
-    was_active_at: NotRequired[_builtins.str]
-    was_inactive_at: NotRequired[_builtins.str]
+    was_active_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    was_inactive_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetZeroTrustTunnelCloudflaredFilterArgs:
     def __init__(__self__, *,
-                 exclude_prefix: Optional[_builtins.str] = None,
-                 existed_at: Optional[_builtins.str] = None,
-                 include_prefix: Optional[_builtins.str] = None,
-                 is_deleted: Optional[_builtins.bool] = None,
-                 name: Optional[_builtins.str] = None,
-                 status: Optional[_builtins.str] = None,
-                 uuid: Optional[_builtins.str] = None,
-                 was_active_at: Optional[_builtins.str] = None,
-                 was_inactive_at: Optional[_builtins.str] = None):
+                 exclude_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 existed_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 include_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_deleted: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 was_active_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 was_inactive_at: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str existed_at: If provided, include only resources that were created (and not deleted) before this time. URL encoded.
-        :param _builtins.bool is_deleted: If `true`, only include deleted tunnels. If `false`, exclude deleted tunnels. If empty, all tunnels will be included.
-        :param _builtins.str name: A user-friendly name for a tunnel.
-        :param _builtins.str status: The status of the tunnel. Valid values are `inactive` (tunnel has never been run), `degraded` (tunnel is active and able to serve traffic but in an unhealthy state), `healthy` (tunnel is active and able to serve traffic), or `down` (tunnel can not serve traffic as it has no connections to the Cloudflare Edge).
+        :param pulumi.Input[_builtins.str] existed_at: If provided, include only resources that were created (and not deleted) before this time. URL encoded.
+        :param pulumi.Input[_builtins.bool] is_deleted: If `true`, only include deleted tunnels. If `false`, exclude deleted tunnels. If empty, all tunnels will be included.
+        :param pulumi.Input[_builtins.str] name: A user-friendly name for a tunnel.
+        :param pulumi.Input[_builtins.str] status: The status of the tunnel. Valid values are `inactive` (tunnel has never been run), `degraded` (tunnel is active and able to serve traffic but in an unhealthy state), `healthy` (tunnel is active and able to serve traffic), or `down` (tunnel can not serve traffic as it has no connections to the Cloudflare Edge).
                Available values: "inactive", "degraded", "healthy", "down".
-        :param _builtins.str uuid: UUID of the tunnel.
+        :param pulumi.Input[_builtins.str] uuid: UUID of the tunnel.
         """
         if exclude_prefix is not None:
             pulumi.set(__self__, "exclude_prefix", exclude_prefix)
@@ -115611,61 +115611,61 @@ class GetZeroTrustTunnelCloudflaredFilterArgs:
 
     @_builtins.property
     @pulumi.getter(name="excludePrefix")
-    def exclude_prefix(self) -> Optional[_builtins.str]:
+    def exclude_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "exclude_prefix")
 
     @exclude_prefix.setter
-    def exclude_prefix(self, value: Optional[_builtins.str]):
+    def exclude_prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "exclude_prefix", value)
 
     @_builtins.property
     @pulumi.getter(name="existedAt")
-    def existed_at(self) -> Optional[_builtins.str]:
+    def existed_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         If provided, include only resources that were created (and not deleted) before this time. URL encoded.
         """
         return pulumi.get(self, "existed_at")
 
     @existed_at.setter
-    def existed_at(self, value: Optional[_builtins.str]):
+    def existed_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "existed_at", value)
 
     @_builtins.property
     @pulumi.getter(name="includePrefix")
-    def include_prefix(self) -> Optional[_builtins.str]:
+    def include_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "include_prefix")
 
     @include_prefix.setter
-    def include_prefix(self, value: Optional[_builtins.str]):
+    def include_prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "include_prefix", value)
 
     @_builtins.property
     @pulumi.getter(name="isDeleted")
-    def is_deleted(self) -> Optional[_builtins.bool]:
+    def is_deleted(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         If `true`, only include deleted tunnels. If `false`, exclude deleted tunnels. If empty, all tunnels will be included.
         """
         return pulumi.get(self, "is_deleted")
 
     @is_deleted.setter
-    def is_deleted(self, value: Optional[_builtins.bool]):
+    def is_deleted(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_deleted", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A user-friendly name for a tunnel.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[_builtins.str]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The status of the tunnel. Valid values are `inactive` (tunnel has never been run), `degraded` (tunnel is active and able to serve traffic but in an unhealthy state), `healthy` (tunnel is active and able to serve traffic), or `down` (tunnel can not serve traffic as it has no connections to the Cloudflare Edge).
         Available values: "inactive", "degraded", "healthy", "down".
@@ -115673,70 +115673,70 @@ class GetZeroTrustTunnelCloudflaredFilterArgs:
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[_builtins.str]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID of the tunnel.
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="wasActiveAt")
-    def was_active_at(self) -> Optional[_builtins.str]:
+    def was_active_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "was_active_at")
 
     @was_active_at.setter
-    def was_active_at(self, value: Optional[_builtins.str]):
+    def was_active_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "was_active_at", value)
 
     @_builtins.property
     @pulumi.getter(name="wasInactiveAt")
-    def was_inactive_at(self) -> Optional[_builtins.str]:
+    def was_inactive_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "was_inactive_at")
 
     @was_inactive_at.setter
-    def was_inactive_at(self, value: Optional[_builtins.str]):
+    def was_inactive_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "was_inactive_at", value)
 
 
 class GetZeroTrustTunnelCloudflaredRouteFilterArgsDict(TypedDict):
-    comment: _builtins.str
+    comment: pulumi.Input[_builtins.str]
     """
     Optional remark describing the route.
     """
-    existed_at: NotRequired[_builtins.str]
+    existed_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     If provided, include only resources that were created (and not deleted) before this time. URL encoded.
     """
-    is_deleted: NotRequired[_builtins.bool]
+    is_deleted: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     If `true`, only include deleted routes. If `false`, exclude deleted routes. If empty, all routes will be included.
     """
-    network_subset: NotRequired[_builtins.str]
+    network_subset: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     If set, only list routes that are contained within this IP range.
     """
-    network_superset: NotRequired[_builtins.str]
+    network_superset: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     If set, only list routes that contain this IP range.
     """
-    tun_types: NotRequired[Sequence[_builtins.str]]
+    tun_types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     The types of tunnels to filter by, separated by commas.
     """
-    tunnel_id: NotRequired[_builtins.str]
+    tunnel_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     UUID of the tunnel.
     """
-    virtual_network_id: NotRequired[_builtins.str]
+    virtual_network_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     UUID of the virtual network.
     """
@@ -115744,23 +115744,23 @@ class GetZeroTrustTunnelCloudflaredRouteFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustTunnelCloudflaredRouteFilterArgs:
     def __init__(__self__, *,
-                 comment: _builtins.str,
-                 existed_at: Optional[_builtins.str] = None,
-                 is_deleted: Optional[_builtins.bool] = None,
-                 network_subset: Optional[_builtins.str] = None,
-                 network_superset: Optional[_builtins.str] = None,
-                 tun_types: Optional[Sequence[_builtins.str]] = None,
-                 tunnel_id: Optional[_builtins.str] = None,
-                 virtual_network_id: Optional[_builtins.str] = None):
+                 comment: pulumi.Input[_builtins.str],
+                 existed_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_deleted: pulumi.Input[Optional[_builtins.bool]] = None,
+                 network_subset: pulumi.Input[Optional[_builtins.str]] = None,
+                 network_superset: pulumi.Input[Optional[_builtins.str]] = None,
+                 tun_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 tunnel_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 virtual_network_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str comment: Optional remark describing the route.
-        :param _builtins.str existed_at: If provided, include only resources that were created (and not deleted) before this time. URL encoded.
-        :param _builtins.bool is_deleted: If `true`, only include deleted routes. If `false`, exclude deleted routes. If empty, all routes will be included.
-        :param _builtins.str network_subset: If set, only list routes that are contained within this IP range.
-        :param _builtins.str network_superset: If set, only list routes that contain this IP range.
-        :param Sequence[_builtins.str] tun_types: The types of tunnels to filter by, separated by commas.
-        :param _builtins.str tunnel_id: UUID of the tunnel.
-        :param _builtins.str virtual_network_id: UUID of the virtual network.
+        :param pulumi.Input[_builtins.str] comment: Optional remark describing the route.
+        :param pulumi.Input[_builtins.str] existed_at: If provided, include only resources that were created (and not deleted) before this time. URL encoded.
+        :param pulumi.Input[_builtins.bool] is_deleted: If `true`, only include deleted routes. If `false`, exclude deleted routes. If empty, all routes will be included.
+        :param pulumi.Input[_builtins.str] network_subset: If set, only list routes that are contained within this IP range.
+        :param pulumi.Input[_builtins.str] network_superset: If set, only list routes that contain this IP range.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tun_types: The types of tunnels to filter by, separated by commas.
+        :param pulumi.Input[_builtins.str] tunnel_id: UUID of the tunnel.
+        :param pulumi.Input[_builtins.str] virtual_network_id: UUID of the virtual network.
         """
         pulumi.set(__self__, "comment", comment)
         if existed_at is not None:
@@ -115780,119 +115780,119 @@ class GetZeroTrustTunnelCloudflaredRouteFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def comment(self) -> _builtins.str:
+    def comment(self) -> pulumi.Input[_builtins.str]:
         """
         Optional remark describing the route.
         """
         return pulumi.get(self, "comment")
 
     @comment.setter
-    def comment(self, value: _builtins.str):
+    def comment(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "comment", value)
 
     @_builtins.property
     @pulumi.getter(name="existedAt")
-    def existed_at(self) -> Optional[_builtins.str]:
+    def existed_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         If provided, include only resources that were created (and not deleted) before this time. URL encoded.
         """
         return pulumi.get(self, "existed_at")
 
     @existed_at.setter
-    def existed_at(self, value: Optional[_builtins.str]):
+    def existed_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "existed_at", value)
 
     @_builtins.property
     @pulumi.getter(name="isDeleted")
-    def is_deleted(self) -> Optional[_builtins.bool]:
+    def is_deleted(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         If `true`, only include deleted routes. If `false`, exclude deleted routes. If empty, all routes will be included.
         """
         return pulumi.get(self, "is_deleted")
 
     @is_deleted.setter
-    def is_deleted(self, value: Optional[_builtins.bool]):
+    def is_deleted(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_deleted", value)
 
     @_builtins.property
     @pulumi.getter(name="networkSubset")
-    def network_subset(self) -> Optional[_builtins.str]:
+    def network_subset(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         If set, only list routes that are contained within this IP range.
         """
         return pulumi.get(self, "network_subset")
 
     @network_subset.setter
-    def network_subset(self, value: Optional[_builtins.str]):
+    def network_subset(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "network_subset", value)
 
     @_builtins.property
     @pulumi.getter(name="networkSuperset")
-    def network_superset(self) -> Optional[_builtins.str]:
+    def network_superset(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         If set, only list routes that contain this IP range.
         """
         return pulumi.get(self, "network_superset")
 
     @network_superset.setter
-    def network_superset(self, value: Optional[_builtins.str]):
+    def network_superset(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "network_superset", value)
 
     @_builtins.property
     @pulumi.getter(name="tunTypes")
-    def tun_types(self) -> Optional[Sequence[_builtins.str]]:
+    def tun_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The types of tunnels to filter by, separated by commas.
         """
         return pulumi.get(self, "tun_types")
 
     @tun_types.setter
-    def tun_types(self, value: Optional[Sequence[_builtins.str]]):
+    def tun_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tun_types", value)
 
     @_builtins.property
     @pulumi.getter(name="tunnelId")
-    def tunnel_id(self) -> Optional[_builtins.str]:
+    def tunnel_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID of the tunnel.
         """
         return pulumi.get(self, "tunnel_id")
 
     @tunnel_id.setter
-    def tunnel_id(self, value: Optional[_builtins.str]):
+    def tunnel_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "tunnel_id", value)
 
     @_builtins.property
     @pulumi.getter(name="virtualNetworkId")
-    def virtual_network_id(self) -> Optional[_builtins.str]:
+    def virtual_network_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID of the virtual network.
         """
         return pulumi.get(self, "virtual_network_id")
 
     @virtual_network_id.setter
-    def virtual_network_id(self, value: Optional[_builtins.str]):
+    def virtual_network_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "virtual_network_id", value)
 
 
 class GetZeroTrustTunnelCloudflaredVirtualNetworkFilterArgsDict(TypedDict):
-    id: NotRequired[_builtins.str]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     UUID of the virtual network.
     """
-    is_default: NotRequired[_builtins.bool]
+    is_default: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     If `true`, only include the default virtual network. If `false`, exclude the default virtual network. If empty, all virtual networks will be included.
     """
-    is_default_network: NotRequired[_builtins.bool]
+    is_default_network: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     If `true`, only include the default virtual network. If `false`, exclude the default virtual network. If empty, all virtual networks will be included.
     """
-    is_deleted: NotRequired[_builtins.bool]
+    is_deleted: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     If `true`, only include deleted virtual networks. If `false`, exclude deleted virtual networks. If empty, all virtual networks will be included.
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A user-friendly name for the virtual network.
     """
@@ -115900,17 +115900,17 @@ class GetZeroTrustTunnelCloudflaredVirtualNetworkFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZeroTrustTunnelCloudflaredVirtualNetworkFilterArgs:
     def __init__(__self__, *,
-                 id: Optional[_builtins.str] = None,
-                 is_default: Optional[_builtins.bool] = None,
-                 is_default_network: Optional[_builtins.bool] = None,
-                 is_deleted: Optional[_builtins.bool] = None,
-                 name: Optional[_builtins.str] = None):
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_default: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_default_network: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_deleted: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str id: UUID of the virtual network.
-        :param _builtins.bool is_default: If `true`, only include the default virtual network. If `false`, exclude the default virtual network. If empty, all virtual networks will be included.
-        :param _builtins.bool is_default_network: If `true`, only include the default virtual network. If `false`, exclude the default virtual network. If empty, all virtual networks will be included.
-        :param _builtins.bool is_deleted: If `true`, only include deleted virtual networks. If `false`, exclude deleted virtual networks. If empty, all virtual networks will be included.
-        :param _builtins.str name: A user-friendly name for the virtual network.
+        :param pulumi.Input[_builtins.str] id: UUID of the virtual network.
+        :param pulumi.Input[_builtins.bool] is_default: If `true`, only include the default virtual network. If `false`, exclude the default virtual network. If empty, all virtual networks will be included.
+        :param pulumi.Input[_builtins.bool] is_default_network: If `true`, only include the default virtual network. If `false`, exclude the default virtual network. If empty, all virtual networks will be included.
+        :param pulumi.Input[_builtins.bool] is_deleted: If `true`, only include deleted virtual networks. If `false`, exclude deleted virtual networks. If empty, all virtual networks will be included.
+        :param pulumi.Input[_builtins.str] name: A user-friendly name for the virtual network.
         """
         if id is not None:
             pulumi.set(__self__, "id", id)
@@ -115925,111 +115925,111 @@ class GetZeroTrustTunnelCloudflaredVirtualNetworkFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID of the virtual network.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: Optional[_builtins.str]):
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter(name="isDefault")
-    def is_default(self) -> Optional[_builtins.bool]:
+    def is_default(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         If `true`, only include the default virtual network. If `false`, exclude the default virtual network. If empty, all virtual networks will be included.
         """
         return pulumi.get(self, "is_default")
 
     @is_default.setter
-    def is_default(self, value: Optional[_builtins.bool]):
+    def is_default(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_default", value)
 
     @_builtins.property
     @pulumi.getter(name="isDefaultNetwork")
-    def is_default_network(self) -> Optional[_builtins.bool]:
+    def is_default_network(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         If `true`, only include the default virtual network. If `false`, exclude the default virtual network. If empty, all virtual networks will be included.
         """
         return pulumi.get(self, "is_default_network")
 
     @is_default_network.setter
-    def is_default_network(self, value: Optional[_builtins.bool]):
+    def is_default_network(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_default_network", value)
 
     @_builtins.property
     @pulumi.getter(name="isDeleted")
-    def is_deleted(self) -> Optional[_builtins.bool]:
+    def is_deleted(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         If `true`, only include deleted virtual networks. If `false`, exclude deleted virtual networks. If empty, all virtual networks will be included.
         """
         return pulumi.get(self, "is_deleted")
 
     @is_deleted.setter
-    def is_deleted(self, value: Optional[_builtins.bool]):
+    def is_deleted(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_deleted", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A user-friendly name for the virtual network.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 class GetZeroTrustTunnelWarpConnectorFilterArgsDict(TypedDict):
-    exclude_prefix: NotRequired[_builtins.str]
-    existed_at: NotRequired[_builtins.str]
+    exclude_prefix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    existed_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     If provided, include only resources that were created (and not deleted) before this time. URL encoded.
     """
-    include_prefix: NotRequired[_builtins.str]
-    is_deleted: NotRequired[_builtins.bool]
+    include_prefix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    is_deleted: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     If `true`, only include deleted tunnels. If `false`, exclude deleted tunnels. If empty, all tunnels will be included.
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A user-friendly name for the tunnel.
     """
-    status: NotRequired[_builtins.str]
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The status of the tunnel. Valid values are `inactive` (tunnel has never been run), `degraded` (tunnel is active and able to serve traffic but in an unhealthy state), `healthy` (tunnel is active and able to serve traffic), or `down` (tunnel can not serve traffic as it has no connections to the Cloudflare Edge).
     Available values: "inactive", "degraded", "healthy", "down".
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     UUID of the tunnel.
     """
-    was_active_at: NotRequired[_builtins.str]
-    was_inactive_at: NotRequired[_builtins.str]
+    was_active_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    was_inactive_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetZeroTrustTunnelWarpConnectorFilterArgs:
     def __init__(__self__, *,
-                 exclude_prefix: Optional[_builtins.str] = None,
-                 existed_at: Optional[_builtins.str] = None,
-                 include_prefix: Optional[_builtins.str] = None,
-                 is_deleted: Optional[_builtins.bool] = None,
-                 name: Optional[_builtins.str] = None,
-                 status: Optional[_builtins.str] = None,
-                 uuid: Optional[_builtins.str] = None,
-                 was_active_at: Optional[_builtins.str] = None,
-                 was_inactive_at: Optional[_builtins.str] = None):
+                 exclude_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 existed_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 include_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_deleted: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 was_active_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 was_inactive_at: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str existed_at: If provided, include only resources that were created (and not deleted) before this time. URL encoded.
-        :param _builtins.bool is_deleted: If `true`, only include deleted tunnels. If `false`, exclude deleted tunnels. If empty, all tunnels will be included.
-        :param _builtins.str name: A user-friendly name for the tunnel.
-        :param _builtins.str status: The status of the tunnel. Valid values are `inactive` (tunnel has never been run), `degraded` (tunnel is active and able to serve traffic but in an unhealthy state), `healthy` (tunnel is active and able to serve traffic), or `down` (tunnel can not serve traffic as it has no connections to the Cloudflare Edge).
+        :param pulumi.Input[_builtins.str] existed_at: If provided, include only resources that were created (and not deleted) before this time. URL encoded.
+        :param pulumi.Input[_builtins.bool] is_deleted: If `true`, only include deleted tunnels. If `false`, exclude deleted tunnels. If empty, all tunnels will be included.
+        :param pulumi.Input[_builtins.str] name: A user-friendly name for the tunnel.
+        :param pulumi.Input[_builtins.str] status: The status of the tunnel. Valid values are `inactive` (tunnel has never been run), `degraded` (tunnel is active and able to serve traffic but in an unhealthy state), `healthy` (tunnel is active and able to serve traffic), or `down` (tunnel can not serve traffic as it has no connections to the Cloudflare Edge).
                Available values: "inactive", "degraded", "healthy", "down".
-        :param _builtins.str uuid: UUID of the tunnel.
+        :param pulumi.Input[_builtins.str] uuid: UUID of the tunnel.
         """
         if exclude_prefix is not None:
             pulumi.set(__self__, "exclude_prefix", exclude_prefix)
@@ -116052,61 +116052,61 @@ class GetZeroTrustTunnelWarpConnectorFilterArgs:
 
     @_builtins.property
     @pulumi.getter(name="excludePrefix")
-    def exclude_prefix(self) -> Optional[_builtins.str]:
+    def exclude_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "exclude_prefix")
 
     @exclude_prefix.setter
-    def exclude_prefix(self, value: Optional[_builtins.str]):
+    def exclude_prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "exclude_prefix", value)
 
     @_builtins.property
     @pulumi.getter(name="existedAt")
-    def existed_at(self) -> Optional[_builtins.str]:
+    def existed_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         If provided, include only resources that were created (and not deleted) before this time. URL encoded.
         """
         return pulumi.get(self, "existed_at")
 
     @existed_at.setter
-    def existed_at(self, value: Optional[_builtins.str]):
+    def existed_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "existed_at", value)
 
     @_builtins.property
     @pulumi.getter(name="includePrefix")
-    def include_prefix(self) -> Optional[_builtins.str]:
+    def include_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "include_prefix")
 
     @include_prefix.setter
-    def include_prefix(self, value: Optional[_builtins.str]):
+    def include_prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "include_prefix", value)
 
     @_builtins.property
     @pulumi.getter(name="isDeleted")
-    def is_deleted(self) -> Optional[_builtins.bool]:
+    def is_deleted(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         If `true`, only include deleted tunnels. If `false`, exclude deleted tunnels. If empty, all tunnels will be included.
         """
         return pulumi.get(self, "is_deleted")
 
     @is_deleted.setter
-    def is_deleted(self, value: Optional[_builtins.bool]):
+    def is_deleted(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_deleted", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A user-friendly name for the tunnel.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[_builtins.str]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The status of the tunnel. Valid values are `inactive` (tunnel has never been run), `degraded` (tunnel is active and able to serve traffic but in an unhealthy state), `healthy` (tunnel is active and able to serve traffic), or `down` (tunnel can not serve traffic as it has no connections to the Cloudflare Edge).
         Available values: "inactive", "degraded", "healthy", "down".
@@ -116114,53 +116114,53 @@ class GetZeroTrustTunnelWarpConnectorFilterArgs:
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[_builtins.str]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID of the tunnel.
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="wasActiveAt")
-    def was_active_at(self) -> Optional[_builtins.str]:
+    def was_active_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "was_active_at")
 
     @was_active_at.setter
-    def was_active_at(self, value: Optional[_builtins.str]):
+    def was_active_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "was_active_at", value)
 
     @_builtins.property
     @pulumi.getter(name="wasInactiveAt")
-    def was_inactive_at(self) -> Optional[_builtins.str]:
+    def was_inactive_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "was_inactive_at")
 
     @was_inactive_at.setter
-    def was_inactive_at(self, value: Optional[_builtins.str]):
+    def was_inactive_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "was_inactive_at", value)
 
 
 class GetZoneFilterArgsDict(TypedDict):
-    match: _builtins.str
+    match: pulumi.Input[_builtins.str]
     """
     Whether to match all search requirements or at least one (any).
     Available values: "any", "all".
     """
-    account: NotRequired['GetZoneFilterAccountArgsDict']
-    direction: NotRequired[_builtins.str]
+    account: NotRequired[pulumi.Input[Optional['GetZoneFilterAccountArgsDict']]]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Direction to order zones.
     Available values: "asc", "desc".
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A domain name. Optional filter operators can be provided to extend refine the search:
       * `equal` (default)
@@ -116172,17 +116172,17 @@ class GetZoneFilterArgsDict(TypedDict):
       * `ends_with_case_sensitive`
       * `contains_case_sensitive`
     """
-    order: NotRequired[_builtins.str]
+    order: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Field to order zones by.
     Available values: "name", "status", "account.id", "account.name", "plan.id".
     """
-    status: NotRequired[_builtins.str]
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specify a zone status to filter by.
     Available values: "initializing", "pending", "active", "moved".
     """
-    types: NotRequired[Sequence[_builtins.str]]
+    types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Zone types to filter by. Multiple types can be specified as a comma-separated list (e.g., ?type=full,partial,secondary). When this parameter is not provided, zones with type "internal" are excluded from the results.
     """
@@ -116190,19 +116190,19 @@ class GetZoneFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZoneFilterArgs:
     def __init__(__self__, *,
-                 match: _builtins.str,
-                 account: Optional['GetZoneFilterAccountArgs'] = None,
-                 direction: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 order: Optional[_builtins.str] = None,
-                 status: Optional[_builtins.str] = None,
-                 types: Optional[Sequence[_builtins.str]] = None):
+                 match: pulumi.Input[_builtins.str],
+                 account: pulumi.Input[Optional['GetZoneFilterAccountArgs']] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 order: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.str match: Whether to match all search requirements or at least one (any).
+        :param pulumi.Input[_builtins.str] match: Whether to match all search requirements or at least one (any).
                Available values: "any", "all".
-        :param _builtins.str direction: Direction to order zones.
+        :param pulumi.Input[_builtins.str] direction: Direction to order zones.
                Available values: "asc", "desc".
-        :param _builtins.str name: A domain name. Optional filter operators can be provided to extend refine the search:
+        :param pulumi.Input[_builtins.str] name: A domain name. Optional filter operators can be provided to extend refine the search:
                  * `equal` (default)
                  * `not_equal`
                  * `starts_with`
@@ -116211,11 +116211,11 @@ class GetZoneFilterArgs:
                  * `starts_with_case_sensitive`
                  * `ends_with_case_sensitive`
                  * `contains_case_sensitive`
-        :param _builtins.str order: Field to order zones by.
+        :param pulumi.Input[_builtins.str] order: Field to order zones by.
                Available values: "name", "status", "account.id", "account.name", "plan.id".
-        :param _builtins.str status: Specify a zone status to filter by.
+        :param pulumi.Input[_builtins.str] status: Specify a zone status to filter by.
                Available values: "initializing", "pending", "active", "moved".
-        :param Sequence[_builtins.str] types: Zone types to filter by. Multiple types can be specified as a comma-separated list (e.g., ?type=full,partial,secondary). When this parameter is not provided, zones with type "internal" are excluded from the results.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] types: Zone types to filter by. Multiple types can be specified as a comma-separated list (e.g., ?type=full,partial,secondary). When this parameter is not provided, zones with type "internal" are excluded from the results.
         """
         pulumi.set(__self__, "match", match)
         if account is not None:
@@ -116233,7 +116233,7 @@ class GetZoneFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def match(self) -> _builtins.str:
+    def match(self) -> pulumi.Input[_builtins.str]:
         """
         Whether to match all search requirements or at least one (any).
         Available values: "any", "all".
@@ -116241,21 +116241,21 @@ class GetZoneFilterArgs:
         return pulumi.get(self, "match")
 
     @match.setter
-    def match(self, value: _builtins.str):
+    def match(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "match", value)
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional['GetZoneFilterAccountArgs']:
+    def account(self) -> pulumi.Input[Optional['GetZoneFilterAccountArgs']]:
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional['GetZoneFilterAccountArgs']):
+    def account(self, value: pulumi.Input[Optional['GetZoneFilterAccountArgs']]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Direction to order zones.
         Available values: "asc", "desc".
@@ -116263,12 +116263,12 @@ class GetZoneFilterArgs:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A domain name. Optional filter operators can be provided to extend refine the search:
           * `equal` (default)
@@ -116283,12 +116283,12 @@ class GetZoneFilterArgs:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> Optional[_builtins.str]:
+    def order(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Field to order zones by.
         Available values: "name", "status", "account.id", "account.name", "plan.id".
@@ -116296,12 +116296,12 @@ class GetZoneFilterArgs:
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: Optional[_builtins.str]):
+    def order(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[_builtins.str]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specify a zone status to filter by.
         Available values: "initializing", "pending", "active", "moved".
@@ -116309,28 +116309,28 @@ class GetZoneFilterArgs:
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[_builtins.str]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter
-    def types(self) -> Optional[Sequence[_builtins.str]]:
+    def types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Zone types to filter by. Multiple types can be specified as a comma-separated list (e.g., ?type=full,partial,secondary). When this parameter is not provided, zones with type "internal" are excluded from the results.
         """
         return pulumi.get(self, "types")
 
     @types.setter
-    def types(self, value: Optional[Sequence[_builtins.str]]):
+    def types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "types", value)
 
 
 class GetZoneFilterAccountArgsDict(TypedDict):
-    id: NotRequired[_builtins.str]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by an account ID.
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An account Name. Optional filter operators can be provided to extend refine the search:
       * `equal` (default)
@@ -116346,11 +116346,11 @@ class GetZoneFilterAccountArgsDict(TypedDict):
 @pulumi.input_type
 class GetZoneFilterAccountArgs:
     def __init__(__self__, *,
-                 id: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None):
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str id: Filter by an account ID.
-        :param _builtins.str name: An account Name. Optional filter operators can be provided to extend refine the search:
+        :param pulumi.Input[_builtins.str] id: Filter by an account ID.
+        :param pulumi.Input[_builtins.str] name: An account Name. Optional filter operators can be provided to extend refine the search:
                  * `equal` (default)
                  * `not_equal`
                  * `starts_with`
@@ -116367,19 +116367,19 @@ class GetZoneFilterAccountArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by an account ID.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: Optional[_builtins.str]):
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An account Name. Optional filter operators can be provided to extend refine the search:
           * `equal` (default)
@@ -116394,44 +116394,44 @@ class GetZoneFilterAccountArgs:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 class GetZoneLockdownFilterArgsDict(TypedDict):
-    created_on: NotRequired[_builtins.str]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The timestamp of when the rule was created.
     """
-    description: NotRequired[_builtins.str]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string to search for in the description of existing rules.
     """
-    description_search: NotRequired[_builtins.str]
+    description_search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string to search for in the description of existing rules.
     """
-    ip: NotRequired[_builtins.str]
+    ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A single IP address to search for in existing rules.
     """
-    ip_range_search: NotRequired[_builtins.str]
+    ip_range_search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A single IP address range to search for in existing rules.
     """
-    ip_search: NotRequired[_builtins.str]
+    ip_search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A single IP address to search for in existing rules.
     """
-    modified_on: NotRequired[_builtins.str]
+    modified_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The timestamp of when the rule was last modified.
     """
-    priority: NotRequired[_builtins.float]
+    priority: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     """
     The priority of the rule to control the processing order. A lower number indicates higher priority. If not provided, any rules with a configured priority will be processed before rules without a priority.
     """
-    uri_search: NotRequired[_builtins.str]
+    uri_search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A single URI to search for in the list of URLs of existing rules.
     """
@@ -116439,25 +116439,25 @@ class GetZoneLockdownFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetZoneLockdownFilterArgs:
     def __init__(__self__, *,
-                 created_on: Optional[_builtins.str] = None,
-                 description: Optional[_builtins.str] = None,
-                 description_search: Optional[_builtins.str] = None,
-                 ip: Optional[_builtins.str] = None,
-                 ip_range_search: Optional[_builtins.str] = None,
-                 ip_search: Optional[_builtins.str] = None,
-                 modified_on: Optional[_builtins.str] = None,
-                 priority: Optional[_builtins.float] = None,
-                 uri_search: Optional[_builtins.str] = None):
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 description_search: pulumi.Input[Optional[_builtins.str]] = None,
+                 ip: pulumi.Input[Optional[_builtins.str]] = None,
+                 ip_range_search: pulumi.Input[Optional[_builtins.str]] = None,
+                 ip_search: pulumi.Input[Optional[_builtins.str]] = None,
+                 modified_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.float]] = None,
+                 uri_search: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_on: The timestamp of when the rule was created.
-        :param _builtins.str description: A string to search for in the description of existing rules.
-        :param _builtins.str description_search: A string to search for in the description of existing rules.
-        :param _builtins.str ip: A single IP address to search for in existing rules.
-        :param _builtins.str ip_range_search: A single IP address range to search for in existing rules.
-        :param _builtins.str ip_search: A single IP address to search for in existing rules.
-        :param _builtins.str modified_on: The timestamp of when the rule was last modified.
-        :param _builtins.float priority: The priority of the rule to control the processing order. A lower number indicates higher priority. If not provided, any rules with a configured priority will be processed before rules without a priority.
-        :param _builtins.str uri_search: A single URI to search for in the list of URLs of existing rules.
+        :param pulumi.Input[_builtins.str] created_on: The timestamp of when the rule was created.
+        :param pulumi.Input[_builtins.str] description: A string to search for in the description of existing rules.
+        :param pulumi.Input[_builtins.str] description_search: A string to search for in the description of existing rules.
+        :param pulumi.Input[_builtins.str] ip: A single IP address to search for in existing rules.
+        :param pulumi.Input[_builtins.str] ip_range_search: A single IP address range to search for in existing rules.
+        :param pulumi.Input[_builtins.str] ip_search: A single IP address to search for in existing rules.
+        :param pulumi.Input[_builtins.str] modified_on: The timestamp of when the rule was last modified.
+        :param pulumi.Input[_builtins.float] priority: The priority of the rule to control the processing order. A lower number indicates higher priority. If not provided, any rules with a configured priority will be processed before rules without a priority.
+        :param pulumi.Input[_builtins.str] uri_search: A single URI to search for in the list of URLs of existing rules.
         """
         if created_on is not None:
             pulumi.set(__self__, "created_on", created_on)
@@ -116480,119 +116480,119 @@ class GetZoneLockdownFilterArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdOn")
-    def created_on(self) -> Optional[_builtins.str]:
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The timestamp of when the rule was created.
         """
         return pulumi.get(self, "created_on")
 
     @created_on.setter
-    def created_on(self, value: Optional[_builtins.str]):
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_on", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string to search for in the description of existing rules.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[_builtins.str]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="descriptionSearch")
-    def description_search(self) -> Optional[_builtins.str]:
+    def description_search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string to search for in the description of existing rules.
         """
         return pulumi.get(self, "description_search")
 
     @description_search.setter
-    def description_search(self, value: Optional[_builtins.str]):
+    def description_search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description_search", value)
 
     @_builtins.property
     @pulumi.getter
-    def ip(self) -> Optional[_builtins.str]:
+    def ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A single IP address to search for in existing rules.
         """
         return pulumi.get(self, "ip")
 
     @ip.setter
-    def ip(self, value: Optional[_builtins.str]):
+    def ip(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ip", value)
 
     @_builtins.property
     @pulumi.getter(name="ipRangeSearch")
-    def ip_range_search(self) -> Optional[_builtins.str]:
+    def ip_range_search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A single IP address range to search for in existing rules.
         """
         return pulumi.get(self, "ip_range_search")
 
     @ip_range_search.setter
-    def ip_range_search(self, value: Optional[_builtins.str]):
+    def ip_range_search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ip_range_search", value)
 
     @_builtins.property
     @pulumi.getter(name="ipSearch")
-    def ip_search(self) -> Optional[_builtins.str]:
+    def ip_search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A single IP address to search for in existing rules.
         """
         return pulumi.get(self, "ip_search")
 
     @ip_search.setter
-    def ip_search(self, value: Optional[_builtins.str]):
+    def ip_search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ip_search", value)
 
     @_builtins.property
     @pulumi.getter(name="modifiedOn")
-    def modified_on(self) -> Optional[_builtins.str]:
+    def modified_on(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The timestamp of when the rule was last modified.
         """
         return pulumi.get(self, "modified_on")
 
     @modified_on.setter
-    def modified_on(self, value: Optional[_builtins.str]):
+    def modified_on(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "modified_on", value)
 
     @_builtins.property
     @pulumi.getter
-    def priority(self) -> Optional[_builtins.float]:
+    def priority(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
         The priority of the rule to control the processing order. A lower number indicates higher priority. If not provided, any rules with a configured priority will be processed before rules without a priority.
         """
         return pulumi.get(self, "priority")
 
     @priority.setter
-    def priority(self, value: Optional[_builtins.float]):
+    def priority(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "priority", value)
 
     @_builtins.property
     @pulumi.getter(name="uriSearch")
-    def uri_search(self) -> Optional[_builtins.str]:
+    def uri_search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A single URI to search for in the list of URLs of existing rules.
         """
         return pulumi.get(self, "uri_search")
 
     @uri_search.setter
-    def uri_search(self, value: Optional[_builtins.str]):
+    def uri_search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uri_search", value)
 
 
 class GetZonesAccountArgsDict(TypedDict):
-    id: NotRequired[_builtins.str]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by an account ID.
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An account Name. Optional filter operators can be provided to extend refine the search:
       * `equal` (default)
@@ -116608,11 +116608,11 @@ class GetZonesAccountArgsDict(TypedDict):
 @pulumi.input_type
 class GetZonesAccountArgs:
     def __init__(__self__, *,
-                 id: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None):
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str id: Filter by an account ID.
-        :param _builtins.str name: An account Name. Optional filter operators can be provided to extend refine the search:
+        :param pulumi.Input[_builtins.str] id: Filter by an account ID.
+        :param pulumi.Input[_builtins.str] name: An account Name. Optional filter operators can be provided to extend refine the search:
                  * `equal` (default)
                  * `not_equal`
                  * `starts_with`
@@ -116629,19 +116629,19 @@ class GetZonesAccountArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by an account ID.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: Optional[_builtins.str]):
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An account Name. Optional filter operators can be provided to extend refine the search:
           * `equal` (default)
@@ -116656,7 +116656,7 @@ class GetZonesAccountArgs:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 

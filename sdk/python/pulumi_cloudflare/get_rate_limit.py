@@ -199,7 +199,7 @@ def get_rate_limit(rate_limit_id: Optional[_builtins.str] = None,
         threshold=pulumi.get(__ret__, 'threshold'),
         zone_id=pulumi.get(__ret__, 'zone_id'))
 def get_rate_limit_output(rate_limit_id: pulumi.Input[Optional[_builtins.str]] = None,
-                          zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                          zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRateLimitResult]:
     """
     Accepted Permissions

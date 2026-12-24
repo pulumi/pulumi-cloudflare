@@ -162,7 +162,7 @@ def get_hostname_tls_setting(hostname: Optional[_builtins.str] = None,
         zone_id=pulumi.get(__ret__, 'zone_id'))
 def get_hostname_tls_setting_output(hostname: pulumi.Input[Optional[_builtins.str]] = None,
                                     setting_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                    zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetHostnameTlsSettingResult]:
     """
     ## Example Usage

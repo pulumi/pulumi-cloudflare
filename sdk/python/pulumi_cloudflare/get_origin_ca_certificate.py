@@ -192,8 +192,8 @@ def get_origin_ca_certificate(certificate_id: Optional[_builtins.str] = None,
         request_type=pulumi.get(__ret__, 'request_type'),
         requested_validity=pulumi.get(__ret__, 'requested_validity'),
         revoked_at=pulumi.get(__ret__, 'revoked_at'))
-def get_origin_ca_certificate_output(certificate_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     filter: pulumi.Input[Optional[Optional[Union['GetOriginCaCertificateFilterArgs', 'GetOriginCaCertificateFilterArgsDict', 'outputs.GetOriginCaCertificateFilterResult']]]] = None,
+def get_origin_ca_certificate_output(certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     filter: pulumi.Input[Optional[Union['GetOriginCaCertificateFilterArgs', 'GetOriginCaCertificateFilterArgsDict', 'outputs.GetOriginCaCertificateFilterResult']]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOriginCaCertificateResult]:
     """
     ## Example Usage

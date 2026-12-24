@@ -167,10 +167,10 @@ def get_workers_deployments(account_id: Optional[_builtins.str] = None,
         since=pulumi.get(__ret__, 'since'),
         until=pulumi.get(__ret__, 'until'))
 def get_workers_deployments_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                   max_items: pulumi.Input[Optional[_builtins.int]] = None,
                                    script_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                   since: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   until: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   since: pulumi.Input[Optional[_builtins.str]] = None,
+                                   until: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkersDeploymentsResult]:
     """
     Accepted Permissions

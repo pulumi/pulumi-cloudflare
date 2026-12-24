@@ -173,14 +173,14 @@ def get_zones(account: Optional[Union['GetZonesAccountArgs', 'GetZonesAccountArg
         results=pulumi.get(__ret__, 'results'),
         status=pulumi.get(__ret__, 'status'),
         types=pulumi.get(__ret__, 'types'))
-def get_zones_output(account: pulumi.Input[Optional[Optional[Union['GetZonesAccountArgs', 'GetZonesAccountArgsDict', 'outputs.GetZonesAccountResult']]]] = None,
-                     direction: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     match: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                     name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_zones_output(account: pulumi.Input[Optional[Union['GetZonesAccountArgs', 'GetZonesAccountArgsDict', 'outputs.GetZonesAccountResult']]] = None,
+                     direction: pulumi.Input[Optional[_builtins.str]] = None,
+                     match: pulumi.Input[Optional[_builtins.str]] = None,
+                     max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                     name: pulumi.Input[Optional[_builtins.str]] = None,
+                     order: pulumi.Input[Optional[_builtins.str]] = None,
+                     status: pulumi.Input[Optional[_builtins.str]] = None,
+                     types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZonesResult]:
     """
     Accepted Permissions

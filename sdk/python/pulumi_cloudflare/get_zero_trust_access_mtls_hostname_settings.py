@@ -134,8 +134,8 @@ def get_zero_trust_access_mtls_hostname_settings(account_id: Optional[_builtins.
         client_certificate_forwarding=pulumi.get(__ret__, 'client_certificate_forwarding'),
         hostname=pulumi.get(__ret__, 'hostname'),
         zone_id=pulumi.get(__ret__, 'zone_id'))
-def get_zero_trust_access_mtls_hostname_settings_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_zero_trust_access_mtls_hostname_settings_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustAccessMtlsHostnameSettingsResult]:
     """
     Accepted Permissions

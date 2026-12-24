@@ -355,11 +355,11 @@ def get_share(account_id: Optional[_builtins.str] = None,
         tags=pulumi.get(__ret__, 'tags'),
         target_type=pulumi.get(__ret__, 'target_type'))
 def get_share_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                     filter: pulumi.Input[Optional[Optional[Union['GetShareFilterArgs', 'GetShareFilterArgsDict', 'outputs.GetShareFilterResult']]]] = None,
-                     include_recipient_counts: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                     include_resources: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                     include_tags_from: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     share_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                     filter: pulumi.Input[Optional[Union['GetShareFilterArgs', 'GetShareFilterArgsDict', 'outputs.GetShareFilterResult']]] = None,
+                     include_recipient_counts: pulumi.Input[Optional[_builtins.bool]] = None,
+                     include_resources: pulumi.Input[Optional[_builtins.bool]] = None,
+                     include_tags_from: pulumi.Input[Optional[_builtins.str]] = None,
+                     share_id: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetShareResult]:
     """
     Accepted Permissions

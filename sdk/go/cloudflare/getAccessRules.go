@@ -33,7 +33,7 @@ import (
 //			_, err := cloudflare.GetAccessRules(ctx, &cloudflare.LookupAccessRulesArgs{
 //				AccountId: pulumi.StringRef("account_id"),
 //				ZoneId:    pulumi.StringRef("zone_id"),
-//				Configuration: cloudflare.GetAccessRulesConfiguration{
+//				Configuration: &cloudflare.GetAccessRulesConfiguration{
 //					Target: pulumi.StringRef("ip"),
 //					Value:  pulumi.StringRef("198.51.100.4"),
 //				},

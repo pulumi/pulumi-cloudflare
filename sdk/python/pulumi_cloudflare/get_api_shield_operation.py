@@ -229,11 +229,11 @@ def get_api_shield_operation(feature: Optional[Sequence[_builtins.str]] = None,
         schemas=pulumi.get(__ret__, 'schemas'),
         with_schemas=pulumi.get(__ret__, 'with_schemas'),
         zone_id=pulumi.get(__ret__, 'zone_id'))
-def get_api_shield_operation_output(feature: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                    filter: pulumi.Input[Optional[Optional[Union['GetApiShieldOperationFilterArgs', 'GetApiShieldOperationFilterArgsDict', 'outputs.GetApiShieldOperationFilterResult']]]] = None,
-                                    operation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    with_schemas: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                    zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_api_shield_operation_output(feature: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                    filter: pulumi.Input[Optional[Union['GetApiShieldOperationFilterArgs', 'GetApiShieldOperationFilterArgsDict', 'outputs.GetApiShieldOperationFilterResult']]] = None,
+                                    operation_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                    with_schemas: pulumi.Input[Optional[_builtins.bool]] = None,
+                                    zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetApiShieldOperationResult]:
     """
     Accepted Permissions

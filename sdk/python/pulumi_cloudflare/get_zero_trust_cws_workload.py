@@ -188,8 +188,8 @@ def get_zero_trust_cws_workload(account_id: Optional[_builtins.str] = None,
         updated_at=pulumi.get(__ret__, 'updated_at'),
         workload_id=pulumi.get(__ret__, 'workload_id'))
 def get_zero_trust_cws_workload_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       find_one_by: pulumi.Input[Optional[Optional[Union['GetZeroTrustCwsWorkloadFindOneByArgs', 'GetZeroTrustCwsWorkloadFindOneByArgsDict', 'outputs.GetZeroTrustCwsWorkloadFindOneByResult']]]] = None,
-                                       workload_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       find_one_by: pulumi.Input[Optional[Union['GetZeroTrustCwsWorkloadFindOneByArgs', 'GetZeroTrustCwsWorkloadFindOneByArgsDict', 'outputs.GetZeroTrustCwsWorkloadFindOneByResult']]] = None,
+                                       workload_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZeroTrustCwsWorkloadResult]:
     """
     ## Example Usage

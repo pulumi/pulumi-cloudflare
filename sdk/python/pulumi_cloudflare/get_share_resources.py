@@ -157,10 +157,10 @@ def get_share_resources(account_id: Optional[_builtins.str] = None,
         share_id=pulumi.get(__ret__, 'share_id'),
         status=pulumi.get(__ret__, 'status'))
 def get_share_resources_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                               resource_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                               resource_type: pulumi.Input[Optional[_builtins.str]] = None,
                                share_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               status: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetShareResourcesResult]:
     """
     ## Example Usage

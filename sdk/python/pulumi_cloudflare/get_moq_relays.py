@@ -180,11 +180,11 @@ def get_moq_relays(account_id: Optional[_builtins.str] = None,
         per_page=pulumi.get(__ret__, 'per_page'),
         results=pulumi.get(__ret__, 'results'))
 def get_moq_relays_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                          asc: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                          created_after: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          created_before: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                          per_page: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                          asc: pulumi.Input[Optional[_builtins.bool]] = None,
+                          created_after: pulumi.Input[Optional[_builtins.str]] = None,
+                          created_before: pulumi.Input[Optional[_builtins.str]] = None,
+                          max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                          per_page: pulumi.Input[Optional[_builtins.int]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMoqRelaysResult]:
     """
     ## Example Usage

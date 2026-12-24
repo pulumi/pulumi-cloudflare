@@ -176,13 +176,13 @@ def get_ai_search_instances(account_id: Optional[_builtins.str] = None,
         order_by_direction=pulumi.get(__ret__, 'order_by_direction'),
         results=pulumi.get(__ret__, 'results'),
         search=pulumi.get(__ret__, 'search'))
-def get_ai_search_instances_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   hostname: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                   namespace: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   order_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   order_by_direction: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   search: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_ai_search_instances_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                                   max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                                   namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                                   order_by: pulumi.Input[Optional[_builtins.str]] = None,
+                                   order_by_direction: pulumi.Input[Optional[_builtins.str]] = None,
+                                   search: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAiSearchInstancesResult]:
     """
     Accepted Permissions
